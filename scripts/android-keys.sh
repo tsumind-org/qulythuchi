@@ -11,7 +11,7 @@
 set -euo pipefail
 
 dir=${1:-$HOME/khoa-ky/qulythuchi}
-repo=tsudev-org/qulythuchi
+repo=tsumind-org/qulythuchi
 command -v keytool >/dev/null || { echo "Cần keytool (JDK 17+)" >&2; exit 1; }
 [ "$(gh api user -q .login)" = tsudev-tsudev ] || { echo "gh phải đăng nhập tsudev-tsudev" >&2; exit 1; }
 mkdir -p "$dir" && chmod 700 "$dir"

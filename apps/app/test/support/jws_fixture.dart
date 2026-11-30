@@ -1,4 +1,4 @@
-// Chép từ tsudev-org/tsudev-ui-flutter v0.2.0 test/support/jws_fixture.dart (AGPL-3.0-only, cùng giấy phép),
+// Chép từ tsumind-org/tsumind-ui-flutter v0.2.0 test/support/jws_fixture.dart (AGPL-3.0-only, cùng giấy phép),
 // đổi client_id thành 'qulythuchi' (aud của JWS máy chủ chuyển xuống app - ADR-0019 mục 1).
 import 'dart:convert';
 import 'dart:typed_data';

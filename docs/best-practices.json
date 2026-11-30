@@ -6,23 +6,23 @@
  "criteria": {
   "description_good": [
    "Met",
-   "README.md describes what the software does (end-to-end encrypted, offline-first personal and family finance tracker with multi-device sync), with an English summary: https://github.com/tsudev-org/qulythuchi/blob/main/README.md"
+   "README.md describes what the software does (end-to-end encrypted, offline-first personal and family finance tracker with multi-device sync), with an English summary: https://github.com/tsumind-org/qulythuchi/blob/main/README.md"
   ],
   "interact": [
    "Met",
-   "README.md, CONTRIBUTING.md and the issue forms explain how to obtain the source, build and test it, report bugs, request features and contribute: https://github.com/tsudev-org/qulythuchi/blob/main/CONTRIBUTING.md"
+   "README.md, CONTRIBUTING.md and the issue forms explain how to obtain the source, build and test it, report bugs, request features and contribute: https://github.com/tsumind-org/qulythuchi/blob/main/CONTRIBUTING.md"
   ],
   "contribution": [
    "Met",
-   "CONTRIBUTING.md explains the pull request process (squash-merged pull requests into main): https://github.com/tsudev-org/qulythuchi/blob/main/CONTRIBUTING.md"
+   "CONTRIBUTING.md explains the pull request process (squash-merged pull requests into main): https://github.com/tsumind-org/qulythuchi/blob/main/CONTRIBUTING.md"
   ],
   "contribution_requirements": [
    "Met",
-   "CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change, integer money, libsodium-only cryptography with versioned envelopes, security review for crypto/sync/sign-in changes, and every CI check green: https://github.com/tsudev-org/qulythuchi/blob/main/CONTRIBUTING.md"
+   "CONTRIBUTING.md lists the requirements: Conventional Commits, tests with every behaviour change, integer money, libsodium-only cryptography with versioned envelopes, security review for crypto/sync/sign-in changes, and every CI check green: https://github.com/tsumind-org/qulythuchi/blob/main/CONTRIBUTING.md"
   ],
   "floss_license": [
    "Met",
-   "GNU AGPL-3.0-only: https://github.com/tsudev-org/qulythuchi/blob/main/LICENSE (reason: docs/adr/0005)"
+   "GNU AGPL-3.0-only: https://github.com/tsumind-org/qulythuchi/blob/main/LICENSE (reason: docs/adr/0005)"
   ],
   "floss_license_osi": [
    "Met",
@@ -30,15 +30,15 @@
   ],
   "license_location": [
    "Met",
-   "The license is in the standard location LICENSE at the repository root: https://github.com/tsudev-org/qulythuchi/blob/main/LICENSE"
+   "The license is in the standard location LICENSE at the repository root: https://github.com/tsumind-org/qulythuchi/blob/main/LICENSE"
   ],
   "documentation_basics": [
    "Met",
-   "README.md (overview, status), CONTRIBUTING.md (how to build and run the tests), docs/ARCHITECTURE.md (components and data flow), docs/FEATURES.md and the architecture decision records in docs/adr/: https://github.com/tsudev-org/qulythuchi/blob/main/docs/ARCHITECTURE.md"
+   "README.md (overview, status), CONTRIBUTING.md (how to build and run the tests), docs/ARCHITECTURE.md (components and data flow), docs/FEATURES.md and the architecture decision records in docs/adr/: https://github.com/tsumind-org/qulythuchi/blob/main/docs/ARCHITECTURE.md"
   ],
   "documentation_interface": [
    "Met",
-   "The external interfaces are documented: the sync server HTTP API (/api/v1/...) and its error codes in docs/adr/0010-may-chu-dong-bo-p5.md and later ADRs (0015 shared wallets, 0016/0018/0019 TsuDEV Pro, 0017 attachments), and the encrypted envelope format with machine-checkable vectors in conformance/envelope-v1.json: https://github.com/tsudev-org/qulythuchi/blob/main/docs/adr/0010-may-chu-dong-bo-p5.md"
+   "The external interfaces are documented: the sync server HTTP API (/api/v1/...) and its error codes in docs/adr/0010-may-chu-dong-bo-p5.md and later ADRs (0015 shared wallets, 0016/0018/0019 TsuDEV Pro, 0017 attachments), and the encrypted envelope format with machine-checkable vectors in conformance/envelope-v1.json: https://github.com/tsumind-org/qulythuchi/blob/main/docs/adr/0010-may-chu-dong-bo-p5.md"
   ],
   "sites_https": [
    "Met",
@@ -46,27 +46,27 @@
   ],
   "discussion": [
    "Met",
-   "GitHub Issues and pull requests are public, searchable, URL-addressable and open to anyone with a GitHub account: https://github.com/tsudev-org/qulythuchi/issues"
+   "GitHub Issues and pull requests are public, searchable, URL-addressable and open to anyone with a GitHub account: https://github.com/tsumind-org/qulythuchi/issues"
   ],
   "english": [
    "Met",
-   "README.md and SECURITY.md have English summaries, CONTRIBUTING.md is in English, and the issue forms accept reports in English or Vietnamese: https://github.com/tsudev-org/qulythuchi/blob/main/CONTRIBUTING.md"
+   "README.md and SECURITY.md have English summaries, CONTRIBUTING.md is in English, and the issue forms accept reports in English or Vietnamese: https://github.com/tsumind-org/qulythuchi/blob/main/CONTRIBUTING.md"
   ],
   "maintained": [
    "Met",
-   "Actively maintained: dozens of pull requests merged in the last month: https://github.com/tsudev-org/qulythuchi/pulls?q=is%3Apr+is%3Amerged"
+   "Actively maintained: dozens of pull requests merged in the last month: https://github.com/tsumind-org/qulythuchi/pulls?q=is%3Apr+is%3Amerged"
   ],
   "repo_public": [
    "Met",
-   "Public git repository on GitHub: https://github.com/tsudev-org/qulythuchi"
+   "Public git repository on GitHub: https://github.com/tsumind-org/qulythuchi"
   ],
   "repo_track": [
    "Met",
-   "git records who changed what and when; every change is a reviewed pull request with a description: https://github.com/tsudev-org/qulythuchi/commits/main"
+   "git records who changed what and when; every change is a reviewed pull request with a description: https://github.com/tsumind-org/qulythuchi/commits/main"
   ],
   "repo_interim": [
    "Met",
-   "Every change, including work in progress, is pushed to branches and merged into main through pull requests in the public repository: https://github.com/tsudev-org/qulythuchi/pulls?q=is%3Apr"
+   "Every change, including work in progress, is pushed to branches and merged into main through pull requests in the public repository: https://github.com/tsumind-org/qulythuchi/pulls?q=is%3Apr"
   ],
   "repo_distributed": [
    "Met",
@@ -74,7 +74,7 @@
   ],
   "version_unique": [
    "Met",
-   "The web app and sync server are deployed continuously; every production deployment of main gets a unique tag deploy-YYYY.MM.DD.N, created automatically after the deploy by scripts/release-tag.mjs: https://github.com/tsudev-org/qulythuchi/tags . Installable app releases (not published yet) will use the ecosystem version YY.M.DDNN (e.g. 26.11.1701, shown in Settings > About)."
+   "The web app and sync server are deployed continuously; every production deployment of main gets a unique tag deploy-YYYY.MM.DD.N, created automatically after the deploy by scripts/release-tag.mjs: https://github.com/tsumind-org/qulythuchi/tags . Installable app releases (not published yet) will use the ecosystem version YY.M.DDNN (e.g. 26.11.1701, shown in Settings > About)."
   ],
   "version_semver": [
    "Met",
@@ -82,11 +82,11 @@
   ],
   "version_tags": [
    "Met",
-   "Each production deployment is an annotated git tag on the deployed main commit: https://github.com/tsudev-org/qulythuchi/tags (script: https://github.com/tsudev-org/qulythuchi/blob/main/scripts/release-tag.mjs, run by the postdeploy step of services/sync-api)"
+   "Each production deployment is an annotated git tag on the deployed main commit: https://github.com/tsumind-org/qulythuchi/tags (script: https://github.com/tsumind-org/qulythuchi/blob/main/scripts/release-tag.mjs, run by the postdeploy step of services/sync-api)"
   ],
   "release_notes": [
    "Met",
-   "Each version has human-readable release notes: the annotated tag message lists every change merged since the previous deployment (shown at https://github.com/tsudev-org/qulythuchi/tags), and CHANGELOG.md summarises the changes in plain language: https://github.com/tsudev-org/qulythuchi/blob/main/CHANGELOG.md"
+   "Each version has human-readable release notes: the annotated tag message lists every change merged since the previous deployment (shown at https://github.com/tsumind-org/qulythuchi/tags), and CHANGELOG.md summarises the changes in plain language: https://github.com/tsumind-org/qulythuchi/blob/main/CHANGELOG.md"
   ],
   "release_notes_vulns": [
    "N/A",
@@ -94,11 +94,11 @@
   ],
   "report_process": [
    "Met",
-   "Bug reports go to GitHub Issues using the bug report form: https://github.com/tsudev-org/qulythuchi/issues/new/choose"
+   "Bug reports go to GitHub Issues using the bug report form: https://github.com/tsumind-org/qulythuchi/issues/new/choose"
   ],
   "report_tracker": [
    "Met",
-   "GitHub Issues with bug report and feature request forms: https://github.com/tsudev-org/qulythuchi/issues"
+   "GitHub Issues with bug report and feature request forms: https://github.com/tsumind-org/qulythuchi/issues"
   ],
   "report_responses": [
    "Met",
@@ -110,15 +110,15 @@
   ],
   "report_archive": [
    "Met",
-   "GitHub Issues are public and searchable: https://github.com/tsudev-org/qulythuchi/issues?q=is%3Aissue"
+   "GitHub Issues are public and searchable: https://github.com/tsumind-org/qulythuchi/issues?q=is%3Aissue"
   ],
   "vulnerability_report_process": [
    "Met",
-   "SECURITY.md describes how to report vulnerabilities (English section included): https://github.com/tsudev-org/qulythuchi/blob/main/SECURITY.md"
+   "SECURITY.md describes how to report vulnerabilities (English section included): https://github.com/tsumind-org/qulythuchi/blob/main/SECURITY.md"
   ],
   "vulnerability_report_private": [
    "Met",
-   "GitHub private vulnerability reporting is enabled: https://github.com/tsudev-org/qulythuchi/security/advisories/new"
+   "GitHub private vulnerability reporting is enabled: https://github.com/tsumind-org/qulythuchi/security/advisories/new"
   ],
   "vulnerability_report_response": [
    "Met",
@@ -126,7 +126,7 @@
   ],
   "build": [
    "Met",
-   "Standard builds: flutter build (Android, iOS, macOS, Windows, Linux, web), dart pub for the core package, npm ci + wrangler for the sync server, Astro for the website; scripts/build-web.sh builds the full site. CI builds Linux, web, iOS and macOS on every pull request: https://github.com/tsudev-org/qulythuchi/blob/main/.github/workflows/ci.yml"
+   "Standard builds: flutter build (Android, iOS, macOS, Windows, Linux, web), dart pub for the core package, npm ci + wrangler for the sync server, Astro for the website; scripts/build-web.sh builds the full site. CI builds Linux, web, iOS and macOS on every pull request: https://github.com/tsumind-org/qulythuchi/blob/main/.github/workflows/ci.yml"
   ],
   "build_common_tools": [
    "Met",
@@ -138,11 +138,11 @@
   ],
   "test": [
    "Met",
-   "Automated test suites: packages/core (dart test: money, crypto envelopes, recovery phrase, sharing, sync records), apps/app (flutter test: about 130 unit and widget tests, two screen sizes), services/sync-api (vitest running the Worker in workerd with D1/R2: 81 tests), plus cross-implementation crypto vectors checked against an independent libsodium: https://github.com/tsudev-org/qulythuchi/blob/main/CONTRIBUTING.md"
+   "Automated test suites: packages/core (dart test: money, crypto envelopes, recovery phrase, sharing, sync records), apps/app (flutter test: about 130 unit and widget tests, two screen sizes), services/sync-api (vitest running the Worker in workerd with D1/R2: 81 tests), plus cross-implementation crypto vectors checked against an independent libsodium: https://github.com/tsumind-org/qulythuchi/blob/main/CONTRIBUTING.md"
   ],
   "test_invocation": [
    "Met",
-   "Standard invocations: dart test, flutter test, npm test (documented in CONTRIBUTING.md): https://github.com/tsudev-org/qulythuchi/blob/main/CONTRIBUTING.md"
+   "Standard invocations: dart test, flutter test, npm test (documented in CONTRIBUTING.md): https://github.com/tsumind-org/qulythuchi/blob/main/CONTRIBUTING.md"
   ],
   "test_most": [
    "Met",
@@ -150,23 +150,23 @@
   ],
   "test_continuous_integration": [
    "Met",
-   "GitHub Actions runs every test suite, format/lint/analyze, the conformance check, Linux and web builds on every pull request and push to main, and iOS/macOS builds with simulator runs: https://github.com/tsudev-org/qulythuchi/blob/main/.github/workflows/ci.yml"
+   "GitHub Actions runs every test suite, format/lint/analyze, the conformance check, Linux and web builds on every pull request and push to main, and iOS/macOS builds with simulator runs: https://github.com/tsumind-org/qulythuchi/blob/main/.github/workflows/ci.yml"
   ],
   "test_policy": [
    "Met",
-   "CONTRIBUTING.md: every change in behaviour comes with tests in the same pull request; a bug fix comes with a regression test that fails without the fix: https://github.com/tsudev-org/qulythuchi/blob/main/CONTRIBUTING.md"
+   "CONTRIBUTING.md: every change in behaviour comes with tests in the same pull request; a bug fix comes with a regression test that fails without the fix: https://github.com/tsumind-org/qulythuchi/blob/main/CONTRIBUTING.md"
   ],
   "tests_are_added": [
    "Met",
-   "Recent changes add tests with the code, e.g. #36 (TsuDEV Pro in the app: 25 tests + server tests), #32 (encrypted receipt attachments), #34 (verified purge): https://github.com/tsudev-org/qulythuchi/pull/36"
+   "Recent changes add tests with the code, e.g. #36 (TsuDEV Pro in the app: 25 tests + server tests), #32 (encrypted receipt attachments), #34 (verified purge): https://github.com/tsumind-org/qulythuchi/pull/36"
   ],
   "tests_documented_added": [
    "Met",
-   "The test requirement is written in CONTRIBUTING.md (Pull request requirements, point 2): https://github.com/tsudev-org/qulythuchi/blob/main/CONTRIBUTING.md"
+   "The test requirement is written in CONTRIBUTING.md (Pull request requirements, point 2): https://github.com/tsumind-org/qulythuchi/blob/main/CONTRIBUTING.md"
   ],
   "warnings": [
    "Met",
-   "Dart/Flutter analyzer with flutter_lints and strict-casts/strict-inference/strict-raw-types (apps/app/analysis_options.yaml); TypeScript strict mode and typescript-eslint strictTypeChecked for the server: https://github.com/tsudev-org/qulythuchi/blob/main/apps/app/analysis_options.yaml"
+   "Dart/Flutter analyzer with flutter_lints and strict-casts/strict-inference/strict-raw-types (apps/app/analysis_options.yaml); TypeScript strict mode and typescript-eslint strictTypeChecked for the server: https://github.com/tsumind-org/qulythuchi/blob/main/apps/app/analysis_options.yaml"
   ],
   "warnings_fixed": [
    "Met",
@@ -178,11 +178,11 @@
   ],
   "know_secure_design": [
    "Met",
-   "The maintainer documented the design and threat model: assets, trust boundaries and threats T1-T31 with mitigations (end-to-end encryption, server never trusted with plaintext, fail-closed authorization, least privilege): https://github.com/tsudev-org/qulythuchi/blob/main/docs/THREAT_MODEL.md"
+   "The maintainer documented the design and threat model: assets, trust boundaries and threats T1-T31 with mitigations (end-to-end encryption, server never trusted with plaintext, fail-closed authorization, least privilege): https://github.com/tsumind-org/qulythuchi/blob/main/docs/THREAT_MODEL.md"
   ],
   "know_common_errors": [
    "Met",
-   "docs/THREAT_MODEL.md and the per-change security reviews in docs/security-reviews/ (OWASP Top 10 checklist) cover common errors and their mitigations: injection (parameterised SQL), XSS (strict CSP, no HTML rendering of user data), CSRF (SameSite cookies + header check), SSRF, broken access control, insecure randomness and secrets in logs: https://github.com/tsudev-org/qulythuchi/blob/main/docs/security-reviews/20261120-t7-app-pro.md"
+   "docs/THREAT_MODEL.md and the per-change security reviews in docs/security-reviews/ (OWASP Top 10 checklist) cover common errors and their mitigations: injection (parameterised SQL), XSS (strict CSP, no HTML rendering of user data), CSRF (SameSite cookies + header check), SSRF, broken access control, insecure randomness and secrets in logs: https://github.com/tsumind-org/qulythuchi/blob/main/docs/security-reviews/20261120-t7-app-pro.md"
   ],
   "crypto_published": [
    "Met",
@@ -190,7 +190,7 @@
   ],
   "crypto_call": [
    "Met",
-   "No primitives are implemented in the project: the app calls libsodium (sodium package), the server uses WebCrypto and jose. ADR-0002 forbids custom cryptography: https://github.com/tsudev-org/qulythuchi/blob/main/docs/adr/0002-ma-hoa-dau-cuoi-phan-cap-khoa.md"
+   "No primitives are implemented in the project: the app calls libsodium (sodium package), the server uses WebCrypto and jose. ADR-0002 forbids custom cryptography: https://github.com/tsumind-org/qulythuchi/blob/main/docs/adr/0002-ma-hoa-dau-cuoi-phan-cap-khoa.md"
   ],
   "crypto_floss": [
    "Met",
@@ -218,7 +218,7 @@
   ],
   "crypto_random": [
    "Met",
-   "Keys, nonces, salts, tokens and installation ids use a CSPRNG: libsodium randombytes in the app, crypto.getRandomValues in the server (https://github.com/tsudev-org/qulythuchi/blob/main/services/sync-api/src/lib/crypto.ts). Math.random is only used to sample when to run housekeeping, never for security."
+   "Keys, nonces, salts, tokens and installation ids use a CSPRNG: libsodium randombytes in the app, crypto.getRandomValues in the server (https://github.com/tsumind-org/qulythuchi/blob/main/services/sync-api/src/lib/crypto.ts). Math.random is only used to sample when to run housekeeping, never for security."
   ],
   "delivery_mitm": [
    "Met",
@@ -242,7 +242,7 @@
   ],
   "static_analysis": [
    "Met",
-   "CodeQL (GitHub default setup) on every push and pull request, OpenSSF Scorecard, the Dart analyzer with strict modes and ESLint strictTypeChecked: https://github.com/tsudev-org/qulythuchi/security/code-scanning"
+   "CodeQL (GitHub default setup) on every push and pull request, OpenSSF Scorecard, the Dart analyzer with strict modes and ESLint strictTypeChecked: https://github.com/tsumind-org/qulythuchi/security/code-scanning"
   ],
   "static_analysis_common_vulnerabilities": [
    "Met",

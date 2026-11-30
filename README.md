@@ -1,14 +1,14 @@
 # Quly Thu Chi
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16946/badge)](https://www.bestpractices.dev/projects/16946)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsudev-org/qulythuchi/badge)](https://scorecard.dev/viewer/?uri=github.com/tsudev-org/qulythuchi)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsumind-org/qulythuchi/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/qulythuchi)
 
 Quản lý thu chi cá nhân và gia đình - **mã hóa đầu-cuối, dùng được khi mất mạng, đồng bộ mọi thiết bị** cùng tài
 khoản TsuDEV. Android, iOS, Windows, macOS, Linux và web tại <https://qulythuchi.tsudev.com>.
 
 > Trạng thái: web app chạy tại <https://qulythuchi.tsudev.com/app/>; bản cài đặt (Android, iOS, desktop) chưa phát hành
 > (phase P10). Kế hoạch: [`docs/PLAN.md`](docs/PLAN.md). Mỗi lần triển khai production có thẻ `deploy-YYYY.MM.DD.N`
-> kèm ghi chú thay đổi: <https://github.com/tsudev-org/qulythuchi/tags>.
+> kèm ghi chú thay đổi: <https://github.com/tsumind-org/qulythuchi/tags>.
 
 ## Điểm chính
 
@@ -22,7 +22,7 @@ Tính năng đầy đủ: [`docs/FEATURES.md`](docs/FEATURES.md). Kiến trúc: 
 ## Build và kiểm thử
 
 Lệnh chạy và yêu cầu khi gửi pull request: [`CONTRIBUTING.md`](CONTRIBUTING.md). Báo lỗi / đề xuất:
-[GitHub Issues](https://github.com/tsudev-org/qulythuchi/issues/new/choose). Báo lỗ hổng: [`SECURITY.md`](SECURITY.md).
+[GitHub Issues](https://github.com/tsumind-org/qulythuchi/issues/new/choose). Báo lỗ hổng: [`SECURITY.md`](SECURITY.md).
 
 ## English summary
 
@@ -32,7 +32,7 @@ CSV/XLSX import and export, receipt photos, shared family wallets. The sync serv
 (libsodium; see [`SECURITY.md`](SECURITY.md)). Flutter app for Android, iOS, Windows, macOS, Linux and the web, plus a
 Cloudflare Workers sync server. Status: the web app is live at <https://qulythuchi.tsudev.com/app/>; installable
 releases are not published yet. Build, test and contribution rules: [`CONTRIBUTING.md`](CONTRIBUTING.md). Bugs and
-feature requests: [GitHub Issues](https://github.com/tsudev-org/qulythuchi/issues) (English or Vietnamese).
+feature requests: [GitHub Issues](https://github.com/tsumind-org/qulythuchi/issues) (English or Vietnamese).
 Licence: AGPL-3.0-only.
 
 ## Giấy phép

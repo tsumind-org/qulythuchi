@@ -1,6 +1,6 @@
 # Báo cáo lỗ hổng bảo mật của Quly Thu Chi (RFC 9116)
 Contact: mailto:security@tsudev.com
-Contact: https://github.com/tsudev-org/qulythuchi/security/advisories/new
+Contact: https://github.com/tsumind-org/qulythuchi/security/advisories/new
 Expires: 2027-11-18T00:00:00.000Z
 Preferred-Languages: vi, en
 Canonical: https://qulythuchi.tsudev.com/.well-known/security.txt

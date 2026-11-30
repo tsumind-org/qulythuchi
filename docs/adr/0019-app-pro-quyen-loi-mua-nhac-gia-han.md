@@ -4,7 +4,7 @@
 - **Ngày**: 20/11/2026
 - **Người quyết định**: agent-qulythuchi (cách làm trong phạm vi ADR-0016/0018 + PRODUCT_POLICY v1.2.0)
 - **Liên quan**: ADR-0016 (giữ nguyên trừ phần đã ghi ở ADR-0018), ADR-0018 (phần app); `.standards/docs/PRODUCT_POLICY.md`
-  mục 3.3, 4, 7.2-7.6, 8; `tsudev-org/tsudev-ui-flutter` **v0.2.0** (commit `dc71dae`); phiếu
+  mục 3.3, 4, 7.2-7.6, 8; `tsumind-org/tsumind-ui-flutter` **v0.2.0** (commit `dc71dae`); phiếu
   `logs/handover/20261120-PRO2_*` mục 2.1-2.2; phiếu rà soát `docs/security-reviews/20261120-t7-app-pro.md`
 - **Bổ sung** (không thay) ADR-0016 mục 2 điểm 2, 4, 7 bằng chi tiết hiện thực ở app; thêm một đường máy chủ (mục 4).
 

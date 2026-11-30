@@ -68,7 +68,7 @@ Priority: optional
 Homepage: https://qulythuchi.tsudev.com
 Description: Quly Thu Chi - quản lý thu chi cá nhân mã hoá đầu cuối
  Ghi thu chi, ngân sách, mục tiêu, báo cáo; dữ liệu mã hoá trên máy và khi
- đồng bộ. Mã nguồn AGPL-3.0: https://github.com/tsudev-org/qulythuchi
+ đồng bộ. Mã nguồn AGPL-3.0: https://github.com/tsumind-org/qulythuchi
 EOF
 find "$pkg" -type d -exec chmod 0755 {} +
 dpkg-deb --root-owner-group -Zxz --build "$pkg" "$out/${name}_${ver}_linux-x64.deb" >/dev/null

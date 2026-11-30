@@ -63,7 +63,7 @@ dependencies:
   # Huy hiệu, quyền lợi, nhắc gia hạn dùng chung của hệ TsuDEV (PRODUCT_POLICY 4.2, 7.4, 7.6) - ghim tag.
   tsudev_ui:
     git:
-      url: https://github.com/tsudev-org/tsudev-ui-flutter.git
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
       ref: v0.4.0
   # Google Play Billing (chỉ bản TSU_CHANNEL=play): tsudev_pro/nam + ung_ho_* - biên nhận xác minh ở tsudev.com.
   in_app_purchase: ^3.2.3

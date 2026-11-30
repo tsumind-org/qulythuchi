@@ -5,7 +5,7 @@
 - **Ngày**: 20/11/2026
 - **Người quyết định**: chủ dự án (Pro 1 năm, không tự gia hạn, 20/11/2026); agent-qulythuchi (cách làm)
 - **Liên quan**: `.standards/docs/PRODUCT_POLICY.md` v1.2.0 (bộ quy ước v4.0.0) mục 3.3, 7.2, 7.4, 7.6; phiếu
-  `logs/handover/20261120-PRO2_pro-ky-1-nam-nhac-gia-han-xoa-co-xac-minh.md`; mã tham chiếu `tsudev-org/tsusync` v0.2.0
+  `logs/handover/20261120-PRO2_pro-ky-1-nam-nhac-gia-han-xoa-co-xac-minh.md`; mã tham chiếu `tsumind-org/tsusync` v0.2.0
   `worker/src/rp.ts`, `worker/src/maintenance.ts` (`verifyExpired`)
 - **Thay thế một phần**: ADR-0016 - mục 2 điểm 4 (gói `thang`/`nam` tự gia hạn ⇒ chỉ còn gói trả trước `nam`) và mục 4
   gạch "Dọn" (cách hỏi lại tsudev.com trước khi xoá). Phần còn lại của ADR-0016 giữ nguyên.

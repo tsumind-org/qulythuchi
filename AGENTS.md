@@ -83,4 +83,4 @@ Sinh lại mã: `flutter gen-l10n` (chuỗi trong `lib/l10n/*.arb`), `dart run t
 - **Tiền là số nguyên** đơn vị nhỏ nhất + mã ISO 4217. Cấm `double`/`num` cho tiền ở mọi tầng.
 - **Không tự chế mật mã.** Chỉ dùng hàm libsodium; mọi định dạng phong bì có số phiên bản và AAD (ADR-0002).
 - **Không ghi dữ liệu D3 ra log**, thông báo lỗi, URL, analytics, báo cáo lỗi (Sentry/GlitchTip phải lọc).
-- **Repo GitHub**: `tsudev-org/qulythuchi`. Chạy `gh api user -q .login` trước mọi lệnh gh/push.
+- **Repo GitHub**: `tsumind-org/qulythuchi`. Chạy `gh api user -q .login` trước mọi lệnh gh/push.
