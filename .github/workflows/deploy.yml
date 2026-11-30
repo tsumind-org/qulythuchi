@@ -1,0 +1,82 @@
+# Triển khai production (Worker + website + web app tại qulythuchi.tsudev.com) - ADR-0024.
+# Tự chạy sau khi workflow CI xanh trên main (push); chạy tay được từ main. Token Cloudflare chỉ nằm trong
+# Environment `production` (chỉ nhánh main dùng được). Action ghim SHA, Flutter ghim commit, npm ghim phiên bản.
+name: Deploy
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+env:
+  FLUTTER_VERSION: '3.50.1'
+  FLUTTER_COMMIT: 'ae9b586f34a8443573f82ef57c3bf914a908cbf7'
+
+jobs:
+  deploy:
+    name: Production
+    if: >-
+      github.repository == 'tsumind-org/qulythuchi' && (
+        github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' ||
+        github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' )
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: { name: production, url: 'https://qulythuchi.tsudev.com' }
+    permissions: { contents: write } # chỉ để đẩy thẻ deploy-YYYY.MM.DD.N
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main, fetch-depth: 0 }
+      - name: Chỉ deploy đỉnh main đã qua CI (main đã tiến ⇒ bỏ qua, lần CI sau sẽ deploy)
+        id: dinh
+        env:
+          CI_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ -z "$CI_SHA" ] || [ "$(git rev-parse HEAD)" = "$CI_SHA" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice::CI xanh ở ${CI_SHA:0:7} nhưng main đã ở $(git rev-parse --short HEAD) - bỏ qua."; fi
+      - name: Flutter/Dart (ghim commit)
+        if: steps.dinh.outputs.ok == '1'
+        run: |
+          git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.dinh.outputs.ok == '1'
+        with: { node-version: '22' }
+      - name: Cài phụ thuộc đúng lockfile (npm ghim phiên bản)
+        if: steps.dinh.outputs.ok == '1'
+        run: |
+          (cd apps/site && npx -y npm@11.21.2 ci --no-fund --no-audit)
+          (cd services/sync-api && npx -y npm@11.21.2 ci --no-fund --no-audit)
+      - name: Dựng web app + website (scripts/build-web.sh)
+        if: steps.dinh.outputs.ok == '1'
+        run: |
+          (cd apps/app && flutter pub get)
+          ./scripts/build-web.sh
+      - name: Migration D1 + wrangler deploy + thẻ deploy-*
+        if: steps.dinh.outputs.ok == '1'
+        working-directory: services/sync-api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          ghim=$(sed -n 's/^[[:space:]]*"account_id":[[:space:]]*"\([0-9a-f]*\)".*/\1/p' wrangler.jsonc | head -1)
+          [ "$CLOUDFLARE_ACCOUNT_ID" = "$ghim" ] || { echo "Secret CLOUDFLARE_ACCOUNT_ID khác account_id ghim trong wrangler.jsonc"; exit 1; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          npm run deploy
+      - name: Kiểm khói production
+        if: steps.dinh.outputs.ok == '1'
+        run: |
+          set -euo pipefail
+          sleep 10
+          for p in / /app/ /bao-mat/ /tai-ve/ /api/v1/health; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "https://qulythuchi.tsudev.com$p")
+            echo "$p $c"; [ "$c" = 200 ] || { echo "::error::$p trả $c"; exit 1; }
+          done
+          curl -sf https://qulythuchi.tsudev.com/api/v1/health | grep -q '"ok":true'
