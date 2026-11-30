@@ -5,9 +5,12 @@
 // KHÔNG chứa bí mật. Secret (`wrangler secret put`): SESSION_SECRET (>= 32 ký tự ngẫu nhiên), IP_HASH_SALT,
 // RP_PRIVATE_JWK (khoá riêng EC P-256 của kênh RP - sinh bằng scripts/rp-key.mjs).
 // id D1 là định danh tài nguyên, không phải bí mật (chỉ dùng được kèm token tài khoản).
+// account_id GHIM tài khoản Cloudflare của qulythuchi: wrangler đăng nhập (OAuth) nhầm tài khoản khác thì báo lỗi quyền
+// thay vì deploy sang tài khoản sai (sự cố 30/11/2026). Token deploy: scripts/deploy.sh (docs/RELEASE.md mục 4b).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "qulythuchi",
+  "account_id": "9541f44e84433a32b013ec31bae14848",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],

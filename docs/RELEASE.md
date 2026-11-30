@@ -65,7 +65,37 @@ Dấu vân tay SHA-256 chứng chỉ ký (ghi khi 👤 tạo khoá; người dù
 - Upload Play (`qulythuchi-upload`, tạo 23/11/2026; Play App Signing giữ khoá ký app thật):
   `41:86:5C:BF:CC:B2:0A:11:C8:18:72:3A:5B:68:E3:6C:D7:8A:D6:3E:1B:2D:02:BB:54:4F:BB:2A:59:49:64:84`
 
-## 5. Kiểm định định kỳ
+## 4b. Triển khai production (web app + website + máy chủ)
+
+Chạy `./scripts/deploy.sh` ở gốc repo: dựng web, kiểm token đủ quyền (chỉ đọc), áp migration D1, `wrangler deploy`,
+gắn thẻ `deploy-YYYY.MM.DD.N`. `./scripts/deploy.sh --kiem` chỉ kiểm token. Script dùng **token của dự án**, không dùng
+phiên OAuth chung của wrangler trên máy; `account_id` ghim trong `services/sync-api/wrangler.jsonc` nên token/phiên của
+tài khoản khác bị từ chối thay vì deploy nhầm.
+
+**Tạo token** (👤 chủ dự án, ~2 phút; agent không tự tạo token vì việc đó cần quyền "API Tokens Edit" - quyền cao nhất):
+
+1. <https://dash.cloudflare.com/profile/api-tokens> → **Create Token** → **Create Custom Token**.
+2. Tên: `qulythuchi-deploy-<YYYYMMDD>`. **Permissions** (chỉ chừng này):
+   - Account · **D1** · Edit
+   - Account · **Workers Scripts** · Edit
+   - Account · **Workers R2 Storage** · Edit
+   - Account · **Account Settings** · Read
+   - Zone · **Workers Routes** · Edit, Zone · **Zone** · Read (custom domain `qulythuchi.tsudev.com`; thêm `tsumind.com` ở TM7b)
+3. **Account Resources**: Include → chỉ tài khoản có `account_id` trong `wrangler.jsonc`. **Zone Resources**: Include →
+   Specific zone → `tsudev.com` (sau TM7b thêm `tsumind.com`).
+4. **TTL**: hạn 30-90 ngày (bảng hạn bí mật trong SECURITY_BASELINE). Tuỳ chọn: Client IP Address Filtering = IP mạng nhà.
+5. Ghi vào máy, KHÔNG dán vào chat/tệp trong repo - trong terminal WSL:
+
+   ```bash
+   install -m 600 /dev/null ~/.config/tsumind/qulythuchi-cloudflare.env
+   read -rsp 'Token: ' T && printf 'CLOUDFLARE_API_TOKEN=%s\nCLOUDFLARE_ACCOUNT_ID=%s\n' "$T" '<account_id trong wrangler.jsonc>' \
+     > ~/.config/tsumind/qulythuchi-cloudflare.env; unset T
+   ./scripts/deploy.sh --kiem    # phải ĐẠT cả 3 dòng
+   ```
+
+6. Hết hạn/thu hồi: tạo token mới, ghi đè tệp như bước 5; xoá token cũ trên dashboard.
+
+
 
 - DAST: [`.github/workflows/dast.yml`](../.github/workflows/dast.yml) - ZAP baseline (thụ động) với `/` và `/app/`
   hằng tuần; cảnh báo chưa ghi lý do trong `.zap/rules.tsv` ⇒ đỏ.
