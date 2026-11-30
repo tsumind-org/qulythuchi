@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261130-TM7-qulythuchi
 - **Từ**: phiên điều phối `tsudev-standards` (lane B `TM-B-phieu-repo`, phiếu gốc `20261130-TM7R`) - **Đến**: phiên agent của repo `qulythuchi`
 - **Thời điểm**: 02:41 30/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: MỞ (B11 + phần 1 xong 30/11; phần chờ ở `docs/PLAN.md` Phase TM7b)
 - **Phiên bản phiếu**: 3 (30/11/2026, theo D-14..D-18; thay bản 1-2 cùng ngày)
 - **Nhánh git**: tự tạo `chore/tm7-doi-ten-tsumind` từ `main` (một PR riêng, không trộn tính năng)
 
@@ -129,7 +129,23 @@ Phân loại repo: **sản phẩm**.
 
 ## 7. Kết quả xử lý (agent repo `qulythuchi` điền)
 
--
+- 30/11/2026 - phiên `qulythuchi-30` (agent-qulythuchi, AKB `SES-20261130-1802-c037`):
+  - **B11 xong - PR #99 (đã gộp)**: 121 dòng `tsudev-org/` → `tsumind-org/` (gồm 13 dòng GÃY: cosign
+    `certificate-identity-regexp`, `gh attestation --repo`, `uses: tsumind-org/.github/...virustotal.yml@8a393eb` giữ SHA);
+    `tsudev_ui` git URL → `tsumind-ui-flutter.git` (resolved-ref không đổi). Bản phát hành cũ kiểm bằng danh tính cũ +
+    SHA256SUMS (RELEASE.md mục 3) - KHÔNG regexp chấp nhận cả hai tên (AKB `LES-20261130-1816-380e`). Bộ quy ước
+    v6.0.0 → **v10.7.0** (`tsumind-org/tsumind-standards`); kéo theo điều khoản Pro PRODUCT_POLICY 7.5 mới (bỏ Q3).
+  - **B0-B5, B12 phần 1 - PR #100**: hiển thị TsuMIND (app/l10n/web/máy chủ/tài liệu/Runner.rc), định danh `tsuMind*`,
+    logo nhà làm TsuMIND (symbol-768 → `logo-tsumind-*`), winget `tsumind.QulyThuChi`, tên miền gom về
+    `apps/app/lib/config/ecosystem.dart` + `apps/site/src/lib/site.ts` (mặc định vẫn `tsudev.com`: `*.tsumind.com` chưa
+    trả 200 lúc 18:05), `allowlist-legacy.txt`. Số dòng `NAMING_LEGACY=full`: **1312 → 390**.
+  - Ngoại lệ: ID Play `tsudev_pro`, tiền tố băm `tsudev-pro|` (giao thức IdP), khoá `tsudev-theme` (ECOSYSTEM_IDENTITY
+    4.1 còn quy định), chuỗi của gói `tsudev_ui`, nguyên văn PRODUCT_POLICY 7.5 còn ghi "TsuDEV Pro" (đề nghị trung tâm đổi).
+  - **Phần chờ** → `docs/PLAN.md` Phase TM7b: B8 (`com.tsumind.qulythuchi`: cần phiếu rà soát D3 + IdP TM5 + listing Play
+    mới), B9 bật tên miền (TM4/TM6), email (TM10), B10, `tsumind_ui` (v0.9.0 vẫn tên cũ), B7 cổng strict.
+  - Lên production `deploy-2026.11.30.1` (Worker version `0b20851d`): 200 mọi đường chính, title/og `TsuMIND`.
+    Deploy chỉ `wrangler deploy` (không có migration mới) bằng token `~/.config/tsumind/cloudflare.env`: token KHÔNG có
+    quyền D1 và OAuth wrangler trên máy đang ở tài khoản Cloudflare khác ⇒ 👤 cần cấp token có D1 Edit trước migration kế.
 
 ---
 

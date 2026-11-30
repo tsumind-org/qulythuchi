@@ -9,6 +9,15 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **TM7b** (phần chờ đổi tên TsuMIND, `docs/PLAN.md` Phase TM7b): kiểm điều kiện mở khoá đầu mỗi phiên
+  (`curl -sI https://qulythuchi.tsumind.com`, tag `tsumind-ui-flutter` có gói `tsumind_ui`, phiếu TM5/TM10). Đạt ⇒ làm ngay.
+- [ ] **B8 `com.tsumind.qulythuchi`**: lập phiếu rà soát bảo mật D3 (kho bí mật OS + CSDL mã hoá + bước chuyển lần chạy
+  đầu có test) TRƯỚC khi sửa; ghi việc 👤 listing Play mới.
+- [ ] **PRO3 + PRODUCT_POLICY 7.5 (v10.7.0 bỏ Q3)**: điều khoản app đã đổi (hết Pro giữ mọi tính năng) nhưng mã máy chủ
+  vẫn có cổng 402 đồng bộ khi `PRO_ENFORCE=on` ⇒ gỡ cổng đồng bộ/tệp (giữ huy hiệu/giao diện Pro); 👤 KHÔNG bật
+  `PRO_ENFORCE` cho tới khi xong.
+- [ ] **Phiếu `20261126-QT6` (chủ dự án 26/11, ưu tiên)** - `logs/handover/20261126-QT6_*.md`; kèm `20261126-LG4` (chuẩn v8.0.0, bỏ nhắc đăng nhập tự động) và `20261126-SEC3`.
+
 > **Phiên kế tiếp:** đọc phiếu `logs/handover/20261125-03_viec-phien-sau.md` (hiện trạng, việc, bẫy mới). Bảng việc
 > chờ 👤 vẫn ở phiếu `20261124-03` mục 2.
 
@@ -29,7 +38,11 @@ Chờ 👤 (agent xử lý khi 👤 báo kết quả - phiếu 20261124-03 mục
 - [ ] 👤 Thử Quét hóa đơn trên máy tính với ảnh hóa đơn thật (bản `v26.11.2403-beta.1`, phiếu 20261124-03 mục 2).
 - [ ] 👤 Thử "Quét để đăng nhập" trên điện thoại (APK `v26.11.2403-beta.1`) với QR ở tsudev.com (phiếu 20261124-03 mục 2).
 - [ ] (Tuỳ chọn) 👤 uỷ quyền gửi thư Cynet (`docs/store/antivirus.md` mục 2).
-- [ ] 👤 Bật `PRO_ENFORCE=on` + đồng ý xoá dữ liệu thử nghiệm D1/R2.
+- [ ] ~~👤 Bật `PRO_ENFORCE=on`~~ HOÃN: mâu thuẫn PRODUCT_POLICY 7.5 v10.7.0 (xem hàng đợi PRO3). Xoá dữ liệu thử nghiệm D1/R2 vẫn chờ 👤.
+- [ ] 👤 Cloudflare: token `~/.config/tsumind/cloudflare.env` thiếu quyền **D1 Edit** (+ R2) - cần cho migration kế; OAuth
+  wrangler trên máy đang ở tài khoản Cloudflare KHÁC (không phải tài khoản qulythuchi) - đừng `npm run deploy` khi chưa đổi.
+- [ ] 👤 Máy mới thiếu `clang` (flutter test Linux hỏng hook native assets, AKB `ISS-20261130-1816-d9fa`):
+  `sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev`.
 - [ ] 👤 Play: tài khoản tsudev cho người duyệt Google (có Pro) + điền ở "Quyền truy cập ứng dụng"; Thử nghiệm kín
   12 người × 14 ngày khi có bản chính thức.
 - [ ] Apple: 👤 Apple Developer Program (đầu 2027) ⇒ tsudev.com bật Apple; workflow đã sẵn bước notarize (bí mật APPLE_*).
@@ -47,6 +60,11 @@ Phiên khác làm:
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 30/11/2026 - Phiên `qulythuchi-30` (agent-qulythuchi, AKB `SES-20261130-1802-c037`): **TM7 B11** PR #99 (URL GitHub
+  → `tsumind-org`, 13 dòng gãy cosign/attestation/virustotal, bộ quy ước v6.0.0 → **v10.7.0**, điều khoản Pro 7.5 mới);
+  **TM7 phần 1** PR #100 (TsuDEV → TsuMIND hiển thị + định danh + logo nhà làm, tên miền gom một chỗ, winget
+  `tsumind.QulyThuChi`, allowlist; 1312 → 390 dòng; Phase TM7b ở PLAN). LÊN PRODUCTION `deploy-2026.11.30.1` (chỉ
+  `wrangler deploy` bằng token - xem việc 👤 Cloudflare). Phiếu TM7 mục 7 đã ghi.
 - 25/11/2026 - Phiên `qulythuchi-11` (agent-qulythuchi, AKB `SES-20261125-1124-2cfb`): gộp toàn bộ PR tồn (#89 do 👤,
   #96, #92, #93 + #94, #95, #91, #97). #90 bị gộp nhầm vào nhánh của #89 (GitHub chưa đổi đích) ⇒ cherry-pick thành #96
   (AKB `LES-20261125-1143-8975`). **UI2 đợt 2** PR #97: hoạ tiết đầu/chân trang, nền thẻ theo thể loại bằng hoạ tiết CSS
