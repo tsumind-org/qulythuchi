@@ -36,7 +36,7 @@ String purchaseOutcomeText(AppLocalizations l, PurchaseOutcome o) => switch (o) 
   PurchaseOutcome.cancelled || PurchaseOutcome.error => l.proOutcomeError,
 };
 
-/// Màn TsuDEV Pro + Ủng hộ (PRODUCT_POLICY 3.3, 4.3, 7.2, 7.5; ADR-0019 mục 6).
+/// Màn TsuMIND Pro + Ủng hộ (PRODUCT_POLICY 3.3, 4.3, 7.2, 7.5; ADR-0019 mục 6).
 ///
 /// - Chỉ MỘT lựa chọn Pro: 1 năm, không tự gia hạn; điều khoản 7.5 nguyên văn đứng TRƯỚC nút mua.
 /// - Bản Play: chỉ Play Billing (giá cửa hàng trả về) - không có liên kết thanh toán/ủng hộ ra web.
@@ -111,7 +111,7 @@ class _ProPageState extends ConsumerState<ProPage> {
               leading: const Icon(Icons.workspace_premium_outlined),
               title: Row(
                 children: [
-                  const Flexible(child: Text('TsuDEV Pro')),
+                  const Flexible(child: Text('TsuMIND Pro')),
                   if (pro.badge != TsuBadgeKind.none) ...[
                     const SizedBox(width: 6),
                     TsuBadge(kind: pro.badge, nameStyle: theme.textTheme.titleMedium),
@@ -190,7 +190,7 @@ class _ProPageState extends ConsumerState<ProPage> {
           const SizedBox(height: QtSpace.s4),
           FilledButton.icon(
             key: const ValueKey('pro-buy'),
-            onPressed: () => _open(proWebUrl(tsudevClientId)),
+            onPressed: () => _open(proWebUrl(tsuMindClientId)),
             icon: const Icon(Icons.open_in_new),
             label: Text(l.proBuyWeb),
           ),
@@ -216,7 +216,7 @@ class _ProPageState extends ConsumerState<ProPage> {
       return [
         OutlinedButton.icon(
           key: const ValueKey('donate-web'),
-          onPressed: () => _open(donateWebUrl(tsudevClientId)),
+          onPressed: () => _open(donateWebUrl(tsuMindClientId)),
           icon: const Icon(Icons.favorite_outline),
           label: Text(l.donateWeb),
         ),

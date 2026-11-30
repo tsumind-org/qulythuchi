@@ -501,7 +501,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAbout => 'About';
 
   @override
-  String get settingsMadeBy => 'A TsuDEV product';
+  String get settingsMadeBy => 'A TsuMIND product';
 
   @override
   String settingsVersion(String version) {
@@ -1464,7 +1464,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncWelcomeSignIn => 'Sign in to get your synced data';
 
   @override
-  String get syncSignIn => 'Sign in with TsuDEV account';
+  String get syncSignIn => 'Sign in with TsuMIND account';
 
   @override
   String get syncWaitingBrowser => 'Waiting for sign-in in the browser…';
@@ -1624,7 +1624,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncBlockOtherUser =>
-      'This device already syncs with another TsuDEV account. Sign in with that account or reset the app.';
+      'This device already syncs with another TsuMIND account. Sign in with that account or reset the app.';
 
   @override
   String get autoImportTitle => 'Auto import';
@@ -1857,7 +1857,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInApple => 'Continue with Apple';
 
   @override
-  String get signInTsudev => 'TsuDEV account (email)';
+  String get signInTsuMind => 'TsuMIND account (email)';
 
   @override
   String get signInLastUsed => 'You used this last time';
@@ -2773,7 +2773,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attPending => 'Not synced yet - the photo is stored safely on this device';
 
   @override
-  String get attProBlocked => 'Syncing photos requires TsuDEV Pro. Photos stay fully stored on this device.';
+  String get attProBlocked => 'Syncing photos requires TsuMIND Pro. Photos stay fully stored on this device.';
 
   @override
   String attFilesPending(int count) {
@@ -2814,7 +2814,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This transaction\'s photos aren\'t downloaded yet. Open them first, then change the wallet.';
 
   @override
-  String get proMenu => 'TsuDEV Pro and Support';
+  String get proMenu => 'TsuMIND Pro and Support';
 
   @override
   String get proMenuSub => 'Cloud sync, backup, shared wallets';
@@ -2834,7 +2834,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are on the free version: every feature works on this device, and data stays on this device only.';
 
   @override
-  String get proFeaturesTitle => 'TsuDEV Pro includes';
+  String get proFeaturesTitle => 'TsuMIND Pro includes';
 
   @override
   String get proFeatSync => 'End-to-end encrypted cloud sync and backup across devices';
@@ -2849,14 +2849,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proFeatQuota => '200 MiB of data + 1 GiB of photos';
 
   @override
-  String get proFeatOneAccount => 'One plan for every TsuDEV app on the same account';
+  String get proFeatOneAccount => 'One plan for every TsuMIND app on the same account';
 
   @override
-  String get proPlanYear => 'TsuDEV Pro - 1 year';
+  String get proPlanYear => 'TsuMIND Pro - 1 year';
 
   @override
   String proTerms(String price) {
-    return 'TsuDEV Pro $price for 1 year, does NOT renew automatically. Renewing early adds 1 year to your remaining time. If it expires without renewal, your account returns to the free version: the Pro badge and Pro themes are turned off; all features and data on your devices stay intact.';
+    return 'TsuMIND Pro $price for 1 year, does NOT renew automatically. Renewing early adds 1 year to your remaining time. If it expires without renewal, your account returns to the free version: the Pro badge and Pro themes are turned off; all features and data on your devices stay intact.';
   }
 
   @override
@@ -2866,13 +2866,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proRenewStore => 'Add 1 more year';
 
   @override
-  String get proBuyWeb => 'Buy on tsudev.com';
+  String get proBuyWeb => 'Buy on the TsuMIND website';
 
   @override
   String get proCheckAgain => 'I\'ve paid - check again';
 
   @override
-  String get proSignInFirst => 'Sign in with your TsuDEV account to buy Pro or donate.';
+  String get proSignInFirst => 'Sign in with your TsuMIND account to buy Pro or donate.';
 
   @override
   String get proSignIn => 'Sign in';
@@ -2897,13 +2897,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proOutcomeError => 'Couldn\'t start the purchase. Please try again.';
 
   @override
-  String get donateTitle => 'Support TsuDEV';
+  String get donateTitle => 'Support TsuMIND';
 
   @override
   String get donateBody => 'Voluntary, unlocks no features. Your first confirmed donation earns the Supporter badge.';
 
   @override
-  String get donateWeb => 'Support on tsudev.com';
+  String get donateWeb => 'Support on the TsuMIND website';
 
   @override
   String proServerDataUntil(String date) {
@@ -2911,15 +2911,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get proBlockNoPro => 'Cloud sync requires TsuDEV Pro. Your data stays fully stored on this device.';
+  String get proBlockNoPro => 'Cloud sync requires TsuMIND Pro. Your data stays fully stored on this device.';
 
   @override
   String get proBlockReauth =>
-      'Please sign in again to confirm your TsuDEV Pro plan. Your data stays fully stored on this device.';
+      'Please sign in again to confirm your TsuMIND Pro plan. Your data stays fully stored on this device.';
 
   @override
   String get proBlockOwner =>
-      'The shared wallet\'s owner doesn\'t have TsuDEV Pro, so shared wallet changes can\'t sync yet. They stay saved on this device.';
+      'The shared wallet\'s owner doesn\'t have TsuMIND Pro, so shared wallet changes can\'t sync yet. They stay saved on this device.';
 
   @override
   String get proSeePlans => 'See Pro plans';
@@ -2932,7 +2932,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String proPurgeBody(int days, String date) {
-    return 'Your TsuDEV Pro has expired. Your cloud copy will be deleted in $days days (on $date). Data on this device stays intact. Renew to keep it, or download it before then.';
+    return 'Your TsuMIND Pro has expired. Your cloud copy will be deleted in $days days (on $date). Data on this device stays intact. Renew to keep it, or download it before then.';
   }
 
   @override
@@ -2960,14 +2960,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get xdScanHint =>
-      'On a computer signed in to tsudev.com, open Account ⇒ Security ⇒ QR code, then point the camera at the code.';
+      'On a computer signed in to your TsuMIND account, open Account ⇒ Security ⇒ QR code, then point the camera at the code.';
 
   @override
-  String get xdNotTsudev => 'This QR code is not from TsuDEV.';
+  String get xdNotTsuMind => 'This QR code is not from TsuMIND.';
 
   @override
   String get xdApproveElsewhere =>
-      'This code is for signing in the other device. Scan it with your phone camera (opens in a browser signed in to tsudev.com), or use the QR code under Account ⇒ Security on a signed-in device.';
+      'This code is for signing in the other device. Scan it with your phone camera (opens in a browser signed in to your TsuMIND account), or use the QR code under Account ⇒ Security on a signed-in device.';
 
   @override
   String get xdBrowserFailed => 'Could not open the browser. Please try again.';

@@ -34,7 +34,7 @@ final entitlementVerifierProvider = Provider<EntitlementVerifier>((ref) {
   final client = http.Client();
   ref.onDispose(client.close);
   return EntitlementVerifier(
-    clientId: tsudevClientId,
+    clientId: tsuMindClientId,
     jwks: DiscoveryJwks(client: client, store: ref.watch(tsuStoreProvider)),
   );
 });
@@ -101,7 +101,7 @@ final proPromptsEnabledProvider = Provider<bool>((ref) => ref.watch(sessionProvi
 
 final proProvider = NotifierProvider<ProController, ProState>(ProController.new);
 
-/// Quyền lợi TsuDEV Pro của app (ADR-0019): lấy JWS qua máy chủ sản phẩm, kiểm + đệm bằng `tsudev_ui`.
+/// Quyền lợi TsuMIND Pro của app (ADR-0019): lấy JWS qua máy chủ sản phẩm, kiểm + đệm bằng `tsudev_ui`.
 class ProController extends Notifier<ProState> {
   late EntitlementsRepository _repo;
   ServerPro? _lastServer;

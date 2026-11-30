@@ -20,7 +20,7 @@ sealed class XdScan {
   /// Kiểm bằng [TsuXdLink.parse] (T9: chỉ `https://tsudev.com/x/<id>?f=k|d#<bí mật>`; sai ⇒ KHÔNG mở liên kết).
   static XdScan classify(String raw) {
     final link = TsuXdLink.parse(raw);
-    if (link == null) return const XdNotTsudev();
+    if (link == null) return const XdNotTsuMind();
     return switch (link.flow) {
       // Đ1: máy đã đăng nhập hiện QR, app này là thiết bị mới ⇒ mở /x/<id> trong trình duyệt hệ thống.
       TsuXdFlow.push => XdSignIn(link.uri),
@@ -30,8 +30,8 @@ sealed class XdScan {
   }
 }
 
-class XdNotTsudev extends XdScan {
-  const XdNotTsudev();
+class XdNotTsuMind extends XdScan {
+  const XdNotTsuMind();
 }
 
 class XdApproveElsewhere extends XdScan {
@@ -111,8 +111,8 @@ class _XdScanPageState extends State<XdScanPage> {
           return;
         case XdApproveElsewhere():
           setState(() => _notice = l.xdApproveElsewhere);
-        case XdNotTsudev():
-          setState(() => _notice = l.xdNotTsudev);
+        case XdNotTsuMind():
+          setState(() => _notice = l.xdNotTsuMind);
       }
     }
   }

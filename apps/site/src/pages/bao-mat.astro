@@ -6,8 +6,8 @@ import { REPO_URL } from '../lib/site';
   <div class="khung van-ban">
     <h1>Bảo mật và quyền riêng tư</h1>
     <p>Trang này bổ sung <a href="https://tsudev.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách riêng
-      tư chung của TsuDEV</a> và <a href="https://tsudev.com/terms" target="_blank" rel="noopener noreferrer">Điều khoản
-      sử dụng</a>. Chính sách chung áp dụng cho tài khoản TsuDEV; các mục dưới đây là phần <strong>riêng của Quly Thu
+      tư chung của TsuMIND</a> và <a href="https://tsudev.com/terms" target="_blank" rel="noopener noreferrer">Điều khoản
+      sử dụng</a>. Chính sách chung áp dụng cho tài khoản TsuMIND; các mục dưới đây là phần <strong>riêng của Quly Thu
       Chi</strong> vì app xử lý dữ liệu tài chính.</p>
 
     <h2>Mã hóa đầu-cuối</h2>
@@ -25,25 +25,25 @@ import { REPO_URL } from '../lib/site';
     <p>Đồng bộ là tùy chọn. Khi bạn đăng nhập, máy chủ <code>qulythuchi.tsudev.com</code> (Cloudflare Workers, D1, R2)
       lưu:</p>
     <ul class="danh-sach-kiem">
-      <li>Thông tin tài khoản TsuDEV nhận khi đăng nhập: mã tài khoản, email, tên hiển thị và đường dẫn ảnh đại diện (để
+      <li>Thông tin tài khoản TsuMIND nhận khi đăng nhập: mã tài khoản, email, tên hiển thị và đường dẫn ảnh đại diện (để
         hiện tài khoản trong app và cho thành viên ví chung nhận ra nhau); danh sách thiết bị (tên, nền tảng, mã cài đặt,
         lần cuối hoạt động).</li>
       <li>Các bản ghi đã mã hóa cùng siêu dữ liệu tối thiểu để đồng bộ: mã ngẫu nhiên, ví chứa nó, số thứ tự, kích
         thước, thời điểm. Máy chủ không biết số tiền, danh mục, ghi chú hay tên ví.</li>
       <li>Gói khóa đã bọc (máy chủ không mở được) và băm của địa chỉ IP để chống lạm dụng, không lưu IP gốc.</li>
-      <li>Nếu bạn mua TsuDEV Pro hoặc ủng hộ: tsudev.com (máy chủ quyền lợi chung của TsuDEV) lưu lịch sử mua và thời hạn
+      <li>Nếu bạn mua TsuMIND Pro hoặc ủng hộ: tsudev.com (máy chủ quyền lợi chung của TsuMIND) lưu lịch sử mua và thời hạn
         Pro; thanh toán do Google Play hoặc kênh thanh toán bạn chọn xử lý, chúng tôi không nhận số thẻ.</li>
     </ul>
     <p>Bạn xuất được toàn bộ dữ liệu máy chủ đang giữ ngay trong app.</p>
 
     <h2 id="xoa-tai-khoan">Xóa tài khoản và dữ liệu</h2>
-    <p>Áp dụng cho ứng dụng Quly Thu Chi của TsuDEV.</p>
+    <p>Áp dụng cho ứng dụng Quly Thu Chi của TsuMIND.</p>
     <ol>
       <li><strong>Xóa tài khoản đồng bộ Quly Thu Chi:</strong> trong app mở <em>Thêm › Tài khoản &amp; đồng bộ › Xóa tài khoản
         đồng bộ</em>. Máy chủ xóa toàn bộ bản ghi đã mã hóa, gói khóa, tệp đính kèm, ví chung bạn làm chủ, hộp thư email
         chuyển tiếp và danh sách thiết bị sau <strong>30 ngày</strong> (trong 30 ngày đó tài khoản chỉ đọc và bạn hủy được).
         Dữ liệu trên thiết bị của bạn không bị xóa.</li>
-      <li><strong>Xóa tài khoản TsuDEV</strong> (dùng chung cho mọi sản phẩm TsuDEV): đăng nhập
+      <li><strong>Xóa tài khoản TsuMIND</strong> (dùng chung cho mọi sản phẩm TsuMIND): đăng nhập
         <a href="https://tsudev.com/settings/security" target="_blank" rel="noopener noreferrer">tsudev.com/settings/security</a>,
         mục "Xóa tài khoản". Chi tiết dữ liệu được xóa hoặc giữ lại (ví dụ hồ sơ giao dịch mua mà pháp luật buộc lưu) ở
         <a href="https://tsudev.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách riêng tư chung</a>.</li>

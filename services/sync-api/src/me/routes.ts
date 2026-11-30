@@ -56,7 +56,7 @@ meRoutes.get('/api/v1/me', async (c) => {
 });
 
 /**
- * Quyền lợi TsuDEV Pro của tài khoản (ADR-0016). App dùng để ẩn/hiện nút và thông báo nhiều thiết bị; mọi quyết định
+ * Quyền lợi TsuMIND Pro của tài khoản (ADR-0016). App dùng để ẩn/hiện nút và thông báo nhiều thiết bị; mọi quyết định
  * thật vẫn ở máy chủ. `jws` là bản gốc tsudev.com ký - app tự kiểm bằng JWKS rồi mới đệm (≤ 7 ngày).
  * `?refresh=1` hỏi lại tsudev.com ngay (sau khi mua) - giới hạn 10 lần/giờ.
  */

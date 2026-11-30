@@ -71,7 +71,7 @@ const _doneHtml =
 
 enum SyncPhase { signedOut, idle, syncing, blocked, error }
 
-/// Hồ sơ tài khoản TsuDEV đang đăng nhập (D2 - lưu trong CSDL đã mã hóa, không ra log).
+/// Hồ sơ tài khoản TsuMIND đang đăng nhập (D2 - lưu trong CSDL đã mã hóa, không ra log).
 @immutable
 final class SyncProfile {
   const SyncProfile({required this.userId, required this.displayName, this.email});
@@ -115,7 +115,7 @@ final class SyncState {
   final bool quotaFull;
   final int rejected;
 
-  /// Ảnh đính kèm chờ tải lên (đang an toàn trên máy); [filesBlocked]: máy chủ trả 402 cần TsuDEV Pro.
+  /// Ảnh đính kèm chờ tải lên (đang an toàn trên máy); [filesBlocked]: máy chủ trả 402 cần TsuMIND Pro.
   final int filesPending;
   final bool filesBlocked;
 

@@ -10,12 +10,12 @@
 | --- | --- | --- |
 | Tên sản phẩm | **Quly Thu Chi** (12 ký tự, giống nhau vi/en) | `AndroidManifest.xml` `android:label`; `apps/site/src/lib/site` |
 | Package / mã app | `com.tsudev.qulythuchi` | `apps/app/android/app/build.gradle.kts` `applicationId`; `docs/PLAN.md` |
-| Nhà phát triển | TsuDEV (tài khoản Play cá nhân `6673606179625007616`) | phiếu GP1 mục 1 |
+| Nhà phát triển | TsuMIND (tài khoản Play cá nhân `6673606179625007616`) | phiếu GP1 mục 1 |
 | Danh mục | Ứng dụng › **Tài chính** (Finance) | bản chất app: sổ thu chi cá nhân |
 | Website | `https://qulythuchi.tsudev.com` | ADR-0013 |
 | Email liên hệ | `contact@tsudev.com` | chân trang site, `SECURITY.md` |
 | Chính sách quyền riêng tư | `https://qulythuchi.tsudev.com/bao-mat` (phần riêng của app, dẫn tới `https://tsudev.com/privacy`) | `apps/site/src/pages/bao-mat.astro` |
-| Xoá tài khoản / dữ liệu | Trang `https://qulythuchi.tsudev.com/bao-mat#xoa-tai-khoan` và `#xoa-du-lieu`: trong app Thêm › Tài khoản & đồng bộ › Xóa tài khoản đồng bộ (30 ngày đổi ý); tài khoản TsuDEV ở `https://tsudev.com/settings/security` | phiếu GP1 mục 4.2; ADR-0010 |
+| Xoá tài khoản / dữ liệu | Trang `https://qulythuchi.tsudev.com/bao-mat#xoa-tai-khoan` và `#xoa-du-lieu`: trong app Thêm › Tài khoản & đồng bộ › Xóa tài khoản đồng bộ (30 ngày đổi ý); tài khoản TsuMIND ở `https://tsudev.com/settings/security` | phiếu GP1 mục 4.2; ADR-0010 |
 | Giấy phép | AGPL-3.0-only, mã nguồn `https://github.com/tsumind-org/qulythuchi` | ADR-0005 |
 | Ngôn ngữ app | Tiếng Việt (mặc định), English | `apps/app/lib/l10n/*.arb` |
 | Icon | `assets/store/play-icon-512.png` (sinh từ `assets/brand/source/logo-qulythuchi.png`) | `BRAND_ASSETS.md` mục 15 |
@@ -57,8 +57,8 @@ TIỀN LÀ CHUYỆN RIÊNG
 • Không quảng cáo, không công cụ phân tích hành vi, không bán dữ liệu.
 • Mã nguồn mở AGPL-3.0: ai cũng kiểm được cách mã hóa.
 
-TSUDEV PRO (TÙY CHỌN)
-Đồng bộ nhiều thiết bị và sao lưu đám mây mã hóa đầu-cuối, tạo ví chung cho gia đình, xuất PDF/XLSX, báo cáo nâng cao (nhiều kỳ, tài sản ròng), tự nhập từ thông báo ngân hàng và email chuyển tiếp là tính năng TsuDEV Pro: gói 1 năm, KHÔNG tự gia hạn. Hết hạn, app trở về bản miễn phí; dữ liệu trên thiết bị giữ nguyên. Cần đăng nhập tài khoản TsuDEV.
+TSUMIND PRO (TÙY CHỌN)
+Đồng bộ nhiều thiết bị và sao lưu đám mây mã hóa đầu-cuối, tạo ví chung cho gia đình, xuất PDF/XLSX, báo cáo nâng cao (nhiều kỳ, tài sản ròng), tự nhập từ thông báo ngân hàng và email chuyển tiếp là tính năng TsuMIND Pro: gói 1 năm, KHÔNG tự gia hạn. Hết hạn, app trở về bản miễn phí; dữ liệu trên thiết bị giữ nguyên. Cần đăng nhập tài khoản TsuMIND.
 
 Bạn cũng có thể ủng hộ nhà phát triển bằng một khoản tùy chọn trong app.
 
@@ -95,8 +95,8 @@ MONEY IS PRIVATE
 • No ads, no behavioural analytics, no selling of data.
 • Open source under AGPL-3.0: anyone can audit the encryption.
 
-TSUDEV PRO (OPTIONAL)
-Multi-device sync and end-to-end encrypted cloud backup, shared family wallets, PDF/XLSX export, advanced reports (multi-period, net worth), importing from bank notifications and email forwarding are TsuDEV Pro features: a 1-year plan that does NOT renew automatically. When it expires, the app returns to the free version; data on your device stays intact. Requires a TsuDEV account.
+TSUMIND PRO (OPTIONAL)
+Multi-device sync and end-to-end encrypted cloud backup, shared family wallets, PDF/XLSX export, advanced reports (multi-period, net worth), importing from bank notifications and email forwarding are TsuMIND Pro features: a 1-year plan that does NOT renew automatically. When it expires, the app returns to the free version; data on your device stays intact. Requires a TsuMIND account.
 
 You can also support the developer with an optional tip in the app.
 

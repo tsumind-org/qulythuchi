@@ -10,7 +10,7 @@ const diemManh = ([
   [B.nhap, 'Tự nhập từ ngân hàng', 'Đọc thông báo biến động số dư (Android), sao kê CSV/XLSX, hóa đơn bằng OCR trên máy. Mọi khoản vào hàng chờ để bạn xác nhận.'],
   [B.dich, 'Ngân sách và mục tiêu', 'Ngân sách theo kỳ và danh mục, 6 hũ, mục tiêu tiết kiệm, khoản định kỳ, hóa đơn có nhắc, sổ nợ, nhiều tiền tệ.'],
   [B.cot, 'Báo cáo dễ đọc', 'Thu chi theo kỳ so với kỳ trước, cơ cấu danh mục, tài sản ròng, lịch chi tiêu, "an toàn để tiêu". Biểu đồ nào cũng có bảng số.'],
-  [B.dienThoai, 'Dùng không cần tài khoản', 'Cài là dùng, dữ liệu nằm trên máy. Đăng nhập tài khoản TsuDEV chỉ khi muốn đồng bộ nhiều thiết bị.'],
+  [B.dienThoai, 'Dùng không cần tài khoản', 'Cài là dùng, dữ liệu nằm trên máy. Đăng nhập tài khoản TsuMIND chỉ khi muốn đồng bộ nhiều thiết bị.'],
 ] as const);
 // Bố cục chữ ký bang-dieu-khien (DESIGN_SYSTEM.md mục 1.2.2): thanh bên trái cố định + vùng làm việc + thẻ số liệu trên cùng.
 const soLieu = [
@@ -30,7 +30,7 @@ const muc = [
   <section class="hero hero--bang">
     <CotTangTruong />
     <div class="khung hero__chu">
-      <span class="nhan">Một sản phẩm của TsuDEV</span>
+      <span class="nhan">Một sản phẩm của TsuMIND</span>
       <h1>Quản lý thu chi, <span class="nhan-mau">chỉ bạn đọc được</span></h1>
       <p>Quly Thu Chi ghi lại từng khoản tiền vào ra, lập ngân sách và cho bạn thấy tiền đi đâu. Mọi dữ liệu được mã hóa
         ngay trên thiết bị: kể cả máy chủ đồng bộ của chúng tôi cũng không đọc được.</p>
@@ -78,7 +78,7 @@ const muc = [
 
       <section id="bat-dau" class="muc">
         <h2>Bắt đầu trong một phút</h2>
-        <p class="dan">Không cần tài khoản: mở bản web hoặc cài app là ghi được ngay. Đăng nhập TsuDEV khi muốn đồng bộ.</p>
+        <p class="dan">Không cần tài khoản: mở bản web hoặc cài app là ghi được ngay. Đăng nhập TsuMIND khi muốn đồng bộ.</p>
         <div class="hang-nut hang-nut--trai">
           <a class="nut nut--chinh" href="/app/">Mở bản web</a>
           <a class="nut nut--phu" href="/tai-ve/">Tải ứng dụng</a>

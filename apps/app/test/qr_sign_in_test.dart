@@ -35,7 +35,7 @@ void main() {
         '00020101021138570010A000000727', // QR thanh toán VietQR
         '',
       ]) {
-        expect(XdScan.classify(raw), isA<XdNotTsudev>(), reason: raw);
+        expect(XdScan.classify(raw), isA<XdNotTsuMind>(), reason: raw);
       }
     });
   });

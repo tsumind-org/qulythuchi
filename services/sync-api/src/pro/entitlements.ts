@@ -8,7 +8,7 @@ import { randomToken, sha256Hex } from '../lib/crypto';
 import { ApiError } from '../lib/errors';
 
 /**
- * Quyền lợi TsuDEV Pro (ADR-0016, PRODUCT_POLICY 7.4). Nguồn sự thật: JWS ES256 do tsudev.com ký, lấy qua kênh RP
+ * Quyền lợi TsuMIND Pro (ADR-0016, PRODUCT_POLICY 7.4). Nguồn sự thật: JWS ES256 do tsudev.com ký, lấy qua kênh RP
  * `GET {ENTITLEMENTS_URL}/{sub}` với client assertion `private_key_jwt` (RFC 7523). Máy chủ KHÔNG tin cờ từ app.
  * Đệm trong D1 ≤ 24 giờ (và không quá `exp` của JWS); tsudev.com lỗi mà đệm đã cũ ⇒ 503 (app vẫn chạy cục bộ).
  */
@@ -135,7 +135,7 @@ export async function getEntitlement(env: Env, userId: string, caller: Caller = 
 }
 
 const unavailable = () =>
-  new ApiError(503, 'entitlements_unavailable', 'Chưa kiểm được gói TsuDEV Pro. Dữ liệu vẫn an toàn trên máy, hãy thử lại sau.');
+  new ApiError(503, 'entitlements_unavailable', 'Chưa kiểm được gói TsuMIND Pro. Dữ liệu vẫn an toàn trên máy, hãy thử lại sau.');
 
 let signingKey: { jwk: string; key: JoseKey | Uint8Array } | null = null;
 
@@ -212,10 +212,10 @@ async function fetchEntitlement(env: Env, sub: string, caller: Caller, prev: Ent
 function proRequired(reason: 'no_pro' | 'reauth' | 'owner_no_pro' = 'no_pro') {
   const message =
     reason === 'reauth'
-      ? 'Hãy đăng nhập lại để kiểm gói TsuDEV Pro.'
+      ? 'Hãy đăng nhập lại để kiểm gói TsuMIND Pro.'
       : reason === 'owner_no_pro'
-        ? 'Chủ ví chung chưa có TsuDEV Pro nên chưa đồng bộ được ví này.'
-        : 'Đồng bộ và sao lưu đám mây cần TsuDEV Pro. Dữ liệu vẫn lưu đầy đủ trên thiết bị này.';
+        ? 'Chủ ví chung chưa có TsuMIND Pro nên chưa đồng bộ được ví này.'
+        : 'Đồng bộ và sao lưu đám mây cần TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên thiết bị này.';
   return new ApiError(402, 'pro_required', message, { reason });
 }
 

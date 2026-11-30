@@ -7,6 +7,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:qulythuchi_core/qulythuchi_core.dart';
 
+import '../config/ecosystem.dart';
 import '../state/ledger_repository.dart';
 import '../theme/brand.dart';
 
@@ -168,19 +169,19 @@ Uint8List toXlsx(ExportTable t, {String sheetName = 'Giao dich'}) {
 }
 
 /// PDF khổ A4 ngang, font Inter (đủ dấu tiếng Việt), ngày DD/MM/YYYY. Đầu trang mang logo sản phẩm, chân trang
-/// mang khối nhà làm tsudev (BRAND_ASSETS.md mục 15.5) - ảnh nhúng thẳng vào tệp, không tải ngoài.
+/// mang khối nhà làm TsuMIND (BRAND_ASSETS.md mục 15.5, 16.2) - ảnh nhúng thẳng vào tệp, không tải ngoài.
 Future<Uint8List> toPdf(ExportTable t, {required String title, required String subtitle}) async {
   final regular = pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-Regular.ttf'));
   final bold = pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-SemiBold.ttf'));
   final logo = pw.MemoryImage((await rootBundle.load(brandLogoAsset)).buffer.asUint8List());
-  final tsudev = pw.MemoryImage((await rootBundle.load(tsudevLogoAsset)).buffer.asUint8List());
+  final tsuMind = pw.MemoryImage((await rootBundle.load(tsuMindLogoAsset)).buffer.asUint8List());
   String dmy(String iso) {
     final p = iso.split('-');
     return p.length == 3 ? '${p[2]}/${p[1]}/${p[0]}' : iso;
   }
 
   const muted = PdfColors.grey700;
-  final doc = pw.Document(title: title, creator: 'Quly Thu Chi', producer: 'Quly Thu Chi - tsudev.com');
+  final doc = pw.Document(title: title, creator: 'Quly Thu Chi', producer: 'Quly Thu Chi - $ecosystemDomain');
   doc.addPage(
     pw.MultiPage(
       pageFormat: PdfPageFormat.a4.landscape,
@@ -211,12 +212,12 @@ Future<Uint8List> toPdf(ExportTable t, {required String title, required String s
       footer: (ctx) => pw.Row(
         children: [
           pw.UrlLink(
-            destination: 'https://tsudev.com',
+            destination: ecosystemHome.toString(),
             child: pw.Row(
               children: [
-                pw.Image(tsudev, width: 10, height: 10),
+                pw.Image(tsuMind, width: 10, height: 10),
                 pw.SizedBox(width: 4),
-                pw.Text('TsuDEV · tsudev.com', style: const pw.TextStyle(fontSize: 8, color: muted)),
+                pw.Text('TsuMIND · $ecosystemDomain', style: const pw.TextStyle(fontSize: 8, color: muted)),
               ],
             ),
           ),

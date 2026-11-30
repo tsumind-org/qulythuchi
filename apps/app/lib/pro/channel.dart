@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../config/ecosystem.dart';
+
 /// Kênh phát hành của bản build (ADR-0019 mục 3) - quyết định nút mua/gia hạn/ủng hộ đi đâu (PRODUCT_POLICY 3.3, 4.3).
 ///
 /// - [play]: bản Google Play ⇒ CHỈ Google Play Billing, `MUST NOT` có liên kết thanh toán/ủng hộ ra web.
@@ -36,11 +38,11 @@ enum DistChannel {
   static const _raw = String.fromEnvironment('TSU_CHANNEL');
 }
 
-/// `client_id` của sản phẩm ở tsudev.com (`?app=` của trang Pro/Ủng hộ, `aud` của JWS quyền lợi).
-const tsudevClientId = 'qulythuchi';
+/// `client_id` của sản phẩm ở IdP TsuMIND (`?app=` của trang Pro/Ủng hộ, `aud` của JWS quyền lợi).
+const tsuMindClientId = 'qulythuchi';
 
 /// Trang Ủng hộ cho bản ngoài cửa hàng (PRODUCT_POLICY 7.4).
-Uri donateWebUrl(String clientId) => Uri.https('tsudev.com', '/ung-ho', {'app': clientId});
+Uri donateWebUrl(String clientId) => Uri.https(ecosystemDomain, '/ung-ho', {'app': clientId});
 
 /// `X-Tsu-Platform` (AUTH_AND_ACCOUNT 14.3).
 String tsuPlatform({bool web = kIsWeb, TargetPlatform? platform}) {

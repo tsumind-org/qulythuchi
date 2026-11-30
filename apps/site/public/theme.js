@@ -1,10 +1,10 @@
-// Giao diện của qulythuchi.tsudev.com (sao từ sounddb.tsudev.com), cùng hợp đồng với tsudev.com (phiếu logs/handover/20261110-05 mục 3):
-// localStorage "tsudev-theme" = light|dark|system; giá trị cũ "warm" đọc thành "light"; không có/không đọc được -> "system" (theo hệ điều hành).
+// Giao diện website Quly Thu Chi, cùng hợp đồng với trang chủ TsuMIND (phiếu logs/handover/20261110-05 mục 3):
+// localStorage "tsudev-theme" = light|dark|system (TMNC-EXCEPTION: tên khoá do ECOSYSTEM_IDENTITY.md mục 4.1 quy định); giá trị cũ "warm" đọc thành "light"; không có/không đọc được -> "system" (theo hệ điều hành).
 // Nạp CHẶN trong <head>, sau <meta name="theme-color"> và trước stylesheet (không defer/async/module): đặt data-theme
 // và màu thanh địa chỉ trước khung hình đầu, không nháy màu. Tệp tĩnh cùng nguồn nên CSP chỉ cần script-src 'self'.
 (function () {
   'use strict';
-  var KHOA = 'tsudev-theme';
+  var KHOA = 'tsudev-theme'; // TMNC-EXCEPTION: khoá chung của hệ (ECOSYSTEM_IDENTITY.md mục 4.1), đổi ở trung tâm
   var LUA_CHON = ['light', 'dark', 'system'];
   var MAC_DINH = 'system'; // PRODUCT_POLICY mục 1.2 (tsudev-standards v3.8.0): lần đầu theo hệ điều hành
   var NEN = { light: '#eef1f5', dark: '#0a0a0a' };   // --bg-base của lớp nền chung (.standards/tokens/tokens.css)
@@ -70,7 +70,7 @@
     nut.forEach(function (n, i) {
       n.addEventListener('click', function () { chon(n.getAttribute('data-chon-giao-dien')); });
       n.addEventListener('keydown', function (e) {
-        // radiogroup: mũi tên chọn luôn nút kế bên (vòng quanh), như tsudev.com
+        // radiogroup: mũi tên chọn luôn nút kế bên (vòng quanh), như trang chủ TsuMIND
         var buoc = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
         if (!buoc) return;
         e.preventDefault();

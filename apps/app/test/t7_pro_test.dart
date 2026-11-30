@@ -122,8 +122,8 @@ Future<Host> pumpHost(
   return (pro: pro, store: store, shop: shop);
 }
 
-const reminderTitle = 'Gia hạn TsuDEV Pro';
-const expiredTitle = 'TsuDEV Pro đã hết hạn';
+const reminderTitle = 'Gia hạn TsuDEV Pro'; // TMNC-EXCEPTION: chuỗi của gói tsudev_ui v0.4.0
+const expiredTitle = 'TsuDEV Pro đã hết hạn'; // TMNC-EXCEPTION: chuỗi của gói tsudev_ui v0.4.0
 
 Future<void> emit(WidgetTester tester, Host h, EntitlementState s, {ServerPro? server}) async {
   h.pro.emit(s, server: server);
@@ -142,7 +142,9 @@ String policyQuote(String after) {
   expect(start, greaterThanOrEqualTo(0), reason: 'không thấy "$after" trong PRODUCT_POLICY.md');
   final from = start + after.length;
   final end = md.indexOf('"', from);
-  return md.substring(from, end).replaceAll(RegExp(r'\s*\n\s*(- )?'), ' ').trim();
+  const policyBrand =
+      'TsuDEV'; // TMNC-EXCEPTION: nguyên văn bộ quy ước v10.7.0 chưa đổi tên; app hiển thị TsuMIND (TM7)
+  return md.substring(from, end).replaceAll(RegExp(r'\s*\n\s*(- )?'), ' ').trim().replaceAll(policyBrand, 'TsuMIND');
 }
 
 void main() {
@@ -320,7 +322,7 @@ void main() {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock, locale: const Locale('en'));
       await emit(tester, h, await stateOf(clock, proUntil: t0.add(const Duration(days: 1))));
-      expect(find.text('Renew TsuDEV Pro'), findsOneWidget);
+      expect(find.text('Renew TsuDEV Pro'), findsOneWidget); // TMNC-EXCEPTION: chuỗi của gói tsudev_ui
       expect(find.text('Later'), findsOneWidget);
     });
   });
@@ -489,7 +491,7 @@ void main() {
         // Bộ định dạng tiền dùng dấu cách không ngắt trước "₫".
         expect(
           (tester.widget(terms) as Text).data!.replaceAll('\u00a0', ' '),
-          startsWith('TsuDEV Pro 490.000 ₫ cho 1 năm, KHÔNG tự gia hạn.'),
+          startsWith('TsuMIND Pro 490.000 ₫ cho 1 năm, KHÔNG tự gia hạn.'),
         );
         expect(tester.getTopLeft(terms).dy, lessThan(tester.getTopLeft(buy).dy));
         await scrollTo(tester, find.byKey(const ValueKey('donate-web')));
@@ -502,11 +504,11 @@ void main() {
     ) async {
       await openPro(tester, DistChannel.play, const Size(390, 844));
       final terms = find.byKey(const ValueKey('pro-terms'));
-      expect((tester.widget(terms) as Text).data, startsWith('TsuDEV Pro 499.000 ₫ cho 1 năm'));
+      expect((tester.widget(terms) as Text).data, startsWith('TsuMIND Pro 499.000 ₫ cho 1 năm'));
       expect(find.text('Mua trên tsudev.com'), findsNothing);
       expect(find.byKey(const ValueKey('donate-web')), findsNothing);
       expect(tester.widget<FilledButton>(find.byKey(const ValueKey('pro-buy'))).onPressed, isNull);
-      expect(find.text('Đăng nhập tài khoản TsuDEV để mua Pro hoặc ủng hộ.'), findsWidgets);
+      expect(find.text('Đăng nhập tài khoản TsuMIND để mua Pro hoặc ủng hộ.'), findsWidgets);
       await scrollTo(tester, find.byKey(const ValueKey('donate-ung_ho_200k')));
       expect(find.byKey(const ValueKey('donate-ung_ho_200k')), findsOneWidget);
     });
@@ -516,7 +518,7 @@ void main() {
       expect(find.byKey(const ValueKey('pro-buy')), findsNothing);
       expect(find.byKey(const ValueKey('pro-terms')), findsNothing);
       expect(find.byKey(const ValueKey('donate-web')), findsNothing);
-      expect(find.text('Ủng hộ TsuDEV'), findsNothing);
+      expect(find.text('Ủng hộ TsuMIND'), findsNothing);
     });
   });
 }

@@ -5,7 +5,7 @@ import { purgeLapsedPro } from '../src/maintenance';
 import { RP_AUD, RP_STATUS_AUD, call, entState, entitlementFor, fakeEnvelope, fixture, json, login, playState, statusFor, statusState } from './helpers';
 
 /**
- * T7 / ADR-0016 - gate TsuDEV Pro ở máy chủ (PRODUCT_POLICY 7.4 + checklist mục 8): 402 `pro_required` cho đẩy/tải
+ * T7 / ADR-0016 - gate TsuMIND Pro ở máy chủ (PRODUCT_POLICY 7.4 + checklist mục 8): 402 `pro_required` cho đẩy/tải
  * lên khi không Pro, JWS sai khoá/aud/typ/sub bị từ chối, đệm ≤ 24 giờ, kéo vẫn mở, dọn bản mã sau 90 ngày.
  */
 
@@ -31,7 +31,7 @@ async function account(e: Parameters<typeof entitlementFor>[1]) {
   return login(sub);
 }
 
-describe('TsuDEV Pro - gate máy chủ', () => {
+describe('TsuMIND Pro - gate máy chủ', () => {
   it('chưa có Pro: đẩy/tải tệp/tạo ví chung/bật email ⇒ 402 pro_required; kéo, xuất, khoá vẫn mở', async () => {
     const u = await account({ proUntil: 0, badge: 'none' });
     const p = await push(u.auth);
@@ -182,7 +182,7 @@ describe('TsuDEV Pro - gate máy chủ', () => {
  * PRO2 / ADR-0018 - xoá bản mã vì hết Pro CÓ XÁC MINH (PRODUCT_POLICY v1.2.0 mục 7.4 "Kênh trạng thái"): hỏi
  * `POST /api/rp/entitlements/status` ngay trước mọi lần xoá; đã gia hạn ⇒ giữ + cập nhật hạn; lỗi/unknown ⇒ hoãn 24 giờ.
  */
-describe('TsuDEV Pro - xoá có xác minh qua kênh trạng thái', () => {
+describe('TsuMIND Pro - xoá có xác minh qua kênh trạng thái', () => {
   // D1 dùng chung cả bộ test: tài khoản của tệp/ca khác (có bản ghi, không đệm quyền lợi) cũng là ứng viên, và `LIMIT`
   // không thứ tự có thể bỏ sót tài khoản của ca đang chạy. Đánh dấu mọi tài khoản cũ là "vừa hỏi" trước mỗi ca.
   beforeEach(async () => {
@@ -314,7 +314,7 @@ describe('TsuDEV Pro - xoá có xác minh qua kênh trạng thái', () => {
   });
 });
 
-describe('TsuDEV Pro - biên nhận Google Play (ADR-0019)', () => {
+describe('TsuMIND Pro - biên nhận Google Play (ADR-0019)', () => {
   const token = 'tok_' + 'a'.repeat(40);
   it('chuyển đúng sub + mã sản phẩm lên tsudev.com bằng client assertion aud = URL kênh; thành công ⇒ làm mới quyền lợi', async () => {
     const u = await account({ proUntil: 0, badge: 'none' });
