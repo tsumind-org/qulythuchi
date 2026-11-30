@@ -101,7 +101,7 @@ jobs:
               exe=build/windows/x64/runner/Release/qulythuchi.exe
               vi=$(powershell -NoProfile -Command "\$v=(Get-Item '$exe').VersionInfo; '{0}.{1}.{2}.{3}|{4}|{5}' -f \$v.FileMajorPart,\$v.FileMinorPart,\$v.FileBuildPart,\$v.FilePrivatePart,\$v.FileVersion,\$v.CompanyName" | tr -d '\r')
               echo "Thông tin phiên bản: $vi"
-              [ "$vi" = "$BASE.0|$BASE.0|TsuDEV" ] || { echo "::error::Thông tin phiên bản sai: $vi (cần $BASE.0|$BASE.0|TsuDEV)"; exit 1; }
+              [ "$vi" = "$BASE.0|$BASE.0|TsuMIND" ] || { echo "::error::Thông tin phiên bản sai: $vi (cần $BASE.0|$BASE.0|TsuMIND)"; exit 1; }
               (cd build/windows/x64/runner/Release && 7z a "$out/qulythuchi_${V}_windows-x64-portable.zip" . >/dev/null) ;;
             macos)
               flutter build macos --release --build-name="$BASE" --build-number="$CODE" "${defs[@]}"

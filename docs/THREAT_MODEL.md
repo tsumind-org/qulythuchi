@@ -11,7 +11,7 @@
 | Giao dịch, ví, ngân sách, ghi chú | D3 | Thiết bị (SQLCipher), máy chủ (bản mã) | XChaCha20-Poly1305 theo khóa ví |
 | Khóa chủ MK | D3 | Keychain/Keystore (đã mở), máy chủ (đã bọc 2 lần) | Argon2id(mật khẩu) / KDF(24 từ) |
 | Mật khẩu mã hóa, 24 từ | D3 | Chỉ trong đầu người dùng / giấy | Không bao giờ truyền đi |
-| Phiên đăng nhập TsuDEV | D3 | Kho bí mật OS | Token xoay vòng, thu hồi thiết bị |
+| Phiên đăng nhập TsuMIND | D3 | Kho bí mật OS | Token xoay vòng, thu hồi thiết bị |
 | Email + id tài khoản | D2 | Máy chủ | TLS, không log |
 
 Ranh giới: **thiết bị đã mở khóa** là vùng tin cậy duy nhất. Máy chủ, mạng, CDN, sao lưu đám mây đều là vùng KHÔNG tin cậy.
@@ -37,7 +37,7 @@ Ranh giới: **thiết bị đã mở khóa** là vùng tin cậy duy nhất. M�
 | T15 | Dữ liệu đồng bộ hỏng/độc làm sập app | D | Giải mã thất bại ⇒ lỗi chung; `fromBytes` từ chối số thực, kiểu lạ, tên trường lạ; mô hình đọc trường lỗi về giá trị an toàn | ✅ P1 |
 | T16 | Người dùng khác đọc/ghi đè dữ liệu qua API (IDOR), chiếm phiên bằng token cắp | S, I, E | Mọi truy vấn lọc `user_id` từ phiên; khóa `(user_id, id)`; refresh xoay vòng phát hiện dùng lại; thu hồi thiết bị tức thì; cookie `__Host-` Strict + CSRF; test `services/sync-api/test/*` | ✅ P5 |
 | T17 | Lấp đầy D1/R2 hoặc dồn yêu cầu (từ chối dịch vụ gói 0 đồng) | D | Giới hạn tần suất theo IP/tài khoản, giới hạn thân, hạn mức 200 MiB + 1 GiB (Pro, ADR-0016), cỡ tối đa bản ghi/tệp | ✅ P5 |
-| T18 | Máy chủ độc/thiết bị lẫn tài khoản làm trộn hai khóa chủ hoặc đẩy dữ liệu sang tài khoản TsuDEV khác | T, I | So danh tính gói khóa, ràng buộc CSDL với id người dùng, không tự trộn (ADR-0011 mục 3, 6) | ✅ P6 |
+| T18 | Máy chủ độc/thiết bị lẫn tài khoản làm trộn hai khóa chủ hoặc đẩy dữ liệu sang tài khoản TsuMIND khác | T, I | So danh tính gói khóa, ràng buộc CSDL với id người dùng, không tự trộn (ADR-0011 mục 3, 6) | ✅ P6 |
 | T19 | App độc/thư rác/máy chủ độc chèn giao dịch giả qua thông báo, email, sao kê | S, T | Chỉ nghe gói app người dùng chọn; mọi giao dịch tự nhập vào hàng chờ "Cần xác nhận" (tự xác nhận tắt mặc định); OTP bị bỏ; hộp thư ≤ 200 thư | ✅ P7 |
 | T21 | Máy chủ độc thay khóa công khai của người được mời bằng khóa của nó để nhận khóa ví chung | S, I | Bằng chứng nhận lời mời BLAKE2b có khóa = bí mật mã mời (máy chủ không có), chủ ví kiểm trên thiết bị trước khi chia khóa; mã an toàn để so qua kênh ngoài | ✅ P9 (ADR-0015) |
 | T22 | Máy chủ độc gửi thành viên khóa ví do nó tạo để đọc dữ liệu họ ghi | S, I | KEK khối chia sẻ = BLAKE2b(khóa = bí mật cặp, bí mật chung X-Wing ‖ bản mã) ⇒ khối giả không mở được | ✅ P9 |

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
 import 'package:tsudev_ui/tsudev_ui.dart' show TsuBadgeKind, TsuNameWithBadge;
 
+import '../../config/ecosystem.dart';
 import '../../l10n/app_localizations.dart';
 import '../../state/providers.dart';
 import '../../state/sync_controller.dart';
@@ -18,7 +19,7 @@ import '../payment/qr_pay_page.dart' show QrPainter;
 import '../widgets/common.dart';
 
 /// Gốc liên kết mời (web app). Bí mật nằm sau `#` nên không tới máy chủ khi mở liên kết.
-const inviteOrigin = 'https://qulythuchi.tsudev.com';
+const inviteOrigin = productOrigin;
 
 String roleLabel(AppLocalizations l, WalletRole r) => switch (r) {
   WalletRole.owner => l.shareRoleOwner,

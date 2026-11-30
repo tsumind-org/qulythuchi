@@ -501,7 +501,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsAbout => 'Giới thiệu';
 
   @override
-  String get settingsMadeBy => 'Một sản phẩm của TsuDEV';
+  String get settingsMadeBy => 'Một sản phẩm của TsuMIND';
 
   @override
   String settingsVersion(String version) {
@@ -1462,7 +1462,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get syncWelcomeSignIn => 'Đăng nhập để lấy dữ liệu đã đồng bộ';
 
   @override
-  String get syncSignIn => 'Đăng nhập bằng tài khoản TsuDEV';
+  String get syncSignIn => 'Đăng nhập bằng tài khoản TsuMIND';
 
   @override
   String get syncWaitingBrowser => 'Đang chờ đăng nhập trong trình duyệt…';
@@ -1620,7 +1620,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get syncBlockOtherUser =>
-      'Máy này đã đồng bộ với tài khoản TsuDEV khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.';
+      'Máy này đã đồng bộ với tài khoản TsuMIND khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.';
 
   @override
   String get autoImportTitle => 'Tự nhập';
@@ -1854,7 +1854,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get signInApple => 'Tiếp tục với Apple';
 
   @override
-  String get signInTsudev => 'Tài khoản TsuDEV (email)';
+  String get signInTsuMind => 'Tài khoản TsuMIND (email)';
 
   @override
   String get signInLastUsed => 'Lần trước bạn dùng cách này';
@@ -2770,7 +2770,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get attPending => 'Chưa đồng bộ - ảnh đang lưu an toàn trên máy này';
 
   @override
-  String get attProBlocked => 'Đồng bộ ảnh cần TsuDEV Pro. Ảnh vẫn lưu đầy đủ trên máy này.';
+  String get attProBlocked => 'Đồng bộ ảnh cần TsuMIND Pro. Ảnh vẫn lưu đầy đủ trên máy này.';
 
   @override
   String attFilesPending(int count) {
@@ -2811,7 +2811,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Ảnh đính kèm của giao dịch này chưa tải về máy. Hãy mở xem các ảnh (để tải về) rồi đổi ví.';
 
   @override
-  String get proMenu => 'TsuDEV Pro và Ủng hộ';
+  String get proMenu => 'TsuMIND Pro và Ủng hộ';
 
   @override
   String get proMenuSub => 'Đồng bộ, sao lưu đám mây, ví chung';
@@ -2831,7 +2831,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bạn đang dùng bản miễn phí: đủ mọi tính năng trên máy, dữ liệu chỉ lưu trên thiết bị này.';
 
   @override
-  String get proFeaturesTitle => 'TsuDEV Pro gồm';
+  String get proFeaturesTitle => 'TsuMIND Pro gồm';
 
   @override
   String get proFeatSync => 'Đồng bộ và sao lưu đám mây mã hóa đầu-cuối giữa các thiết bị';
@@ -2846,14 +2846,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get proFeatQuota => 'Hạn mức 200 MiB dữ liệu + 1 GiB ảnh';
 
   @override
-  String get proFeatOneAccount => 'Một gói dùng cho mọi ứng dụng TsuDEV cùng tài khoản';
+  String get proFeatOneAccount => 'Một gói dùng cho mọi ứng dụng TsuMIND cùng tài khoản';
 
   @override
-  String get proPlanYear => 'TsuDEV Pro - 1 năm';
+  String get proPlanYear => 'TsuMIND Pro - 1 năm';
 
   @override
   String proTerms(String price) {
-    return 'TsuDEV Pro $price cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.';
+    return 'TsuMIND Pro $price cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.';
   }
 
   @override
@@ -2863,13 +2863,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get proRenewStore => 'Gia hạn thêm 1 năm';
 
   @override
-  String get proBuyWeb => 'Mua trên tsudev.com';
+  String get proBuyWeb => 'Mua trên web TsuMIND';
 
   @override
   String get proCheckAgain => 'Tôi đã thanh toán - kiểm tra lại';
 
   @override
-  String get proSignInFirst => 'Đăng nhập tài khoản TsuDEV để mua Pro hoặc ủng hộ.';
+  String get proSignInFirst => 'Đăng nhập tài khoản TsuMIND để mua Pro hoặc ủng hộ.';
 
   @override
   String get proSignIn => 'Đăng nhập';
@@ -2893,14 +2893,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get proOutcomeError => 'Không mở được giao dịch. Hãy thử lại.';
 
   @override
-  String get donateTitle => 'Ủng hộ TsuDEV';
+  String get donateTitle => 'Ủng hộ TsuMIND';
 
   @override
   String get donateBody =>
       'Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên được xác nhận sẽ có huy hiệu Ủng hộ.';
 
   @override
-  String get donateWeb => 'Ủng hộ trên tsudev.com';
+  String get donateWeb => 'Ủng hộ trên web TsuMIND';
 
   @override
   String proServerDataUntil(String date) {
@@ -2908,14 +2908,14 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get proBlockNoPro => 'Đồng bộ lên đám mây cần TsuDEV Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.';
+  String get proBlockNoPro => 'Đồng bộ lên đám mây cần TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.';
 
   @override
-  String get proBlockReauth => 'Cần đăng nhập lại để xác nhận gói TsuDEV Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.';
+  String get proBlockReauth => 'Cần đăng nhập lại để xác nhận gói TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.';
 
   @override
   String get proBlockOwner =>
-      'Chủ ví chung chưa có TsuDEV Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.';
+      'Chủ ví chung chưa có TsuMIND Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.';
 
   @override
   String get proSeePlans => 'Xem gói Pro';
@@ -2928,7 +2928,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String proPurgeBody(int days, String date) {
-    return 'Gói TsuDEV Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau $days ngày (ngày $date). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.';
+    return 'Gói TsuMIND Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau $days ngày (ngày $date). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.';
   }
 
   @override
@@ -2956,14 +2956,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get xdScanHint =>
-      'Trên máy tính đã đăng nhập tsudev.com, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.';
+      'Trên máy tính đã đăng nhập tài khoản TsuMIND, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.';
 
   @override
-  String get xdNotTsudev => 'Mã QR này không phải của TsuDEV.';
+  String get xdNotTsuMind => 'Mã QR này không phải của TsuMIND.';
 
   @override
   String get xdApproveElsewhere =>
-      'Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tsudev.com), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.';
+      'Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tài khoản TsuMIND), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.';
 
   @override
   String get xdBrowserFailed => 'Không mở được trình duyệt. Hãy thử lại.';

@@ -26,7 +26,7 @@
  *     của web app Flutter (/app/).
  *   - Icon app gốc (LG1): Android mipmap (cũ + adaptive + monochrome), iOS AppIcon (nền đặc, không alpha), macOS
  *     AppIcon (ô bo góc theo lưới Big Sur), Windows app_icon.ico 7 lớp, Linux (cửa sổ GTK đọc từ asset Flutter).
- *   - apps/app/assets/brand/: logo trong giao diện app và trong tệp xuất (PDF) - logo sản phẩm + logo tsudev
+ *   - apps/app/assets/brand/: logo trong giao diện app và trong tệp xuất (PDF) - logo sản phẩm + biểu tượng TsuMIND
  *     (khối nhà làm, mục 15.5).
  *   - assets/brand/app/: bộ đóng gói desktop (qulythuchi.ico, qulythuchi.icns, linux/qulythuchi-<cỡ>.png).
  */
@@ -221,14 +221,14 @@ async function main() {
   }
   emit(pub(`brand/logo-${CFG.id}.png`), await png(512));
 
-  // --- Dấu hiệu tsudev ở chân trang (nối về nhà chung): LUÔN từ logo tsudev chính thức, kể cả khi sản phẩm có logo riêng.
-  const tsudev = (await tile(fs.readFileSync(path.join(ROOT, 'assets/brand/source/logo-tsudev.png')))).rounded;
+  // --- Dấu hiệu TsuMIND ở chân trang (nối về nhà chung): LUÔN từ biểu tượng TsuMIND chính thức (BRAND_ASSETS 16.2), kể cả khi sản phẩm có logo riêng.
+  const tsuMind = (await tile(fs.readFileSync(path.join(ROOT, 'assets/brand/source/logo-tsumind.png')))).rounded;
   for (const s of [48, 96]) {
-    const base = sharp(await at(s, tsudev));
-    emit(pub(`brand/logo-tsudev-${s}.avif`), await base.clone().avif({ quality: 70, effort: 9 }).toBuffer());
-    emit(pub(`brand/logo-tsudev-${s}.webp`), await base.clone().webp({ quality: 90, effort: 6 }).toBuffer());
+    const base = sharp(await at(s, tsuMind));
+    emit(pub(`brand/logo-tsumind-${s}.avif`), await base.clone().avif({ quality: 70, effort: 9 }).toBuffer());
+    emit(pub(`brand/logo-tsumind-${s}.webp`), await base.clone().webp({ quality: 90, effort: 6 }).toBuffer());
   }
-  emit(pub('brand/logo-tsudev-256.png'), await png(256, tsudev));
+  emit(pub('brand/logo-tsumind-256.png'), await png(256, tsuMind));
 
   // --- Favicon + PWA.
   emit(pub('favicon.ico'), await ico(rounded));
@@ -348,9 +348,9 @@ async function main() {
   // Windows: .ico 7 lớp trong suốt.
   const winIco = await ico(rounded);
   emit(app('windows/runner/resources/app_icon.ico'), winIco);
-  // Giao diện app + tệp xuất (PDF) + icon cửa sổ Linux: logo sản phẩm; logo tsudev chỉ cho khối nhà làm.
+  // Giao diện app + tệp xuất (PDF) + icon cửa sổ Linux: logo sản phẩm; logo TsuMIND chỉ cho khối nhà làm.
   emit(app('assets/brand/logo-qulythuchi-256.png'), await png(256));
-  emit(app('assets/brand/logo-tsudev-128.png'), await png(128, tsudev));
+  emit(app('assets/brand/logo-tsumind-128.png'), await png(128, tsuMind));
 
   // --- Bộ đóng gói desktop (assets/brand/app/), dùng ở P10.
   const pack = (rel) => path.join(ROOT, 'assets/brand/app', rel);

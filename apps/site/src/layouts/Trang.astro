@@ -1,12 +1,12 @@
 ---
-// Khung chung (theo khung sounddb.tsudev.com): <head> theo ECOSYSTEM_IDENTITY mục 2.2, đầu trang, chân trang nối về tsudev.com (mục 4).
+// Khung chung (theo khung website SoundDB): <head> theo ECOSYSTEM_IDENTITY mục 2.2, đầu trang, chân trang nối về trang chủ TsuMIND (mục 4).
 import '../styles/fonts.css';
 // Token chung rồi bản sắc sản phẩm (tsudev-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2.1) - không chép mã màu vào repo.
 import '../../../../.standards/tokens/tokens.css';
 import '../../../../.standards/tokens/products.css';
 import '../styles/site.css';
 import CotTangTruong from '../components/CotTangTruong.astro';
-import { REPO_URL, SAN_PHAM, SITE } from '../lib/site';
+import { ECOSYSTEM_HOME, REPO_URL, SAN_PHAM, SITE } from '../lib/site';
 
 interface Props {
   tieuDe?: string;
@@ -15,7 +15,7 @@ interface Props {
   anChiMuc?: boolean;
 }
 const { tieuDe, moTa, duongDan, anChiMuc = false } = Astro.props;
-const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuDEV` : `${SAN_PHAM} | TsuDEV`;
+const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuMIND` : `${SAN_PHAM} | TsuMIND`;
 const url = `${SITE}${duongDan}`;
 const nam = new Date().getFullYear();
 const menu = [
@@ -49,7 +49,7 @@ const FONT_MAN_DAU = [
     {FONT_MAN_DAU.map((f) => <link rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
     {anChiMuc && <meta name="robots" content="noindex">}
     <link rel="canonical" href={url}>
-    <meta property="og:site_name" content="TsuDEV">
+    <meta property="og:site_name" content="TsuMIND">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="vi_VN">
     <meta property="og:title" content={tieuDe ? `${tieuDe} - ${SAN_PHAM}` : SAN_PHAM}>
@@ -91,18 +91,18 @@ const FONT_MAN_DAU = [
       <div class="khung">
         <div class="chan-trang__trong">
           <div>
-            <a class="thuong-hieu thuong-hieu--nho" href="https://tsudev.com" target="_blank" rel="noopener noreferrer">
-              <picture><source srcset="/brand/logo-tsudev-48.avif 1x, /brand/logo-tsudev-96.avif 2x" type="image/avif"><source srcset="/brand/logo-tsudev-48.webp 1x, /brand/logo-tsudev-96.webp 2x" type="image/webp"><img src="/brand/logo-tsudev-256.png" alt="" width="28" height="28" loading="lazy" decoding="async"></picture>
-              <span>TsuDEV</span>
+            <a class="thuong-hieu thuong-hieu--nho" href={ECOSYSTEM_HOME} target="_blank" rel="noopener noreferrer">
+              <picture><source srcset="/brand/logo-tsumind-48.avif 1x, /brand/logo-tsumind-96.avif 2x" type="image/avif"><source srcset="/brand/logo-tsumind-48.webp 1x, /brand/logo-tsumind-96.webp 2x" type="image/webp"><img src="/brand/logo-tsumind-256.png" alt="" width="28" height="28" loading="lazy" decoding="async"></picture>
+              <span>TsuMIND</span>
             </a>
-            <p>Quly Thu Chi là app quản lý thu chi cá nhân của hệ sinh thái TsuDEV, mã hóa đầu-cuối, mã nguồn mở theo
+            <p>Quly Thu Chi là app quản lý thu chi cá nhân của hệ sinh thái TsuMIND, mã hóa đầu-cuối, mã nguồn mở theo
               <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">giấy phép AGPL-3.0</a>.</p>
           </div>
-          <nav aria-label="Hệ sinh thái TsuDEV">
+          <nav aria-label="Hệ sinh thái TsuMIND">
             <ul class="chan-trang__lien-ket">
-              <li><a href="https://tsudev.com/terms" target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a></li>
-              <li><a href="https://tsudev.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách riêng tư</a></li>
-              <li><a href="https://tsudev.com/projects" target="_blank" rel="noopener noreferrer">Sản phẩm khác</a></li>
+              <li><a href={`${ECOSYSTEM_HOME}/terms`} target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a></li>
+              <li><a href={`${ECOSYSTEM_HOME}/privacy`} target="_blank" rel="noopener noreferrer">Chính sách riêng tư</a></li>
+              <li><a href={`${ECOSYSTEM_HOME}/projects`} target="_blank" rel="noopener noreferrer">Sản phẩm khác</a></li>
             </ul>
           </nav>
           <nav aria-label="Dự án">
@@ -116,7 +116,7 @@ const FONT_MAN_DAU = [
           </nav>
         </div>
         <div class="chan-trang__cuoi">
-          <p>© {nam} TsuDEV</p>
+          <p>© {nam} TsuMIND</p>
           <div class="giao-dien" id="giao-dien" role="radiogroup" aria-label="Giao diện" hidden>
             {cheDo.map((c) => (
               <button type="button" role="radio" aria-checked={c.ma === 'dark' ? 'true' : 'false'} tabindex={c.ma === 'dark' ? '0' : '-1'}

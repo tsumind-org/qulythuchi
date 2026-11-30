@@ -62,7 +62,7 @@ async function fetchWithRetry(url: string, init: RequestInit, retryOn: readonly 
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetchWithRetry(url, init ?? {}, [429, 503]);
-  if (!res.ok) throw new ApiError(502, 'idp_unavailable', `Máy chủ tài khoản TsuDEV trả lỗi ${res.status}.`);
+  if (!res.ok) throw new ApiError(502, 'idp_unavailable', `Máy chủ tài khoản TsuMIND trả lỗi ${res.status}.`);
   return res.json<T>();
 }
 
@@ -205,7 +205,7 @@ export async function exchangeCode(env: Env, code: string, verifier: string, non
     }).toString(),
   }, [429]);
   if (res.status === 429 || res.status >= 500) {
-    throw new ApiError(502, 'idp_unavailable', `Máy chủ tài khoản TsuDEV trả lỗi ${res.status}.`);
+    throw new ApiError(502, 'idp_unavailable', `Máy chủ tài khoản TsuMIND trả lỗi ${res.status}.`);
   }
   if (!res.ok) throw new ApiError(401, 'idp_rejected', 'tsudev.com từ chối mã đăng nhập (có thể đã hết hạn). Hãy thử lại.');
   const tokens = await res.json<{ id_token?: string; access_token?: string }>();

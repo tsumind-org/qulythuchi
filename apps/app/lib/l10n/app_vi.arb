@@ -231,7 +231,7 @@
   "settingsNewPassword": "Mật khẩu mới",
   "settingsPasswordChanged": "Đã đổi mật khẩu mã hóa",
   "settingsAbout": "Giới thiệu",
-  "settingsMadeBy": "Một sản phẩm của TsuDEV",
+  "settingsMadeBy": "Một sản phẩm của TsuMIND",
   "settingsVersion": "Phiên bản {version}",
   "@settingsVersion": {
     "placeholders": {
@@ -836,7 +836,7 @@
   },
   "syncTitle": "Tài khoản & đồng bộ",
   "syncWelcomeSignIn": "Đăng nhập để lấy dữ liệu đã đồng bộ",
-  "syncSignIn": "Đăng nhập bằng tài khoản TsuDEV",
+  "syncSignIn": "Đăng nhập bằng tài khoản TsuMIND",
   "syncWaitingBrowser": "Đang chờ đăng nhập trong trình duyệt…",
   "syncSignedOutTitle": "Chưa bật đồng bộ",
   "syncSignedOutBody": "Đăng nhập để sao lưu bản mã lên máy chủ và dùng chung dữ liệu giữa các thiết bị.",
@@ -943,7 +943,7 @@
   "syncBlockIdentityChanged": "Khóa mã hóa trên máy chủ đã đổi bất thường. Đồng bộ đã dừng để bảo vệ dữ liệu. Nếu bạn không đặt lại tài khoản, hãy báo cho chúng tôi.",
   "syncBlockRollback": "Dữ liệu trên máy chủ bị quay lui bất thường. Đồng bộ đã dừng để bảo vệ dữ liệu.",
   "syncBlockPendingDeletion": "Tài khoản đang chờ xóa - máy chủ không nhận thay đổi mới.",
-  "syncBlockOtherUser": "Máy này đã đồng bộ với tài khoản TsuDEV khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.",
+  "syncBlockOtherUser": "Máy này đã đồng bộ với tài khoản TsuMIND khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.",
   "autoImportTitle": "Tự nhập",
   "autoConfirm": "Tự xác nhận",
   "autoConfirmHint": "Ghi thẳng vào số dư, không qua hàng chờ. Nên để tắt cho tới khi bạn tin bộ đọc.",
@@ -1044,7 +1044,7 @@
   "signInGoogle": "Tiếp tục với Google",
   "signInGithub": "Tiếp tục với GitHub",
   "signInApple": "Tiếp tục với Apple",
-  "signInTsudev": "Tài khoản TsuDEV (email)",
+  "signInTsuMind": "Tài khoản TsuMIND (email)",
   "signInLastUsed": "Lần trước bạn dùng cách này",
   "signInOr": "hoặc",
   "settingsCarryOver": "Chuyển số dư sang tháng sau",
@@ -1705,7 +1705,7 @@
   "attNewHint": "Ảnh sẽ được gắn khi bạn lưu giao dịch.",
   "attProcessing": "Đang xử lý ảnh…",
   "attPending": "Chưa đồng bộ - ảnh đang lưu an toàn trên máy này",
-  "attProBlocked": "Đồng bộ ảnh cần TsuDEV Pro. Ảnh vẫn lưu đầy đủ trên máy này.",
+  "attProBlocked": "Đồng bộ ảnh cần TsuMIND Pro. Ảnh vẫn lưu đầy đủ trên máy này.",
   "attFilesPending": "{count} ảnh chờ đồng bộ (đang lưu trên máy)",
   "@attFilesPending": {
     "placeholders": {
@@ -1731,7 +1731,7 @@
   "attRejectUnsupported": "Không đọc được ảnh này. Hãy chọn ảnh JPEG hoặc PNG.",
   "errTooManyAttachments": "Đã đủ số ảnh tối đa cho giao dịch này.",
   "errAttachmentsNotLocal": "Ảnh đính kèm của giao dịch này chưa tải về máy. Hãy mở xem các ảnh (để tải về) rồi đổi ví.",
-  "proMenu": "TsuDEV Pro và Ủng hộ",
+  "proMenu": "TsuMIND Pro và Ủng hộ",
   "proMenuSub": "Đồng bộ, sao lưu đám mây, ví chung",
   "proStatusActive": "Pro còn hạn tới ngày {date}",
   "@proStatusActive": {
@@ -1750,14 +1750,14 @@
     }
   },
   "proStatusFree": "Bạn đang dùng bản miễn phí: đủ mọi tính năng trên máy, dữ liệu chỉ lưu trên thiết bị này.",
-  "proFeaturesTitle": "TsuDEV Pro gồm",
+  "proFeaturesTitle": "TsuMIND Pro gồm",
   "proFeatSync": "Đồng bộ và sao lưu đám mây mã hóa đầu-cuối giữa các thiết bị",
   "proFeatShared": "Tạo ví chung và mời người nhà (người được mời không cần Pro)",
   "proFeatAttach": "Đồng bộ ảnh hóa đơn, hộp thư nhập tự động",
   "proFeatQuota": "Hạn mức 200 MiB dữ liệu + 1 GiB ảnh",
-  "proFeatOneAccount": "Một gói dùng cho mọi ứng dụng TsuDEV cùng tài khoản",
-  "proPlanYear": "TsuDEV Pro - 1 năm",
-  "proTerms": "TsuDEV Pro {price} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.",
+  "proFeatOneAccount": "Một gói dùng cho mọi ứng dụng TsuMIND cùng tài khoản",
+  "proPlanYear": "TsuMIND Pro - 1 năm",
+  "proTerms": "TsuMIND Pro {price} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.",
   "@proTerms": {
     "placeholders": {
       "price": {
@@ -1767,9 +1767,9 @@
   },
   "proBuyStore": "Mua 1 năm",
   "proRenewStore": "Gia hạn thêm 1 năm",
-  "proBuyWeb": "Mua trên tsudev.com",
+  "proBuyWeb": "Mua trên web TsuMIND",
   "proCheckAgain": "Tôi đã thanh toán - kiểm tra lại",
-  "proSignInFirst": "Đăng nhập tài khoản TsuDEV để mua Pro hoặc ủng hộ.",
+  "proSignInFirst": "Đăng nhập tài khoản TsuMIND để mua Pro hoặc ủng hộ.",
   "proSignIn": "Đăng nhập",
   "proAppStoreSoon": "Mua trong ứng dụng trên iPhone/iPad sẽ có khi ứng dụng phát hành trên App Store.",
   "proStoreUnavailable": "Cửa hàng chưa sẵn sàng. Hãy thử lại sau.",
@@ -1777,9 +1777,9 @@
   "proOutcomePending": "Giao dịch đang chờ xác nhận. Ứng dụng sẽ tự kiểm tra lại.",
   "proOutcomeInvalid": "Không xác nhận được giao dịch này.",
   "proOutcomeError": "Không mở được giao dịch. Hãy thử lại.",
-  "donateTitle": "Ủng hộ TsuDEV",
+  "donateTitle": "Ủng hộ TsuMIND",
   "donateBody": "Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên được xác nhận sẽ có huy hiệu Ủng hộ.",
-  "donateWeb": "Ủng hộ trên tsudev.com",
+  "donateWeb": "Ủng hộ trên web TsuMIND",
   "proServerDataUntil": "Bản sao trên đám mây còn tải về được tới ngày {date}, sau đó bị xoá. Dữ liệu trên thiết bị không bị ảnh hưởng.",
   "@proServerDataUntil": {
     "placeholders": {
@@ -1788,13 +1788,13 @@
       }
     }
   },
-  "proBlockNoPro": "Đồng bộ lên đám mây cần TsuDEV Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.",
-  "proBlockReauth": "Cần đăng nhập lại để xác nhận gói TsuDEV Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.",
-  "proBlockOwner": "Chủ ví chung chưa có TsuDEV Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.",
+  "proBlockNoPro": "Đồng bộ lên đám mây cần TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.",
+  "proBlockReauth": "Cần đăng nhập lại để xác nhận gói TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.",
+  "proBlockOwner": "Chủ ví chung chưa có TsuMIND Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.",
   "proSeePlans": "Xem gói Pro",
   "proSignInAgain": "Đăng nhập lại",
   "proPurgeTitle": "Bản sao đám mây sắp bị xoá",
-  "proPurgeBody": "Gói TsuDEV Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau {days} ngày (ngày {date}). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.",
+  "proPurgeBody": "Gói TsuMIND Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau {days} ngày (ngày {date}). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.",
   "@proPurgeBody": {
     "placeholders": {
       "days": {
@@ -1812,9 +1812,9 @@
   "importPdfPasswordWrong": "Mật khẩu PDF không đúng",
   "importPdfNoText": "PDF không có lớp chữ (ảnh quét). Hãy tải bản PDF điện tử, CSV hoặc Excel từ ngân hàng, hoặc chụp từng trang ở Tự nhập > Hóa đơn.",
   "xdScanTitle": "Quét để đăng nhập",
-  "xdScanHint": "Trên máy tính đã đăng nhập tsudev.com, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.",
-  "xdNotTsudev": "Mã QR này không phải của TsuDEV.",
-  "xdApproveElsewhere": "Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tsudev.com), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.",
+  "xdScanHint": "Trên máy tính đã đăng nhập tài khoản TsuMIND, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.",
+  "xdNotTsuMind": "Mã QR này không phải của TsuMIND.",
+  "xdApproveElsewhere": "Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tài khoản TsuMIND), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.",
   "xdBrowserFailed": "Không mở được trình duyệt. Hãy thử lại.",
   "xdContinueTitle": "Đã xác nhận trên trình duyệt?",
   "xdContinueBody": "Khi trình duyệt báo đăng nhập xong, bấm Tiếp tục để hoàn tất đăng nhập vào Quly Thu Chi. Mã QR chỉ đăng nhập tài khoản - dữ liệu vẫn mở bằng mật khẩu hoặc 24 từ khôi phục của bạn.",

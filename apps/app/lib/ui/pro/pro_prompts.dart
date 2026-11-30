@@ -52,7 +52,7 @@ void renewPro(BuildContext context, WidgetRef ref) {
     case DistChannel.appStore:
       unawaited(context.push('/more/pro'));
     case DistChannel.direct:
-      unawaited(launchUrl(proWebUrl(tsudevClientId), mode: LaunchMode.externalApplication));
+      unawaited(launchUrl(proWebUrl(tsuMindClientId), mode: LaunchMode.externalApplication));
   }
 }
 
@@ -101,7 +101,7 @@ class _ProPromptHostState extends ConsumerState<ProPromptHost> {
         state: s.ent,
         onSeePro: () => channel.isStore
             ? unawaited(context.push('/more/pro'))
-            : unawaited(launchUrl(proWebUrl(tsudevClientId), mode: LaunchMode.externalApplication)),
+            : unawaited(launchUrl(proWebUrl(tsuMindClientId), mode: LaunchMode.externalApplication)),
         onBackupToFile: () => unawaited(context.push('/more/data')),
       );
     } on Object {

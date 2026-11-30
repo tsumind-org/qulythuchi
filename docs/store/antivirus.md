@@ -26,7 +26,7 @@ Cynet/Skyhigh gắn cờ theo hành vi/điểm học máy - không làm tệp zi
 ```text
 Hello AhnLab V3 team,
 
-We are TsuDEV (https://tsudev.com), the publisher of the files below. AhnLab-V3 on VirusTotal reports them as
+We are TsuMIND (https://tsudev.com), the publisher of the files below. AhnLab-V3 on VirusTotal reports them as
 Trojan/Win.Generic.C5980531. We believe this is a false positive and kindly ask you to review and whitelist them.
 
 1) qulythuchi_26.11.2401-beta.1_windows-x64-portable.zip
@@ -52,7 +52,7 @@ The files are not yet Authenticode-signed.
 Please reply to security@tsudev.com if you need anything else.
 
 Thank you,
-TsuDEV
+TsuMIND
 https://tsudev.com
 ```
 
@@ -63,7 +63,7 @@ https://tsudev.com
 ```text
 Hello Cynet team,
 
-We are TsuDEV (https://tsudev.com). Cynet on VirusTotal reports the following DLLs, shipped inside our open-source
+We are TsuMIND (https://tsudev.com). Cynet on VirusTotal reports the following DLLs, shipped inside our open-source
 app Quly Thu Chi (https://github.com/tsumind-org/qulythuchi), as "Malicious (score: 100)". They are well-known
 open-source libraries; we believe these are false positives and kindly ask you to review them.
 
@@ -80,7 +80,7 @@ Sigstore; SLSA provenance: gh attestation verify <file> -R tsumind-org/qulythuch
 Please reply to security@tsudev.com if you need anything else.
 
 Thank you,
-TsuDEV
+TsuMIND
 https://tsudev.com
 ```
 

@@ -89,11 +89,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "TsuDEV" "\0"
+            VALUE "CompanyName", "TsuMIND" "\0"
             VALUE "FileDescription", "Quly Thu Chi" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "qulythuchi" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 TsuDEV. AGPL-3.0-only." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 TsuMIND. AGPL-3.0-only." "\0"
             VALUE "OriginalFilename", "qulythuchi.exe" "\0"
             VALUE "ProductName", "Quly Thu Chi" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

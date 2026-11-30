@@ -87,7 +87,7 @@ function fileId(raw: string): string {
   return raw;
 }
 
-// Tải tệp lên cần TsuDEV Pro (ADR-0016); tải về/xoá luôn mở.
+// Tải tệp lên cần TsuMIND Pro (ADR-0016); tải về/xoá luôn mở.
 filesRoutes.put('/api/v1/files/:id', requirePro, async (c) => {
   const { userId } = c.get('auth');
   const id = fileId(c.req.param('id'));

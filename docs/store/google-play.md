@@ -30,7 +30,7 @@ tải ảnh qua bảng "Tải lên" bên phải, tệp phải nằm trên ổ C:
 | --- | --- | --- |
 | Chính sách quyền riêng tư | `https://qulythuchi.tsudev.com/bao-mat` | IDENTITY 1 |
 | Quảng cáo | Không | không SDK quảng cáo |
-| Thông tin đăng nhập | Có hạn chế. Bộ "Google Play review account (TsuDEV Pro)": hướng dẫn tiếng Anh (441 ký tự, dưới đây); ô "truy cập đầy đủ" ✓; cho Google dùng để kiểm thử trước ra mắt: bật. **👤 điền tên đăng nhập + mật khẩu** của tài khoản tsudev MEMBER riêng cho Google, đã cấp Pro, TRƯỚC khi gửi duyệt | GP1 4.2 |
+| Thông tin đăng nhập | Có hạn chế. Bộ "Google Play review account (TsuMIND Pro)": hướng dẫn tiếng Anh (441 ký tự, dưới đây); ô "truy cập đầy đủ" ✓; cho Google dùng để kiểm thử trước ra mắt: bật. **👤 điền tên đăng nhập + mật khẩu** của tài khoản tsudev MEMBER riêng cho Google, đã cấp Pro, TRƯỚC khi gửi duyệt | GP1 4.2 |
 | Mức phân loại nội dung (IARC) | Email `contact@tsudev.com`; "Mọi loại ứng dụng khác"; nội dung tải xuống: Không; chia sẻ nội dung người dùng: **Có** (ví chung: ghi chú/ảnh hóa đơn giữa người được mời) - không phải nguồn chính, không khỏa thân/bạo lực công khai, chặn được (chủ ví thu hồi thành viên), không báo cáo, không kiểm duyệt chat, giới hạn "bạn bè được mời"; nội dung trực tuyến: Không; hàng giới hạn tuổi: Không; vị trí chính xác: Không; mua hàng kỹ thuật số: **Có**, không ngẫu nhiên; phần thưởng tiền/NFT: Không; trình duyệt: Không; giáo dục/tin tức: Không. Kết quả: PEGI 3, ESRB Everyone, ClassInd 14+, "Người dùng tương tác", "Mua hàng trong ứng dụng" | mã app |
 | Đối tượng mục tiêu | 18 tuổi trở lên | app tài chính |
 | An toàn dữ liệu | Xem mục dưới | mã máy chủ + app |
@@ -42,10 +42,10 @@ tải ảnh qua bảng "Tải lên" bên phải, tệp phải nằm trên ổ C:
 | Danh mục | Ứng dụng › Tài chính; thẻ: chưa chọn (tùy chọn) | IDENTITY 1 |
 | Liên hệ | `contact@tsudev.com`, `https://qulythuchi.tsudev.com`, không số điện thoại | IDENTITY 1 |
 
-Hướng dẫn cho người duyệt (nguyên văn, khớp nhãn thật `welcomeGuest`/`signInTsudev`/`syncTitle` trong `app_en.arb`):
+Hướng dẫn cho người duyệt (nguyên văn, khớp nhãn thật `welcomeGuest`/`signInTsuMind`/`syncTitle` trong `app_en.arb`):
 
 ```text
-All on-device features work without an account: on the welcome screen tap "Use now without an account" and create any encryption password. TsuDEV Pro features (cloud sync, shared wallets, PDF/XLSX export, advanced reports, bank-notification and email import) need sign-in: on the welcome screen tap "tsudev account (email)" (or later More > Account & sync) and use the username and password above. This review account already has TsuDEV Pro.
+All on-device features work without an account: on the welcome screen tap "Use now without an account" and create any encryption password. TsuMIND Pro features (cloud sync, shared wallets, PDF/XLSX export, advanced reports, bank-notification and email import) need sign-in: on the welcome screen tap "tsudev account (email)" (or later More > Account & sync) and use the username and password above. This review account already has TsuMIND Pro.
 ```
 
 ### An toàn dữ liệu
@@ -118,14 +118,14 @@ tạo mới. Đã tạo, tất cả **Bản nháp, chưa kích hoạt**:
 
 | Mã | Loại | Chi tiết | Giá VN (Play tự quy đổi 173-178 khu vực khác) |
 | --- | --- | --- | --- |
-| `tsudev_pro` "TsuDEV Pro" | Thuê bao | Gói cơ sở `nam`: 1 năm, **trả trước**, cho phép gia hạn trên Play | 490.000 ₫ |
-| `ung_ho_20k` / `50k` / `100k` / `200k` | Một lần | Lựa chọn mua `mua` (Mua, tương thích ngược), nội dung kỹ thuật số; tên "Ủng hộ TsuDEV 20.000 ₫"..., mô tả = `donateBody` của app | 20.000 / 50.000 / 100.000 / 200.000 ₫ |
+| `tsudev_pro` "TsuMIND Pro" | Thuê bao | Gói cơ sở `nam`: 1 năm, **trả trước**, cho phép gia hạn trên Play | 490.000 ₫ |
+| `ung_ho_20k` / `50k` / `100k` / `200k` | Một lần | Lựa chọn mua `mua` (Mua, tương thích ngược), nội dung kỹ thuật số; tên "Ủng hộ TsuMIND 20.000 ₫"..., mô tả = `donateBody` của app | 20.000 / 50.000 / 100.000 / 200.000 ₫ |
 
 Bẫy: nhãn nút ("Tiếp tục", "Lưu dưới dạng bản nháp") và ô tìm quốc gia là Unicode NFD, ô tìm dùng `aria-label` ⇒ tìm
 bằng `normalize('NFC')`; KHÔNG bấm theo toạ độ ở thanh dưới (cùng vị trí với "Kích hoạt").
 
 Lợi ích gói `tsudev_pro` (23/11): "Đồng bộ đám mây mã hoá đầu-cuối", "Ví chung, mời người nhà", "Đồng bộ ảnh hoá
-đơn", "Dùng cho mọi ứng dụng TsuDEV" (rút từ `proFeat*` của app).
+đơn", "Dùng cho mọi ứng dụng TsuMIND" (rút từ `proFeat*` của app).
 
 **Tài khoản dịch vụ B2** (23/11/2026): `play-billing-b2@tsudev-com.iam.gserviceaccount.com` (project Google Cloud
 `tsudev-com`, 👤 tạo + đặt khoá vào `PLAY_SERVICE_ACCOUNT_JSON` của Render `tsudev-backend`). Agent mời vào Play
@@ -142,7 +142,7 @@ lựa chọn mua đang hoạt động. Người thử nghiệm mua = giao dịch
 
 1. Điện thoại Android, tài khoản Google nằm trong danh sách "TsuDev Compass noi bo"; mở link tham gia thử nghiệm nội
    bộ (bước 4a) ⇒ cài Quly Thu Chi từ Play.
-2. Trong app: đăng nhập tài khoản tsudev ⇒ Thêm ⇒ TsuDEV Pro và Ủng hộ ⇒ "Mua 1 năm". Hộp thoại Play phải ghi "Đơn đặt
+2. Trong app: đăng nhập tài khoản tsudev ⇒ Thêm ⇒ TsuMIND Pro và Ủng hộ ⇒ "Mua 1 năm". Hộp thoại Play phải ghi "Đơn đặt
    hàng thử nghiệm" ⇒ chọn thẻ thử "Luôn chấp thuận".
 3. Mong đợi: app báo Pro còn hạn tới (hôm nay + 1 năm); tsudev.com/pro hiện cùng hạn; Play Console > Đơn đặt hàng có
    đơn thử. Lặp với "Ủng hộ 20.000 ₫" ⇒ huy hiệu Ủng hộ.

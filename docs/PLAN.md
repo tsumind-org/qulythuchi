@@ -7,7 +7,7 @@
 ## Mục tiêu
 
 App quản lý thu chi **local-first, mã hóa đầu-cuối (E2EE)**, chạy trên Android, iOS, Windows, macOS, Linux và
-web (`https://qulythuchi.tsudev.com`), đồng bộ giữa các thiết bị cùng tài khoản TsuDEV. Chi phí vận hành 0 đồng.
+web (`https://qulythuchi.tsudev.com`), đồng bộ giữa các thiết bị cùng tài khoản TsuMIND. Chi phí vận hành 0 đồng.
 
 ## Ràng buộc đã chốt với chủ dự án (17/11/2026)
 
@@ -32,7 +32,7 @@ web (`https://qulythuchi.tsudev.com`), đồng bộ giữa các thiết bị cù
 | P2 | App Flutter khung | 6 đích build; drift + SQLCipher; i18n vi/en; token thiết kế; khóa app sinh trắc/PIN; ví, danh mục, giao dịch, chuyển ví |
 | P3 | Nghiệp vụ nâng cao | Ngân sách (danh mục/phong bì/6 hũ), giao dịch định kỳ, hóa đơn + nhắc, sổ nợ/vay, mục tiêu tiết kiệm, sự kiện/chuyến đi, đa tiền tệ |
 | P4 | Báo cáo + dữ liệu | Biểu đồ, dòng tiền, lịch chi tiêu, "an toàn để tiêu", tìm kiếm không dấu, xuất/nhập CSV/XLSX/PDF, sao lưu tệp mã hóa |
-| P5 | Máy chủ `services/sync-api` | Workers + D1 + R2: RP OIDC TsuDEV, token app, thiết bị, API đồng bộ bản mã, tệp đính kèm, giới hạn tần suất, header bảo mật; triển khai production |
+| P5 | Máy chủ `services/sync-api` | Workers + D1 + R2: RP OIDC TsuMIND, token app, thiết bị, API đồng bộ bản mã, tệp đính kèm, giới hạn tần suất, header bảo mật; triển khai production |
 | P6 | Đồng bộ trong app | Đăng nhập, thiết lập mật khẩu mã hóa + khóa khôi phục 24 từ, đồng bộ nền, quản lý/thu hồi thiết bị, ghim chứng chỉ |
 | P7 | Tự nhập + thông minh | Bộ đọc thông báo ngân hàng VN, bộ phân tích sao kê, OCR trên máy, giọng nói tiếng Việt, email chuyển tiếp niêm phong, tự xếp danh mục, widget |
 | P8 | Web + site | Flutter web (PWA) tại `/app`, trang giới thiệu Astro, tải về, chính sách riêng tư; thẻ ở tsudev.com/apps |
@@ -48,4 +48,34 @@ ranh giới file ở `AGENTS.md` B.3.
 - Đăng ký client OIDC `qulythuchi` ở tsudev.com, redirect `https://qulythuchi.tsudev.com/auth/callback` (P5).
 - Token Cloudflare (Workers, D1, R2, Email Routing, DNS cho `qulythuchi.tsudev.com`) đặt ở thư mục ngoài repo; thu hồi sau khi xong.
 - Khóa ký Android (giữ ngoại tuyến) → secret Environment `release` (P10).
-- Duyệt logo riêng (`BRAND_ASSETS.md` mục 15) - tạm dùng logo TsuDEV.
+- Duyệt logo riêng (`BRAND_ASSETS.md` mục 15) - tạm dùng logo TsuMIND.
+
+## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_*.md`)
+
+- [x] B11: URL GitHub `tsudev-org` → `tsumind-org`; bộ quy ước `v10.7.0` (PR #99).
+- [x] B0-B5, B12 phần 1: chữ hiển thị TsuMIND (app, l10n, website, máy chủ, tài liệu), định danh mã `tsuMind*`, logo
+      "nhà làm" TsuMIND (BRAND_ASSETS 16.2), winget `tsumind.QulyThuChi` (kênh gói chưa từng phát hành), tên miền gom
+      về `apps/app/lib/config/ecosystem.dart` + `apps/site/src/lib/site.ts`, `allowlist-legacy.txt`.
+
+Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giảm 1312 → 390 dòng (còn lại thuộc TM7b). Cổng
+`NAMING_STRICT=1` thoát 0 là nghiệm thu của TM7b.
+
+## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện mở khoá đạt)
+
+- [ ] **B8 định danh app** `com.tsudev.qulythuchi` → `com.tsumind.qulythuchi` (Android applicationId + namespace + gói
+      Kotlin, bundle ID iOS/macOS + widget, Linux APPLICATION_ID, kênh MethodChannel, URL scheme). Mở khoá: phiếu rà soát
+      bảo mật (D3: kho bí mật OS + CSDL mã hoá theo ID cũ ⇒ bước chuyển lần chạy đầu có test) + IdP (TM5) đăng ký
+      redirect `com.tsumind.qulythuchi:/auth/callback` song song tên cũ. Android: đổi ID = app mới trên Play ⇒ 👤 tạo
+      listing + sản phẩm `tsudev_pro`/`ung_ho_*` mới (ID sản phẩm Play không đổi được), máy chủ chấp nhận cả hai
+      `packageName`; KHÔNG gỡ listing cũ. Keystore/khoá ký giữ nguyên.
+- [ ] **B9 tên miền**: đổi `ecosystemDomain` (app) + `ECOSYSTEM_DOMAIN` (site) + `astro.config.mjs` `site` +
+      `security.txt` + `wrangler.jsonc` (route/biến IdP) + ghim CA (`tool/gen_pinned_roots.sh`) sang `tsumind.com`. Mở khoá:
+      `curl -sI https://qulythuchi.tsumind.com` và `https://tsumind.com` trả 200 (TM4/TM6), IdP `id.tsumind.com` (TM5).
+      CORS/CSP/OAuth redirect giữ tên cũ tới TM11. Văn bản trang `bao-mat`, `security`, `tai-ve`, tài liệu đổi cùng lúc.
+- [ ] **Email** `security@`/`contact@tsudev.com` → `@tsumind.com`. Mở khoá: TM10.
+- [ ] **B10 updater + gói**: kênh cập nhật `*.tsumind.com`; manifest gói lần đầu phát hành dùng `tsumind.QulyThuChi`.
+      Mở khoá: B8 + B9.
+- [ ] **Gói `tsumind_ui`** thay `tsudev_ui` (import, khoá `tsu-sign-in-tsudev`). Mở khoá: repo `tsumind-ui-flutter` phát
+      hành gói tên mới (đo 30/11: v0.9.0 vẫn tên `tsudev_ui`).
+- [ ] **B7 cổng CI** `NAMING_LEGACY=full NAMING_STRICT=1` trong `ci.yml` sau khi B8-B9 xong (trước đó cổng đỏ thường trực).
+- [ ] **Play Console** (👤 hoặc agent có quyền): tên sản phẩm "TsuDEV Pro" → "TsuMIND Pro" (ID `tsudev_pro` giữ).

@@ -59,7 +59,7 @@ cat > "$pkg/DEBIAN/control" <<EOF
 Package: $name
 Version: $ver-1
 Architecture: amd64
-Maintainer: TsuDEV <contact@tsudev.com>
+Maintainer: TsuMIND <contact@tsudev.com>
 Installed-Size: $size
 Depends: libc6 (>= $glibc), libgtk-3-0 | libgtk-3-0t64, libsecret-1-0
 Recommends: tesseract-ocr, tesseract-ocr-vie

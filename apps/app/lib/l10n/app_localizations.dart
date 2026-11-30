@@ -1020,7 +1020,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMadeBy.
   ///
   /// In vi, this message translates to:
-  /// **'Một sản phẩm của TsuDEV'**
+  /// **'Một sản phẩm của TsuMIND'**
   String get settingsMadeBy;
 
   /// No description provided for @settingsVersion.
@@ -2778,7 +2778,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncSignIn.
   ///
   /// In vi, this message translates to:
-  /// **'Đăng nhập bằng tài khoản TsuDEV'**
+  /// **'Đăng nhập bằng tài khoản TsuMIND'**
   String get syncSignIn;
 
   /// No description provided for @syncWaitingBrowser.
@@ -3054,7 +3054,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncBlockOtherUser.
   ///
   /// In vi, this message translates to:
-  /// **'Máy này đã đồng bộ với tài khoản TsuDEV khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.'**
+  /// **'Máy này đã đồng bộ với tài khoản TsuMIND khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.'**
   String get syncBlockOtherUser;
 
   /// No description provided for @autoImportTitle.
@@ -3477,11 +3477,11 @@ abstract class AppLocalizations {
   /// **'Tiếp tục với Apple'**
   String get signInApple;
 
-  /// No description provided for @signInTsudev.
+  /// No description provided for @signInTsuMind.
   ///
   /// In vi, this message translates to:
-  /// **'Tài khoản TsuDEV (email)'**
-  String get signInTsudev;
+  /// **'Tài khoản TsuMIND (email)'**
+  String get signInTsuMind;
 
   /// No description provided for @signInLastUsed.
   ///
@@ -5070,7 +5070,7 @@ abstract class AppLocalizations {
   /// No description provided for @attProBlocked.
   ///
   /// In vi, this message translates to:
-  /// **'Đồng bộ ảnh cần TsuDEV Pro. Ảnh vẫn lưu đầy đủ trên máy này.'**
+  /// **'Đồng bộ ảnh cần TsuMIND Pro. Ảnh vẫn lưu đầy đủ trên máy này.'**
   String get attProBlocked;
 
   /// No description provided for @attFilesPending.
@@ -5142,7 +5142,7 @@ abstract class AppLocalizations {
   /// No description provided for @proMenu.
   ///
   /// In vi, this message translates to:
-  /// **'TsuDEV Pro và Ủng hộ'**
+  /// **'TsuMIND Pro và Ủng hộ'**
   String get proMenu;
 
   /// No description provided for @proMenuSub.
@@ -5172,7 +5172,7 @@ abstract class AppLocalizations {
   /// No description provided for @proFeaturesTitle.
   ///
   /// In vi, this message translates to:
-  /// **'TsuDEV Pro gồm'**
+  /// **'TsuMIND Pro gồm'**
   String get proFeaturesTitle;
 
   /// No description provided for @proFeatSync.
@@ -5202,19 +5202,19 @@ abstract class AppLocalizations {
   /// No description provided for @proFeatOneAccount.
   ///
   /// In vi, this message translates to:
-  /// **'Một gói dùng cho mọi ứng dụng TsuDEV cùng tài khoản'**
+  /// **'Một gói dùng cho mọi ứng dụng TsuMIND cùng tài khoản'**
   String get proFeatOneAccount;
 
   /// No description provided for @proPlanYear.
   ///
   /// In vi, this message translates to:
-  /// **'TsuDEV Pro - 1 năm'**
+  /// **'TsuMIND Pro - 1 năm'**
   String get proPlanYear;
 
   /// No description provided for @proTerms.
   ///
   /// In vi, this message translates to:
-  /// **'TsuDEV Pro {price} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.'**
+  /// **'TsuMIND Pro {price} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.'**
   String proTerms(String price);
 
   /// No description provided for @proBuyStore.
@@ -5232,7 +5232,7 @@ abstract class AppLocalizations {
   /// No description provided for @proBuyWeb.
   ///
   /// In vi, this message translates to:
-  /// **'Mua trên tsudev.com'**
+  /// **'Mua trên web TsuMIND'**
   String get proBuyWeb;
 
   /// No description provided for @proCheckAgain.
@@ -5244,7 +5244,7 @@ abstract class AppLocalizations {
   /// No description provided for @proSignInFirst.
   ///
   /// In vi, this message translates to:
-  /// **'Đăng nhập tài khoản TsuDEV để mua Pro hoặc ủng hộ.'**
+  /// **'Đăng nhập tài khoản TsuMIND để mua Pro hoặc ủng hộ.'**
   String get proSignInFirst;
 
   /// No description provided for @proSignIn.
@@ -5292,7 +5292,7 @@ abstract class AppLocalizations {
   /// No description provided for @donateTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Ủng hộ TsuDEV'**
+  /// **'Ủng hộ TsuMIND'**
   String get donateTitle;
 
   /// No description provided for @donateBody.
@@ -5304,7 +5304,7 @@ abstract class AppLocalizations {
   /// No description provided for @donateWeb.
   ///
   /// In vi, this message translates to:
-  /// **'Ủng hộ trên tsudev.com'**
+  /// **'Ủng hộ trên web TsuMIND'**
   String get donateWeb;
 
   /// No description provided for @proServerDataUntil.
@@ -5316,19 +5316,19 @@ abstract class AppLocalizations {
   /// No description provided for @proBlockNoPro.
   ///
   /// In vi, this message translates to:
-  /// **'Đồng bộ lên đám mây cần TsuDEV Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.'**
+  /// **'Đồng bộ lên đám mây cần TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.'**
   String get proBlockNoPro;
 
   /// No description provided for @proBlockReauth.
   ///
   /// In vi, this message translates to:
-  /// **'Cần đăng nhập lại để xác nhận gói TsuDEV Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.'**
+  /// **'Cần đăng nhập lại để xác nhận gói TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.'**
   String get proBlockReauth;
 
   /// No description provided for @proBlockOwner.
   ///
   /// In vi, this message translates to:
-  /// **'Chủ ví chung chưa có TsuDEV Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.'**
+  /// **'Chủ ví chung chưa có TsuMIND Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.'**
   String get proBlockOwner;
 
   /// No description provided for @proSeePlans.
@@ -5352,7 +5352,7 @@ abstract class AppLocalizations {
   /// No description provided for @proPurgeBody.
   ///
   /// In vi, this message translates to:
-  /// **'Gói TsuDEV Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau {days} ngày (ngày {date}). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.'**
+  /// **'Gói TsuMIND Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau {days} ngày (ngày {date}). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.'**
   String proPurgeBody(int days, String date);
 
   /// No description provided for @proClose.
@@ -5400,19 +5400,19 @@ abstract class AppLocalizations {
   /// No description provided for @xdScanHint.
   ///
   /// In vi, this message translates to:
-  /// **'Trên máy tính đã đăng nhập tsudev.com, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.'**
+  /// **'Trên máy tính đã đăng nhập tài khoản TsuMIND, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.'**
   String get xdScanHint;
 
-  /// No description provided for @xdNotTsudev.
+  /// No description provided for @xdNotTsuMind.
   ///
   /// In vi, this message translates to:
-  /// **'Mã QR này không phải của TsuDEV.'**
-  String get xdNotTsudev;
+  /// **'Mã QR này không phải của TsuMIND.'**
+  String get xdNotTsuMind;
 
   /// No description provided for @xdApproveElsewhere.
   ///
   /// In vi, this message translates to:
-  /// **'Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tsudev.com), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.'**
+  /// **'Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tài khoản TsuMIND), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.'**
   String get xdApproveElsewhere;
 
   /// No description provided for @xdBrowserFailed.

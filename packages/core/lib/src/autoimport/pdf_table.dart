@@ -74,7 +74,7 @@ List<List<String>> pdfGlyphsToRows(List<PdfGlyph> glyphs) {
   bool isDate(String c) => _dateRe.hasMatch(c);
   bool isAmount(String c) => _amountRe.hasMatch(c.replaceAll(' ', ''));
   // Cột ngày / cột số: quá nửa dòng giao dịch có ngày / số tiền ở đó. Dòng nối chỉ được gộp khi KHÔNG chạm các cột này
-  // (chân trang "TsuDEV · 1/3" sát dòng cuối, đầu trang sau... không bị nối vào giao dịch).
+  // (chân trang "TsuMIND · 1/3" sát dòng cuối, đầu trang sau... không bị nối vào giao dịch).
   final txnIdx = [
     for (var i = 0; i < lines.length; i++)
       if (_isTxn(lines[i])) i,

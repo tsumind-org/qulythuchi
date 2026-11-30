@@ -101,7 +101,7 @@ class SignInButtons extends ConsumerWidget {
             onPressed: busy ? null : () => go('tsudev', null),
             style: FilledButton.styleFrom(shape: shape),
             icon: const Icon(Icons.mail_outline, size: 18),
-            label: Text(busy ? l.syncWaitingBrowser : l.signInTsudev),
+            label: Text(busy ? l.syncWaitingBrowser : l.signInTsuMind),
           ),
         ),
         lastBadge('tsudev'),

@@ -83,7 +83,7 @@
     {
       "ma": "E8",
       "ten": "Chữ ký số Authenticode cho bản Windows (SignPath Foundation)",
-      "ly_do": "Chưa có: SignPath Foundation (ký mã miễn phí cho dự án mã nguồn mở) đã từ chối hệ TsuDEV ngày 12/11/2026 vì dự án chưa đủ tín hiệu cộng đồng công khai; chứng thư thương mại tốn phí, trái nguyên tắc chi phí 0 đồng. Bản Windows hiện là gói zip chưa ký Authenticode, nên Windows SmartScreen có thể cảnh báo. Thay vào đó: SHA-256 ký Sigstore, chứng thực build và kết quả VirusTotal ở trên."
+      "ly_do": "Chưa có: SignPath Foundation (ký mã miễn phí cho dự án mã nguồn mở) đã từ chối hệ TsuMIND ngày 12/11/2026 vì dự án chưa đủ tín hiệu cộng đồng công khai; chứng thư thương mại tốn phí, trái nguyên tắc chi phí 0 đồng. Bản Windows hiện là gói zip chưa ký Authenticode, nên Windows SmartScreen có thể cảnh báo. Thay vào đó: SHA-256 ký Sigstore, chứng thực build và kết quả VirusTotal ở trên."
     },
     {
       "ma": "E7",

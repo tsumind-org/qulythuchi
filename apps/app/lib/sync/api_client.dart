@@ -4,8 +4,10 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
+import '../config/ecosystem.dart';
+
 /// Gốc máy chủ đồng bộ production (ADR-0010 mục 9).
-final Uri defaultServer = Uri.parse('https://qulythuchi.tsudev.com');
+final Uri defaultServer = Uri.parse(productOrigin);
 
 /// Lỗi gọi API. [code] máy đọc được (khớp `{code, message}` của máy chủ); [message] là câu cố định của máy chủ
 /// hoặc null - KHÔNG BAO GIỜ chứa dữ liệu người dùng, nhưng giao diện vẫn dịch theo [code] thay vì in [message].
@@ -18,7 +20,7 @@ final class ApiException implements Exception {
   /// `reason` của `402 pro_required` (ADR-0016 mục 4): `no_pro` | `reauth` | `owner_no_pro`.
   final String? reason;
 
-  /// Máy chủ đòi TsuDEV Pro (PRODUCT_POLICY 7.4) ⇒ KHÔNG thử lại tự động.
+  /// Máy chủ đòi TsuMIND Pro (PRODUCT_POLICY 7.4) ⇒ KHÔNG thử lại tự động.
   bool get proRequired => status == 402 && code == 'pro_required';
 
   /// Mã nội bộ (không đến từ máy chủ).

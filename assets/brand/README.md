@@ -28,7 +28,7 @@ nền đặc `solidBg` bo góc cho mọi bản "icon", vì navy `#122545` của 
 | `apps/app/android/.../res/` | `mipmap-*/ic_launcher*.png` (cũ + adaptive + monochrome), `mipmap-anydpi-v26/ic_launcher.xml`, `values/ic_launcher_background.xml` |
 | `apps/app/ios/`, `apps/app/macos/` | `AppIcon.appiconset/*.png` (iOS nền đặc không alpha; macOS ô bo góc lưới Big Sur) |
 | `apps/app/windows/runner/resources/` | `app_icon.ico` |
-| `apps/app/assets/brand/` | `logo-qulythuchi-256.png` (giao diện, PDF xuất, icon cửa sổ Linux), `logo-tsudev-128.png` (khối nhà làm) |
+| `apps/app/assets/brand/` | `logo-qulythuchi-256.png` (giao diện, PDF xuất, icon cửa sổ Linux), `logo-tsumind-128.png` (khối nhà làm) |
 | `assets/brand/app/` | Bộ đóng gói desktop: `qulythuchi.ico`, `qulythuchi.icns`, `linux/qulythuchi-<cỡ>.png` |
 
 URL logo công khai cho danh bạ tsudev.com/apps (mục 15.6): `https://qulythuchi.tsudev.com/brand/logo-qulythuchi.png`.

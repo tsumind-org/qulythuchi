@@ -3,4 +3,4 @@
 const brandLogoAsset = 'assets/brand/logo-qulythuchi-256.png';
 
 /// Logo tsudev - CHỈ dùng cho khối "nhà làm" (BRAND_ASSETS.md mục 15.5), không thay logo sản phẩm.
-const tsudevLogoAsset = 'assets/brand/logo-tsudev-128.png';
+const tsuMindLogoAsset = 'assets/brand/logo-tsumind-128.png';

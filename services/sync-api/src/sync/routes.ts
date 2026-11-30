@@ -61,7 +61,7 @@ export const syncRoutes = new Hono<AppEnv>();
 
 syncRoutes.use('/api/v1/sync/*', requireUser, blockIfDeleting);
 
-// Đẩy cần TsuDEV Pro (ADR-0016); kéo luôn mở để Pro hết hạn vẫn lấy lại được dữ liệu trong 90 ngày.
+// Đẩy cần TsuMIND Pro (ADR-0016); kéo luôn mở để Pro hết hạn vẫn lấy lại được dữ liệu trong 90 ngày.
 syncRoutes.post('/api/v1/sync/push', bodyLimit({ maxSize: PUSH_BODY_LIMIT }), requirePro, async (c) => {
   const { userId, deviceId } = c.get('auth');
   await rateLimit(c.env.DB, `push:${userId}`, 120, 60_000);

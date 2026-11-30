@@ -1,0 +1,25 @@
+# allowlist-legacy.txt - dòng còn tên cũ "tsudev" được giữ CÓ CHỦ Ý (TM7, phiếu logs/handover/20261130-TM7_*.md mục 2-3).
+# Mỗi dòng: biểu thức đầu dòng khớp "<tệp>:<số dòng>:" (.standards/scripts/check-naming.sh). Gỡ dần theo Phase TM7b
+# trong docs/PLAN.md; ngoại lệ một dòng thì ưu tiên comment `TMNC-EXCEPTION: <lý do>` tại chỗ.
+
+# --- Lịch sử, giữ nguyên văn
+^logs/
+^CHANGELOG.md:
+^docs/adr/
+^docs/security-reviews/
+^services/sync-api/migrations/
+# PDF xuất trước TM7 có chân trang cũ: bộ đọc phải tiếp tục nhận diện
+^packages/core/test/pdf_table_test.dart:
+
+# --- Khoá ký: khoá đã tạo không đổi; dname chỉ dùng khi tạo khoá mới (TSUMIND_MIGRATION mục 0.5)
+^scripts/android-keys.sh:
+
+# --- Bộ quy ước (đổi ở trung tâm): bản sao script trung tâm
+^scripts/sync-standards.sh:
+^scripts/check-standards.sh:
+
+# --- Gói dùng chung tsudev_ui (chờ tsumind_ui ở repo tsumind-ui-flutter, TM7b)
+^apps/app/pubspec.yaml:.*tsudev_ui
+^apps/app/lib/.*import 'package:tsudev_ui/
+^apps/app/test/.*import 'package:tsudev_ui/
+^apps/app/test/.*tsu-sign-in-tsudev

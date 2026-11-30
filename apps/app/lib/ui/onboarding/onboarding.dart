@@ -8,6 +8,7 @@ import 'package:qulythuchi_core/qulythuchi_core.dart';
 import 'package:tsudev_ui/tsudev_ui.dart' show TsuSignInOption, TsuSignInScreen;
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../config/ecosystem.dart';
 import '../../domain/default_categories.dart';
 import '../../security/vault.dart';
 import '../../state/providers.dart';
@@ -117,7 +118,7 @@ class _Welcome extends ConsumerWidget {
       return TsuSignInOption(id: id, label: label, icon: icon, onPressed: () => go(id, id));
     }
 
-    void open(String path) => launchUrl(Uri.https('tsudev.com', path), mode: LaunchMode.externalApplication);
+    void open(String path) => launchUrl(Uri.https(ecosystemDomain, path), mode: LaunchMode.externalApplication);
     return Scaffold(
       body: TsuSignInScreen(
         logo: const BrandLogo(size: 48),
@@ -127,7 +128,7 @@ class _Welcome extends ConsumerWidget {
           for (final id in providers) provider(id),
           TsuSignInOption(
             id: 'tsudev',
-            label: l.signInTsudev,
+            label: l.signInTsuMind,
             icon: const Icon(Icons.mail_outline, size: 18),
             onPressed: () => go('tsudev', null),
           ),
