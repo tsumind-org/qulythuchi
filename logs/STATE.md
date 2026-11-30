@@ -41,8 +41,6 @@ Chờ 👤 (agent xử lý khi 👤 báo kết quả - phiếu 20261124-03 mục
 - [ ] ~~👤 Bật `PRO_ENFORCE=on`~~ HOÃN: mâu thuẫn PRODUCT_POLICY 7.5 v10.7.0 (xem hàng đợi PRO3). Xoá dữ liệu thử nghiệm D1/R2 vẫn chờ 👤.
 - [ ] 👤 Cloudflare: token `~/.config/tsumind/cloudflare.env` thiếu quyền **D1 Edit** (+ R2) - cần cho migration kế; OAuth
   wrangler trên máy đang ở tài khoản Cloudflare KHÁC (không phải tài khoản qulythuchi) - đừng `npm run deploy` khi chưa đổi.
-- [ ] 👤 Máy mới thiếu `clang` (flutter test Linux hỏng hook native assets, AKB `ISS-20261130-1816-d9fa`):
-  `sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev`.
 - [ ] 👤 Play: tài khoản tsudev cho người duyệt Google (có Pro) + điền ở "Quyền truy cập ứng dụng"; Thử nghiệm kín
   12 người × 14 ngày khi có bản chính thức.
 - [ ] Apple: 👤 Apple Developer Program (đầu 2027) ⇒ tsudev.com bật Apple; workflow đã sẵn bước notarize (bí mật APPLE_*).
@@ -64,7 +62,8 @@ Phiên khác làm:
   → `tsumind-org`, 13 dòng gãy cosign/attestation/virustotal, bộ quy ước v6.0.0 → **v10.7.0**, điều khoản Pro 7.5 mới);
   **TM7 phần 1** PR #100 (TsuDEV → TsuMIND hiển thị + định danh + logo nhà làm, tên miền gom một chỗ, winget
   `tsumind.QulyThuChi`, allowlist; 1312 → 390 dòng; Phase TM7b ở PLAN). LÊN PRODUCTION `deploy-2026.11.30.1` (chỉ
-  `wrangler deploy` bằng token - xem việc 👤 Cloudflare). Phiếu TM7 mục 7 đã ghi.
+  `wrangler deploy` bằng token - xem việc 👤 Cloudflare). Phiếu TM7 mục 7 đã ghi. 👤 cài clang (kho gương bizflycloud vì mạng không tới archive.ubuntu.com) ⇒
+  `flutter test` cục bộ 169/169 xanh.
 - 25/11/2026 - Phiên `qulythuchi-11` (agent-qulythuchi, AKB `SES-20261125-1124-2cfb`): gộp toàn bộ PR tồn (#89 do 👤,
   #96, #92, #93 + #94, #95, #91, #97). #90 bị gộp nhầm vào nhánh của #89 (GitHub chưa đổi đích) ⇒ cherry-pick thành #96
   (AKB `LES-20261125-1143-8975`). **UI2 đợt 2** PR #97: hoạ tiết đầu/chân trang, nền thẻ theo thể loại bằng hoạ tiết CSS
