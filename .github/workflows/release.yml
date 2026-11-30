@@ -12,7 +12,7 @@
 #   - SBOM SPDX (`sbom.spdx.json`), `SHA256SUMS.txt` + `SHA256SUMS.txt.sigstore.json` (cosign keyless), chứng thực
 #     nguồn gốc SLSA + bundle `.intoto.jsonl` để kiểm ngoại tuyến.
 #
-# Release tạo ở NHÁP ⇒ quét VirusTotal (mẫu chung tsudev-org/.github; thiếu VT_API_KEY thì bỏ qua) ⇒ không engine nào
+# Release tạo ở NHÁP ⇒ quét VirusTotal (mẫu chung tsumind-org/.github; thiếu VT_API_KEY thì bỏ qua) ⇒ không engine nào
 # gắn cờ thì công bố. Bí mật ký chỉ ở Environment `release` (chỉ thẻ `v*` được dùng), máy chạy xoá khoá sau khi dựng.
 name: Release
 on:
@@ -265,8 +265,8 @@ jobs:
 
           **Kiểm chứng tệp tải về** (docs/RELEASE.md):
           - \`sha256sum -c SHA256SUMS.txt --ignore-missing\`
-          - \`cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json --certificate-identity-regexp '^https://github.com/tsudev-org/qulythuchi/.github/workflows/release.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com\`
-          - \`gh attestation verify <tệp> --repo tsudev-org/qulythuchi\`
+          - \`cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json --certificate-identity-regexp '^https://github.com/tsumind-org/qulythuchi/.github/workflows/release.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com\`
+          - \`gh attestation verify <tệp> --repo tsumind-org/qulythuchi\`
 
           **Trạng thái ký** (nói thật, DISTRIBUTION_TRUST.md):
           - Windows: chưa ký Authenticode - SmartScreen có thể hỏi; đối chiếu SHA-256 trước khi chạy.
@@ -276,7 +276,7 @@ jobs:
           - iPhone/iPad: chưa có trên App Store - dùng bản web https://qulythuchi.tsudev.com/app/
 
           English: Quly Thu Chi $V, an end-to-end encrypted personal finance app (AGPL-3.0-only). Verify downloads with
-          SHA256SUMS.txt (Sigstore-signed) and \`gh attestation verify <file> --repo tsudev-org/qulythuchi\`.
+          SHA256SUMS.txt (Sigstore-signed) and \`gh attestation verify <file> --repo tsumind-org/qulythuchi\`.
           Windows build is not Authenticode-signed yet; macOS build is ad-hoc signed, not notarized.
           EOF
           sed -i 's/^          //' notes.md
@@ -287,7 +287,7 @@ jobs:
   virustotal:
     needs: publish
     permissions: { contents: write }
-    uses: tsudev-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d # main 18/11/2026
+    uses: tsumind-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d # main 18/11/2026
     with: { tag: '${{ github.ref_name }}' }
     secrets: { VT_API_KEY: '${{ secrets.VT_API_KEY }}' }
 

@@ -13,7 +13,7 @@ web (`https://qulythuchi.tsudev.com`), đồng bộ giữa các thiết bị cù
 
 | Mục | Quyết định |
 | --- | --- |
-| Repo | `tsudev-org/qulythuchi`, Public |
+| Repo | `tsumind-org/qulythuchi`, Public |
 | Bảo vệ dữ liệu | E2EE - máy chủ chỉ giữ bản mã (ADR-0002) |
 | Phát hành di động | Android miễn phí (GitHub Releases, sau đó F-Droid); iOS viết sẵn mã, chờ tài khoản Apple; iPhone tạm dùng PWA |
 | Tự nhập giao dịch | Thông báo ngân hàng (Android), file sao kê, OCR hóa đơn, giọng nói, email chuyển tiếp (ADR-0006) |

@@ -14,7 +14,7 @@
       "ma": "E2",
       "ten": "OpenSSF Scorecard",
       "ket_qua": "7.1/10",
-      "lien_ket": "https://scorecard.dev/viewer/?uri=github.com/tsudev-org/qulythuchi",
+      "lien_ket": "https://scorecard.dev/viewer/?uri=github.com/tsumind-org/qulythuchi",
       "ngay_do": "2026-11-24",
       "ghi_chu": "Chấm tự động thực hành bảo mật của repo. Điểm thấp: Code-Review 0 (một người bảo trì, không có người duyệt thứ hai), Contributors 0 (chưa có tổ chức đóng góp), Maintained 0 (repo tạo chưa đủ 90 ngày), Fuzzing 0, Branch-Protection 3, CII-Best-Practices 5."
     },
@@ -38,7 +38,7 @@
       "ma": "E3",
       "ten": "Bản phát hành 26.11.2403-beta.1: SHA-256 ký Sigstore, chứng thực build, SBOM",
       "ket_qua": "Có SHA256SUMS.txt ký bằng Sigstore (cosign, không khóa riêng), chứng thực nguồn gốc build của GitHub Actions và SBOM SPDX",
-      "lien_ket": "https://github.com/tsudev-org/qulythuchi/releases/tag/v26.11.2403-beta.1",
+      "lien_ket": "https://github.com/tsumind-org/qulythuchi/releases/tag/v26.11.2403-beta.1",
       "ngay_do": "2026-11-24",
       "ghi_chu": "Cách tự kiểm ở mục \"Tự kiểm bản tải về\" bên dưới."
     },
@@ -75,7 +75,7 @@
       "ma": "E10",
       "ten": "Báo lỗ hổng riêng tư trên GitHub",
       "ket_qua": "Đang bật; có chính sách SECURITY.md",
-      "lien_ket": "https://github.com/tsudev-org/qulythuchi/security",
+      "lien_ket": "https://github.com/tsumind-org/qulythuchi/security",
       "ngay_do": "2026-11-25"
     }
   ],

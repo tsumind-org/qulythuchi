@@ -1,7 +1,7 @@
 # Sổ antivirus / báo nhầm - Quly Thu Chi
 
 Chuẩn: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3, 3.1. Job VirusTotal chạy trong `release.yml` (mẫu chung
-`tsudev-org/.github`); có engine gắn cờ ⇒ Release giữ NHÁP, nộp báo nhầm ≤ 48 giờ theo phiếu điều phối
+`tsumind-org/.github`); có engine gắn cờ ⇒ Release giữ NHÁP, nộp báo nhầm ≤ 48 giờ theo phiếu điều phối
 `~/projects/logs/handover/20261122-AV1_bao-nham-antivirus-toan-he.md`. Kênh nộp: https://docs.virustotal.com/docs/false-positive-contacts
 
 | Ngày | Bản | Tệp | Kết quả | Việc đã làm |
@@ -41,12 +41,12 @@ Product: Quly Thu Chi - an open-source (AGPL-3.0) personal finance app with end-
 Flutter. pdfrx_pdfium_gate.dll is a small helper library compiled at build time by the open-source pdfrx /
 pdfium_dart package (https://github.com/espresso3389/pdfrx) to load PDFium, which the app uses only to read the
 text of bank statements the user chooses to import. It makes no network calls.
-Release: https://github.com/tsudev-org/qulythuchi/releases/tag/v26.11.2401-beta.1
-Source: https://github.com/tsudev-org/qulythuchi
+Release: https://github.com/tsumind-org/qulythuchi/releases/tag/v26.11.2401-beta.1
+Source: https://github.com/tsumind-org/qulythuchi
 
 The files are built from public source code on GitHub Actions and published on GitHub Releases together with a
 SHA256SUMS.txt signed with Sigstore. Each file carries SLSA build provenance, verifiable with:
-  gh attestation verify <file> -R tsudev-org/qulythuchi
+  gh attestation verify <file> -R tsumind-org/qulythuchi
 The files are not yet Authenticode-signed.
 
 Please reply to security@tsudev.com if you need anything else.
@@ -64,7 +64,7 @@ https://tsudev.com
 Hello Cynet team,
 
 We are TsuDEV (https://tsudev.com). Cynet on VirusTotal reports the following DLLs, shipped inside our open-source
-app Quly Thu Chi (https://github.com/tsudev-org/qulythuchi), as "Malicious (score: 100)". They are well-known
+app Quly Thu Chi (https://github.com/tsumind-org/qulythuchi), as "Malicious (score: 100)". They are well-known
 open-source libraries; we believe these are false positives and kindly ask you to review them.
 
 1) pdfrx_pdfium_gate.dll - helper built by the pdfrx package (https://github.com/espresso3389/pdfrx)
@@ -74,8 +74,8 @@ open-source libraries; we believe these are false positives and kindly ask you t
 3) libsodium.dll - libsodium (https://libsodium.org)
    SHA-256: 8c5de52e433a987bccedb636293f3a476105d998b33cb543f963daf30854ebf3
 
-Release: https://github.com/tsudev-org/qulythuchi/releases/tag/v26.11.2401-beta.1 (SHA256SUMS.txt signed with
-Sigstore; SLSA provenance: gh attestation verify <file> -R tsudev-org/qulythuchi).
+Release: https://github.com/tsumind-org/qulythuchi/releases/tag/v26.11.2401-beta.1 (SHA256SUMS.txt signed with
+Sigstore; SLSA provenance: gh attestation verify <file> -R tsumind-org/qulythuchi).
 
 Please reply to security@tsudev.com if you need anything else.
 
@@ -87,4 +87,4 @@ https://tsudev.com
 ## 3. Sau khi hãng gỡ cờ
 
 Quét lại tệp trên VirusTotal (nút "Reanalyze" hoặc API `POST /api/v3/files/<sha256>/analyse`) ⇒ 0 engine ⇒ bỏ nháp:
-`gh release edit v26.11.2401-beta.1 --draft=false -R tsudev-org/qulythuchi`, rồi ghi dòng kết quả vào bảng trên.
+`gh release edit v26.11.2401-beta.1 --draft=false -R tsumind-org/qulythuchi`, rồi ghi dòng kết quả vào bảng trên.

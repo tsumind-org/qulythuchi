@@ -8,7 +8,7 @@
 //
 // Khuôn: `deploy-YYYY.MM.DD.N` (N đếm từ 1 trong ngày, giờ Việt Nam). Thẻ ANNOTATED, nội dung là ghi chú phát hành:
 // danh sách commit (squash của từng PR) trên main kể từ thẻ trước. GitHub hiện ở
-// https://github.com/tsudev-org/qulythuchi/releases/tag/<thẻ>. CỐ Ý không tạo GitHub Release (Release không ký ⇒
+// https://github.com/tsumind-org/qulythuchi/releases/tag/<thẻ>. CỐ Ý không tạo GitHub Release (Release không ký ⇒
 // Scorecard Signed-Releases chấm 0 thay vì "không áp dụng").
 //
 //   node scripts/release-tag.mjs               gắn thẻ HEAD rồi đẩy lên origin

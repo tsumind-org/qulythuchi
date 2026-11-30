@@ -16,7 +16,7 @@
 | Email liên hệ | `contact@tsudev.com` | chân trang site, `SECURITY.md` |
 | Chính sách quyền riêng tư | `https://qulythuchi.tsudev.com/bao-mat` (phần riêng của app, dẫn tới `https://tsudev.com/privacy`) | `apps/site/src/pages/bao-mat.astro` |
 | Xoá tài khoản / dữ liệu | Trang `https://qulythuchi.tsudev.com/bao-mat#xoa-tai-khoan` và `#xoa-du-lieu`: trong app Thêm › Tài khoản & đồng bộ › Xóa tài khoản đồng bộ (30 ngày đổi ý); tài khoản TsuDEV ở `https://tsudev.com/settings/security` | phiếu GP1 mục 4.2; ADR-0010 |
-| Giấy phép | AGPL-3.0-only, mã nguồn `https://github.com/tsudev-org/qulythuchi` | ADR-0005 |
+| Giấy phép | AGPL-3.0-only, mã nguồn `https://github.com/tsumind-org/qulythuchi` | ADR-0005 |
 | Ngôn ngữ app | Tiếng Việt (mặc định), English | `apps/app/lib/l10n/*.arb` |
 | Icon | `assets/store/play-icon-512.png` (sinh từ `assets/brand/source/logo-qulythuchi.png`) | `BRAND_ASSETS.md` mục 15 |
 

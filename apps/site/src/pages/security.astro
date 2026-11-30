@@ -50,11 +50,11 @@ sha256sum -c SHA256SUMS.txt --ignore-missing`}</code></pre>
     <p>Kiểm chính <code>SHA256SUMS.txt</code> được ký bởi quy trình phát hành của repo (Sigstore, không dùng khóa
       riêng):</p>
     <pre><code>{`cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json \\
-  --certificate-identity-regexp '^https://github.com/tsudev-org/qulythuchi/.github/workflows/release.yml@refs/tags/v' \\
+  --certificate-identity-regexp '^https://github.com/tsumind-org/qulythuchi/.github/workflows/release.yml@refs/tags/v' \\
   --certificate-oidc-issuer https://token.actions.githubusercontent.com`}</code></pre>
     <p>Kiểm gói được build từ mã nguồn của repo tại đúng thẻ phát hành (chứng thực nguồn gốc build của GitHub
       Actions):</p>
-    <pre><code>{`gh attestation verify ${BAN} --repo tsudev-org/qulythuchi`}</code></pre>
+    <pre><code>{`gh attestation verify ${BAN} --repo tsumind-org/qulythuchi`}</code></pre>
 
     <h2 id="chua-co">Chưa có, không áp dụng</h2>
     <ul>

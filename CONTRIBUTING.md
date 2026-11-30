@@ -8,7 +8,7 @@ data it handles is financial (classification **D3**), so the bar for changes to 
 ## Get the source and run it
 
 ```bash
-git clone https://github.com/tsudev-org/qulythuchi.git && cd qulythuchi
+git clone https://github.com/tsumind-org/qulythuchi.git && cd qulythuchi
 (cd packages/core && dart pub get && dart test)                 # core: money, crypto envelopes, sync records
 (cd apps/app && flutter pub get && flutter test)                # app (Flutter 3.50.1, pinned in CI)
 (cd services/sync-api && npm ci && npm test)                    # sync server (Workers + D1 + R2, runs in workerd)
@@ -20,7 +20,7 @@ decisions: [`docs/adr/`](docs/adr/).
 
 ## Reporting
 
-- **Bugs and feature requests**: [GitHub Issues](https://github.com/tsudev-org/qulythuchi/issues/new/choose) (forms).
+- **Bugs and feature requests**: [GitHub Issues](https://github.com/tsumind-org/qulythuchi/issues/new/choose) (forms).
   Never paste your financial data, recovery words or passwords.
 - **Vulnerabilities**: never in a public issue - see [`SECURITY.md`](SECURITY.md).
 
@@ -43,4 +43,4 @@ decisions: [`docs/adr/`](docs/adr/).
 
 ## Code of conduct
 
-Everyone taking part follows the [tsudev-org Code of Conduct](https://github.com/tsudev-org/.github/blob/main/CODE_OF_CONDUCT.md).
+Everyone taking part follows the [tsumind-org Code of Conduct](https://github.com/tsumind-org/.github/blob/main/CODE_OF_CONDUCT.md).

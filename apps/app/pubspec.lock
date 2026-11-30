@@ -1181,7 +1181,7 @@ packages:
       path: "."
       ref: "v0.4.0"
       resolved-ref: "9c37b6698a160d6f51e35ae229352de8e1abd339"
-      url: "https://github.com/tsudev-org/tsudev-ui-flutter.git"
+      url: "https://github.com/tsumind-org/tsumind-ui-flutter.git"
     source: git
     version: "0.4.0"
   typed_data:

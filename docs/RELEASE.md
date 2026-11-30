@@ -33,10 +33,16 @@ Release. APK trên Release dùng `TSU_CHANNEL=direct` và khoá khác bản Play
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
 cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json \
-  --certificate-identity-regexp '^https://github.com/tsudev-org/qulythuchi/.github/workflows/release.yml@refs/tags/v' \
+  --certificate-identity-regexp '^https://github.com/tsumind-org/qulythuchi/.github/workflows/release.yml@refs/tags/v' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
-gh attestation verify qulythuchi_<V>_linux-x64.deb --repo tsudev-org/qulythuchi
+gh attestation verify qulythuchi_<V>_linux-x64.deb --repo tsumind-org/qulythuchi
 ```
+
+Bản phát hành trước 30/11/2026 (đến `v26.11.2501-beta.1`) được ký khi repo còn tên cũ: chứng chỉ Sigstore và
+chứng thực mang danh tính `github.com/tsudev-org/qulythuchi` (TMNC-EXCEPTION: trích danh tính đã ký, không đổi được).
+Kiểm các bản đó bằng `--certificate-identity-regexp '^https://github.com/tsudev-org/qulythuchi/.github/workflows/release.yml@refs/tags/v26\.11\.'`
+(TMNC-EXCEPTION: như trên) VÀ đối chiếu `SHA256SUMS.txt` đã công bố; KHÔNG dùng một regexp chấp nhận cả hai tên cho bản
+mới (tên org cũ chỉ được giữ chỗ, không ký bản mới).
 
 Windows PowerShell: `Get-FileHash .\qulythuchi_<V>_windows-x64-portable.zip -Algorithm SHA256` rồi so với `SHA256SUMS.txt`.
 
@@ -69,7 +75,7 @@ Dấu vân tay SHA-256 chứng chỉ ký (ghi khi 👤 tạo khoá; người dù
 ## 6. Kênh trình quản lý gói (Scoop, Homebrew, winget, APT/RPM, MSIX)
 
 Nguồn khai báo duy nhất: [`packaging/package.json`](../packaging/package.json) (`.standards/docs/PACKAGING.md` mục 3).
-Bucket `tsudev-org/scoop-bucket`, tap `tsudev-org/homebrew-tap` và kho `tsudev-org/linux-packages` (APT/RPM
+Bucket `tsumind-org/scoop-bucket`, tap `tsumind-org/homebrew-tap` và kho `tsumind-org/linux-packages` (APT/RPM
 `pkg.tsudev.com`) tự sinh manifest từ GitHub Release - repo này KHÔNG giữ token ghi vào chúng.
 
 Hiện `channels` để trống, mọi kênh ở `planned`: các bản đến nay đều là `-beta` (Pre-release) và Scoop/Homebrew đọc
