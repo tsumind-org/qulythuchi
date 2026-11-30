@@ -4,8 +4,10 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo
 
 ## Bản triển khai (web app + máy chủ, `deploy-YYYY.MM.DD.N`)
 
-Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsudev-org/qulythuchi/tags>.
+Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind-org/qulythuchi/tags>.
 
+- deploy-2026.11.30.1 - 30/11/2026 - đổi tên hiển thị TsuDEV → TsuMIND (website, web app, thông báo máy chủ), logo
+  TsuMIND ở khối nhà làm, liên kết GitHub về `tsumind-org`, điều khoản Pro theo PRODUCT_POLICY 7.5 mới (TM7, #99, #100).
 - deploy-2026.11.25.2 - 25/11/2026 - website hết "nhúng" chữ khi Ctrl+F5 (preload font + mặt chữ dự phòng), không
   tràn ngang ở 360 px, hoạ tiết đầu/chân trang + nền thẻ theo thể loại (UI2); web app có màn chờ theo Sáng/Tối, bảng màu
   tsudev-standards v6.0.0 (nền Sáng giấy).
