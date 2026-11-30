@@ -39,8 +39,9 @@ Chờ 👤 (agent xử lý khi 👤 báo kết quả - phiếu 20261124-03 mục
 - [ ] 👤 Thử "Quét để đăng nhập" trên điện thoại (APK `v26.11.2403-beta.1`) với QR ở tsudev.com (phiếu 20261124-03 mục 2).
 - [ ] (Tuỳ chọn) 👤 uỷ quyền gửi thư Cynet (`docs/store/antivirus.md` mục 2).
 - [ ] ~~👤 Bật `PRO_ENFORCE=on`~~ HOÃN: mâu thuẫn PRODUCT_POLICY 7.5 v10.7.0 (xem hàng đợi PRO3). Xoá dữ liệu thử nghiệm D1/R2 vẫn chờ 👤.
-- [ ] 👤 Cloudflare: token `~/.config/tsumind/cloudflare.env` thiếu quyền **D1 Edit** (+ R2) - cần cho migration kế; OAuth
-  wrangler trên máy đang ở tài khoản Cloudflare KHÁC (không phải tài khoản qulythuchi) - đừng `npm run deploy` khi chưa đổi.
+- [ ] 👤 Cloudflare: tạo token `qulythuchi-deploy` theo `docs/RELEASE.md` mục 4b (D1 + Workers + R2), ghi
+  `~/.config/tsumind/qulythuchi-cloudflare.env`; kiểm `./scripts/deploy.sh --kiem` ĐẠT 3 dòng. Từ nay deploy CHỈ qua
+  `./scripts/deploy.sh` (account_id đã ghim, OAuth máy ở tài khoản khác bị từ chối).
 - [ ] 👤 Play: tài khoản tsudev cho người duyệt Google (có Pro) + điền ở "Quyền truy cập ứng dụng"; Thử nghiệm kín
   12 người × 14 ngày khi có bản chính thức.
 - [ ] Apple: 👤 Apple Developer Program (đầu 2027) ⇒ tsudev.com bật Apple; workflow đã sẵn bước notarize (bí mật APPLE_*).
