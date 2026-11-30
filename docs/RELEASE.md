@@ -67,6 +67,12 @@ Dấu vân tay SHA-256 chứng chỉ ký (ghi khi 👤 tạo khoá; người dù
 
 ## 4b. Triển khai production (web app + website + máy chủ)
 
+**Đường chính (ADR-0024)**: workflow `Deploy` (`.github/workflows/deploy.yml`) tự chạy sau khi CI xanh trên `main` -
+gộp PR là lên production, có thẻ `deploy-*` và kiểm khói. Chạy lại tay: Actions → Deploy → Run workflow (nhánh `main`).
+Token nằm trong secret `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` của Environment `production` (chỉ `main`).
+Đổi token: tạo như dưới rồi `gh secret set CLOUDFLARE_API_TOKEN --env production < <(...)` hoặc Settings → Environments
+→ production. **Đường dự phòng** (GitHub Actions sự cố) là script trên máy dưới đây.
+
 Chạy `./scripts/deploy.sh` ở gốc repo: dựng web, kiểm token đủ quyền (chỉ đọc), áp migration D1, `wrangler deploy`,
 gắn thẻ `deploy-YYYY.MM.DD.N`. `./scripts/deploy.sh --kiem` chỉ kiểm token. Script dùng **token của dự án**, không dùng
 phiên OAuth chung của wrangler trên máy; `account_id` ghim trong `services/sync-api/wrangler.jsonc` nên token/phiên của
