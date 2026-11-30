@@ -122,8 +122,8 @@ Future<Host> pumpHost(
   return (pro: pro, store: store, shop: shop);
 }
 
-const reminderTitle = 'Gia hạn TsuMIND Pro';
-const expiredTitle = 'TsuMIND Pro đã hết hạn';
+const reminderTitle = 'Gia hạn TsuDEV Pro'; // TMNC-EXCEPTION: chuỗi của gói tsudev_ui v0.4.0
+const expiredTitle = 'TsuDEV Pro đã hết hạn'; // TMNC-EXCEPTION: chuỗi của gói tsudev_ui v0.4.0
 
 Future<void> emit(WidgetTester tester, Host h, EntitlementState s, {ServerPro? server}) async {
   h.pro.emit(s, server: server);
@@ -322,7 +322,7 @@ void main() {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock, locale: const Locale('en'));
       await emit(tester, h, await stateOf(clock, proUntil: t0.add(const Duration(days: 1))));
-      expect(find.text('Renew TsuMIND Pro'), findsOneWidget);
+      expect(find.text('Renew TsuDEV Pro'), findsOneWidget); // TMNC-EXCEPTION: chuỗi của gói tsudev_ui
       expect(find.text('Later'), findsOneWidget);
     });
   });
