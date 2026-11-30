@@ -874,7 +874,7 @@
   "proFeatQuota": "200 MiB of data + 1 GiB of photos",
   "proFeatOneAccount": "One plan for every TsuDEV app on the same account",
   "proPlanYear": "TsuDEV Pro - 1 year",
-  "proTerms": "TsuDEV Pro {price} for 1 year, does NOT renew automatically. Renewing early adds 1 year to your remaining time. If it expires without renewal, the app returns to the free version and stops syncing to the cloud; data on your device stays intact, and your cloud copy can be downloaded for 90 days before it is deleted.",
+  "proTerms": "TsuDEV Pro {price} for 1 year, does NOT renew automatically. Renewing early adds 1 year to your remaining time. If it expires without renewal, your account returns to the free version: the Pro badge and Pro themes are turned off; all features and data on your devices stay intact.",
   "proBuyStore": "Buy 1 year",
   "proRenewStore": "Add 1 more year",
   "proBuyWeb": "Buy on tsudev.com",
