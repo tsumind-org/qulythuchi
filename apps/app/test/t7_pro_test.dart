@@ -15,7 +15,7 @@ import 'package:qulythuchi/pro/purchases.dart';
 import 'package:qulythuchi/state/sync_controller.dart';
 import 'package:qulythuchi/ui/pro/pro_page.dart';
 import 'package:qulythuchi/ui/pro/pro_prompts.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 import 'fake_sync_server.dart';
 import 'helpers.dart';
@@ -64,7 +64,7 @@ final class Clock {
   DateTime call() => now;
 }
 
-/// JWS thật (ES256, khoá thử) ⇒ [EntitlementState] qua đúng `EntitlementsRepository` của `tsudev_ui`.
+/// JWS thật (ES256, khoá thử) ⇒ [EntitlementState] qua đúng `EntitlementsRepository` của `tsumind_ui`.
 Future<EntitlementState> stateOf(
   Clock clock, {
   DateTime? proUntil,
@@ -122,8 +122,8 @@ Future<Host> pumpHost(
   return (pro: pro, store: store, shop: shop);
 }
 
-const reminderTitle = 'Gia hạn TsuDEV Pro'; // TMNC-EXCEPTION: chuỗi của gói tsudev_ui v0.4.0
-const expiredTitle = 'TsuDEV Pro đã hết hạn'; // TMNC-EXCEPTION: chuỗi của gói tsudev_ui v0.4.0
+const reminderTitle = 'Gia hạn TsuMIND Pro'; // chuỗi của gói tsumind_ui v0.12.0
+const expiredTitle = 'TsuMIND Pro đã hết hạn'; // chuỗi của gói tsumind_ui v0.12.0
 
 Future<void> emit(WidgetTester tester, Host h, EntitlementState s, {ServerPro? server}) async {
   h.pro.emit(s, server: server);
@@ -187,7 +187,7 @@ void main() {
 
   // ---------------------------------------------------------------- 7.6 - 6 test bắt buộc
 
-  group('PRODUCT_POLICY 7.6 - nhắc gia hạn + báo hết kỳ (tsudev_ui ProRenewal*)', () {
+  group('PRODUCT_POLICY 7.6 - nhắc gia hạn + báo hết kỳ (tsumind_ui ProRenewal*)', () {
     final t0 = DateTime.utc(2026, 11, 20, 3);
 
     testWidgets('1. còn 8 ngày ⇒ không nhắc', (tester) async {
@@ -322,24 +322,15 @@ void main() {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock, locale: const Locale('en'));
       await emit(tester, h, await stateOf(clock, proUntil: t0.add(const Duration(days: 1))));
-      expect(find.text('Renew TsuDEV Pro'), findsOneWidget); // TMNC-EXCEPTION: chuỗi của gói tsudev_ui
+      expect(find.text('Renew TsuMIND Pro'), findsOneWidget);
       expect(find.text('Later'), findsOneWidget);
     });
   });
 
-  // ---------------------------------------------------------------- 7.3 + 7.2 qua màn chính
+  // ---------------------------------------------------------------- 7.2 qua màn chính (7.3 bỏ ở PRODUCT_POLICY v2.0.0)
 
   group('Thông báo khác ở màn chính', () {
     final t0 = DateTime.utc(2026, 11, 20, 3);
-
-    testWidgets('7.3: miễn phí + 2 thiết bị ⇒ hiện; có Pro ⇒ không (5 ca đầy đủ ở test của tsudev_ui)', (tester) async {
-      final clock = Clock(t0);
-      final h = await pumpHost(tester, clock);
-      await emit(tester, h, await stateOf(clock, proUntil: t0.add(const Duration(days: 100)), devices: 3));
-      expect(find.text('Dữ liệu chỉ lưu trên thiết bị này'), findsNothing);
-      await emit(tester, h, await stateOf(clock, devices: 2));
-      expect(find.text('Dữ liệu chỉ lưu trên thiết bị này'), findsOneWidget);
-    });
 
     test('7.2: mốc báo trước xoá bản sao đám mây 30 và 7 ngày', () {
       final until = t0.add(const Duration(days: 40));
@@ -440,6 +431,22 @@ void main() {
         expect(a.state.pending, 0);
       });
     }
+
+    test('UIF2: mở app xoá khoá cục bộ của tính năng đã bỏ (tsu.pro_notice.*, tsu.signin_reminder.*)', () async {
+      final a = await device(server, 'u-legacy');
+      final store = a.c.read(tsuStoreProvider);
+      for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
+        await store.write(k, '1');
+      }
+      await store.write('tsu.installation_id_khac', 'giu');
+      a.c.invalidate(proProvider);
+      a.c.read(proProvider);
+      await Future<void>.delayed(Duration.zero);
+      for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
+        expect(await store.read(k), isNull, reason: k);
+      }
+      expect(await store.read('tsu.installation_id_khac'), 'giu');
+    });
 
     test('can_sync=false ⇒ KHÔNG gọi đẩy (miễn phí không gửi dữ liệu lên mạng); mọi lượt gửi mã cài đặt', () async {
       final a = await device(server, 'u-free');

@@ -1,7 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
-/// Nối `tsudev_ui` vào kho cài đặt của app (AUTH_AND_ACCOUNT 14.3: mã cài đặt nằm cùng chỗ với cài đặt). Chỉ chứa dữ
+/// Nối `tsumind_ui` vào kho cài đặt của app (AUTH_AND_ACCOUNT 14.3: mã cài đặt nằm cùng chỗ với cài đặt). Chỉ chứa dữ
 /// liệu không bí mật: mã cài đặt, JWS quyền lợi (đã ký, không chứa D3), JWKS công khai, mốc nhắc.
 final class PrefsKeyValueStore implements TsuKeyValueStore {
   PrefsKeyValueStore(this._prefs);

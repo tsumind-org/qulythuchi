@@ -2,7 +2,7 @@
 ///
 /// Đổi sang `tsumind.com` bằng một dòng [ecosystemDomain] khi `https://tsumind.com` và
 /// `https://qulythuchi.tsumind.com` trả 200 (TM4 + TM6) VÀ IdP/JWS đã chuyển (TM5); cập nhật ghim CA
-/// (`tool/gen_pinned_roots.sh`) và CORS/CSP máy chủ cùng PR. Mã QR đăng nhập (`TsuXdLink`) do `tsudev_ui` kiểm.
+/// (`tool/gen_pinned_roots.sh`) và CORS/CSP máy chủ cùng PR. Mã QR đăng nhập (`TsuXdLink`) do `tsumind_ui` kiểm.
 library;
 
 /// Tên miền gốc của hệ sinh thái (IdP, trang Pro/Ủng hộ, trang chủ).

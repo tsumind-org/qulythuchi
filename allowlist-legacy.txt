@@ -18,8 +18,6 @@
 ^scripts/sync-standards.sh:
 ^scripts/check-standards.sh:
 
-# --- Gói dùng chung tsudev_ui (chờ tsumind_ui ở repo tsumind-ui-flutter, TM7b)
-^apps/app/pubspec.yaml:.*tsudev_ui
-^apps/app/lib/.*import 'package:tsudev_ui/
-^apps/app/test/.*import 'package:tsudev_ui/
+# --- Màn chào TsuSignInScreen: id lối vào 'tsudev' đã lưu ở máy người dùng (kLastLoginProvider) ⇒ khoá
+# 'tsu-sign-in-tsudev'; gỡ khi phiếu 20261126-LG4 thay màn chọn lối vào (gói đã là tsumind_ui v0.12.0, UIF2)
 ^apps/app/test/.*tsu-sign-in-tsudev

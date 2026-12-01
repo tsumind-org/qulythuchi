@@ -1175,15 +1175,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.11.2"
-  tsudev_ui:
+  tsumind_ui:
     dependency: "direct main"
     description:
       path: "."
-      ref: "v0.4.0"
-      resolved-ref: "9c37b6698a160d6f51e35ae229352de8e1abd339"
+      ref: "v0.12.0"
+      resolved-ref: "5b7a68626e06b1507244d2b8d5cdd82a127b9295"
       url: "https://github.com/tsumind-org/tsumind-ui-flutter.git"
     source: git
-    version: "0.4.0"
+    version: "0.12.0"
   typed_data:
     dependency: transitive
     description:
