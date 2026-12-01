@@ -41,3 +41,5 @@
 - `age` chưa cài: không cần cho mục này (keystore đã mã hoá). 👤 khi sao lưu ngoại tuyến keystore + tệp mật khẩu: cài
   `sudo apt install age` rồi mã hoá `.age`, để keystore và mật khẩu ở HAI nơi khác nhau.
 - Không phát hiện nguy cơ lộ mới ⇒ không lập phiếu XK.
+- 01/12/2026 (👤 chủ dự án): đã cài `age` 1.2.1; sao lưu ngoại tuyến keystore và tệp mật khẩu thành HAI tệp `.age`
+  (passphrase khác nhau) ở hai nơi khác nhau, thử giải mã đạt, xoá thư mục tạm. MH1 qulythuchi: **ĐÓNG**.
