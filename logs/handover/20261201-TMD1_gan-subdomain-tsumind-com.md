@@ -89,6 +89,9 @@ Lưu ý riêng:
 
   Các trang Astro tĩnh khác (`/`, `/bao-mat/`, `/tai-ve/`, `/security/`...) 301 được.
 - Bảng đo `check-hosts.sh`: (chờ gắn domain)
+- 01/12/2026 phiên điều phối báo: miễn trừ 301 `qulythuchi.tsudev.com` `/api/`, `/auth/`, `/app/` đã vào IaC và đã áp
+  (`tsumind-infra#16`); `/.well-known/` miễn chung; MX `in.qulythuchi.tsudev.com` không qua rule HTTP. Host qulythuchi CHỈ
+  vào danh sách 301 sau khi `qulythuchi.tsumind.com` gắn xong.
 
 ## Ghi chú phiên điều phối (01/12/2026, TMD1)
 
