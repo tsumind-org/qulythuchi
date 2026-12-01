@@ -65,7 +65,8 @@ Phiên khác làm:
 
 - 01/12/2026: **MH1 xong phần agent** (chủ dự án uỷ quyền): mật khẩu keystore Android RAW_TOKEN ⇒ KEY=VALUE ở
   `~/.config/tsumind/qulythuchi-android-{upload,apk}.env`, tách khỏi `~/khoa-ky/qulythuchi`; `android-keys.sh` đọc tệp
-  mới; `rp.jwk` về `~/.config/tsumind/`. Vân tay khoá không đổi. Chi tiết phiếu MH1 mục 4.
+  mới; `rp.jwk` về `~/.config/tsumind/`. Vân tay khoá không đổi. 👤 đã sao lưu ngoại tuyến bằng `age` (hai tệp
+  `.age` tách nơi) ⇒ MH1 ĐÓNG. Chi tiết phiếu MH1 mục 4.
 
 - 01/12/2026: **Chặn lỗi mất dữ liệu Windows trước phát hành** - PR #100 đổi `CompanyName` TsuDEV→TsuMIND làm
   `%APPDATA%\<CompanyName>\Quly Thu Chi` (khoá DPAPI + CSDL + cài đặt) đổi chỗ ⇒ bản kế tiếp sẽ hiện app trống. Thêm
