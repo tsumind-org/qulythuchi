@@ -12,11 +12,11 @@
 - [x] Deploy production qua GitHub Actions (ADR-0024, `deploy.yml`): tự chạy sau CI xanh trên `main`; secret ở
   Environment `production` (chỉ `main`). Token Cloudflare hết hạn ~28/02/2027 ⇒ 👤 tạo token mới (RELEASE 4b) rồi
   `gh secret set -f ~/.config/tsumind/qulythuchi-cloudflare.env --env production` (tài khoản admin `tsudev-tsudev`).
-- [ ] **TMD1 gắn `qulythuchi.tsumind.com`** (phiếu `20261201-TMD1`): mã `/auth/*` → host chuẩn đã xong. 👤 **mở rộng token
-  deploy** `qulythuchi-deploy-*` thêm zone `tsumind.com` (Workers Routes Edit + Zone Read; Edit token, giá trị không đổi -
-  `docs/RELEASE.md` 4b bước 7). Đạt ⇒ agent thêm host vào `routes` (cả hai host cùng PR) ⇒ deploy ⇒ đo ⇒ mở khoá B9.
-- [ ] **TM7XR** (phiếu `20261201-TM7XR`): v10.10.0 đã đồng bộ; PR đổi job `Quy ước tsudev` → `Quy ước` chờ phiên điều phối
-  đổi `context` ruleset (0.6.3; chạy thử đạt, bước ghi chờ 👤 duyệt ở phiên điều phối) rồi merge ngay.
+- [ ] **TMD1 gắn `qulythuchi.tsumind.com`** (phiếu `20261201-TMD1`): token đã có zone `tsumind.com` (01/12, đo chỉ đọc
+  đạt); PR #109 thêm host vào `routes` ⇒ Deploy (Actions) ⇒ đo `check-hosts.sh qulythuchi` ⇒ điền phiếu mục 5 ⇒ báo
+  phiên điều phối (đưa host vào danh sách 301) ⇒ mở khoá B9.
+- [ ] **UIF3** (phiếu `20261201-UIF3`, không gấp): LG4 thay màn chào - gỡ `TsuSignInScreen`/`TsuSignInOption` ở
+  `onboarding.dart` (TM11 của `tsumind_ui` sẽ xoá); xong nhắn phiên `tsudev-ui-flutter` hoặc ghi STATE repo đó.
 - [ ] **TM7b** (phần chờ đổi tên TsuMIND, `docs/PLAN.md` Phase TM7b): kiểm điều kiện mở khoá đầu mỗi phiên
   (`curl -sI https://qulythuchi.tsumind.com`, tag `tsumind-ui-flutter` có gói `tsumind_ui`, phiếu TM5/TM10). Đạt ⇒ làm ngay.
 - [ ] **B8 `com.tsumind.qulythuchi`**: lập phiếu rà soát bảo mật D3 (kho bí mật OS + CSDL mã hoá + bước chuyển lần chạy
@@ -63,6 +63,9 @@ Phiên khác làm:
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026: PR #108 (bộ quy ước v10.10.0, check bắt buộc đổi tên `Quy ước`; ruleset do phiên điều phối đổi,
+  TM7XR-CK2) tự merge theo ADR-0002.
 
 - 01/12/2026: PR #106 (UIF2 `tsumind_ui` v0.12.0) tự merge theo ADR-0002 (phiếu AM1) - mọi check xanh. Repo chỉ cho
   squash merge. TMD1 phần mã: `/auth/*` ở host phụ ⇒ 302 về `PUBLIC_ORIGIN` (rà soát `docs/security-reviews/20261201-host-phu-tsumind.md`).
