@@ -101,6 +101,10 @@ Lưu ý riêng:
 
   Ghi chú: HSTS `max-age=63072000; includeSubDomains; preload` là header SẴN CÓ của Worker + `_headers` (giống host cũ),
   không thêm mới; trên subdomain `preload` không có tác dụng đăng ký.
+- 01/12/2026 ~15:1x phiên điều phối áp 301 `qulythuchi.tsudev.com` ⇒ `qulythuchi.tsumind.com` (tsumind-infra#18), giữ miễn
+  trừ. Phiên repo đo lại: `/`, `/bao-mat/` 301 sang host mới (giữ đường); `/api/v1/health` 200, `POST /api/v1/sync/push`
+  401 (không bị 301); `/app/`, `/app/#/moi/...`, `/.well-known/security.txt` 200; `/auth/web/start` 302 tới IdP với
+  `redirect_uri` host cũ - app đã cài + web app chạy như trước.
 - B9 (đổi `PUBLIC_ORIGIN`/canonical/`ecosystemDomain` sang tên mới): `https://tsumind.com` 200 nhưng IdP
   `tsumind.com/oidc` vẫn phát `issuer` = `https://tsudev.com/oidc`, `id.tsumind.com` chưa phân giải ⇒ CHỜ TM5 (đăng ký
   redirect `https://qulythuchi.tsumind.com/auth/callback` + issuer mới). Không đổi canonical trước TM5 để tránh hai gốc
