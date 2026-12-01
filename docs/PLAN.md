@@ -72,6 +72,8 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       `security.txt` + `wrangler.jsonc` (route/biến IdP) + ghim CA (`tool/gen_pinned_roots.sh`) sang `tsumind.com`. Mở khoá:
       `curl -sI https://qulythuchi.tsumind.com` và `https://tsumind.com` trả 200 (TM4/TM6), IdP `id.tsumind.com` (TM5).
       CORS/CSP/OAuth redirect giữ tên cũ tới TM11. Văn bản trang `bao-mat`, `security`, `tai-ve`, tài liệu đổi cùng lúc.
+      Tiến độ 01/12/2026: `qulythuchi.tsumind.com` ĐÃ phục vụ song song (TMD1, #107 + #109; `/auth/*` ở host mới 302 về
+      `PUBLIC_ORIGIN`); `tsumind.com` 200. Còn chờ: IdP TM5 (issuer vẫn `https://tsudev.com/oidc`, `id.tsumind.com` chưa có).
 - [ ] **Email** `security@`/`contact@tsudev.com` → `@tsumind.com`. Mở khoá: TM10.
 - [ ] **B10 updater + gói**: kênh cập nhật `*.tsumind.com`; manifest gói lần đầu phát hành dùng `tsumind.QulyThuChi`.
       Mở khoá: B8 + B9.
