@@ -68,6 +68,9 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       redirect `com.tsumind.qulythuchi:/auth/callback` song song tên cũ. Android: đổi ID = app mới trên Play ⇒ 👤 tạo
       listing + sản phẩm `tsudev_pro`/`ung_ho_*` mới (ID sản phẩm Play không đổi được), máy chủ chấp nhận cả hai
       `packageName`; KHÔNG gỡ listing cũ. Keystore/khoá ký giữ nguyên.
+      Tiến độ 01/12/2026: rà soát `docs/security-reviews/20261201-b8-thu-muc-du-lieu-windows.md` mục 4 (Linux libsecret
+      `account` biên dịch cứng theo ID, macOS sandbox không đọc được container cũ ⇒ đề xuất giữ ID Linux/macOS); Windows
+      (`CompanyName`, PR #100) đã có bước chép lần chạy đầu.
 - [ ] **B9 tên miền**: đổi `ecosystemDomain` (app) + `ECOSYSTEM_DOMAIN` (site) + `astro.config.mjs` `site` +
       `security.txt` + `wrangler.jsonc` (route/biến IdP) + ghim CA (`tool/gen_pinned_roots.sh`) sang `tsumind.com`. Mở khoá:
       `curl -sI https://qulythuchi.tsumind.com` và `https://tsumind.com` trả 200 (TM4/TM6), IdP `id.tsumind.com` (TM5).
