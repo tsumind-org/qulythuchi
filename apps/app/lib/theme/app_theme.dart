@@ -1,6 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:tsudev_ui/tsudev_ui.dart' show TsuNavColors, tsuNavigationBarTheme, tsuNavigationRailTheme;
+import 'package:tsumind_ui/tsumind_ui.dart' show TsuNavColors, tsuNavigationBarTheme, tsuNavigationRailTheme;
 
 import 'tokens.g.dart';
 
@@ -211,7 +211,7 @@ ThemeData buildTheme(Brightness brightness) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QtRadius.lg)),
     ),
     // Biểu tượng trên viên chỉ báo: đang chọn = primary trên primary 14%, còn lại iconNav (DESIGN_SYSTEM.md mục 1, UI1).
-    // tsudev_ui v0.3.0+ (phiếu UI1): ghi đè biểu tượng + nhãn theo WidgetState; TsuNavColors ném lỗi khi < 3:1.
+    // tsumind_ui (từ v0.3.0, phiếu UI1): ghi đè biểu tượng + nhãn theo WidgetState; TsuNavColors ném lỗi khi < 3:1.
     navigationBarTheme: tsuNavigationBarTheme(nav),
     navigationRailTheme: tsuNavigationRailTheme(nav),
     segmentedButtonTheme: SegmentedButtonThemeData(

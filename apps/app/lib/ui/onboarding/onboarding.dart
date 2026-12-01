@@ -1,11 +1,13 @@
 import 'dart:math';
 
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
-import 'package:tsudev_ui/tsudev_ui.dart' show TsuSignInOption, TsuSignInScreen;
+// Màn chọn lối vào ngừng dùng ở tsumind_ui 0.11.0 (AUTH_AND_ACCOUNT 2.1 + 14.4.4); thay bằng luồng trình duyệt +
+// TsuAccountTile thuộc phiếu 20261126-LG4 (đổi trải nghiệm màn chào), không thuộc UIF2 (chỉ nâng gói).
+// ignore_for_file: deprecated_member_use
+import 'package:tsumind_ui/tsumind_ui.dart' show TsuSignInOption, TsuSignInScreen;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../config/ecosystem.dart';

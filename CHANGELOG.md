@@ -42,6 +42,10 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
   bằng mật khẩu hoặc 24 từ khôi phục (ADR-0023).
 
 ### Đổi
+- Gói giao diện dùng chung chuyển sang `tsumind_ui` v0.12.0 (thay `tsudev_ui` v0.4.0, phiếu UI2F/UIF2): hộp thoại gia
+  hạn Pro ghi "TsuMIND Pro"; bỏ thông báo "Dữ liệu chỉ lưu trên thiết bị này" khi dùng từ hai thiết bị mà chưa có Pro
+  (PRODUCT_POLICY v2.0.0 mục 7.3 đã bỏ); lần mở đầu tiên của bản mới xoá khoá cục bộ của thông báo này và của lời nhắc
+  đăng nhập cũ (`tsu.pro_notice.*`, `tsu.signin_reminder.*`).
 - Giao diện Sáng dùng nền "giấy" xám-xanh dịu mắt theo tsudev-standards v6.0.0 (website, web app, app). Web app `/app/`
   hiện màn chờ (logo + vòng xoay) theo chế độ Sáng/Tối thay cho nền đen trống trong lúc tải.
 - Trên Linux thiếu dịch vụ lưu khoá (Secret Service), màn lỗi khởi động hướng dẫn cài GNOME Keyring hoặc bật KeePassXC.

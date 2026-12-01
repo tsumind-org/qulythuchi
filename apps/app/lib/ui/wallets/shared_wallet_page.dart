@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
-import 'package:tsudev_ui/tsudev_ui.dart' show TsuBadgeKind, TsuNameWithBadge;
+import 'package:tsumind_ui/tsumind_ui.dart' show TsuBadgeKind, TsuNameWithBadge;
 
 import '../../config/ecosystem.dart';
 import '../../l10n/app_localizations.dart';

@@ -59,6 +59,11 @@ Phiên khác làm:
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - **UIF2** (phiếu `20261201-UIF2`): `tsudev_ui` v0.4.0 → `tsumind_ui` v0.12.0; bỏ `ProNotice` 7.3 +
+  `hasCloudSync`, `proWebUrl` về `lib/pro/channel.dart`, `removeLegacyLocalKeys` khi mở app (có test). `flutter analyze
+  --fatal-infos` sạch, `flutter test` 169/169, naming 390 → 383. Còn lại cho **LG4**: màn chào `TsuSignInScreen` (ngừng
+  dùng, đang `ignore_for_file`) ⇒ luồng trình duyệt + `TsuAccountTile`.
+
 - 30/11/2026 - Phiên `qulythuchi-30` (agent-qulythuchi, AKB `SES-20261130-1802-c037`): **TM7 B11** PR #99 (URL GitHub
   → `tsumind-org`, 13 dòng gãy cosign/attestation/virustotal, bộ quy ước v6.0.0 → **v10.7.0**, điều khoản Pro 7.5 mới);
   **TM7 phần 1** PR #100 (TsuDEV → TsuMIND hiển thị + định danh + logo nhà làm, tên miền gom một chỗ, winget

@@ -75,7 +75,9 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
 - [ ] **Email** `security@`/`contact@tsudev.com` → `@tsumind.com`. Mở khoá: TM10.
 - [ ] **B10 updater + gói**: kênh cập nhật `*.tsumind.com`; manifest gói lần đầu phát hành dùng `tsumind.QulyThuChi`.
       Mở khoá: B8 + B9.
-- [ ] **Gói `tsumind_ui`** thay `tsudev_ui` (import, khoá `tsu-sign-in-tsudev`). Mở khoá: repo `tsumind-ui-flutter` phát
-      hành gói tên mới (đo 30/11: v0.9.0 vẫn tên `tsudev_ui`).
+- [x] **Gói `tsumind_ui`** thay `tsudev_ui` (import, khoá `tsu-sign-in-tsudev`). Xong 01/12/2026 (phiếu UIF2): ghim
+      `tsumind_ui` v0.12.0; bỏ `ProNotice` (7.3), `proWebUrl` về app, gọi `removeLegacyLocalKeys` khi mở app. Còn lại
+      thuộc LG4: `TsuSignInScreen` ngừng dùng (0.11.0) - màn chào đang `ignore_for_file: deprecated_member_use`, khoá
+      `tsu-sign-in-tsudev` (id lối vào đã lưu ở máy người dùng) giữ trong allowlist tới khi thay màn chào.
 - [ ] **B7 cổng CI** `NAMING_LEGACY=full NAMING_STRICT=1` trong `ci.yml` sau khi B8-B9 xong (trước đó cổng đỏ thường trực).
 - [ ] **Play Console** (👤 hoặc agent có quyền): tên sản phẩm "TsuDEV Pro" → "TsuMIND Pro" (ID `tsudev_pro` giữ).

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 
 import '../state/providers.dart';
 import '../state/settings.dart';
@@ -14,7 +14,7 @@ import 'play_purchases.dart';
 import 'prefs_store.dart';
 import 'purchases.dart';
 
-/// Kho khoá-giá trị của `tsudev_ui` (mã cài đặt, JWS đệm, JWKS, mốc nhắc) - nằm trong cài đặt của app.
+/// Kho khoá-giá trị của `tsumind_ui` (mã cài đặt, JWS đệm, JWKS, mốc nhắc) - nằm trong cài đặt của app.
 final tsuStoreProvider = Provider<TsuKeyValueStore>((ref) => PrefsKeyValueStore(ref.watch(sharedPreferencesProvider)));
 
 /// Đồng hồ của phần Pro (test ghi đè để kiểm 7.6 theo ngày).
@@ -39,17 +39,13 @@ final entitlementVerifierProvider = Provider<EntitlementVerifier>((ref) {
   );
 });
 
-/// MỘT bộ điều khiển nhắc gia hạn cho cả tiến trình, nối vòng đời app (PRODUCT_POLICY 7.6, README `tsudev_ui`).
+/// MỘT bộ điều khiển nhắc gia hạn cho cả tiến trình, nối vòng đời app (PRODUCT_POLICY 7.6, README `tsumind_ui`).
 final proRenewalControllerProvider = Provider<ProRenewalController>((ref) {
   final c = ProRenewalController(store: ref.watch(tsuStoreProvider), clock: ref.watch(proClockProvider));
   final lifecycle = AppLifecycleListener(onStateChange: c.handleAppLifecycleState);
   ref.onDispose(lifecycle.dispose);
   return c;
 });
-
-final proNoticeControllerProvider = Provider<ProNoticeController>(
-  (ref) => ProNoticeController(store: ref.watch(tsuStoreProvider), clock: ref.watch(proClockProvider)),
-);
 
 /// Phần KHÔNG ký của `GET /api/v1/me/entitlements` - chỉ để chọn lời nhắn/ẩn hiện nút, không cấp quyền gì (N4).
 @immutable
@@ -101,7 +97,7 @@ final proPromptsEnabledProvider = Provider<bool>((ref) => ref.watch(sessionProvi
 
 final proProvider = NotifierProvider<ProController, ProState>(ProController.new);
 
-/// Quyền lợi TsuMIND Pro của app (ADR-0019): lấy JWS qua máy chủ sản phẩm, kiểm + đệm bằng `tsudev_ui`.
+/// Quyền lợi TsuMIND Pro của app (ADR-0019): lấy JWS qua máy chủ sản phẩm, kiểm + đệm bằng `tsumind_ui`.
 class ProController extends Notifier<ProState> {
   late EntitlementsRepository _repo;
   ServerPro? _lastServer;
@@ -117,7 +113,9 @@ class ProController extends Notifier<ProState> {
       fetchJws: _fetchJws,
       clock: ref.watch(proClockProvider),
     );
-    // Mở app: đọc đệm ngay (ngoại tuyến vẫn biết Pro), rồi làm mới khi đã đăng nhập và mở khoá.
+    // Mở app: xoá khoá cục bộ của tính năng đã bỏ (`tsu.pro_notice.*` 7.3, `tsu.signin_reminder.*` 14.4.2 - gọi lại vô
+    // hại), đọc đệm ngay (ngoại tuyến vẫn biết Pro), rồi làm mới khi đã đăng nhập và mở khoá.
+    Future.microtask(() => removeLegacyLocalKeys(store).catchError((Object _) {}));
     Future.microtask(_loadCached);
     ref.listen(sessionProvider, (prev, s) {
       if (s == SessionStatus.unlocked && prev != SessionStatus.unlocked) unawaited(refresh());

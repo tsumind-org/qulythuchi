@@ -4,7 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tsudev_ui/tsudev_ui.dart';
+import 'package:tsumind_ui/tsumind_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../pro/channel.dart';
@@ -23,7 +23,7 @@ int? cloudPurgeMilestone(DateTime? serverDataUntil, DateTime now) {
   return null;
 }
 
-/// Đang có ô nhập liệu giữ tiêu điểm ⇒ không chen hộp thoại (như `tsudev_ui`).
+/// Đang có ô nhập liệu giữ tiêu điểm ⇒ không chen hộp thoại (như `tsumind_ui`).
 bool _isEditingText() {
   final ctx = FocusManager.instance.primaryFocus?.context;
   if (ctx == null || !ctx.mounted) return false;
@@ -57,8 +57,8 @@ void renewPro(BuildContext context, WidgetRef ref) {
 }
 
 /// Bọc màn chính: sau mỗi lần làm mới quyền lợi (mở app, mở khoá, quay lại) hỏi lần lượt - nhắc gia hạn / báo hết kỳ
-/// (7.6, `tsudev_ui`), báo trước xoá bản sao đám mây (7.2), thông báo nhiều thiết bị (7.3, `tsudev_ui`). Tối đa MỘT hộp
-/// thoại mỗi lượt; đóng được, không chặn; không chen khi đang nhập liệu.
+/// (7.6, `tsumind_ui`), báo trước xoá bản sao đám mây (7.2). Thông báo nhiều thiết bị (7.3) đã bỏ theo PRODUCT_POLICY
+/// v2.0.0 (`tsumind_ui` 0.9.0). Tối đa MỘT hộp thoại mỗi lượt; đóng được, không chặn; không chen khi đang nhập liệu.
 class ProPromptHost extends ConsumerStatefulWidget {
   const ProPromptHost({super.key, required this.child});
   final Widget child;
@@ -89,21 +89,9 @@ class _ProPromptHostState extends ConsumerState<ProPromptHost> {
         controller: ref.read(proRenewalControllerProvider),
         state: s.ent,
         onRenew: () => renewPro(context, ref),
-        hasCloudSync: true,
       );
       if (shown != null || !mounted) return;
-      if (await _maybePurgeNotice(s)) return;
-      if (!mounted) return;
-      final channel = ref.read(distChannelProvider);
-      await maybeShowProNotice(
-        context,
-        controller: ref.read(proNoticeControllerProvider),
-        state: s.ent,
-        onSeePro: () => channel.isStore
-            ? unawaited(context.push('/more/pro'))
-            : unawaited(launchUrl(proWebUrl(tsuMindClientId), mode: LaunchMode.externalApplication)),
-        onBackupToFile: () => unawaited(context.push('/more/data')),
-      );
+      await _maybePurgeNotice(s);
     } on Object {
       // Lời nhắc không bao giờ làm hỏng màn chính.
     } finally {

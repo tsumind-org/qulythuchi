@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:qulythuchi_core/qulythuchi_core.dart' show Attachment, InviteCode, WalletRole;
-import 'package:tsudev_ui/tsudev_ui.dart' show InstallationId;
+import 'package:tsumind_ui/tsumind_ui.dart' show InstallationId;
 
 import '../attachments/file_sync.dart';
 import '../data/key_storage.dart';
