@@ -27,4 +27,17 @@
 
 ## 4. Kết quả (agent repo điền)
 
--
+- **01/12/2026 18:45 (agent-qulythuchi, chủ dự án uỷ quyền rõ trong phiên)** - Trạng thái: XONG phần agent.
+- Nhóm A: `qulythuchi-{upload,apk}.jks` (PKCS12, 600, thư mục 700) vốn đã mã hoá bằng mật khẩu riêng ⇒ giữ nguyên,
+  KHÔNG xoay. Hai tệp `.pass` RAW_TOKEN: sửa nơi đọc trước (`scripts/android-keys.sh`: nạp `set -a; . <tệp>`, keytool
+  `-storepass:env` thay mật khẩu trên dòng lệnh, chặn nếu còn `.pass` cũ), rồi `noleak-inspect --to-env` và chuyển sang
+  `~/.config/tsumind/qulythuchi-android-{upload,apk}.env` (`ANDROID_<UPLOAD|APK>_KEYSTORE_PASSWORD`, 600, thư mục 700) -
+  TÁCH khỏi thư mục keystore. Kiểm chứng: keytool mở được cả hai keystore bằng tệp mới, vân tay SHA-256 khớp
+  `docs/RELEASE.md` mục 4 (upload `41:86:...:64:84`, apk `34:41:...:4E:98`).
+- Nhóm B: `qulythuchi-rp.jwk` (JSON JWK, 600) chuyển `~/.config/tsudev/` → `~/.config/tsumind/` (D-18); sửa mặc định
+  `services/sync-api/scripts/{rp-key,thu-b2-play}.mjs`. `qulythuchi-cloudflare.env` đã đúng KEY=VALUE 600.
+- Nhóm C: `/mnt/e/tsudev-sao-luu` không có bản rõ nào của qulythuchi (chỉ `agent-kb`).
+- Nhóm D: dữ liệu người dùng chỉ nằm trên máy người dùng (CSDL mã hoá cả tệp) - không áp dụng trên máy dev.
+- `age` chưa cài: không cần cho mục này (keystore đã mã hoá). 👤 khi sao lưu ngoại tuyến keystore + tệp mật khẩu: cài
+  `sudo apt install age` rồi mã hoá `.age`, để keystore và mật khẩu ở HAI nơi khác nhau.
+- Không phát hiện nguy cơ lộ mới ⇒ không lập phiếu XK.

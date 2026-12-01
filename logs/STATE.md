@@ -16,9 +16,6 @@
   có D3 production ⇒ cân nhắc giữ token tầng 2 (ghi lý do). Deploy đã qua CI (ADR-0024).
 - [ ] **UIF3** (phiếu `20261201-UIF3`, không gấp): LG4 thay màn chào - gỡ `TsuSignInScreen`/`TsuSignInOption` ở
   `onboarding.dart` (TM11 của `tsumind_ui` sẽ xoá); xong nhắn phiên `tsudev-ui-flutter` hoặc ghi STATE repo đó.
-- [ ] **MH1** (phiếu `20261201-MH1`, HARD STOP 4a): 2 tệp `~/khoa-ky/qulythuchi/*.pass` là RAW_TOKEN cạnh keystore ⇒
-  👤 chủ dự án sửa thành `KEY=VALUE` (hoặc uỷ quyền rõ cho agent sửa nơi đọc + `noleak-inspect --to-env`), tách khỏi thư
-  mục keystore; kiểm `qulythuchi-rp.jwk`; máy chưa có `age` (👤 cài). KHÔNG xoay khoá ký. Mẫu: tsufiles #165/#167.
 - [ ] **TM7b** (phần chờ đổi tên TsuMIND, `docs/PLAN.md` Phase TM7b): kiểm điều kiện mở khoá đầu mỗi phiên
   (`curl -sI https://qulythuchi.tsumind.com`, tag `tsumind-ui-flutter` có gói `tsumind_ui`, phiếu TM5/TM10). Đạt ⇒ làm ngay.
 - [ ] **B8 `com.tsumind.qulythuchi`**: lập phiếu rà soát bảo mật D3 (kho bí mật OS + CSDL mã hoá + bước chuyển lần chạy
@@ -65,6 +62,10 @@ Phiên khác làm:
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026: **MH1 xong phần agent** (chủ dự án uỷ quyền): mật khẩu keystore Android RAW_TOKEN ⇒ KEY=VALUE ở
+  `~/.config/tsumind/qulythuchi-android-{upload,apk}.env`, tách khỏi `~/khoa-ky/qulythuchi`; `android-keys.sh` đọc tệp
+  mới; `rp.jwk` về `~/.config/tsumind/`. Vân tay khoá không đổi. Chi tiết phiếu MH1 mục 4.
 
 - 01/12/2026: **Chặn lỗi mất dữ liệu Windows trước phát hành** - PR #100 đổi `CompanyName` TsuDEV→TsuMIND làm
   `%APPDATA%\<CompanyName>\Quly Thu Chi` (khoá DPAPI + CSDL + cài đặt) đổi chỗ ⇒ bản kế tiếp sẽ hiện app trống. Thêm

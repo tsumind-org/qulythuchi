@@ -7,7 +7,7 @@
 //
 //   SUB=$(npx wrangler d1 execute qulythuchi --remote --json --command "SELECT oidc_sub FROM users LIMIT 1" \
 //     | node -e 'process.stdin.on("data",d=>console.log(JSON.parse(d)[0].results[0].oidc_sub))') \
-//     node scripts/thu-b2-play.mjs [đường dẫn khoá RP, mặc định ~/.config/tsudev/qulythuchi-rp.jwk]
+//     node scripts/thu-b2-play.mjs [đường dẫn khoá RP, mặc định ~/.config/tsumind/qulythuchi-rp.jwk]
 //
 // `sub` phải là tài khoản tsudev có thật (sub lạ ⇒ 404 unknown_subject trước khi hỏi Google). Không in sub, khoá hay token.
 import { readFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ import { importJWK, SignJWT } from 'jose';
 
 const sub = process.env.SUB;
 if (!sub) { console.error('Thiếu biến SUB (oidc_sub của một tài khoản thật)'); process.exit(2); }
-const jwk = JSON.parse(readFileSync(process.argv[2] || `${homedir()}/.config/tsudev/qulythuchi-rp.jwk`, 'utf8'));
+const jwk = JSON.parse(readFileSync(process.argv[2] || `${homedir()}/.config/tsumind/qulythuchi-rp.jwk`, 'utf8'));
 const url = 'https://tsudev.com/api/rp/entitlements/play';
 const key = await importJWK(jwk, 'ES256');
 const assertion = () => new SignJWT({}).setProtectedHeader({ alg: 'ES256', typ: 'JWT', kid: jwk.kid })
