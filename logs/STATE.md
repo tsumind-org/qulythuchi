@@ -12,9 +12,8 @@
 - [x] Deploy production qua GitHub Actions (ADR-0024, `deploy.yml`): tự chạy sau CI xanh trên `main`; secret ở
   Environment `production` (chỉ `main`). Token Cloudflare hết hạn ~28/02/2027 ⇒ 👤 tạo token mới (RELEASE 4b) rồi
   `gh secret set -f ~/.config/tsumind/qulythuchi-cloudflare.env --env production` (tài khoản admin `tsudev-tsudev`).
-- [ ] **TMD1 gắn `qulythuchi.tsumind.com`** (phiếu `20261201-TMD1`): token đã có zone `tsumind.com` (01/12, đo chỉ đọc
-  đạt); PR #109 thêm host vào `routes` ⇒ Deploy (Actions) ⇒ đo `check-hosts.sh qulythuchi` ⇒ điền phiếu mục 5 ⇒ báo
-  phiên điều phối (đưa host vào danh sách 301) ⇒ mở khoá B9.
+- [ ] **TK1** (phiếu `20261201-TK1`): chờ ADR-0003 (tsumind-standards) chấp nhận + phiên điều phối báo bắt đầu; qulythuchi
+  có D3 production ⇒ cân nhắc giữ token tầng 2 (ghi lý do). Deploy đã qua CI (ADR-0024).
 - [ ] **UIF3** (phiếu `20261201-UIF3`, không gấp): LG4 thay màn chào - gỡ `TsuSignInScreen`/`TsuSignInOption` ở
   `onboarding.dart` (TM11 của `tsumind_ui` sẽ xoá); xong nhắn phiên `tsudev-ui-flutter` hoặc ghi STATE repo đó.
 - [ ] **TM7b** (phần chờ đổi tên TsuMIND, `docs/PLAN.md` Phase TM7b): kiểm điều kiện mở khoá đầu mỗi phiên
@@ -63,6 +62,10 @@ Phiên khác làm:
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026: **TMD1 xong phần repo** - `qulythuchi.tsumind.com` gắn song song (PR #109, Deploy `249fc30`), đo ĐẠT (phiếu
+  TMD1 mục 5). CI `App Flutter` từng đỏ do GitHub release-assets `618 jwt:expired` khi tải `libsqlite3mc` (lỗi hạ tầng,
+  chạy lại xanh). B9 chờ TM5 (issuer IdP vẫn `tsudev.com`).
 
 - 01/12/2026: PR #108 (bộ quy ước v10.10.0, check bắt buộc đổi tên `Quy ước`; ruleset do phiên điều phối đổi,
   TM7XR-CK2) tự merge theo ADR-0002.

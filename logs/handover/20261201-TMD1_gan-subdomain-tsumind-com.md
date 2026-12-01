@@ -2,7 +2,7 @@
 
 - **Từ:** phiên `tsuswico` (01/12/2026, theo yêu cầu trực tiếp của chủ dự án)
 - **Tới:** phiên agent của repo `qulythuchi`
-- **Trạng thái:** MỞ
+- **Trạng thái:** XONG phần repo (01/12/2026) - B9 chờ TM5
 - **Phiếu chủ (điều phối):** `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261201-TMD1_hoan-thien-ten-mien-tsumind-com-va-subdomain-toan-he.md` - phiên `tsudev-standards` theo dõi, gắn chuyển hướng 301 và Access.
 - **Liên quan:** phiếu `20261130-TM7_doi-ten-tsudev-tsumind.md` của repo này (mục B9), `.standards/docs/TSUMIND_MIGRATION.md`
   mục 3.1 + 4 (Giai đoạn A8: P1-T39, P1-T40) + 5 (Phase 5, 9).
@@ -88,7 +88,27 @@ Lưu ý riêng:
   | Email `*@in.qulythuchi.tsudev.com` (MX, không phải HTTP) | người dùng gửi thư chuyển tiếp | địa chỉ nhận thư riêng đã phát cho người dùng; KHÔNG gỡ Email Routing |
 
   Các trang Astro tĩnh khác (`/`, `/bao-mat/`, `/tai-ve/`, `/security/`...) 301 được.
-- Bảng đo `check-hosts.sh`: (chờ gắn domain)
+- **01/12/2026 - ĐÃ GẮN.** Chủ dự án thêm zone `tsumind.com` vào token (đo chỉ đọc đạt) ⇒ PR #109 (`routes` khai đủ 2 host)
+  ⇒ workflow Deploy `249fc30` SUCCESS. Phiên điều phối KHÔNG cần deploy hộ (đã báo).
+- Bảng đo (01/12/2026 ~15:06):
+
+  | Kiểm | Host cũ `qulythuchi.tsudev.com` | Host mới `qulythuchi.tsumind.com` |
+  | --- | --- | --- |
+  | `check-hosts.sh qulythuchi` | - | ĐẠT: mã 200 (cũ 200), chứng chỉ đạt, header thiếu: không |
+  | `/`, `/app/`, `/bao-mat/`, `/tai-ve/`, `/.well-known/security.txt` | 200 | 200 |
+  | `/api/v1/health` | 200 | 200 (`"ok":true`) |
+  | `/auth/web/start?return_to=%2Fapp%2F` | bắt đầu OIDC | 302 ⇒ `https://qulythuchi.tsudev.com/auth/web/start?return_to=%2Fapp%2F` (đúng thiết kế #107) |
+
+  Ghi chú: HSTS `max-age=63072000; includeSubDomains; preload` là header SẴN CÓ của Worker + `_headers` (giống host cũ),
+  không thêm mới; trên subdomain `preload` không có tác dụng đăng ký.
+- 01/12/2026 ~15:1x phiên điều phối áp 301 `qulythuchi.tsudev.com` ⇒ `qulythuchi.tsumind.com` (tsumind-infra#18), giữ miễn
+  trừ. Phiên repo đo lại: `/`, `/bao-mat/` 301 sang host mới (giữ đường); `/api/v1/health` 200, `POST /api/v1/sync/push`
+  401 (không bị 301); `/app/`, `/app/#/moi/...`, `/.well-known/security.txt` 200; `/auth/web/start` 302 tới IdP với
+  `redirect_uri` host cũ - app đã cài + web app chạy như trước.
+- B9 (đổi `PUBLIC_ORIGIN`/canonical/`ecosystemDomain` sang tên mới): `https://tsumind.com` 200 nhưng IdP
+  `tsumind.com/oidc` vẫn phát `issuer` = `https://tsudev.com/oidc`, `id.tsumind.com` chưa phân giải ⇒ CHỜ TM5 (đăng ký
+  redirect `https://qulythuchi.tsumind.com/auth/callback` + issuer mới). Không đổi canonical trước TM5 để tránh hai gốc
+  đăng nhập lệch nhau.
 - 01/12/2026 phiên điều phối báo: miễn trừ 301 `qulythuchi.tsudev.com` `/api/`, `/auth/`, `/app/` đã vào IaC và đã áp
   (`tsumind-infra#16`); `/.well-known/` miễn chung; MX `in.qulythuchi.tsudev.com` không qua rule HTTP. Host qulythuchi CHỈ
   vào danh sách 301 sau khi `qulythuchi.tsumind.com` gắn xong.
