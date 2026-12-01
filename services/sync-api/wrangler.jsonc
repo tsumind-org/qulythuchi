@@ -1,4 +1,4 @@
-// qulythuchi.tsudev.com: Worker máy chủ đồng bộ zero-knowledge (ADR-0001/0003/0004/0010).
+// qulythuchi.tsudev.com + qulythuchi.tsumind.com: Worker máy chủ đồng bộ zero-knowledge (ADR-0001/0003/0004/0010).
 // MỘT Worker phục vụ cả site tĩnh (apps/site/dist: trang Astro + web app Flutter ở /app/) lẫn API (ADR-0013).
 // /api/* và /auth/* chạy mã Worker trước; mọi đường khác là tệp tĩnh (không tính lượt gọi Worker). Header của tệp
 // tĩnh: apps/site/public/_headers. Dựng thư mục tĩnh: ./scripts/build-web.sh (ở gốc repo) TRƯỚC `npm run deploy`.
@@ -46,5 +46,10 @@
   "observability": { "enabled": true },
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "qulythuchi.tsudev.com", "custom_domain": true }]
+  // Khai ĐỦ mọi host trong MỘT lần deploy: `routes` đồng bộ đè custom domain - host thiếu ở đây bị GỠ (phiếu TMD1).
+  // qulythuchi.tsumind.com gắn song song (TM7b); tên cũ giữ tới TM11 (app đã cài gọi /api/*, /auth/*).
+  "routes": [
+    { "pattern": "qulythuchi.tsudev.com", "custom_domain": true }, // TMNC-EXCEPTION: host cũ, giữ tới TM11
+    { "pattern": "qulythuchi.tsumind.com", "custom_domain": true }
+  ]
 }
