@@ -29,3 +29,5 @@ Check bắt buộc: `Quy ước tsudev`.
   `packages/core/lib` (đã đổi ở TM7 + UIF2 #106). Không có gì để gỡ khỏi allowlist.
 - Đổi tên job bắt buộc `Quy ước tsudev` → `Quy ước` (trung tính, 0.6.3 bước 4) trong PR chore/tm7xr-standards-v10-10-0;
   phiếu sang phiên điều phối để đổi `context` ruleset, rồi merge.
+- 01/12/2026 phiên điều phối: chạy thử đúng (ruleset `main-bao-ve` #27432039); bước ghi `--ap` chờ chủ dự án duyệt ở phiên
+  điều phối. CHƯA merge #108; phiên repo KHÔNG tự đổi ruleset.

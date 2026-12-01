@@ -16,7 +16,7 @@
   deploy** `qulythuchi-deploy-*` thêm zone `tsumind.com` (Workers Routes Edit + Zone Read; Edit token, giá trị không đổi -
   `docs/RELEASE.md` 4b bước 7). Đạt ⇒ agent thêm host vào `routes` (cả hai host cùng PR) ⇒ deploy ⇒ đo ⇒ mở khoá B9.
 - [ ] **TM7XR** (phiếu `20261201-TM7XR`): v10.10.0 đã đồng bộ; PR đổi job `Quy ước tsudev` → `Quy ước` chờ phiên điều phối
-  đổi `context` ruleset (0.6.3) rồi merge ngay; PR khác mở sau đó rebase lên `main`.
+  đổi `context` ruleset (0.6.3; chạy thử đạt, bước ghi chờ 👤 duyệt ở phiên điều phối) rồi merge ngay.
 - [ ] **TM7b** (phần chờ đổi tên TsuMIND, `docs/PLAN.md` Phase TM7b): kiểm điều kiện mở khoá đầu mỗi phiên
   (`curl -sI https://qulythuchi.tsumind.com`, tag `tsumind-ui-flutter` có gói `tsumind_ui`, phiếu TM5/TM10). Đạt ⇒ làm ngay.
 - [ ] **B8 `com.tsumind.qulythuchi`**: lập phiếu rà soát bảo mật D3 (kho bí mật OS + CSDL mã hoá + bước chuyển lần chạy
