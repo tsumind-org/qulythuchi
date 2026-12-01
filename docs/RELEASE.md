@@ -100,6 +100,15 @@ tài khoản khác bị từ chối thay vì deploy nhầm.
    ```
 
 6. Hết hạn/thu hồi: tạo token mới, ghi đè tệp như bước 5; xoá token cũ trên dashboard.
+7. **Thêm zone cho token đang dùng** (vd. `tsumind.com`, phiếu TMD1): dashboard → API Tokens → token
+   `qulythuchi-deploy-*` → **Edit** → Zone Resources: thêm `tsumind.com` → Continue → Update. Giá trị token KHÔNG đổi ⇒
+   không phải sửa tệp ở bước 5 hay secret `CLOUDFLARE_API_TOKEN` của CI. Kiểm (chỉ đọc):
+   `./scripts/deploy.sh --kiem` rồi GET `zones/<id tsumind.com>/workers/routes` phải `success: true`.
+
+**Tên miền (custom domain của Worker)**: khai trong `routes` của `services/sync-api/wrangler.jsonc`. `wrangler deploy`
+đồng bộ ĐÈ danh sách này - host nào không khai bị GỠ, nên KHÔNG gắn domain qua dashboard/API rồi deploy từ cấu hình
+thiếu. Host phụ (không phải `PUBLIC_ORIGIN`) chỉ phục vụ site + `/api/*`; `/auth/*` tự chuyển 302 về `PUBLIC_ORIGIN`
+(phiếu rà soát `docs/security-reviews/20261201-host-phu-tsumind.md`).
 
 
 

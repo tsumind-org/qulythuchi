@@ -53,6 +53,16 @@ app.use(
   }),
 );
 
+// Host phụ gắn song song (qulythuchi.tsumind.com, phiếu TMD1): luồng đăng nhập /auth/* chỉ chạy trên gốc chuẩn
+// PUBLIC_ORIGIN - cookie ràng buộc đăng nhập buộc theo host, còn redirect_uri đăng ký ở IdP là `${PUBLIC_ORIGIN}/auth/callback`.
+// Không chuyển ⇒ bắt đầu ở host phụ, quay về host chuẩn mất cookie ⇒ đăng nhập luôn hỏng. /api/* không đổi (app gốc dùng
+// Bearer; web ở host phụ không có cookie phiên ⇒ 401 ⇒ đăng nhập ⇒ chuyển về host chuẩn). Không nới CORS/CSRF.
+app.use('/auth/*', async (c, next) => {
+  const url = new URL(c.req.url);
+  if (url.origin !== c.env.PUBLIC_ORIGIN) return c.redirect(`${c.env.PUBLIC_ORIGIN}${url.pathname}${url.search}`, 302);
+  await next();
+});
+
 app.get('/api/v1/health', (c) => c.json({ ok: true, service: 'qulythuchi-sync-api', time: new Date().toISOString() }));
 
 app.route('/', authRoutes);

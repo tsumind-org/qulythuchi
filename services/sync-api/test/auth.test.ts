@@ -1,9 +1,11 @@
+import { createExecutionContext, waitOnExecutionContext } from 'cloudflare:test';
 import { env } from 'cloudflare:workers';
 import { describe, expect, it, vi } from 'vitest';
 
 import { isAllowedAppRedirect, safeReturnTo } from '../src/auth/redirects';
 import { pkceChallenge, randomToken } from '../src/lib/crypto';
 import { setOidcSleep } from '../src/auth/oidc';
+import worker from '../src/index';
 import { appLogin, call, cookieValue, fakeIdp, flakyIdp, idpCalls, json, login, providersState } from './helpers';
 
 describe('đích quay về', () => {
@@ -367,5 +369,31 @@ describe('IdP chập chờn (lớp Cloudflare trước tsudev trả 429/503)', (
     expect(r.body.access_token).toBeUndefined();
     expect(idpCalls.filter((u) => u === `${IDP}/token`).length).toBe(1);
     flakyIdp.clear();
+  });
+});
+
+describe('host phụ qulythuchi.tsumind.com (TMD1)', () => {
+  it('/auth/* ở host phụ ⇒ 302 sang gốc chuẩn, giữ đường + truy vấn, không đặt cookie', async () => {
+    const ctx = createExecutionContext();
+    const res = await worker.fetch(
+      new Request('https://qulythuchi.tsumind.com/auth/web/start?return_to=%2Fapp%2Fbao-cao', { redirect: 'manual' }),
+      env,
+      ctx,
+    );
+    await waitOnExecutionContext(ctx);
+    expect(res.status).toBe(302);
+    expect(res.headers.get('Location')).toBe('https://qulythuchi.tsudev.com/auth/web/start?return_to=%2Fapp%2Fbao-cao');
+    expect(res.headers.getSetCookie()).toEqual([]);
+  });
+
+  it('/auth/* ở gốc chuẩn vẫn bắt đầu đăng nhập như cũ; /api/* ở host phụ không bị chuyển', async () => {
+    await fakeIdp();
+    const start = await call('/auth/web/start');
+    expect(start.status).toBe(302);
+    expect(start.headers.get('Location')).not.toMatch(/^https:\/\/qulythuchi\.tsudev\.com\/auth\//);
+    const ctx = createExecutionContext();
+    const health = await worker.fetch(new Request('https://qulythuchi.tsumind.com/api/v1/health'), env, ctx);
+    await waitOnExecutionContext(ctx);
+    expect(health.status).toBe(200);
   });
 });
