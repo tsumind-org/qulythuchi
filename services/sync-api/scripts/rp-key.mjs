@@ -1,13 +1,13 @@
 // Sinh cặp khoá EC P-256 cho kênh RP của máy chủ quyền lợi tsudev.com (ADR-0016, tsudev ADR-0002 "Bổ sung PRO1").
 // - Khoá RIÊNG ghi ra tệp NGOÀI repo (quyền 600), rồi: npx wrangler secret put RP_PRIVATE_JWK < <tệp>
 // - Khoá CÔNG KHAI + câu SQL in ra để chủ tài khoản tsudev (OWNER) đăng ký vào OAuthClient.rpPublicJwk.
-// Chạy: node scripts/rp-key.mjs [đường-dẫn-tệp-khoá-riêng]   (mặc định ~/.config/tsudev/qulythuchi-rp.jwk)
+// Chạy: node scripts/rp-key.mjs [đường-dẫn-tệp-khoá-riêng]   (mặc định ~/.config/tsumind/qulythuchi-rp.jwk)
 import { generateKeyPairSync, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-const out = process.argv[2] ?? join(homedir(), '.config', 'tsudev', 'qulythuchi-rp.jwk');
+const out = process.argv[2] ?? join(homedir(), '.config', 'tsumind', 'qulythuchi-rp.jwk');
 if (existsSync(out)) {
   console.error(`Đã có ${out} - không ghi đè. Xoá tay nếu thật sự muốn xoay khoá.`);
   process.exit(1);

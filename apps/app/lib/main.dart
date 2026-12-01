@@ -8,6 +8,7 @@ import 'package:sodium/sodium_sumo.dart';
 import 'app.dart';
 import 'data/db_open.dart';
 import 'data/key_storage.dart';
+import 'data/legacy_dir.dart';
 import 'data/record_store.dart';
 import 'security/vault.dart';
 import 'startup_probe.dart';
@@ -26,7 +27,20 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   armStartupProbe();
   registerFontLicenses();
+  // Windows: chép dữ liệu từ thư mục %APPDATA% của bản trước TM7 TRƯỚC mọi truy cập lưu trữ. Lỗi ⇒ dừng ở màn lỗi,
+  // KHÔNG tạo khoá + CSDL mới (sẽ bỏ rơi dữ liệu cũ).
+  Object? migrateError;
+  try {
+    await migrateLegacyAppDir();
+  } on Object catch (e) {
+    migrateError = e;
+  }
   final prefs = await SharedPreferences.getInstance();
+  if (migrateError != null) {
+    debugPrint('Chuyển thư mục dữ liệu thất bại: ${migrateError.runtimeType}');
+    runApp(StartupErrorApp(prefs: prefs));
+    return;
+  }
   final hadPrefs = prefs.getKeys().isNotEmpty;
   try {
     final services = await bootstrap();

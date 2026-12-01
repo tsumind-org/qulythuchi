@@ -63,6 +63,15 @@ Phiên khác làm:
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026: **MH1 xong phần agent** (chủ dự án uỷ quyền): mật khẩu keystore Android RAW_TOKEN ⇒ KEY=VALUE ở
+  `~/.config/tsumind/qulythuchi-android-{upload,apk}.env`, tách khỏi `~/khoa-ky/qulythuchi`; `android-keys.sh` đọc tệp
+  mới; `rp.jwk` về `~/.config/tsumind/`. Vân tay khoá không đổi. Chi tiết phiếu MH1 mục 4.
+
+- 01/12/2026: **Chặn lỗi mất dữ liệu Windows trước phát hành** - PR #100 đổi `CompanyName` TsuDEV→TsuMIND làm
+  `%APPDATA%\<CompanyName>\Quly Thu Chi` (khoá DPAPI + CSDL + cài đặt) đổi chỗ ⇒ bản kế tiếp sẽ hiện app trống. Thêm
+  bước chép lần chạy đầu `lib/data/legacy_dir_native.dart` (6 test; rà soát `docs/security-reviews/20261201-b8-thu-muc-du-lieu-windows.md`,
+  kèm phân tích B8 từng nền tảng). 👤 nghiệm thu khi có bản Windows mới: nâng từ `v26.11.2501-beta.1` giữ nguyên dữ liệu.
+
 - 01/12/2026: **TMD1 xong phần repo** - `qulythuchi.tsumind.com` gắn song song (PR #109, Deploy `249fc30`), đo ĐẠT (phiếu
   TMD1 mục 5). CI `App Flutter` từng đỏ do GitHub release-assets `618 jwt:expired` khi tải `libsqlite3mc` (lỗi hạ tầng,
   chạy lại xanh). B9 chờ TM5 (issuer IdP vẫn `tsudev.com`).

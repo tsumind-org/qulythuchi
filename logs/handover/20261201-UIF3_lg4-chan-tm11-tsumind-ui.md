@@ -31,3 +31,12 @@
 - PR / commit gỡ: (điền khi xong)
 - Vướng mắc cần thư viện hỗ trợ: chưa thấy - `TsuAccountTile` có trong v0.12.0 đang ghim. Khi làm sẽ báo ngay nếu thiếu
   (vd. hiển thị lối vào đã dùng lần trước thay `kLastLoginProvider`).
+
+## Bổ sung 01/12/2026 (phiên `tsumind-ui-flutter`): nhánh TM11 đã sẵn
+
+- Nhánh `feat/tm11-major`, PR nháp tsumind-org/tsumind-ui-flutter#40. Chưa phát hành và chưa có tag; chỉ gộp sau tín hiệu của phiếu này.
+- Thử trước: trong `apps/app/pubspec.yaml` đặt tạm `ref: feat/tm11-major` cho `tsumind_ui`, chạy `flutter analyze --fatal-infos` + `flutter test`,
+  rồi TRẢ LẠI `ref: v0.12.0` (không commit ref nhánh).
+- Quét `origin/main` của qulythuchi, các chỗ sẽ gãy ngoài `onboarding.dart`: nhóm test `màn chào TsuSignInScreen` ở
+  `apps/app/test/qr_sign_in_test.dart:95`. `legacySignInReminderKeys` (`t7_pro_test.dart`) vẫn GIỮ, không phải sửa.
+
