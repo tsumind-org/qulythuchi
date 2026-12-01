@@ -41,10 +41,10 @@ enum DistChannel {
 /// `client_id` của sản phẩm ở IdP TsuMIND (`?app=` của trang Pro/Ủng hộ, `aud` của JWS quyền lợi).
 const tsuMindClientId = 'qulythuchi';
 
-/// Trang Ủng hộ cho bản ngoài cửa hàng (PRODUCT_POLICY 7.4).
 /// Trang Pro cho bản ngoài cửa hàng (PRODUCT_POLICY 7.4). `tsumind_ui` 0.9.0 bỏ hàm này cùng `ProNotice`.
 Uri proWebUrl(String clientId) => Uri.https(ecosystemDomain, '/pro', {'app': clientId});
 
+/// Trang Ủng hộ cho bản ngoài cửa hàng (PRODUCT_POLICY 7.4).
 Uri donateWebUrl(String clientId) => Uri.https(ecosystemDomain, '/ung-ho', {'app': clientId});
 
 /// `X-Tsu-Platform` (AUTH_AND_ACCOUNT 14.3).
