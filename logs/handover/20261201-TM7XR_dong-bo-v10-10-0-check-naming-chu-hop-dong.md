@@ -22,4 +22,10 @@ Check bắt buộc: `Quy ước tsudev`.
 
 ## 3. Kết quả (phiên repo điền)
 
--
+- 01/12/2026: `./scripts/sync-standards.sh --ref v10.10.0` (xác minh MANIFEST). `check-standards.sh` đạt;
+  `check-naming.sh` OK; `NAMING_LEGACY=full` thoát 0, KHÔNG có cảnh báo mẫu BRE (allowlist không dùng `|`/`(`) - 383 dòng
+  cảnh báo là tên cũ chờ B8/B9 (định danh app, tên miền), đúng dự kiến.
+- Chữ hợp đồng: không còn chuỗi `TsuDEV`/`tsudev_ui` trong `apps/app/lib`, `apps/site/src`, `services/sync-api/src`,
+  `packages/core/lib` (đã đổi ở TM7 + UIF2 #106). Không có gì để gỡ khỏi allowlist.
+- Đổi tên job bắt buộc `Quy ước tsudev` → `Quy ước` (trung tính, 0.6.3 bước 4) trong PR chore/tm7xr-standards-v10-10-0;
+  phiếu sang phiên điều phối để đổi `context` ruleset, rồi merge.
