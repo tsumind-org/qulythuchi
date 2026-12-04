@@ -19,7 +19,8 @@
 3. 👤 cấp khoá công khai `.tsulic` thật (HD-0012) - chưa có thì dùng `TsuProStatus` từ Play trước, ghi việc 👤.
 4. Phiếu còn MỞ: HD9R/DP-0003 (bản kê phiên bản + huy hiệu bản cũ, `paused: true` Linux/macOS), DP-0001, DP-0004, DP-0005, RQ1, KN5R,
    KN9R (mục 4: nhóm A/B/C trong STATE), HD3, TL2, NN1, TK1, HH1 mục 2-3 (hồ sơ BP 16946 `homepage_url` → tsumind.com).
-5. Chờ phiên tsumind: `~/projects/tsudev/logs/handover/20261204_XD-0004_*` (NULL `rpPublicJwk`).
+5. NB1c: dùng `TsuLinkSyncScreen` của `tsumind_ui` v0.15.0 (PR #54 tsumind-ui-flutter, MINOR) - không tự vẽ màn đồng bộ.
+6. Chờ phiên tsumind: `~/projects/tsudev/logs/handover/20261204_XD-0004_*` (NULL `rpPublicJwk`).
 
 ## 3. Bẫy
 
