@@ -20,7 +20,7 @@ function kiemTra(tep, html) {
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Quly Thu Chi \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
-  if (!/<link rel="canonical" href="https:\/\/qulythuchi\.tsudev\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
+  if (!/<link rel="canonical" href="https:\/\/qulythuchi\.tsumind\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
@@ -69,7 +69,7 @@ if (stxt.match(/^Contact: (.+)$/m)?.[1] !== 'mailto:security@tsudev.com') loi.pu
 const hetHan = Date.parse(stxt.match(/^Expires: (.+)$/m)?.[1] ?? '');
 const conNgay = (hetHan - Date.now()) / 86_400_000;
 if (!(conNgay > 0 && conNgay <= 366)) loi.push(`security.txt: Expires phải còn hạn và không quá 1 năm (còn ${Math.round(conNgay)} ngày)`);
-if (!/^Policy: https:\/\/qulythuchi\.tsudev\.com\/security\/$/m.test(stxt)) loi.push('security.txt: Policy phải trỏ https://qulythuchi.tsudev.com/security/');
+if (!/^Policy: https:\/\/qulythuchi\.tsumind\.com\/security\/$/m.test(stxt)) loi.push('security.txt: Policy phải trỏ https://qulythuchi.tsumind.com/security/');
 // /security/ phải là trang thật (SPA trả 200 cho mọi đường dẫn - kiểm nội dung, phiếu SEC2 mục 2).
 const trangSec = existsSync(join(dist, 'security/index.html')) ? readFileSync(join(dist, 'security/index.html'), 'utf8') : '';
 if (!trangSec.includes('Báo lỗ hổng') || !trangSec.includes('Kiểm chứng')) loi.push('security/index.html: thiếu mục Báo lỗ hổng hoặc bảng Kiểm chứng');

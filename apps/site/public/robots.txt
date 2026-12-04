@@ -3,4 +3,4 @@ Allow: /
 Disallow: /app/
 Disallow: /api/
 Disallow: /auth/
-Sitemap: https://qulythuchi.tsudev.com/sitemap.xml
+Sitemap: https://qulythuchi.tsumind.com/sitemap.xml

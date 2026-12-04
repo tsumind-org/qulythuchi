@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 // assetsInlineLimit 0 để Vite không nhét script/CSS nhỏ vào HTML. Web app Flutter KHÔNG do Astro dựng: gom vào
 // dist/app/ sau khi build (scripts/gom-app.mjs).
 export default defineConfig({
-  site: 'https://qulythuchi.tsudev.com',
+  site: 'https://qulythuchi.tsumind.com',
   trailingSlash: 'always',
   compressHTML: true,
   build: { format: 'directory', inlineStylesheets: 'never' },

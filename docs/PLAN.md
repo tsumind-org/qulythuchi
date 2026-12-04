@@ -71,7 +71,8 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       Tiến độ 01/12/2026: rà soát `docs/security-reviews/20261201-b8-thu-muc-du-lieu-windows.md` mục 4 (Linux libsecret
       `account` biên dịch cứng theo ID, macOS sandbox không đọc được container cũ ⇒ đề xuất giữ ID Linux/macOS); Windows
       (`CompanyName`, PR #100) đã có bước chép lần chạy đầu.
-- [ ] **B9 tên miền** (04/12/2026: ADR-0025 bỏ đăng nhập ⇒ không còn chờ IdP TM5; phần site đổi được ngay): đổi `ecosystemDomain` (app) + `ECOSYSTEM_DOMAIN` (site) + `astro.config.mjs` `site` +
+- [ ] **B9 tên miền** (04/12/2026: ADR-0025 bỏ đăng nhập ⇒ không còn chờ IdP TM5. Website ĐÃ đổi sang `qulythuchi.tsumind.com` - canonical, sitemap,
+      security.txt, liên kết chính sách; email `security@`/`contact@` giữ tsudev.com tới TM10; phần app gỡ cùng mã đồng bộ ở NB1b): đổi `ecosystemDomain` (app) + `ECOSYSTEM_DOMAIN` (site) + `astro.config.mjs` `site` +
       `security.txt` + `wrangler.jsonc` (route/biến IdP) + ghim CA (`tool/gen_pinned_roots.sh`) sang `tsumind.com`. Mở khoá:
       `curl -sI https://qulythuchi.tsumind.com` và `https://tsumind.com` trả 200 (TM4/TM6), IdP `id.tsumind.com` (TM5).
       CORS/CSP/OAuth redirect giữ tên cũ tới TM11. Văn bản trang `bao-mat`, `security`, `tai-ve`, tài liệu đổi cùng lúc.
@@ -91,7 +92,9 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
 
 - [x] Chủ dự án chốt 04/12/2026: bỏ máy chủ hoàn toàn, không E5 (ADR-0025).
 - [x] Gỡ khoá RP `RP_PRIVATE_JWK` (phiếu XK-0002; thu hồi phía IdP: phiếu tsudev `20261204-XD1`).
-- [ ] Kiểm kê đường mạng đầy đủ (bảng vào phiếu NB1R mục Kết quả) + `network-egress.json` ở gốc, `check-network-egress.sh` đạt.
+- [x] `network-egress.json` ở gốc (E1 `tsumind.com`/GitHub, E3 Play, E4 mạng nội bộ; `services/sync-api/**` loại trừ tới NB1d),
+      `check-network-egress.sh` ĐẠT (04/12/2026). Lưu ý: cổng tĩnh không bắt URL ghép chuỗi - mã đồng bộ app (`lib/sync`, host từ
+      `config/ecosystem.dart`) vẫn còn tới NB1b; nghiệm thu thật bằng test chế độ máy bay + đo proxy.
 
 ## Phase NB1b - App: gỡ đăng nhập/đồng bộ máy chủ, Pro ngoại tuyến
 
