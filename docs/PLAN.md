@@ -91,7 +91,7 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
 ## Phase NB1a - Dữ liệu ở thiết bị: quyết định + khai báo (ADR-0025, phiếu NB1R)
 
 - [x] Chủ dự án chốt 04/12/2026: bỏ máy chủ hoàn toàn, không E5 (ADR-0025).
-- [x] Gỡ khoá RP `RP_PRIVATE_JWK` (phiếu XK-0002; thu hồi phía IdP: phiếu tsudev `20261204-XD1`).
+- [x] Gỡ khoá RP `RP_PRIVATE_JWK` (phiếu XK-0002; thu hồi phía IdP: phiếu tsudev `XD-0004`).
 - [x] `network-egress.json` ở gốc (E1 `tsumind.com`/GitHub, E3 Play, E4 mạng nội bộ; `services/sync-api/**` loại trừ tới NB1d),
       `check-network-egress.sh` ĐẠT (04/12/2026). Lưu ý: cổng tĩnh không bắt URL ghép chuỗi - mã đồng bộ app (`lib/sync`, host từ
       `config/ecosystem.dart`) vẫn còn tới NB1b; nghiệm thu thật bằng test chế độ máy bay + đo proxy.

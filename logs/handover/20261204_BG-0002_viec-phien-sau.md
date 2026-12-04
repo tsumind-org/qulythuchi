@@ -1,5 +1,7 @@
 # PHIẾU BÀN GIAO - Phiên sau: Phase NB1b (gỡ đăng nhập/đồng bộ máy chủ, Pro ngoại tuyến)
 
+- **Mã phiếu**: BG-0002
+
 - **Từ**: phiên `qulythuchi-d2` (04/12/2026) - **Đến**: phiên kế của `qulythuchi` - **Trạng thái**: MỞ
 
 ## 1. Đã xong phiên này (PR #117)
@@ -17,7 +19,7 @@
 3. 👤 cấp khoá công khai `.tsulic` thật (HD-0012) - chưa có thì dùng `TsuProStatus` từ Play trước, ghi việc 👤.
 4. Phiếu còn MỞ: HD9R/DP-0003 (bản kê phiên bản + huy hiệu bản cũ, `paused: true` Linux/macOS), DP-0001, DP-0004, DP-0005, RQ1, KN5R,
    KN9R (mục 4: nhóm A/B/C trong STATE), HD3, TL2, NN1, TK1, HH1 mục 2-3 (hồ sơ BP 16946 `homepage_url` → tsumind.com).
-5. Chờ phiên tsumind: `~/projects/tsudev/logs/handover/20261204-XD1-*` (NULL `rpPublicJwk`).
+5. Chờ phiên tsumind: `~/projects/tsudev/logs/handover/20261204_XD-0004_*` (NULL `rpPublicJwk`).
 
 ## 3. Bẫy
 

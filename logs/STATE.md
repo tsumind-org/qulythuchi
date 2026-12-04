@@ -15,7 +15,7 @@
 - [ ] Phiếu còn MỞ 03-04/12 chưa xử lý: HD-0007 (đổi tên miền site sang tsumind.com - làm được ngay, B9 không còn chờ TM5), HD9R/DP-0003
   (bản kê phiên bản + huy hiệu bản cũ + cập nhật một chạm), DP-0001 (sổ định danh), DP-0004 (kho bí mật tầng 2), DP-0005 (tuyên bố liên tục
   khoá ký), RQ1 (rà quét bảo mật repo), KN5R, KN9R, HD3, TL2 (thông tin), NN1, TK1. HH1 còn mục 2-3.
-- [ ] Chờ phiên tsumind: phiếu `~/projects/tsudev/logs/handover/20261204-XD1-*` (NULL `rpPublicJwk` ở Neon).
+- [ ] Chờ phiên tsumind: phiếu `~/projects/tsudev/logs/handover/20261204_XD-0004_*` (NULL `rpPublicJwk` ở Neon).
 
 - [x] Deploy production qua GitHub Actions (ADR-0024, `deploy.yml`): tự chạy sau CI xanh trên `main`; secret ở
   Environment `production` (chỉ `main`). Token Cloudflare hết hạn ~28/02/2027 ⇒ 👤 tạo token mới (RELEASE 4b) rồi
