@@ -44,3 +44,16 @@
 
 Viết đầy đủ ở P1 theo `.standards/docs/templates/SECURITY_REVIEW.md` → `docs/THREAT_MODEL.md` (STRIDE cho:
 thiết bị mất, máy chủ bị chiếm, MITM, kẻ xấu trong nhóm ví chung, app độc đọc thông báo, chuỗi cung ứng).
+
+## 6. Nền tảng và thứ tự phát triển (ADR-0009 bộ quy ước, phiếu UT1)
+
+Thứ tự tuyệt đối: **Website** (`qulythuchi.tsudev.com`, sắp `qulythuchi.tsumind.com`; web app `/app/` dùng được ngay) →
+**Windows** (zip portable x64; cổng Windows ADR-0009 2.3 CHƯA đạt: còn thiếu `.exe` cài theo người dùng + `winget`/`scoop`) →
+**Android** (APK GitHub, Play sắp có).
+
+**Tạm dừng từ 02/12/2026**: Linux, macOS, iOS - không dựng/ký/phát hành, không job CI `macos-*` (`apple.yml` đã gỡ; ma trận
+`release.yml`/`ci.yml` chỉ còn Windows). Bản Linux/macOS đã phát hành giữ nguyên trên GitHub Releases. Mã nguồn các nền tảng này
+GIỮ trong repo (không xoá) để mở lại khi chủ dự án ấn định ngày (KHÔNG tự chọn ngày).
+
+Hướng dữ liệu (chủ dự án chốt 04/12/2026, ADR-0008 bộ quy ước): dữ liệu tuyệt đối ở thiết bị - bỏ máy chủ đồng bộ, đăng nhập,
+email chuyển tiếp; chi tiết Phase NB1 ở `docs/PLAN.md` và `docs/adr/0025-*`.

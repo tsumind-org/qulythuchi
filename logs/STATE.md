@@ -9,6 +9,14 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **NB1 (ƯU TIÊN, ADR-0025, chủ dự án chốt 04/12/2026 "bỏ máy chủ hoàn toàn")**: Phase NB1a (kiểm kê + `network-egress.json`) →
+  NB1b (gỡ đăng nhập/đồng bộ máy chủ, Pro `.tsulic`/Play, `tsumind_ui` v0.14.0 - phiếu HD-0010/HD-0012) → NB1c (LAN `tsulink` + `.tsubak`)
+  → NB1d (đóng máy chủ có nhật ký xoá). 👤 cấp khoá công khai `.tsulic` thật (HD-0012).
+- [ ] Phiếu còn MỞ 03-04/12 chưa xử lý: HD-0007 (đổi tên miền site sang tsumind.com - làm được ngay, B9 không còn chờ TM5), HD9R/DP-0003
+  (bản kê phiên bản + huy hiệu bản cũ + cập nhật một chạm), DP-0001 (sổ định danh), DP-0004 (kho bí mật tầng 2), DP-0005 (tuyên bố liên tục
+  khoá ký), RQ1 (rà quét bảo mật repo), KN5R, KN9R, HD3, TL2 (thông tin), NN1, TK1. HH1 còn mục 2-3.
+- [ ] Chờ phiên tsumind: phiếu `~/projects/tsudev/logs/handover/20261204-XD1-*` (NULL `rpPublicJwk` ở Neon).
+
 - [x] Deploy production qua GitHub Actions (ADR-0024, `deploy.yml`): tự chạy sau CI xanh trên `main`; secret ở
   Environment `production` (chỉ `main`). Token Cloudflare hết hạn ~28/02/2027 ⇒ 👤 tạo token mới (RELEASE 4b) rồi
   `gh secret set -f ~/.config/tsumind/qulythuchi-cloudflare.env --env production` (tài khoản admin `tsudev-tsudev`).
@@ -62,6 +70,10 @@ Phiên khác làm:
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 04/12/2026 (phiên `qulythuchi-d2`): bộ quy ước v10.10.0 → **v13.36.0**; **UT1** dừng Linux/macOS/iOS (gỡ `apple.yml`, ma trận chỉ
+  Windows, website trạng thái "Tạm dừng"); **XK-0002** gỡ khoá RP (xoá secret Worker + `shred` tệp); **ADR-0025** + Phase NB1a-d;
+  Kế hoạch huy hiệu (HH1/HD4R); JSON-LD website. Phiếu đóng: UT1, HD4R, CT0, XK-0002 (phần repo).
 
 - 01/12/2026: **MH1 xong phần agent** (chủ dự án uỷ quyền): mật khẩu keystore Android RAW_TOKEN ⇒ KEY=VALUE ở
   `~/.config/tsumind/qulythuchi-android-{upload,apk}.env`, tách khỏi `~/khoa-ky/qulythuchi`; `android-keys.sh` đọc tệp

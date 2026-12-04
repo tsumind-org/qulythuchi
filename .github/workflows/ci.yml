@@ -3,6 +3,7 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
+  workflow_dispatch:
 permissions: { contents: read }
 concurrency:
   group: ci-${{ github.ref }}
@@ -89,7 +90,7 @@ jobs:
           git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - name: Gói hệ thống cho build Linux (GTK, libsecret)
+      - name: Gói hệ thống cho test (clang, libsecret)
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev >/dev/null
@@ -109,9 +110,6 @@ jobs:
           dart format --output=none --set-exit-if-changed lib test tool
           flutter analyze --fatal-infos
           flutter test
-      - name: Build Linux
-        working-directory: apps/app
-        run: flutter build linux --release
       - name: Build web (tài nguyên tự phục vụ, checksum ghim)
         working-directory: apps/app
         run: |
@@ -130,9 +128,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, target: linux }
+          # Linux/macOS tạm dừng (ADR-0009 bộ quy ước, phiếu UT1) - chỉ Windows.
           - { os: windows-2025, target: windows }
-          - { os: macos-15, target: macos }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults: { run: { shell: bash } }
@@ -144,47 +141,23 @@ jobs:
           git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - name: Gói hệ thống Linux (GTK, Tesseract tiếng Việt, màn hình ảo)
-        if: matrix.target == 'linux'
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -yq clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev \
-            tesseract-ocr tesseract-ocr-vie xvfb gnome-keyring dbus >/dev/null
       - name: Ngôn ngữ OCR có trên máy (ghi vào ADR-0021)
         run: |
-          case "${{ matrix.target }}" in
-            linux) tesseract --list-langs ;;
-            windows) powershell -NoProfile -Command "[Windows.Media.Ocr.OcrEngine,Windows.Foundation,ContentType=WindowsRuntime] > \$null; [Windows.Media.Ocr.OcrEngine]::AvailableRecognizerLanguages | ForEach-Object LanguageTag" || true ;;
-            macos)
-              sw_vers
-              printf '%s\n' 'import Vision' 'let r = VNRecognizeTextRequest()' 'r.recognitionLevel = .accurate' \
-                'print(try r.supportedRecognitionLanguages())' | swift - || true ;;
-          esac
+          powershell -NoProfile -Command "[Windows.Media.Ocr.OcrEngine,Windows.Foundation,ContentType=WindowsRuntime] > \$null; [Windows.Media.Ocr.OcrEngine]::AvailableRecognizerLanguages | ForEach-Object LanguageTag" || true
       - name: OCR thật trên hóa đơn vẽ sẵn
         working-directory: apps/app
         run: |
           set -euo pipefail
           flutter pub get
           flutter gen-l10n
-          if [ "${{ matrix.target }}" = linux ]; then
-            xvfb-run -a flutter test integration_test/desktop_ocr_test.dart -d linux
-          else
-            flutter test integration_test/desktop_ocr_test.dart -d ${{ matrix.target }}
-          fi
+          flutter test integration_test/desktop_ocr_test.dart -d ${{ matrix.target }}
       - name: Đo khởi động bản release tới khung hình đầu tiên (LANGUAGE_SELECTION 5.1, ≤ 1 giây)
-        # Không chặn: chỉ đo và ghi vào tóm tắt job (AGENTS.md B.4). Linux cần Secret Service ⇒ gnome-keyring trong
-        # phiên D-Bus riêng (app lưu khóa CSDL ở kho bí mật của hệ điều hành).
+        # Không chặn: chỉ đo và ghi vào tóm tắt job (AGENTS.md B.4).
         working-directory: apps/app
         run: |
           set -euo pipefail
           flutter build ${{ matrix.target }} --release
-          case "${{ matrix.target }}" in
-            linux)
-              dbus-run-session -- sh -c 'echo -n qt | gnome-keyring-daemon --replace --daemonize --unlock --components=secrets >/dev/null &&
-                xvfb-run -a python3 -I tool/do_khoi_dong.py "$0"' build/linux/x64/release/bundle/qulythuchi ;;
-            windows) python -I tool/do_khoi_dong.py build/windows/x64/runner/Release/qulythuchi.exe ;;
-            macos) python3 -I tool/do_khoi_dong.py "build/macos/Build/Products/Release/Quly Thu Chi.app/Contents/MacOS/Quly Thu Chi" ;;
-          esac
+          python -I tool/do_khoi_dong.py build/windows/x64/runner/Release/qulythuchi.exe
 
   android:
     # Dựng APK release (ký khoá debug - chỉ kiểm dựng, KHÔNG phát hành) để lỗi Gradle/AAR metadata/compileSdk lộ ra ở PR

@@ -26,6 +26,11 @@ function kiemTra(tep, html) {
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script[^>]*>/gi)];
   for (const [, attrs, body] of scripts) {
+    // Khối dữ liệu JSON-LD không chạy mã (CSP script-src không áp) - cho phép, nhưng phải là JSON hợp lệ.
+    if (/\btype="application\/ld\+json"/.test(attrs)) {
+      try { JSON.parse(body); } catch { loi.push(`${ten}: JSON-LD hỏng`); }
+      continue;
+    }
     if (!/\bsrc="\//.test(attrs) || body.trim()) loi.push(`${ten}: script nội tuyến (CSP chặn): ${attrs}`);
   }
   const viTriTheme = html.indexOf('<script src="/theme.js">');

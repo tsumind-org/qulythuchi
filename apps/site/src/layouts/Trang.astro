@@ -18,6 +18,19 @@ const { tieuDe, moTa, duongDan, anChiMuc = false } = Astro.props;
 const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuMIND` : `${SAN_PHAM} | TsuMIND`;
 const url = `${SITE}${duongDan}`;
 const nam = new Date().getFullYear();
+// JSON-LD SoftwareApplication (CERTIFICATION.md mục 2.2): chỉ trang chủ, giá 0.
+const ldJson = duongDan === '/' ? JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SAN_PHAM,
+  url: SITE + '/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Windows, Android, Web',
+  inLanguage: ['vi', 'en'],
+  license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+  publisher: { '@type': 'Organization', name: 'TsuMIND' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+}) : null;
 const menu = [
   { href: '/tinh-nang/', ten: 'Tính năng' },
   { href: '/bao-mat/', ten: 'Bảo mật' },
@@ -63,6 +76,7 @@ const FONT_MAN_DAU = [
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
+    {ldJson && <script is:inline type="application/ld+json" set:html={ldJson} />}
   </head>
   <body data-platform="web">
     <a class="bo-qua" href="#noi-dung">Bỏ qua tới nội dung</a>
