@@ -43,3 +43,5 @@ Số đo là điểm khởi đầu: có thể gồm liên kết tài liệu, kh�
   `config/ecosystem.dart` (host). Android: `INTERNET` có, `allowBackup="false"`. Máy chủ: OIDC, đồng bộ, R2, Email Routing (hộp thư
   niêm phong), Play RTDN, quyền lợi RP (khoá RP đã gỡ - XK-0002).
 - CÒN: bảng kiểm kê đầy đủ + `network-egress.json` (NB1a), gỡ mã (NB1b), LAN sync (NB1c), đóng máy chủ có nhật ký xoá (NB1d).
+- 04/12: `network-egress.json` ở gốc, `check-network-egress.sh` ĐẠT (sau khi website sang `tsumind.com`). Cổng tĩnh không bắt URL ghép chuỗi của
+  app ⇒ nghiệm thu thật ở NB1b (chế độ máy bay + proxy).
