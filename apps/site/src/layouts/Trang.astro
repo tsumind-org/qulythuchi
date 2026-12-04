@@ -26,11 +26,11 @@ const ldJson = duongDan === '/' ? JSON.stringify({
   url: SITE + '/',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'Windows, Android, Web',
-  inLanguage: ['vi', 'en'],
+  inLanguage: 'vi',
   license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   publisher: { '@type': 'Organization', name: 'TsuMIND' },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
-}) : null;
+}).replace(/</g, '\\u003c') : null; // thoát < để không đóng được thẻ script
 const menu = [
   { href: '/tinh-nang/', ten: 'Tính năng' },
   { href: '/bao-mat/', ten: 'Bảo mật' },

@@ -26,9 +26,15 @@ function kiemTra(tep, html) {
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script[^>]*>/gi)];
   for (const [, attrs, body] of scripts) {
-    // Khối dữ liệu JSON-LD không chạy mã (CSP script-src không áp) - cho phép, nhưng phải là JSON hợp lệ.
-    if (/\btype="application\/ld\+json"/.test(attrs)) {
-      try { JSON.parse(body); } catch { loi.push(`${ten}: JSON-LD hỏng`); }
+    // Khối dữ liệu JSON-LD không chạy mã (CSP script-src không áp) - cho phép khi thuộc tính DUY NHẤT là đúng
+    // type="application/ld+json" (chặn `data-type=`, thêm src/on*), thân là đối tượng JSON hợp lệ và không chứa `<`
+    // (JSON-LD do repo sinh phải thoát `<` thành \u003c - chặn `</script` / `<!--` thoát khỏi khối).
+    if (/type=/i.test(attrs) && /ld\+json/i.test(attrs)) {
+      if (!/^\s+type="application\/ld\+json"\s*$/.test(attrs)) { loi.push(`${ten}: JSON-LD có thuộc tính lạ: ${attrs}`); continue; }
+      if (body.includes('<')) { loi.push(`${ten}: JSON-LD chứa ký tự < chưa thoát`); continue; }
+      let duLieu;
+      try { duLieu = JSON.parse(body); } catch { loi.push(`${ten}: JSON-LD hỏng`); continue; }
+      if (duLieu === null || typeof duLieu !== 'object') loi.push(`${ten}: JSON-LD phải là đối tượng/mảng`);
       continue;
     }
     if (!/\bsrc="\//.test(attrs) || body.trim()) loi.push(`${ten}: script nội tuyến (CSP chặn): ${attrs}`);
