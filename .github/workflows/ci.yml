@@ -173,6 +173,15 @@ jobs:
           git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      # Đệm Gradle: Maven Central trả 429 khi runner tải lại toàn bộ (CI main 05/12/2026). Đệm của PR chỉ ghi trong
+      # phạm vi ref của PR (GitHub cô lập), nhánh main không đọc được đệm PR.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('apps/app/android/**/*.gradle*', 'apps/app/android/gradle/wrapper/gradle-wrapper.properties', 'apps/app/pubspec.lock') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Build APK release (khoá debug, không phát hành)
         working-directory: apps/app
         run: |

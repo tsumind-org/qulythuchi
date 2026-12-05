@@ -1,6 +1,6 @@
 # Sinh tự động bởi scripts/sync-standards.sh - KHÔNG sửa tay.
 repo=tsumind-org/tsumind-standards
-ref=v13.36.0
-version=13.36.0
-commit=2eb22d21afc5c3a0fd1c80b9bd632e15e02588b9
-synced_at=21:22 04/12/2026
+ref=v13.37.0
+version=13.37.0
+commit=08e7e682281bdd5b0208d425b1e19dc50ba3c4fe
+synced_at=07:49 05/12/2026

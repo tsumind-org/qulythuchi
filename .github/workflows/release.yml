@@ -223,7 +223,7 @@ jobs:
           - Windows: chưa ký Authenticode - SmartScreen có thể hỏi; đối chiếu SHA-256 trước khi chạy.
           - Linux, macOS: tạm dừng phát triển (bản cũ vẫn ở các Release trước).
           - Android: $android
-          - iPhone/iPad: chưa có trên App Store - dùng bản web https://qulythuchi.tsudev.com/app/
+          - iPhone/iPad: chưa có trên App Store - dùng bản web https://qulythuchi.tsumind.com/app/
 
           English: Quly Thu Chi $V, an end-to-end encrypted personal finance app (AGPL-3.0-only). Verify downloads with
           SHA256SUMS.txt (Sigstore-signed) and \`gh attestation verify <file> --repo tsumind-org/qulythuchi\`.
