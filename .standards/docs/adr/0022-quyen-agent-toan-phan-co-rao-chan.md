@@ -34,7 +34,7 @@ Bài học `XD-0003` mục 4: "toàn quyền tự động" chỉ có hiệu lự
   `tsu-kv liet-ke|kiem|nap|so-sanh` (KHÔNG allow `tsu-kv chay`: mẫu ký tự đại diện không khoá được lệnh sau `--`, allow thì lách
   được mọi deny - rà độc lập PR #287), `wrangler secret put`/`deploy`, `d1 migrations apply --remote`, `duyet-pr.py`, `duyet-moi-truong.py`.
 - `deny` hẹp thay bẫy rộng: `git push origin +*` (đẩy đè), xoá nhánh mặc định, đổi tên repo/org, `gh auth token` đứng riêng, đọc tệp bí mật.
-- `autoMode.allow`: 7 dòng nói rõ cho bộ phân loại rằng tự duyệt/gộp làn C và tự duyệt Environment qua công cụ tất định là quy trình đã
+- `autoMode.allow`: 8 dòng nói rõ cho bộ phân loại rằng tự duyệt/gộp làn C và tự duyệt Environment qua công cụ tất định là quy trình đã
   được chủ dự án duyệt (ADR-0015/0020/0022), không phải "phá giám sát"; thay câu `hard_deny` mâu thuẫn.
 - `attribution` rỗng (`HD-0017`, quy tắc "đứng tên chủ dự án").
 - Áp lên máy: chủ dự án chạy `ap-mau-quyen.py --ghi` (sao lưu `settings.json.bak-*`). Agent KHÔNG tự sửa `~/.claude/settings.json`,
@@ -72,8 +72,33 @@ Mỗi việc ghi `[OWNER]` vào STATE kèm lệnh một dòng, rồi làm việc
 | Tạo/xoay token nền tảng | ADR-0003, ADR-0007 | `tsu-kv dat-khoa <bo>` |
 | Khoá ký ngoại tuyến (minisign, keystore) | D-06 | theo `templates/lien-tuc-khoa/README.md` |
 | Biểu mẫu cửa hàng cần đăng nhập, 2FA, thanh toán | cần người | theo `STORE_SUBMISSION.md` |
-| Áp mẫu quyền, cài lại bản sao hook/công cụ | 12.9 | `python3 ~/.claude/hooks/ap-mau-quyen.py --ghi` |
+| Áp mẫu quyền, cài lại bản sao hook/công cụ | 12.9 | `python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi` (LO-0016: chạy bản trong repo; bản sao ở `~/.claude/hooks/` từ `13.41.0` tự dò về repo) |
 | PR/lượt chạy của tài khoản ngoài máy | ADR-0020 2.3.1 | duyệt tay sau khi đọc |
+
+### 2.5. Bổ sung 05/12/2026 (`XD-0008`, `13.41.0`): toàn quyền duyệt PR, Dependabot, cảnh báo bảo mật
+
+Chủ dự án ủy quyền bằng văn bản (nguyên văn ở phiếu `XD-0008` mục 1) cho mọi agent trên máy "toàn quyền duyệt PR trên GitHub", "đóng
+Dependabot và xử lý tất cả cảnh báo bảo mật", để không task/Phase nào dừng vì quyền. Đối chiếu với chính sách hiện hành, chốt:
+
+1. **PR của mọi agent trên máy, mọi làn** (kể cả workflow, cổng, CODEOWNERS/ruleset, LICENSE/NOTICE, phát hành/ký/updater/deploy, kênh
+   ủng hộ): agent tự duyệt và gộp qua `duyet-pr.py --gop` - đã có từ ADR-0020, không cần thêm cờ. Rào chắn tối thiểu GIỮ (đúng đề xuất
+   `XD-0008` mục 3): CI xanh, agent đọc toàn diff, làn B `--da-ra`, làn C thêm `--ra-doc-lap` (subagent opus), nhật ký `duyet-pr.log` +
+   nội dung Approve ghi lý do. ADR-0005 câu "tệp nhạy cảm ⇒ chờ chủ dự án" đã được ADR-0020 thay.
+2. **PR Dependabot**: vá/minor gom vào một PR của máy (ADR-0004 2.3.7, ADR-0011) rồi đi điểm 1; MAJOR ⇒ agent tự mở PR nâng cấp riêng
+   (sửa mã theo thay đổi phá vỡ, chạy test) rồi đi điểm 1. Agent tự **đóng** mọi PR Dependabot (kể cả MAJOR) khi đã gom/thay bằng PR
+   nâng cấp hoặc khi quyết không nâng cấp - bình luận PR nêu lý do.
+3. **Cảnh báo bảo mật** (Dependabot, code scanning, secret scanning): agent tự xử lý tất cả. Ưu tiên sửa gốc (nâng gói, sửa mã). Bỏ qua
+   (`dismiss`) được khi có lý do đúng tên API của từng loại (Dependabot: `fix_started`, `inaccurate`, `no_bandwidth`, `not_used`,
+   `tolerable_risk`; code scanning: `false positive`, `won't fix`, `used in tests`; secret scanning: `false_positive`, `wont_fix`, `revoked`,
+   `used_in_tests`) VÀ `dismissed_comment` nêu bằng chứng; từng cảnh báo một sau khi đọc, không vòng lặp bỏ qua hàng loạt; chấp nhận rủi
+   ro lâu dài thì thêm dòng `THREAT_MODEL.md`. Secret scanning của khoá thật chỉ đóng sau khi khoá đã thu hồi (`SECURITY_BASELINE` 9.2);
+   dương tính giả đóng được khi có bằng chứng. Đóng PR Dependabot MAJOR vá một cảnh báo bảo mật ⇒ cảnh báo đó vẫn xử lý theo điểm này.
+4. **KHÔNG mở**: PR/lượt chạy của tài khoản ngoài máy (người đóng góp bên ngoài, bot lạ) vẫn thoát 4 - ủy quyền nói về thao tác của agent
+   trên máy; Approve mã người ngoài là rủi ro chuỗi cung ứng mà rào chắn tất định không đánh giá được. Agent tóm tắt diff + báo chủ dự án.
+   D-06 (khoá riêng ký phát hành) giữ nguyên.
+5. **Lớp máy**: `ap-mau-quyen.py` từ `13.41.0` ghi cả `autoMode.allow` và `attribution` (`XD-0006`, `HD-0017`) - dòng thêm tay ngoài mẫu
+   được giữ và báo; chạy được từ bản sao (`LO-0016`). Chủ dự án áp bằng đúng một lệnh ở bảng 2.4; cấu hình quyền là của máy nên áp một
+   lần có hiệu lực cho mọi repo `~/projects/*`, không cần phiếu `HD` từng repo.
 
 ## 3. Rủi ro (SECURITY_BASELINE 12.4) và biện pháp bù
 
