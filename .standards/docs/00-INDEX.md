@@ -36,6 +36,10 @@
   ở lần phát hành kế, fork giữ bản dịch upstream); **tốc độ xây dựng** là tiêu chí ưu tiên, chỉ cắt lãng phí (04/12/2026, `v13.37.0`)
 - [ADR-0022](adr/0022-quyen-agent-toan-phan-co-rao-chan.md) - **quyền agent toàn phần có rào chắn**: mẫu quyền máy + `autoMode.allow`,
   agent tự duyệt MỌI Environment (kể cả khoá ký, rà độc lập opus + nhật ký) qua `duyet-moi-truong.py` (04/12/2026, `v13.38.0`)
+- [ADR-0023](adr/0023-lan-ban-quyen-agent-duyet-co-rao.md) - **làn bản quyền**: agent Approve + gộp PR chỉ đỏ cổng `Bảo vệ bản quyền`
+  qua `duyet-pr.py` (rà độc lập opus, tự chạy lại cổng) (05/12/2026, `v13.43.0`; mục 2.2 thay bởi ADR-0024)
+- [ADR-0024](adr/0024-toan-quyen-agent-giu-4-rao-chan.md) - **toàn quyền agent, giữ 4 rào chắn**: tự duyệt + gộp MỌI PR của máy kể cả
+  giấy phép/bản quyền/cổng (làn C), Dependabot kể cả MAJOR; giữ bí mật, khoá ký, không vượt ruleset + CI xanh, cảnh báo sửa rồi mới đóng (05/12/2026, `v13.46.0`)
 - Các ADR khác: [`adr/`](adr/) (0001-0007, 0013-0017).
 
 ## Đọc theo vai trò
@@ -140,7 +144,7 @@
 | [`INSTALL_LOCATIONS.md`](INSTALL_LOCATIONS.md) | Vị trí cài đặt và dữ liệu chuẩn: cài theo người dùng (không UAC), thư mục `TsuMIND\<Sp>` theo hệ điều hành, cấm Documents/OneDrive, tắt sao lưu đám mây | Bất khả xâm phạm |
 | [`CONTROL_PLANE.md`](CONTROL_PLANE.md) | Trạm điều hành `console.tsumind.com` (Cloudflare Access + 7 lớp khoá) và cổng xác thực tập trung `id.tsumind.com`; website công khai chỉ đọc; hợp đồng điều hành website sản phẩm | Bất khả xâm phạm |
 | [`DISK_AND_WSL_SAFETY.md`](DISK_AND_WSL_SAFETY.md) | An toàn ổ đĩa/VHDX/WSL: tiền kiểm, chờ có điều kiện, nhật ký TRƯỚC/SAU; agent không tắt WSL của chính mình; mục 5 terminal và tải máy (hàng đợi `nang`, tmux tối giản + `da` + báo "cần xem", `.wslconfig`) | Bất khả xâm phạm |
-| [`LOCAL_SYNC.md`](LOCAL_SYNC.md) | TsuLink: đồng bộ trực tiếp giữa thiết bị qua Wi-Fi nội bộ/Bluetooth/QR, không internet; sao lưu `.tsubak` | Bất khả xâm phạm |
+| [`LOCAL_SYNC.md`](LOCAL_SYNC.md) | TsuLink: đồng bộ trực tiếp giữa thiết bị qua Wi-Fi nội bộ/Bluetooth/QR, không internet; nhóm khoá lai `X25519MLKEM768`, thay khoá thiết bị (v13.39.0; chứng thư thay khoá riêng v13.40.0); sao lưu `.tsubak` | Bất khả xâm phạm |
 | [`STORE_SUBMISSION.md`](STORE_SUBMISSION.md) | Nộp duyệt cửa hàng/nền tảng: phiên agent điền biểu mẫu trên trình duyệt | Bất khả xâm phạm |
 | [`CERTIFICATION.md`](CERTIFICATION.md) | Huy hiệu/chứng nhận/nhãn hiệu/bản quyền: danh mục theo loại sản phẩm, Kế hoạch huy hiệu, hồ sơ trong repo, sổ hồ sơ OpenSSF (ADR-0012) | Bất khả xâm phạm |
 | [`APPLE_CICD.md`](APPLE_CICD.md) | Apple iOS/iPadOS/macOS: CI/CD từ Ubuntu, ký, TestFlight, bí mật `APPLE_*`, script `scripts/apple/` | Bất khả xâm phạm |
