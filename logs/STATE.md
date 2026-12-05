@@ -17,10 +17,13 @@
   khoá ký), RQ1 (rà quét bảo mật repo), KN5R, KN9R, HD3, TL2 (thông tin), NN1, TK1. HH1 còn mục 2-3.
 - [x] **NB1b-1** (05/12/2026, PR #120 đã gộp qua `duyet-pr.py --gop`): thẻ "Đồng bộ qua máy chủ sắp ngừng" (Tài khoản + Tổng quan,
   chỉ khi đăng nhập) + "Kéo về và sao lưu" = `pullForShutdown()` (kéo bản ghi + tải mọi ảnh còn thiếu, kiểm mở được mới lưu) rồi
-  `.qtbak`. Test `test/nb1b_shutdown_pull_test.dart` (6 ca). Bản beta `v26.12.0501-beta.1` cắt sau PR CHANGELOG (chủ dự án ủy quyền
-  05/12). Kế: NB1b-2 (phiếu BG-0003 mục 2.3).
-- [ ] **HD-0025** (phiên tsumind-standards 05/12/2026, ADR-0022): PR #121 đồng bộ v13.38.0. `duyet-moi-truong.py` đã có ở thư mục
-  hook của máy (05/12) ⇒ lượt Environment `release`/`production` duyệt CHỈ qua công cụ; mỗi lượt một dòng STATE.
+  `.qtbak`. Test `test/nb1b_shutdown_pull_test.dart` (6 ca). Bản beta **`v26.12.0502-beta.1`** (lượt release 47483817936; chủ dự án
+  ủy quyền 05/12). Thẻ `v26.12.0501-beta.1` trượt job Windows (FileVersion ngày 01-09, sửa PR #123, AKB `ISS-20261205-1207-f0c1`,
+  phiếu KN-0026 gửi bộ quy ước) - giữ thẻ, không Release. Kế: NB1b-2 (phiếu BG-0003 mục 2.3).
+- [x] **HD-0025** (ADR-0022): PR #121 đồng bộ v13.38.0 đã gộp. `duyet-moi-truong.py` có ở thư mục hook của máy.
+- [ ] `[OWNER]` Environment `release` (khoá ký APK) và `production` chỉ có `branch_policy`, KHÔNG có required reviewer ⇒ job ký chạy không
+  chờ duyệt, công cụ ADR-0022 không có tác dụng (rà độc lập opus 05/12). `production` bỏ người duyệt có chủ đích (ADR-0024); `release`:
+  `docs/RELEASE.md` mục 4 khuyến nghị bật. Agent KHÔNG sửa cấu hình Environment (HD-0025 mục 2) - chủ dự án quyết.
 - [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
   `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
   tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.
