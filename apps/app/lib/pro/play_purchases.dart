@@ -7,7 +7,7 @@ import 'purchases.dart';
 
 /// Google Play Billing cho bản `TSU_CHANNEL=play` (ADR-0008 mục 2.4, ADR-0025: không máy chủ quyền lợi).
 ///
-/// - Pro: thuê bao `tsudev_pro`, CHỈ gói cơ sở trả trước `nam` (bỏ qua mọi gói/ưu đãi khác nếu lỡ tạo).
+/// - Pro: thuê bao `tsudev_pro`, CHỈ gói cơ sở trả trước `nam` (bỏ qua mọi gói/ưu đãi khác nếu lỡ tạo). TMNC-EXCEPTION: ID sản phẩm Play
 /// - Ủng hộ: tiêu hao `ung_ho_*`, tiêu thụ ngay khi Play báo đã thanh toán.
 /// - Hoàn tất (acknowledge/consume) ngay trên máy khi Play báo `purchased`/`restored`; quá 3 ngày không acknowledge
 ///   Play tự hoàn tiền, nên lỗi hoàn tất được thử lại ở lần Play giao lại.

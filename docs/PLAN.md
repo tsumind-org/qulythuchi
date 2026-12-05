@@ -7,7 +7,7 @@
 ## Mục tiêu
 
 App quản lý thu chi **local-first, mã hóa đầu-cuối (E2EE)**, chạy trên Android, iOS, Windows, macOS, Linux và
-web (`https://qulythuchi.tsudev.com`), đồng bộ giữa các thiết bị cùng tài khoản TsuMIND. Chi phí vận hành 0 đồng.
+web (`https://qulythuchi.tsumind.com`); dữ liệu chỉ ở thiết bị, không tài khoản (ADR-0025, từ 04/12/2026). Chi phí vận hành 0 đồng.
 
 ## Ràng buộc đã chốt với chủ dự án (17/11/2026)
 
@@ -20,7 +20,7 @@ web (`https://qulythuchi.tsudev.com`), đồng bộ giữa các thiết bị cù
 | Ngôn ngữ | Tiếng Việt (mặc định) + tiếng Anh |
 | Ví chung gia đình | Có, ở phase sau; khóa theo từng ví thiết kế từ đầu |
 | Giấy phép | AGPL-3.0 (ADR-0005) |
-| Tên miền / mã app | `qulythuchi.tsudev.com` / `com.tsudev.qulythuchi` |
+| Tên miền / mã app | `qulythuchi.tsumind.com` / `com.tsumind.qulythuchi` (B8, TM7b) |
 | Phân loại dữ liệu | **D3** (tài chính) ⇒ rà soát bảo mật bắt buộc, ghim chứng chỉ |
 
 ## Các phase
@@ -35,7 +35,7 @@ web (`https://qulythuchi.tsudev.com`), đồng bộ giữa các thiết bị cù
 | P5 | Máy chủ `services/sync-api` | Workers + D1 + R2: RP OIDC TsuMIND, token app, thiết bị, API đồng bộ bản mã, tệp đính kèm, giới hạn tần suất, header bảo mật; triển khai production |
 | P6 | Đồng bộ trong app | Đăng nhập, thiết lập mật khẩu mã hóa + khóa khôi phục 24 từ, đồng bộ nền, quản lý/thu hồi thiết bị, ghim chứng chỉ |
 | P7 | Tự nhập + thông minh | Bộ đọc thông báo ngân hàng VN, bộ phân tích sao kê, OCR trên máy, giọng nói tiếng Việt, email chuyển tiếp niêm phong, tự xếp danh mục, widget |
-| P8 | Web + site | Flutter web (PWA) tại `/app`, trang giới thiệu Astro, tải về, chính sách riêng tư; thẻ ở tsudev.com/apps |
+| P8 | Web + site | Flutter web (PWA) tại `/app`, trang giới thiệu Astro, tải về, chính sách riêng tư; thẻ ở tsumind.com/apps |
 | P9a | Tiện ích tài chính cá nhân (yêu cầu 19/11/2026) | Số dư theo kỳ + chuyển số dư, khoản thu nhiều đợt + cộng thu, thuế TNCN (ước tính, gross/net, hạn, nhắc), QR thanh toán VietQR/EMVCo (quét, mở app ngân hàng, tạo mã nhận), đủ tiền tệ ISO 4217, nhập theo tệp mẫu, ba lối đăng nhập + chế độ khách (ADR-0014) |
 | P9 | Ví chung gia đình | Khóa danh tính X25519, mời/nhận thành viên, phân quyền xem/ghi, thu hồi + xoay khóa ví (ADR-0015) |
 | P10 | Phát hành + kiểm định | Release ký, SBOM, chứng thực nguồn gốc; APK, MSIX/zip, dmg, deb/rpm/AppImage; Scoop/brew/APT/winget; rà soát mối đe dọa, quét DAST (ZAP), kiểm thử khôi phục |
@@ -93,13 +93,20 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       hồ sơ cửa hàng, `package-linux.sh`. Kèm URL sót của B9: README, `packaging/package.json`, mẫu báo lỗi, DAST (ZAP quét host mới,
       VirusTotal kiểm cả hai), `brand.json` `domain` (og-image sinh lại). GIỮ: dòng lịch sử `antivirus.md` (thư đã gửi), `trust.json`
       (liên kết số đo theo ngày, đo lại khi làm mới), kiểm 301 host cũ trong `deploy.yml`.
-- [ ] **B10 updater + gói**: kênh cập nhật `*.tsumind.com`; manifest gói lần đầu phát hành dùng `tsumind.QulyThuChi`.
-      Mở khoá: B8 + B9.
+- [x] **B10 updater + gói**: kênh cập nhật `*.tsumind.com`; manifest gói lần đầu phát hành dùng `tsumind.QulyThuChi`.
+      Mở khoá: B8 + B9. Xong 06/12/2026 (kiểm, không cần đổi mã): `packaging/package.json` winget `tsumind.QulyThuChi`,
+      publisher TsuMIND, homepage `qulythuchi.tsumind.com` (#132); `network-egress.json` chỉ cho cập nhật qua `tsumind.com` + GitHub;
+      app CHƯA có mã updater (bản kê phiên bản + cập nhật một chạm là phiếu HD9R/DP-0003 - dựng thẳng trên `tsumind.com`); chưa repo
+      gói nào có bản kê qulythuchi (đăng ký ở bản chính thức đầu, `docs/RELEASE.md` mục 6). Cổng B7 chặn tên cũ quay lại.
 - [x] **Gói `tsumind_ui`** thay `tsudev_ui` (import, khoá `tsu-sign-in-tsudev`). Xong 01/12/2026 (phiếu UIF2): ghim
       `tsumind_ui` v0.12.0; bỏ `ProNotice` (7.3), `proWebUrl` về app, gọi `removeLegacyLocalKeys` khi mở app. Còn lại
       thuộc LG4: `TsuSignInScreen` ngừng dùng (0.11.0) - màn chào đang `ignore_for_file: deprecated_member_use`, khoá
       `tsu-sign-in-tsudev` (id lối vào đã lưu ở máy người dùng) giữ trong allowlist tới khi thay màn chào.
-- [ ] **B7 cổng CI** `NAMING_LEGACY=full NAMING_STRICT=1` trong `ci.yml` sau khi B8-B9 xong (trước đó cổng đỏ thường trực).
+- [x] **B7 cổng CI** `NAMING_LEGACY=full NAMING_STRICT=1` trong `ci.yml` sau khi B8-B9 xong (trước đó cổng đỏ thường trực).
+      Xong 06/12/2026 (nhánh `chore/tm7b-b7-cong-ten-cu`): 207 → 0 dòng. Sửa chú thích `tsudev-standards`, SECURITY.md + ARCHITECTURE +
+      IDENTITY + FEATURES theo ADR-0025 (không tài khoản), `PrivacyInfo.xcprivacy` hết khai dữ liệu thu thập, NOTICE nhãn TsuMIND.
+      Allowlist VĨNH VIỄN: SKU `tsudev_pro`, danh tính ký bản cũ, ID Linux/macOS, lịch sử (PLAN, antivirus, THREAT_MODEL T25/T31/T34);
+      TẠM: `services/sync-api/` (gỡ ở NB1d), `docs/store/google-play.md` (đợt Play DP-0008), `docs/security/trust.json` (đo lại).
 - [ ] **Play Console** (👤 hoặc agent có quyền): tên sản phẩm "TsuDEV Pro" → "TsuMIND Pro" (ID `tsudev_pro` giữ).
 
 ## Phase NB1a - Dữ liệu ở thiết bị: quyết định + khai báo (ADR-0025, phiếu NB1R)

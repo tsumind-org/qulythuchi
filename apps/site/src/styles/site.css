@@ -1,9 +1,9 @@
-/* Giao diện qulythuchi.tsumind.com: lớp nền chung + bản sắc qulythuchi (tsudev-standards v5.0.0, DESIGN_SYSTEM.md mục
+/* Giao diện qulythuchi.tsumind.com: lớp nền chung + bản sắc qulythuchi (tsumind-standards v5.0.0, DESIGN_SYSTEM.md mục
    1.2: xanh lục bảo hue 160, bo góc `mem`, tiêu đề Be Vietnam Pro). Màu/bo góc CHỈ lấy từ .standards/tokens/tokens.css
    + products.css (data-product="qulythuchi" trên <html>); không khai mã màu ở đây.
    Tối là mặc định; data-theme do public/theme.js đặt trước khi vẽ (ECOSYSTEM_IDENTITY.md mục 4.1). */
 :root {
-  /* Thân bài website giữ Be Vietnam Pro tự host như tsudev.com (đã có bộ vietnamese); tiêu đề = --font-display. */
+  /* Thân bài website giữ Be Vietnam Pro tự host như tsumind.com (đã có bộ vietnamese); tiêu đề = --font-display. */
   /* 'Be Vietnam Pro Fallback' (fonts.css) chiếm đúng chỗ font thật trong lúc chờ tải: không "nhúng" khi Ctrl+F5 (UI2). */
   --font-family: 'Be Vietnam Pro', 'Be Vietnam Pro Fallback', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --khung: 72rem;

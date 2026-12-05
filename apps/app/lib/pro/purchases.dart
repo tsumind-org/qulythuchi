@@ -1,6 +1,6 @@
 /// Mã sản phẩm Google Play của hợp đồng chung (PRODUCT_POLICY 7.4) - KHÔNG có gói tháng `thang`.
 abstract final class PlayIds {
-  static const pro = 'tsudev_pro';
+  static const pro = 'tsudev_pro'; // TMNC-EXCEPTION: ID sản phẩm Play không đổi được (ADR-0008 bộ quy ước)
 
   /// Gói cơ sở TRẢ TRƯỚC 1 năm (P1Y), không tự gia hạn; gia hạn = nạp thêm.
   static const proBasePlan = 'nam';

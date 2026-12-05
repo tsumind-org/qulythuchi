@@ -3,15 +3,18 @@
 ## 1. Tổng quan
 
 ```
- ┌──────── Thiết bị (nguồn sự thật) ────────┐          ┌──── Cloudflare (chỉ thấy bản mã) ────┐
- │ apps/app (Flutter: Android, iOS, Win,     │  HTTPS   │ services/sync-api (Worker + Hono)    │
- │   macOS, Linux, Web/PWA)                  │ ───────► │  • RP OIDC tsudev.com, token app     │
- │  └ packages/core (Dart thuần): miền, tiền,│  ghim    │  • /api/v1/sync: đẩy/kéo bản ghi mã  │
- │     mã hóa libsodium, HLC, hợp nhất       │  chứng   │  • D1: users, devices, records(blob) │
- │  └ drift + SQLCipher (CSDL mã hóa cục bộ) │  chỉ     │  • R2: ảnh hóa đơn đã mã hóa         │
- │  └ khóa trong Keystore/Keychain/DPAPI     │          │  • Email Worker: niêm phong email    │
- └───────────────────────────────────────────┘          └──────────────────────────────────────┘
- apps/site (Astro, trang giới thiệu) - Cloudflare, cùng tên miền qulythuchi.tsudev.com
+ ┌──────── Thiết bị (nguồn sự thật DUY NHẤT, ADR-0025) ────────┐
+ │ apps/app (Flutter: Android, Windows, Web/PWA; iOS/macOS/Linux│
+ │   dừng phát hành theo ADR-0009 bộ quy ước)                   │
+ │  └ packages/core (Dart thuần): miền, tiền, mã hóa libsodium, │
+ │     HLC, hợp nhất                                            │
+ │  └ drift + SQLCipher (CSDL mã hóa cục bộ)                    │
+ │  └ khóa trong Keystore/Keychain/DPAPI/libsecret              │
+ │  └ sao lưu tệp mã hóa; đồng bộ LAN (Phase NB1c)              │
+ └──────────────────────────────────────────────────────────────┘
+ apps/site (Astro, website + web app /app/) - Cloudflare, tên miền qulythuchi.tsumind.com
+ services/sync-api (Worker + Hono + D1 + R2) - máy chủ đồng bộ CŨ, chỉ phục vụ bản app trước NB1b-2
+   (issuer OIDC tsumind.com); đóng có nhật ký xoá ở Phase NB1d
 ```
 
 ## 2. Thành phần monorepo (hình trạng B)
@@ -35,7 +38,7 @@
 
 ## 4. Luồng bảo mật chính
 
-1. Đăng nhập (danh tính) qua tsudev.com - ADR-0003. Danh tính ≠ khóa mã hóa.
+1. Không tài khoản/đăng nhập từ NB1b-2 (ADR-0025 thay ADR-0003 phần app). Danh tính ≠ khóa mã hóa.
 2. Mật khẩu mã hóa (không bao giờ rời thiết bị) → Argon2id → KEK → mở Khóa chủ → mở Khóa ví → mở bản ghi - ADR-0002.
 3. Đồng bộ: bản ghi mã hóa + siêu dữ liệu tối thiểu (id ngẫu nhiên, ví, rev) - ADR-0004.
 4. Truyền: TLS 1.3, ghim SPKI theo tập CA dự phòng; HSTS, CSP chặt cho web.
@@ -47,7 +50,7 @@ thiết bị mất, máy chủ bị chiếm, MITM, kẻ xấu trong nhóm ví ch
 
 ## 6. Nền tảng và thứ tự phát triển (ADR-0009 bộ quy ước, phiếu UT1)
 
-Thứ tự tuyệt đối: **Website** (`qulythuchi.tsudev.com`, sắp `qulythuchi.tsumind.com`; web app `/app/` dùng được ngay) →
+Thứ tự tuyệt đối: **Website** (`qulythuchi.tsumind.com`; web app `/app/` dùng được ngay) →
 **Windows** (zip portable x64; cổng Windows ADR-0009 2.3 CHƯA đạt: còn thiếu `.exe` cài theo người dùng + `winget`/`scoop`) →
 **Android** (APK GitHub, Play sắp có).
 

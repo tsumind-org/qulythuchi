@@ -28,3 +28,21 @@
 ^apps/app/macos/Runner.xcodeproj/project.pbxproj:[0-9]*:.*com\.tsudev\.qulythuchi\.RunnerTests
 # Linux: wmClass phải bằng APPLICATION_ID đang giữ (JSON không có comment)
 ^packaging/package.json:51:
+
+# --- B7 (TM7b, 06/12/2026): giữ VĨNH VIỄN
+# Danh tính ký Sigstore của bản phát hành trước 30/11/2026 (tên repo cũ, không đổi được)
+^docs/RELEASE.md:[0-9]*:Kiểm các bản đó bằng
+# ID Linux/macOS giữ (B8, TSUMIND_MIGRATION 0.5.1)
+^docs/store/IDENTITY.md:[0-9]*:. Package / mã app .
+# Lịch sử: nhật ký gửi hãng diệt virus; kế hoạch Phase (TM7/TM7b mô tả chính tên cũ); mối đe doạ của tính năng đã gỡ (NB1b)
+^docs/store/antivirus.md:13:
+^docs/PLAN.md:
+^docs/THREAT_MODEL.md:[0-9]*:. T\(25\|31\|34\) .
+
+# --- B7: TẠM, gỡ khi điều kiện đạt
+# Máy chủ đồng bộ cũ: cầu nối issuer/host cũ cho bản app trước NB1b-2 - gỡ cả thư mục ở Phase NB1d
+^services/sync-api/
+# Hồ sơ Play: viết lại trong đợt Play Console sau 25/12/2026 (phiếu DP-0008); có tên tài nguyên ngoài (ứng dụng Play cũ, dự án GCP)
+^docs/store/google-play.md:
+# Số đo bên thứ ba có ngày trên host cũ: đo lại trên qulythuchi.tsumind.com ở lần làm mới trust.json (tin-cay.ts chặn quá 120 ngày)
+^docs/security/trust.json:

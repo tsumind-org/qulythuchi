@@ -86,9 +86,9 @@ tài khoản khác bị từ chối thay vì deploy nhầm.
    - Account · **Workers Scripts** · Edit
    - Account · **Workers R2 Storage** · Edit
    - Account · **Account Settings** · Read
-   - Zone · **Workers Routes** · Edit, Zone · **Zone** · Read (custom domain `qulythuchi.tsudev.com`; thêm `tsumind.com` ở TM7b)
+   - Zone · **Workers Routes** · Edit, Zone · **Zone** · Read (custom domain `qulythuchi.tsumind.com`; host cũ giữ route tới TM11)
 3. **Account Resources**: Include → chỉ tài khoản có `account_id` trong `wrangler.jsonc`. **Zone Resources**: Include →
-   Specific zone → `tsudev.com` (sau TM7b thêm `tsumind.com`).
+   Specific zone → `tsumind.com` (+ zone tên miền cũ tới TM11 cho route host cũ).
 4. **TTL**: hạn 30-90 ngày (bảng hạn bí mật trong SECURITY_BASELINE). Tuỳ chọn: Client IP Address Filtering = IP mạng nhà.
 5. Ghi vào máy, KHÔNG dán vào chat/tệp trong repo - trong terminal WSL:
 
@@ -121,7 +121,7 @@ thiếu. Host phụ (không phải `PUBLIC_ORIGIN`) chỉ phục vụ site + `/a
 
 Nguồn khai báo duy nhất: [`packaging/package.json`](../packaging/package.json) (`.standards/docs/PACKAGING.md` mục 3).
 Bucket `tsumind-org/scoop-bucket`, tap `tsumind-org/homebrew-tap` và kho `tsumind-org/linux-packages` (APT/RPM
-`pkg.tsudev.com`) tự sinh manifest từ GitHub Release - repo này KHÔNG giữ token ghi vào chúng.
+`pkg.tsumind.com`) tự sinh manifest từ GitHub Release - repo này KHÔNG giữ token ghi vào chúng.
 
 Hiện `channels` để trống, mọi kênh ở `planned`: các bản đến nay đều là `-beta` (Pre-release) và Scoop/Homebrew đọc
 `releases/latest` (bỏ qua Pre-release); `tagRegex` cũng chỉ nhận thẻ chính thức. Khi có bản chính thức đầu tiên

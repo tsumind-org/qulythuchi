@@ -6,7 +6,7 @@ import 'package:qulythuchi/services/export.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('PDF xuất ra nhúng logo sản phẩm + logo tsudev và liên kết nhà làm tsumind.com', () async {
+  test('PDF xuất ra nhúng logo sản phẩm + logo TsuMIND và liên kết nhà làm tsumind.com', () async {
     final t = ExportTable(
       ['Ngày', 'Ví', 'Loại', 'Danh mục', 'Mục con', 'Số tiền', 'Tiền tệ', 'Ghi chú', 'Người nhận'],
       [

@@ -3,11 +3,8 @@
 <!--
   Quly Thu Chi: tệp kê khai quyền riêng tư cấp ứng dụng (Apple bắt buộc từ 05/2024).
   - Không theo dõi, không quảng cáo, không analytics.
-  - Dữ liệu thu thập (rời máy và nhà phát triển đọc được): định danh tài khoản tsudev.com (`oidc_sub`) và email đăng
-    nhập, lưu ở máy chủ đồng bộ để phục vụ chức năng (services/sync-api/migrations/0001_init.sql). Gắn với danh tính,
-    không dùng để theo dõi.
-  - Dữ liệu tài chính KHÔNG khai là "thu thập": chỉ rời máy dưới dạng bản mã hóa đầu-cuối (libsodium, ADR-0002) mà
-    máy chủ không giải mã được.
+  - Không thu thập dữ liệu: từ NB1b-2 (ADR-0025) app không tài khoản, không đồng bộ qua máy chủ - dữ liệu chỉ ở thiết bị.
+    Khai báo NSPrivacyCollectedDataTypes bên dưới phải khớp điều này (iOS đang dừng phát hành, ADR-0009 bộ quy ước).
   - API "required reason" mà mã của chính ứng dụng gọi; plugin tự kê khai trong gói của mình.
     UserDefaults CA92.1: cài đặt của ứng dụng (shared_preferences).
     FileTimestamp C617.1: sqlite3 và path_provider đọc thông tin tệp trong vùng chứa của ứng dụng.
@@ -22,32 +19,7 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array>
-		<dict>
-			<key>NSPrivacyCollectedDataType</key>
-			<string>NSPrivacyCollectedDataTypeUserID</string>
-			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<true/>
-			<key>NSPrivacyCollectedDataTypeTracking</key>
-			<false/>
-			<key>NSPrivacyCollectedDataTypePurposes</key>
-			<array>
-				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
-			</array>
-		</dict>
-		<dict>
-			<key>NSPrivacyCollectedDataType</key>
-			<string>NSPrivacyCollectedDataTypeEmailAddress</string>
-			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<true/>
-			<key>NSPrivacyCollectedDataTypeTracking</key>
-			<false/>
-			<key>NSPrivacyCollectedDataTypePurposes</key>
-			<array>
-				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
-			</array>
-		</dict>
-	</array>
+	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>

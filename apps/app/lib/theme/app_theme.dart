@@ -11,7 +11,7 @@ enum ThemeChoice {
   dark,
   system;
 
-  /// Chưa lưu lựa chọn ⇒ Hệ thống (tsudev-standards PRODUCT_POLICY mục 1.2).
+  /// Chưa lưu lựa chọn ⇒ Hệ thống (tsumind-standards PRODUCT_POLICY mục 1.2).
   static ThemeChoice parse(String? raw) => switch (raw) {
     'light' || 'warm' => ThemeChoice.light,
     'dark' => ThemeChoice.dark,

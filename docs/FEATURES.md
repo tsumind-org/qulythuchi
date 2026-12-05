@@ -30,7 +30,7 @@
 | Thuế TNCN | Ước tính quyết toán năm, lương gross/net, phân loại thuế danh mục thu, hạn + nhắc (Việt Nam) | (yêu cầu chủ dự án) | P9a |
 | QR thanh toán | Quét VietQR/EMVCo kiểm CRC, mở app ngân hàng điền sẵn, ghi khoản chi; tạo mã nhận tiền | MoMo, app ngân hàng VN | P9a |
 | Nhập tệp mẫu | Tệp mẫu CSV/XLSX theo cấu trúc app, tự tạo ví/danh mục, chuyển dữ liệu từ app khác | MISA | P9a |
-| Đăng nhập | Google, GitHub, tài khoản tsudev qua IdP tsudev.com; chế độ khách đầy đủ chức năng | (chuẩn AUTH_AND_ACCOUNT) | P6, P9a |
+| Đăng nhập | Đã gỡ ở NB1b-2: không tài khoản, mọi chức năng dùng trên máy (ADR-0025) | (ADR-0008 bộ quy ước) | P6, P9a, NB1b |
 | Ví chung | Gia đình/nhóm cùng ghi một ví, phân quyền, E2EE theo ví | Spendee, Home Budget | P9 |
 | Bảo mật | Khóa app sinh trắc/PIN, tự khóa khi nền, chặn chụp màn hình, chế độ ẩn số dư, xóa từ xa thiết bị mất | Money Lover, MISA | P2, P6 |
 | Giao diện | Sáng/tối theo token TsuMIND, tiếng Việt/Anh, định dạng số VN, truy cập được (WCAG 2.2 AA) | - | P2 |

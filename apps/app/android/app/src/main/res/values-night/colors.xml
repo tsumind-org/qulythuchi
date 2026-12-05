@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chủ đề Tối: bgSurface, textPrimary của token tsudev. -->
+<!-- Chủ đề Tối: bgSurface, textPrimary của token TsuMIND. -->
 <resources>
     <color name="qt_widget_bg">#FF0F1114</color>
     <color name="qt_widget_fg">#FFEDEDED</color>

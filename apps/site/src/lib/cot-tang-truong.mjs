@@ -1,4 +1,4 @@
-// Hoạ tiết chữ ký `cot-tang-truong` của Quly Thu Chi (tsudev-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2.4): các cột
+// Hoạ tiết chữ ký `cot-tang-truong` của Quly Thu Chi (tsumind-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2.4): các cột
 // tăng dần như biểu đồ tiết kiệm lớn lên. TĨNH, tô bằng `accent` với độ mờ ĐỘ_PHỦ (≤ 15%) để chữ đè lên vẫn đủ tương
 // phản. Một hình học dùng chung cho hero website (CotTangTruong.astro) và og-image (scripts/brand-assets.mjs); app
 // Flutter chép đúng công thức ở apps/app/lib/ui/widgets/cot_tang_truong.dart.

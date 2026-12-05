@@ -1,5 +1,5 @@
 # Cổng Clean Codebase cho script Python (PROJECT_STRUCTURE.md mục 3.1): ruff F401, F841. Ghim kèm băm (cùng bản
-# tsudev-trafficmonitor tools/requirements-lint.txt): pip install --require-hashes -r scripts/requirements-lint.txt
+# tsutramon tools/requirements-lint.txt): pip install --require-hashes -r scripts/requirements-lint.txt
 ruff==0.17.4 \
     --hash=sha256:2b08c4ff98dc234f4a3871a3105353b922fa875ea1073ca31001eb8c06bb4d89 \
     --hash=sha256:13e781c3c5f663e7fba737eaaeb70dd943dd55171daf316afb25cd5268cfe0c7 \

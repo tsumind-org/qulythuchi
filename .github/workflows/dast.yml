@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           [ -n "$VT_API_KEY" ] || { echo "::notice::Chưa có VT_API_KEY - bỏ qua"; exit 0; }
-          for d in qulythuchi.tsumind.com qulythuchi.tsudev.com in.qulythuchi.tsudev.com; do
+          for d in qulythuchi.tsumind.com qulythuchi.tsudev.com in.qulythuchi.tsudev.com; do # TMNC-EXCEPTION: giám sát cả tên miền cũ (301)
             code=$(curl -sS -o vt.json -w '%{http_code}' -H "x-apikey: $VT_API_KEY" "https://www.virustotal.com/api/v3/domains/$d")
             # 404 = VirusTotal chưa từng thấy tên miền (vd. miền chỉ có MX) - không phải bị gắn cờ.
             if [ "$code" = 404 ]; then echo "::notice::$d chưa có trên VirusTotal"; continue; fi
