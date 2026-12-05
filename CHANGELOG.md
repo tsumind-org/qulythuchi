@@ -32,7 +32,9 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
 
 ## [Chưa phát hành]
 
-## [26.12.0501-beta.1] - 05/12/2026
+## [26.12.0502-beta.1] - 05/12/2026
+
+Thẻ `v26.12.0501-beta.1` không thành bản phát hành: workflow kiểm phiên bản Windows trượt với ngày 01-09 (sửa trong bản này).
 
 ### Thêm
 - **Đồng bộ qua máy chủ sắp ngừng** (ADR-0025): khi máy còn đăng nhập đồng bộ, trang Tài khoản và màn Tổng quan có thẻ

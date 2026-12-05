@@ -89,7 +89,9 @@ jobs:
               exe=build/windows/x64/runner/Release/qulythuchi.exe
               vi=$(powershell -NoProfile -Command "\$v=(Get-Item '$exe').VersionInfo; '{0}.{1}.{2}.{3}|{4}|{5}' -f \$v.FileMajorPart,\$v.FileMinorPart,\$v.FileBuildPart,\$v.FilePrivatePart,\$v.FileVersion,\$v.CompanyName" | tr -d '\r')
               echo "Thông tin phiên bản: $vi"
-              [ "$vi" = "$BASE.0|$BASE.0|TsuMIND" ] || { echo "::error::Thông tin phiên bản sai: $vi (cần $BASE.0|$BASE.0|TsuMIND)"; exit 1; }
+              # Windows lưu mỗi phần là số nguyên: ngày 01-09 ⇒ DDNN "0501" thành 501 (thẻ v26.12.0501-beta.1 trượt ở đây).
+              win=$(awk -F. '{ printf "%d.%d.%d", $1, $2, $3 }' <<<"$BASE")
+              [ "$vi" = "$win.0|$win.0|TsuMIND" ] || { echo "::error::Thông tin phiên bản sai: $vi (cần $win.0|$win.0|TsuMIND)"; exit 1; }
               (cd build/windows/x64/runner/Release && 7z a "$out/qulythuchi_${V}_windows-x64-portable.zip" . >/dev/null) ;;
           esac
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
