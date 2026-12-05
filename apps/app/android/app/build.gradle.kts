@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tsudev.qulythuchi"
+    namespace = "com.tsumind.qulythuchi"
     // flutter_local_notifications 23 + androidx.core 1.19 đòi biên dịch với API 37 (checkReleaseAarMetadata). Chỉ đổi
     // compileSdk; targetSdk vẫn theo Flutter nên hành vi lúc chạy không đổi.
     compileSdk = 37
@@ -22,7 +22,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.tsudev.qulythuchi"
+        applicationId = "com.tsumind.qulythuchi"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

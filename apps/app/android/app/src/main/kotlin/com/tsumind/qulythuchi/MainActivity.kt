@@ -1,4 +1,4 @@
-package com.tsudev.qulythuchi
+package com.tsumind.qulythuchi
 
 import android.content.ComponentName
 import android.content.Intent
@@ -13,7 +13,7 @@ import io.flutter.plugin.common.MethodChannel
 /**
  * FlutterFragmentActivity: local_auth cần FragmentActivity để hiện hộp thoại sinh trắc.
  * FLAG_SECURE: chặn chụp/ghi màn hình và ảnh xem trước trong màn đa nhiệm (dữ liệu tài chính D3).
- * Kênh `com.tsudev.qulythuchi/notifications`: cài đặt và lấy hàng đợi thông báo ngân hàng (ADR-0012).
+ * Kênh `com.tsumind.qulythuchi/notifications`: cài đặt và lấy hàng đợi thông báo ngân hàng (ADR-0012).
  */
 class MainActivity : FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,7 +23,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.tsudev.qulythuchi/notifications")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.tsumind.qulythuchi/notifications")
             .setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {

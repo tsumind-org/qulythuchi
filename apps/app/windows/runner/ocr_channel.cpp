@@ -104,7 +104,7 @@ void Recognize(OcrJob* job, std::vector<uint8_t> const& bytes) {
 
 void RegisterOcrChannel(flutter::BinaryMessenger* messenger, HWND window) {
   g_channel = std::make_unique<flutter::MethodChannel<EncodableValue>>(
-      messenger, "com.tsudev.qulythuchi/ocr", &flutter::StandardMethodCodec::GetInstance());
+      messenger, "com.tsumind.qulythuchi/ocr", &flutter::StandardMethodCodec::GetInstance());
   g_channel->SetMethodCallHandler([window](const flutter::MethodCall<EncodableValue>& call,
                                            std::unique_ptr<OcrResultSink> result) {
     if (call.method_name() != "recognize") {

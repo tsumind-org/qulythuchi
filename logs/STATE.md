@@ -32,7 +32,7 @@
   Android release gỡ `INTERNET` (`tools:node="remove"`, chặn cả số liệu ML Kit); gỡ nút `dl.vietqr.io` (URL kèm số tài khoản - ADR-0008
   2.2); test máy bay mở rộng. Rà soát: `docs/security-reviews/20261205-nb1b-go-dong-bo-may-chu.md` mục 8. 👤 khi phát hành bản NB1b:
   khai lại An toàn dữ liệu Play = không thu thập + đổi URL chính sách sang `/privacy/` (`docs/store/google-play.md`); đo proxy trên
-  máy thật. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
+  máy thật. Phiếu **WEB-0007** (website chính: không tài khoản + `/privacy/`) ĐÓNG 05/12 - tagline thẻ `/apps` đã đổi, PR tsumind#506. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
 - [ ] **NB1r lịch phát hành** (chủ dự án ủy quyền 05/12/2026, PLAN Phase NB1r): beta GitHub từ `main` sau khi gộp #126/#127, không sớm
   hơn 12/12/2026 ⇒ báo số phiên bản cho HD-0027; **Play Console sau 25/12/2026** theo quy trình báo trước + chủ dự án đăng nhập
   trình duyệt + agent tự điền (phiếu toàn hệ **DP-0008** gửi bộ quy ước 05/12, chờ phiên điều phối). `[OWNER]` gộp PR #126 (STATE) và
@@ -59,8 +59,9 @@
   `onboarding.dart` (TM11 của `tsumind_ui` sẽ xoá); xong nhắn phiên `tsudev-ui-flutter` hoặc ghi STATE repo đó.
 - [ ] **TM7b** (phần chờ đổi tên TsuMIND, `docs/PLAN.md` Phase TM7b): kiểm điều kiện mở khoá đầu mỗi phiên
   (`curl -sI https://qulythuchi.tsumind.com`, tag `tsumind-ui-flutter` có gói `tsumind_ui`, phiếu TM5/TM10). Đạt ⇒ làm ngay.
-- [ ] **B8 `com.tsumind.qulythuchi`**: lập phiếu rà soát bảo mật D3 (kho bí mật OS + CSDL mã hoá + bước chuyển lần chạy
-  đầu có test) TRƯỚC khi sửa; ghi việc 👤 listing Play mới.
+- [x] **B8 `com.tsumind.qulythuchi`** (05/12/2026, nhánh `feat/tm7b-b8-dinh-danh-tsumind`): Android/iOS/kênh/URL scheme đổi; Linux/macOS
+  giữ ID (0.5.1); SKU giữ. Rà soát `docs/security-reviews/20261205-b8-dinh-danh-tsumind.md`. 👤 ứng dụng Play MỚI `com.tsumind.qulythuchi`
+  (giữ app cũ tới TM11) - gộp vào đợt Play sau 25/12 (NB1r). Ghi chú beta kế: cài như app mới, chuyển dữ liệu bằng Xuất/Nhập `.qtbak`.
 - [ ] **PRO3 + PRODUCT_POLICY 7.5 (v10.7.0 bỏ Q3)**: điều khoản app đã đổi (hết Pro giữ mọi tính năng) nhưng mã máy chủ
   vẫn có cổng 402 đồng bộ khi `PRO_ENFORCE=on` ⇒ gỡ cổng đồng bộ/tệp (giữ huy hiệu/giao diện Pro); 👤 KHÔNG bật
   `PRO_ENFORCE` cho tới khi xong.

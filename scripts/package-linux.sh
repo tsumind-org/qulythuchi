@@ -14,7 +14,7 @@ out=${3:?thiếu thư mục ra}
 root=$(cd "$(dirname "$0")/.." && pwd)
 icons="$root/assets/brand/app/linux"
 name=qulythuchi
-appid=com.tsudev.qulythuchi
+appid=com.tsudev.qulythuchi  # TMNC-EXCEPTION: = APPLICATION_ID Linux giữ ID cũ (B8, TSUMIND_MIGRATION 0.5.1)
 
 [[ "$ver" =~ ^[0-9]{2}\.[1-9][0-9]?\.[0-3][0-9][0-9]{2}$ ]] || { echo "Phiên bản sai khuôn YY.M.DDNN: $ver" >&2; exit 1; }
 test -x "$bundle/$name" || { echo "Không thấy $bundle/$name" >&2; exit 1; }

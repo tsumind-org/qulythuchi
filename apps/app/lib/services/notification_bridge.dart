@@ -42,7 +42,7 @@ final class NoopNotificationBridge implements NotificationBridge {
 
 final class AndroidNotificationBridge implements NotificationBridge {
   const AndroidNotificationBridge();
-  static const _ch = MethodChannel('com.tsudev.qulythuchi/notifications');
+  static const _ch = MethodChannel('com.tsumind.qulythuchi/notifications');
 
   static bool get platformSupported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 

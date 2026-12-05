@@ -1,4 +1,4 @@
-package com.tsudev.qulythuchi
+package com.tsumind.qulythuchi
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec

@@ -21,3 +21,10 @@
 # --- Màn chào TsuSignInScreen: id lối vào 'tsudev' đã lưu ở máy người dùng (kLastLoginProvider) ⇒ khoá
 # 'tsu-sign-in-tsudev'; gỡ khi phiếu 20261126-LG4 thay màn chọn lối vào (gói đã là tsumind_ui v0.12.0, UIF2)
 ^apps/app/test/.*tsu-sign-in-tsudev
+
+# --- B8 (TM7b): macOS GIỮ bundle ID com.tsudev.qulythuchi - container sandbox + keychain giữ khoá + CSDL D3, app mới không
+# đọc được container cũ (TSUMIND_MIGRATION 0.5.1, docs/security-reviews/20261205-b8-dinh-danh-tsumind.md). Linux: TMNC-EXCEPTION tại chỗ.
+^apps/app/macos/Runner/Configs/AppInfo.xcconfig:11:
+^apps/app/macos/Runner.xcodeproj/project.pbxproj:[0-9]*:.*com\.tsudev\.qulythuchi\.RunnerTests
+# Linux: wmClass phải bằng APPLICATION_ID đang giữ (JSON không có comment)
+^packaging/package.json:51:

@@ -62,7 +62,7 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
 
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện mở khoá đạt)
 
-- [ ] **B8 định danh app** `com.tsudev.qulythuchi` → `com.tsumind.qulythuchi` (Android applicationId + namespace + gói
+- [x] **B8 định danh app** `com.tsudev.qulythuchi` → `com.tsumind.qulythuchi` (Android applicationId + namespace + gói
       Kotlin, bundle ID iOS/macOS + widget, Linux APPLICATION_ID, kênh MethodChannel, URL scheme). Mở khoá: phiếu rà soát
       bảo mật (D3: kho bí mật OS + CSDL mã hoá theo ID cũ ⇒ bước chuyển lần chạy đầu có test) + IdP (TM5) đăng ký
       redirect `com.tsumind.qulythuchi:/auth/callback` song song tên cũ. Android: đổi ID = app mới trên Play ⇒ 👤 tạo
@@ -71,6 +71,11 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       Tiến độ 01/12/2026: rà soát `docs/security-reviews/20261201-b8-thu-muc-du-lieu-windows.md` mục 4 (Linux libsecret
       `account` biên dịch cứng theo ID, macOS sandbox không đọc được container cũ ⇒ đề xuất giữ ID Linux/macOS); Windows
       (`CompanyName`, PR #100) đã có bước chép lần chạy đầu.
+      Xong 05/12/2026 (nhánh `feat/tm7b-b8-dinh-danh-tsumind`, rà soát `docs/security-reviews/20261205-b8-dinh-danh-tsumind.md`):
+      ADR-0025 bỏ đăng nhập ⇒ hết chờ IdP; NAMING_CONVENTION 21.1 ⇒ đổi thẳng không cầu nối. Android/iOS + kênh + URL scheme
+      sang `com.tsumind.qulythuchi`; Linux/macOS GIỮ ID cũ (TSUMIND_MIGRATION 0.5.1, ngoại lệ ghi tại chỗ + allowlist); SKU
+      `tsudev_pro`/`ung_ho_*` GIỮ (ADR-0008 bộ quy ước). Test `apps/app/test/b8_app_id_test.dart`. Còn 👤: ứng dụng Play mới
+      (`docs/store/google-play.md` đầu tệp, theo quy trình Play sau 25/12/2026).
 - [ ] **B9 tên miền** (04/12/2026: ADR-0025 bỏ đăng nhập ⇒ không còn chờ IdP TM5. Website ĐÃ đổi sang `qulythuchi.tsumind.com` - canonical, sitemap,
       security.txt, liên kết chính sách; email `security@`/`contact@` giữ tsudev.com tới TM10; phần app gỡ cùng mã đồng bộ ở NB1b): đổi `ecosystemDomain` (app) + `ECOSYSTEM_DOMAIN` (site) + `astro.config.mjs` `site` +
       `security.txt` + `wrangler.jsonc` (route/biến IdP) + ghim CA (`tool/gen_pinned_roots.sh`) sang `tsumind.com`. Mở khoá:
