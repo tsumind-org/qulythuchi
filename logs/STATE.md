@@ -40,6 +40,8 @@
   cho phép; #127 cần rà độc lập opus trước khi gộp theo làn C.
   Chủ dự án ủy quyền toàn quyền duyệt/gộp + Dependabot + cảnh báo bảo mật (05/12) ⇒ phiếu **DP-0009** gửi bộ quy ước (ADR mới); luật `allow`
   của Claude Code chỉ chủ dự án tự thêm (agent bị chặn `[Undermining Oversight]`, không lách).
+- [ ] `[OWNER]` hàng đợi phê duyệt: **qulythuchi#129** - dòng bản quyền tsudev → TsuMIND (NOTICE + macOS), chủ dự án ủy quyền đổi 05/12/2026; cổng
+  bản quyền cần chủ dự án Approve (ADR-0023 2.2), sau đó agent chạy lại cổng + gộp.
 - [x] **HD-0025** (ADR-0022): PR #121 đồng bộ v13.38.0 đã gộp. `duyet-moi-truong.py` có ở thư mục hook của máy.
 - [ ] `[OWNER]` Environment `release` (khoá ký APK) và `production` chỉ có `branch_policy`, KHÔNG có required reviewer ⇒ job ký chạy không
   chờ duyệt, công cụ ADR-0022 không có tác dụng (rà độc lập opus 05/12). `production` bỏ người duyệt có chủ đích (ADR-0024); `release`:
