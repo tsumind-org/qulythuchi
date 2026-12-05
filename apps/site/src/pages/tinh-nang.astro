@@ -14,7 +14,6 @@ const nhom: [string, string[]][] = [
     'Quét hóa đơn bằng OCR trên máy (Android, Windows), ảnh không rời thiết bị.',
     'Đọc thông báo biến động số dư của app ngân hàng bạn chọn (chỉ Android).',
     'Nhập sao kê CSV/XLSX: tự tìm bảng giao dịch, cột ghi nợ/ghi có, bỏ dòng đã nhập.',
-    'Email chuyển tiếp (tắt mặc định): địa chỉ riêng, máy chủ niêm phong thư ngay bằng khóa của bạn.',
     'Gợi ý danh mục học từ chính lịch sử của bạn, trên máy; cảnh báo khoản ghi trùng.',
   ]],
   ['Thu nhập, thuế và thanh toán', [
@@ -36,18 +35,18 @@ const nhom: [string, string[]][] = [
     'Xuất CSV, XLSX, PDF (có cảnh báo vì tệp xuất không mã hóa); sao lưu và khôi phục tệp .qtbak đã mã hóa.',
     'Chuyển từ app khác bằng tệp mẫu CSV/Excel: tự tạo ví, danh mục, nhận chuyển ví và bỏ dòng trùng.',
   ]],
-  ['Đồng bộ và nền tảng', [
-    'Dùng ngay không cần tài khoản; muốn đồng bộ thì tiếp tục với Google, GitHub hoặc tài khoản TsuMIND.',
-    'Đồng bộ nhiều thiết bị qua tài khoản TsuMIND, hợp nhất theo từng trường khi sửa cùng lúc.',
+  ['Riêng tư và nền tảng', [
+    'Không tài khoản, không máy chủ: dữ liệu chỉ nằm trên thiết bị; bản Android không có quyền Internet.',
+    'Đồng bộ giữa các thiết bị trong cùng mạng nội bộ đang được xây dựng (không qua internet).',
     'Web, Windows và Android; iPhone, Mac, Linux dùng bản web cài lên màn hình chính (bản riêng tạm dừng).',
     'Tiếng Việt và tiếng Anh, giao diện Sáng và Tối.',
   ]],
 ];
 ---
-<Trang tieuDe="Tính năng" moTa="Tính năng của Quly Thu Chi: ví và danh mục, ghi nhanh bằng câu nói, tự nhập sao kê và thông báo ngân hàng, ngân sách, 6 hũ, báo cáo, đồng bộ." duongDan="/tinh-nang/">
+<Trang tieuDe="Tính năng" moTa="Tính năng của Quly Thu Chi: ví và danh mục, ghi nhanh bằng câu nói, tự nhập sao kê và thông báo ngân hàng, ngân sách, 6 hũ, báo cáo, dữ liệu chỉ ở trên máy." duongDan="/tinh-nang/">
   <div class="khung van-ban">
     <h1>Tính năng</h1>
-    <p class="muc-luc">Mọi tính năng chạy được khi không có mạng và không cần tài khoản, trừ đồng bộ và email chuyển tiếp.</p>
+    <p class="muc-luc">Mọi tính năng chạy được khi không có mạng và không cần tài khoản.</p>
     {nhom.map(([ten, ds]) => (
       <section>
         <h2>{ten}</h2>

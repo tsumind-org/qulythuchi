@@ -12,6 +12,7 @@ import 'data/db_open.dart';
 import 'data/key_storage.dart';
 import 'data/legacy_dir.dart';
 import 'data/record_store.dart';
+import 'diagnostics/error_log.dart';
 import 'security/vault.dart';
 import 'startup_probe.dart';
 import 'state/legacy_cleanup.dart';
@@ -28,6 +29,8 @@ bool _dbExisted = false;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // "Xuất báo lỗi ra tệp" (ADR-0025): ghi loại lỗi + vết ngăn xếp trên máy, không gửi đi.
+  ErrorLog.instance.installGlobalHandlers();
   armStartupProbe();
   registerFontLicenses();
   // Windows: chép dữ liệu từ thư mục %APPDATA% của bản trước TM7 TRƯỚC mọi truy cập lưu trữ. Lỗi ⇒ dừng ở màn lỗi,
@@ -35,10 +38,12 @@ Future<void> main() async {
   Object? migrateError;
   try {
     await migrateLegacyAppDir();
-  } on Object catch (e) {
+  } on Object catch (e, st) {
     migrateError = e;
+    ErrorLog.instance.record(e, st, source: 'startup', where: 'migrateLegacyAppDir');
   }
   final prefs = await SharedPreferences.getInstance();
+  ErrorLog.instance.attach(prefs);
   if (migrateError != null) {
     debugPrint('Chuyển thư mục dữ liệu thất bại: ${migrateError.runtimeType}');
     runApp(StartupErrorApp(prefs: prefs));
@@ -66,7 +71,8 @@ Future<void> main() async {
         child: const QulyApp(),
       ),
     );
-  } on Object catch (e) {
+  } on Object catch (e, st) {
+    ErrorLog.instance.record(e, st, source: 'startup', where: 'bootstrap');
     // Chỉ in loại lỗi - không in thông điệp (có thể chứa đường dẫn/khóa).
     debugPrint('Khởi động thất bại: ${e.runtimeType}');
     runApp(StartupErrorApp(prefs: prefs));

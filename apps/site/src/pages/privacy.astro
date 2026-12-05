@@ -1,0 +1,80 @@
+---
+import Trang from '../layouts/Trang.astro';
+import { ECOSYSTEM_HOME, REPO_URL } from '../lib/site';
+const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<Trang tieuDe="Chính sách quyền riêng tư" moTa="Quly Thu Chi không thu thập dữ liệu: sổ thu chi chỉ nằm trên thiết bị của bạn, không tài khoản, không quảng cáo, không phân tích, không báo lỗi qua mạng." duongDan="/privacy/">
+  <div class="khung van-ban">
+    <h1>Chính sách quyền riêng tư</h1>
+    <p>Áp dụng cho ứng dụng Quly Thu Chi của TsuMIND (Android, Windows, bản web) từ phiên bản phát hành sau
+      <code>26.12.0502-beta.1</code>. Cập nhật ngày 05/12/2026.</p>
+
+    <h2>Tóm tắt</h2>
+    <ul class="danh-sach-kiem">
+      <li><strong>Chúng tôi không thu thập, không nhận và không lưu dữ liệu nào của bạn.</strong> Sổ thu chi chỉ nằm trên
+        thiết bị của bạn.</li>
+      <li>Không tài khoản, không đăng nhập, không quảng cáo, không công cụ phân tích, không báo lỗi tự động gửi đi.</li>
+      <li>Không bán, không chia sẻ dữ liệu, vì chúng tôi không có dữ liệu của bạn.</li>
+    </ul>
+
+    <h2>Dữ liệu của bạn nằm ở đâu</h2>
+    <ul class="danh-sach-kiem">
+      <li>Giao dịch, ví, danh mục, ngân sách, ghi chú, ảnh hóa đơn được lưu trong cơ sở dữ liệu mã hóa trên máy
+        (SQLCipher, libsodium). Khóa sinh ngẫu nhiên trên máy và được bọc bằng mật khẩu của bạn (Argon2id).</li>
+      <li>Bản web lưu bản ghi đã mã hóa trong bộ nhớ của trình duyệt và chỉ giải mã khi app đang mở khóa.</li>
+      <li>Không có bản sao nào trên máy chủ. Quên cả mật khẩu lẫn 24 từ khôi phục thì không ai khôi phục được dữ liệu,
+        kể cả chúng tôi. Hãy tự sao lưu bằng tệp sao lưu mã hóa trong mục <em>Dữ liệu</em>.</li>
+      <li>Android: sao lưu đám mây của hệ điều hành bị tắt cho dữ liệu app.</li>
+    </ul>
+
+    <h2>App dùng mạng khi nào</h2>
+    <ul class="danh-sach-kiem">
+      <li><strong>Android:</strong> bản phát hành không có quyền truy cập Internet. Mọi tính năng chạy được khi tắt
+        mạng.</li>
+      <li><strong>Windows và bản web:</strong> app không mở kết nối nào tới máy chủ của chúng tôi hay của bên thứ ba.
+        Bản web chỉ tải các tệp của chính nó từ <code>qulythuchi.tsumind.com</code> khi bạn mở trang.</li>
+      <li><strong>Cập nhật:</strong> qua Google Play, winget, Scoop hoặc bạn tự tải bản mới. Nếu sau này app tự kiểm
+        phiên bản, app chỉ tải bản kê phiên bản có chữ ký và không gửi thông tin nào về bạn hay thiết bị.</li>
+      <li><strong>Liên kết bạn tự bấm</strong> (website, trang Pro, trang Ủng hộ, GitHub) mở trong trình duyệt và không
+        kèm dữ liệu của bạn.</li>
+    </ul>
+
+    <h2>Mua Pro và ủng hộ</h2>
+    <ul class="danh-sach-kiem">
+      <li><strong>Google Play:</strong> giao dịch do Google Play xử lý theo chính sách của Google. App chỉ hỏi ứng dụng
+        Play trên máy những gói bạn đã mua; chúng tôi không nhận số thẻ hay thông tin thanh toán.</li>
+      <li><strong>Ngoài cửa hàng:</strong> bạn mua ở <a href={`${ECOSYSTEM_HOME}/pro`} {...ngoai}>tsumind.com/pro</a> và
+        nhận tệp giấy phép <code>.tsulic</code>. App kiểm chữ ký của tệp ngay trên máy, không cần mạng. Thông tin mua hàng
+        trên tsumind.com theo <a href={`${ECOSYSTEM_HOME}/privacy`} {...ngoai}>Chính sách riêng tư chung của
+        TsuMIND</a>.</li>
+    </ul>
+
+    <h2>Thành phần của hệ điều hành</h2>
+    <ul class="danh-sach-kiem">
+      <li><strong>Nhận dạng giọng nói (tùy chọn):</strong> app dùng nhận dạng trên máy khi có. Nếu máy không có gói nhận
+        dạng ngoại tuyến, dịch vụ nhận dạng của hệ điều hành (Google hoặc Apple) có thể xử lý âm thanh; app hỏi bạn trước
+        mỗi lần. Đó là kết nối của hệ điều hành, app không nhận và không lưu âm thanh.</li>
+      <li><strong>Quét hóa đơn và mã QR:</strong> chữ và mã được đọc trên máy (Google ML Kit đóng gói sẵn trên Android,
+        OCR của Windows trên máy tính). Bản Android không có quyền Internet nên thư viện không gửi được số liệu sử dụng.</li>
+    </ul>
+
+    <h2>Báo lỗi</h2>
+    <p>App không tự gửi báo lỗi. Khi cần, mở <em>Cài đặt › Xuất báo lỗi ra tệp</em>: tệp chỉ gồm phiên bản app, hệ điều
+      hành, loại lỗi và vết ngăn xếp, không có số tiền, ghi chú, tên ví, mật khẩu hay định danh máy. Bạn xem nội dung rồi
+      tự gửi qua email hoặc <a href={`${REPO_URL}/issues`} {...ngoai}>GitHub Issues</a> nếu muốn.</p>
+
+    <h2 id="dong-bo-cu">Đồng bộ qua máy chủ trước đây (đang đóng)</h2>
+    <p>Các phiên bản tới <code>26.12.0502-beta.1</code> có đồng bộ tùy chọn qua máy chủ <code>qulythuchi.tsumind.com</code>
+      (chỉ giữ bản mã của dữ liệu, cùng thông tin tài khoản TsuMIND nếu bạn đăng nhập). Bản mới đã gỡ đồng bộ. Máy chủ sẽ
+      đóng sau thông báo trước ít nhất 30 ngày; khi đóng, toàn bộ dữ liệu trên máy chủ bị xóa và việc xóa được ghi nhật ký
+      theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15. Muốn xóa sớm hơn: xem
+      <a href="/bao-mat/#xoa-tai-khoan">Xóa tài khoản và dữ liệu</a>.</p>
+
+    <h2>Quyền của bạn và liên hệ</h2>
+    <p>Dữ liệu nằm trên thiết bị nên bạn tự xem, xuất (CSV, XLSX, PDF) và xóa được bất cứ lúc nào (Android: gỡ app là xóa
+      dữ liệu app trên máy đó). Câu hỏi về quyền riêng tư: <a href="mailto:contact@tsudev.com">contact@tsudev.com</a>. Bảo mật kỹ
+      thuật: <a href="/bao-mat/">Bảo mật và quyền riêng tư</a>. Chính sách này đổi thì ngày cập nhật ở đầu trang đổi theo
+      và lịch sử thay đổi nằm công khai trong
+      <a href={`${REPO_URL}/commits/main/apps/site/src/pages/privacy.astro`} {...ngoai}>kho mã nguồn</a>.</p>
+  </div>
+</Trang>

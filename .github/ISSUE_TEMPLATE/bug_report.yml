@@ -43,3 +43,11 @@ body:
     attributes:
       label: Device and OS - Thiết bị và hệ điều hành
       placeholder: Pixel 8, Android 16
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Error report file (optional) - Tệp báo lỗi (tùy chọn)
+      description: |
+        Settings → Export error report to file. Cài đặt → Xuất báo lỗi ra tệp: tệp chỉ có loại lỗi và vết ngăn xếp, không có
+        dữ liệu thu chi. Xem nội dung trước, rồi dán hoặc đính kèm. The app never sends it by itself.
+      render: text

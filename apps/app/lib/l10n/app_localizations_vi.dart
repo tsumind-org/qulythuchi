@@ -2191,34 +2191,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get qrIsCard => 'Định danh là số thẻ.';
 
   @override
-  String get qrOpenBank => 'Mở app ngân hàng (điền sẵn)';
-
-  @override
   String get qrOpenBankNote =>
-      'Hoặc mở app ngân hàng, chọn quét QR và quét lại mã này; luôn kiểm tra tên người nhận trước khi xác nhận.';
+      'Mở app ngân hàng, chọn quét QR và quét lại mã này (hoặc sao chép số tài khoản, nội dung ở trên); luôn kiểm tra tên người nhận trước khi xác nhận.';
 
   @override
   String get qrForeignNote =>
       'Mã nước ngoài: thanh toán bằng app ví/ngân hàng hỗ trợ hệ này, rồi ghi khoản chi tại đây.';
-
-  @override
-  String get qrConsentTitle => 'Mở app ngân hàng qua VietQR.io';
-
-  @override
-  String get qrConsentBody =>
-      'Để điền sẵn lệnh chuyển, app gửi số tài khoản NGƯỜI NHẬN, số tiền và nội dung tới dl.vietqr.io (dịch vụ bên thứ ba) để chuyển sang app ngân hàng bạn chọn. Không gửi dữ liệu sổ thu chi của bạn. Đồng ý?';
-
-  @override
-  String get qrConsentOk => 'Đồng ý, mở app';
-
-  @override
-  String get qrChooseBankApp => 'Chọn app ngân hàng của bạn';
-
-  @override
-  String get qrLastUsed => 'Dùng lần trước';
-
-  @override
-  String get qrOpenFailed => 'Không mở được app ngân hàng trên thiết bị này.';
 
   @override
   String get qrRecordExpense => 'Ghi khoản chi này';
@@ -2494,4 +2472,30 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get importPdfNoText =>
       'PDF không có lớp chữ (ảnh quét). Hãy tải bản PDF điện tử, CSV hoặc Excel từ ngân hàng, hoặc chụp từng trang ở Tự nhập > Hóa đơn.';
+
+  @override
+  String get diagExport => 'Xuất báo lỗi ra tệp';
+
+  @override
+  String get diagExportSub =>
+      'Tệp chẩn đoán trên máy: loại lỗi và vết ngăn xếp, không có dữ liệu thu chi. App không tự gửi.';
+
+  @override
+  String get diagTitle => 'Báo lỗi';
+
+  @override
+  String get diagIntro =>
+      'Xem nội dung dưới đây. Muốn báo lỗi cho nhà phát triển, lưu tệp rồi tự gửi qua email hoặc GitHub. App không gửi gì qua mạng.';
+
+  @override
+  String get diagSave => 'Lưu tệp';
+
+  @override
+  String get diagSaved => 'Đã lưu tệp báo lỗi';
+
+  @override
+  String get diagClear => 'Xoá nhật ký';
+
+  @override
+  String get diagCleared => 'Đã xoá nhật ký lỗi';
 }

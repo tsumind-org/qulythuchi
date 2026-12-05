@@ -1,6 +1,6 @@
 # ADR-0014: P9a - tiện ích tài chính cá nhân (số dư theo kỳ, khoản thu nhiều đợt, thuế TNCN, QR thanh toán, tiền tệ ISO, nhập theo tệp mẫu, lối đăng nhập)
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN
+- **Trạng thái**: ĐÃ CHẤP NHẬN; phần "mở app ngân hàng qua dl.vietqr.io" bị ADR-0025 thay (gỡ ở NB1b-3, 05/12/2026)
 - **Ngày**: 19/11/2026
 - **Người quyết định**: agent-qulythuchi (theo yêu cầu chủ dự án 19/11/2026)
 - **Liên quan**: `packages/core/lib/src/{money/iso4217.dart,domain/ledger.dart,domain/models.dart,tax/,payment/}`,

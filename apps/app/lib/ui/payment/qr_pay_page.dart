@@ -7,10 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr/qr.dart';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../state/providers.dart';
-import '../../state/settings.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../widgets/amount_field.dart';
@@ -23,10 +21,7 @@ bool get cameraScanSupported =>
         defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.macOS);
 
-const _kConsent = 'vietqrLinkConsent';
-const _kApp = 'vietqrBankApp';
-
-/// QR thanh toán: quét mã của người nhận ⇒ xem chi tiết, mở app ngân hàng, ghi khoản chi; hoặc tạo mã nhận tiền.
+/// QR thanh toán: quét mã của người nhận ⇒ xem chi tiết, sao chép từng trường, ghi khoản chi; hoặc tạo mã nhận tiền.
 class QrPayPage extends ConsumerStatefulWidget {
   const QrPayPage({super.key});
 
@@ -197,49 +192,6 @@ class _QrResult extends ConsumerWidget {
     context.toast(context.l10n.copied);
   }
 
-  Future<void> _openBank(BuildContext context, WidgetRef ref) async {
-    final l = context.l10n;
-    final prefs = ref.read(sharedPreferencesProvider);
-    if (prefs.getBool(_kConsent) != true) {
-      final ok = await confirmDialog(
-        context,
-        title: l.qrConsentTitle,
-        message: l.qrConsentBody,
-        confirmLabel: l.qrConsentOk,
-        destructive: false,
-      );
-      if (!ok) return;
-      await prefs.setBool(_kConsent, true);
-    }
-    if (!context.mounted) return;
-    final last = prefs.getString(_kApp);
-    final apps = VnBank.withApp.toList()
-      ..sort((a, b) => a.shortName.toLowerCase().compareTo(b.shortName.toLowerCase()));
-    final chosen = await showDialog<VnBank>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: Text(l.qrChooseBankApp),
-        children: [
-          for (final b in [...apps.where((a) => a.appId == last), ...apps.where((a) => a.appId != last)])
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(ctx, b),
-              child: ListTile(
-                title: Text(b.shortName),
-                subtitle: b.appId == last ? Text(l.qrLastUsed) : null,
-                dense: true,
-              ),
-            ),
-        ],
-      ),
-    );
-    if (chosen == null) return;
-    await prefs.setString(_kApp, chosen.appId!);
-    final uri = VietQr.bankAppLink(qr, chosen.appId!);
-    if (uri == null) return;
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted) context.toast(l.qrOpenFailed);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -296,13 +248,6 @@ class _QrResult extends ConsumerWidget {
         ),
         const SizedBox(height: QtSpace.s4),
         if (qr.scheme == PaymentQrScheme.vietQr && qr.accountNumber != null) ...[
-          FilledButton.icon(
-            key: const Key('qr.openBank'),
-            onPressed: () => _openBank(context, ref),
-            icon: const Icon(Icons.account_balance),
-            label: Text(l.qrOpenBank),
-          ),
-          const SizedBox(height: QtSpace.s1),
           Text(
             l.qrOpenBankNote,
             style: TextStyle(color: p.textMuted, fontSize: QtFontSize.sm),

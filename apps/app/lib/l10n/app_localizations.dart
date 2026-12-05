@@ -4047,16 +4047,10 @@ abstract class AppLocalizations {
   /// **'Định danh là số thẻ.'**
   String get qrIsCard;
 
-  /// No description provided for @qrOpenBank.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở app ngân hàng (điền sẵn)'**
-  String get qrOpenBank;
-
   /// No description provided for @qrOpenBankNote.
   ///
   /// In vi, this message translates to:
-  /// **'Hoặc mở app ngân hàng, chọn quét QR và quét lại mã này; luôn kiểm tra tên người nhận trước khi xác nhận.'**
+  /// **'Mở app ngân hàng, chọn quét QR và quét lại mã này (hoặc sao chép số tài khoản, nội dung ở trên); luôn kiểm tra tên người nhận trước khi xác nhận.'**
   String get qrOpenBankNote;
 
   /// No description provided for @qrForeignNote.
@@ -4064,42 +4058,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Mã nước ngoài: thanh toán bằng app ví/ngân hàng hỗ trợ hệ này, rồi ghi khoản chi tại đây.'**
   String get qrForeignNote;
-
-  /// No description provided for @qrConsentTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở app ngân hàng qua VietQR.io'**
-  String get qrConsentTitle;
-
-  /// No description provided for @qrConsentBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Để điền sẵn lệnh chuyển, app gửi số tài khoản NGƯỜI NHẬN, số tiền và nội dung tới dl.vietqr.io (dịch vụ bên thứ ba) để chuyển sang app ngân hàng bạn chọn. Không gửi dữ liệu sổ thu chi của bạn. Đồng ý?'**
-  String get qrConsentBody;
-
-  /// No description provided for @qrConsentOk.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng ý, mở app'**
-  String get qrConsentOk;
-
-  /// No description provided for @qrChooseBankApp.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chọn app ngân hàng của bạn'**
-  String get qrChooseBankApp;
-
-  /// No description provided for @qrLastUsed.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dùng lần trước'**
-  String get qrLastUsed;
-
-  /// No description provided for @qrOpenFailed.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không mở được app ngân hàng trên thiết bị này.'**
-  String get qrOpenFailed;
 
   /// No description provided for @qrRecordExpense.
   ///
@@ -4592,6 +4550,54 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'PDF không có lớp chữ (ảnh quét). Hãy tải bản PDF điện tử, CSV hoặc Excel từ ngân hàng, hoặc chụp từng trang ở Tự nhập > Hóa đơn.'**
   String get importPdfNoText;
+
+  /// No description provided for @diagExport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất báo lỗi ra tệp'**
+  String get diagExport;
+
+  /// No description provided for @diagExportSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp chẩn đoán trên máy: loại lỗi và vết ngăn xếp, không có dữ liệu thu chi. App không tự gửi.'**
+  String get diagExportSub;
+
+  /// No description provided for @diagTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo lỗi'**
+  String get diagTitle;
+
+  /// No description provided for @diagIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem nội dung dưới đây. Muốn báo lỗi cho nhà phát triển, lưu tệp rồi tự gửi qua email hoặc GitHub. App không gửi gì qua mạng.'**
+  String get diagIntro;
+
+  /// No description provided for @diagSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu tệp'**
+  String get diagSave;
+
+  /// No description provided for @diagSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu tệp báo lỗi'**
+  String get diagSaved;
+
+  /// No description provided for @diagClear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoá nhật ký'**
+  String get diagClear;
+
+  /// No description provided for @diagCleared.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xoá nhật ký lỗi'**
+  String get diagCleared;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

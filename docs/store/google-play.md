@@ -50,6 +50,12 @@ All on-device features work without an account: on the welcome screen tap "Use n
 
 ### An toàn dữ liệu
 
+> **Từ bản NB1b (ADR-0025, NB1b-3 05/12/2026) - 👤 khai lại khi gửi bản đó:** app không tài khoản, không máy chủ, bản
+> Android không có quyền Internet ⇒ **Thu thập: Không, Chia sẻ: Không** cho mọi loại (kể cả "Thông tin chẩn đoán", vì ML
+> Kit không còn gửi được). Không có tạo tài khoản ⇒ bỏ URL xoá tài khoản khỏi app (dữ liệu máy chủ cũ xoá ở NB1d, hướng dẫn
+> vẫn ở `https://qulythuchi.tsumind.com/bao-mat/#xoa-tai-khoan`). Chính sách quyền riêng tư:
+> `https://qulythuchi.tsumind.com/privacy/`. Bảng dưới đây là khai báo CŨ (bản tới 26.12.0502-beta.1), giữ để đối chiếu.
+
 Quy tắc Google (đọc 20/11/2026, support.google.com/googleplay/android-developer/answer/10787469): dữ liệu mã hóa
 đầu-cuối mà nhà phát triển không đọc được KHÔNG tính là thu thập ⇒ giao dịch, ví, ghi chú, ảnh hóa đơn không khai.
 Dữ liệu xử lý tạm thời vẫn phải khai (không hiện trên Play). Cloudflare là nhà cung cấp dịch vụ ⇒ không tính "chia sẻ".
