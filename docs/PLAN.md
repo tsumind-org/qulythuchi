@@ -76,13 +76,17 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       sang `com.tsumind.qulythuchi`; Linux/macOS GIỮ ID cũ (TSUMIND_MIGRATION 0.5.1, ngoại lệ ghi tại chỗ + allowlist); SKU
       `tsudev_pro`/`ung_ho_*` GIỮ (ADR-0008 bộ quy ước). Test `apps/app/test/b8_app_id_test.dart`. Còn 👤: ứng dụng Play mới
       (`docs/store/google-play.md` đầu tệp, theo quy trình Play sau 25/12/2026).
-- [ ] **B9 tên miền** (04/12/2026: ADR-0025 bỏ đăng nhập ⇒ không còn chờ IdP TM5. Website ĐÃ đổi sang `qulythuchi.tsumind.com` - canonical, sitemap,
+- [x] **B9 tên miền** (04/12/2026: ADR-0025 bỏ đăng nhập ⇒ không còn chờ IdP TM5. Website ĐÃ đổi sang `qulythuchi.tsumind.com` - canonical, sitemap,
       security.txt, liên kết chính sách; email `security@`/`contact@` giữ tsudev.com tới TM10; phần app gỡ cùng mã đồng bộ ở NB1b): đổi `ecosystemDomain` (app) + `ECOSYSTEM_DOMAIN` (site) + `astro.config.mjs` `site` +
       `security.txt` + `wrangler.jsonc` (route/biến IdP) + ghim CA (`tool/gen_pinned_roots.sh`) sang `tsumind.com`. Mở khoá:
       `curl -sI https://qulythuchi.tsumind.com` và `https://tsumind.com` trả 200 (TM4/TM6), IdP `id.tsumind.com` (TM5).
       CORS/CSP/OAuth redirect giữ tên cũ tới TM11. Văn bản trang `bao-mat`, `security`, `tai-ve`, tài liệu đổi cùng lúc.
       Tiến độ 01/12/2026: `qulythuchi.tsumind.com` ĐÃ phục vụ song song (TMD1, #107 + #109; `/auth/*` ở host mới 302 về
       `PUBLIC_ORIGIN`); `tsumind.com` 200. Còn chờ: IdP TM5 (issuer vẫn `https://tsudev.com/oidc`, `id.tsumind.com` chưa có).
+      Tiến độ 05/12/2026 (nhánh `feat/tm7b-b9-issuer-tsumind`, gộp việc phiếu HD-0027): `sync-api` `OIDC_ISSUER` +
+      `ENTITLEMENTS_URL`/`_STATUS_URL` sang `https://tsumind.com` (cùng `kid` JWKS - rà soát
+      `docs/security-reviews/20261205-b9-issuer-tsumind.md`); app/site đã ở `tsumind.com` từ NB1b-2. Ghim CA app đã gỡ cùng mã
+      đồng bộ. Còn: email (mục kế, TM10), `PUBLIC_ORIGIN`/route/CORS host cũ giữ tới TM11/NB1d, 👤 đo đăng nhập thật sau deploy.
 - [ ] **Email** `security@`/`contact@tsudev.com` → `@tsumind.com`. Mở khoá: TM10.
 - [ ] **B10 updater + gói**: kênh cập nhật `*.tsumind.com`; manifest gói lần đầu phát hành dùng `tsumind.QulyThuChi`.
       Mở khoá: B8 + B9.

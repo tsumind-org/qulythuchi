@@ -18,7 +18,7 @@ import { importJWK, SignJWT } from 'jose';
 const sub = process.env.SUB;
 if (!sub) { console.error('Thiếu biến SUB (oidc_sub của một tài khoản thật)'); process.exit(2); }
 const jwk = JSON.parse(readFileSync(process.argv[2] || `${homedir()}/.config/tsumind/qulythuchi-rp.jwk`, 'utf8'));
-const url = 'https://tsudev.com/api/rp/entitlements/play';
+const url = 'https://tsumind.com/api/rp/entitlements/play';
 const key = await importJWK(jwk, 'ES256');
 const assertion = () => new SignJWT({}).setProtectedHeader({ alg: 'ES256', typ: 'JWT', kid: jwk.kid })
   .setIssuer('qulythuchi').setSubject('qulythuchi').setAudience(url).setIssuedAt().setExpirationTime('120s')

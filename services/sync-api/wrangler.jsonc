@@ -31,14 +31,16 @@
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "qulythuchi-files" }],
   "vars": {
     "PUBLIC_ORIGIN": "https://qulythuchi.tsudev.com",
-    "OIDC_ISSUER": "https://tsudev.com/oidc",
+    // B9/HD-0027 (05/12/2026): issuer + kênh RP chuyển sang tsumind.com CÙNG một deploy (issuer là giá trị so khớp `iss`,
+    // không đi theo 301). PUBLIC_ORIGIN giữ host cũ: redirect_uri đăng ký ở IdP + app đã cài gọi host cũ, tới TM11/NB1d.
+    "OIDC_ISSUER": "https://tsumind.com/oidc",
     "OIDC_CLIENT_ID": "qulythuchi",
     "INBOX_DOMAIN": "in.qulythuchi.tsudev.com",
-    // T7/ADR-0016: kênh RP của máy chủ quyền lợi tsudev.com (cũng là `aud` của client assertion).
-    "ENTITLEMENTS_URL": "https://tsudev.com/api/rp/entitlements",
+    // T7/ADR-0016: kênh RP của máy chủ quyền lợi tsumind.com (cũng là `aud` của client assertion).
+    "ENTITLEMENTS_URL": "https://tsumind.com/api/rp/entitlements",
     // PRO2/ADR-0018: kênh trạng thái - hỏi NGAY TRƯỚC mọi lần xoá bản mã vì hết Pro. Thiếu/lỗi ⇒ hoãn, không xoá.
-    "ENTITLEMENTS_STATUS_URL": "https://tsudev.com/api/rp/entitlements/status",
-    // "on" CHỈ sau khi: (1) khoá RP công khai đã đăng ký ở tsudev.com, (2) secret RP_PRIVATE_JWK đã đặt,
+    "ENTITLEMENTS_STATUS_URL": "https://tsumind.com/api/rp/entitlements/status",
+    // "on" CHỈ sau khi: (1) khoá RP công khai đã đăng ký ở tsumind.com, (2) secret RP_PRIVATE_JWK đã đặt,
     // (3) chủ dự án đồng ý xoá dữ liệu thử nghiệm (bật lên là dọn bản mã của tài khoản không Pro).
     "PRO_ENFORCE": "off"
   },

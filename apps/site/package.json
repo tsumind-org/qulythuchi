@@ -2,7 +2,7 @@
   "name": "@qulythuchi/site",
   "private": true,
   "type": "module",
-  "description": "Website qulythuchi.tsudev.com (Astro, trang tĩnh). Web app Flutter gom vào dist/app/ bởi scripts/gom-app.mjs.",
+  "description": "Website qulythuchi.tsumind.com (Astro, trang tĩnh). Web app Flutter gom vào dist/app/ bởi scripts/gom-app.mjs.",
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "astro dev",

@@ -35,16 +35,18 @@
   máy thật. Phiếu **WEB-0007** (website chính: không tài khoản + `/privacy/`) ĐÓNG 05/12 - tagline thẻ `/apps` đã đổi, PR tsumind#506. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
 - [ ] **NB1r lịch phát hành** (chủ dự án ủy quyền 05/12/2026, PLAN Phase NB1r): beta GitHub từ `main` sau khi gộp #126/#127, không sớm
   hơn 12/12/2026 ⇒ báo số phiên bản cho HD-0027; **Play Console sau 25/12/2026** theo quy trình báo trước + chủ dự án đăng nhập
-  trình duyệt + agent tự điền (phiếu toàn hệ **DP-0008** gửi bộ quy ước 05/12, chờ phiên điều phối). `[OWNER]` gộp PR #126 (STATE) và
-  #127 (NB1b-3): CI xanh, `duyet-pr.py --thu` ĐẠT cả hai; lệnh `--gop` bị bộ phân loại quyền của phiên chặn 05/12 ⇒ chủ dự án gộp hoặc
-  cho phép; #127 cần rà độc lập opus trước khi gộp theo làn C.
-  Chủ dự án ủy quyền toàn quyền duyệt/gộp + Dependabot + cảnh báo bảo mật (05/12) ⇒ phiếu **DP-0009** gửi bộ quy ước (ADR mới); luật `allow`
-  của Claude Code chỉ chủ dự án tự thêm (agent bị chặn `[Undermining Oversight]`, không lách).
+  trình duyệt + agent tự điền (phiếu toàn hệ **DP-0008** gửi bộ quy ước 05/12, chờ phiên điều phối). #126/#127 đã gộp.
+  **Gộp PR**: agent tự gộp bằng `duyet-pr.py --repo tsumind-org/qulythuchi --pr <n> --gop` chạy ĐỨNG RIÊNG (không `cd`/`&&`/pipe - ghép
+  thì lệnh rơi sang bộ phân loại và bị chặn; DP-0009 mục 7). Làn C thêm `--da-ra` + `--ra-doc-lap` (subagent opus). Phiếu **KN-0028**
+  (bộ quy ước, 05/12): ghi quy tắc này cho mọi agent + rà mẫu quyền - phiên điều phối gộp vào Phase BQ24.
 - [x] **qulythuchi#129** (05/12/2026): dòng bản quyền tsudev → TsuMIND (NOTICE + macOS), chủ dự án Approve tay, đã gộp (9276ed1).
 - [x] **HD-0025** (ADR-0022): PR #121 đồng bộ v13.38.0 đã gộp. `duyet-moi-truong.py` có ở thư mục hook của máy.
 - [ ] `[OWNER]` Environment `release` (khoá ký APK) và `production` chỉ có `branch_policy`, KHÔNG có required reviewer ⇒ job ký chạy không
   chờ duyệt, công cụ ADR-0022 không có tác dụng (rà độc lập opus 05/12). `production` bỏ người duyệt có chủ đích (ADR-0024); `release`:
   `docs/RELEASE.md` mục 4 khuyến nghị bật. Agent KHÔNG sửa cấu hình Environment (HD-0025 mục 2) - chủ dự án quyết.
+- [x] **TM7b B9** (05/12/2026, nhánh `feat/tm7b-b9-issuer-tsumind`): `sync-api` issuer OIDC + kênh RP sang `tsumind.com` (gộp phần máy chủ
+  của HD-0027); rà soát `docs/security-reviews/20261205-b9-issuer-tsumind.md`. PR #131 (rà độc lập opus ĐẠT); deploy tự chạy sau CI. 👤 đo một lần
+  đăng nhập thật trên bản app cũ bằng tài khoản đã có (không thêm dòng `users`). Kế TM7b: Email (chờ TM10), B10 (updater `*.tsumind.com` - làm được, B8+B9 xong), B7 cổng CI.
 - [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
   `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
   tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.
