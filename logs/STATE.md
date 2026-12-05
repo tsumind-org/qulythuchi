@@ -45,6 +45,9 @@
 - [ ] `[OWNER]` Environment `release` (khoá ký APK) và `production` chỉ có `branch_policy`, KHÔNG có required reviewer ⇒ job ký chạy không
   chờ duyệt, công cụ ADR-0022 không có tác dụng (rà độc lập opus 05/12). `production` bỏ người duyệt có chủ đích (ADR-0024); `release`:
   `docs/RELEASE.md` mục 4 khuyến nghị bật. Agent KHÔNG sửa cấu hình Environment (HD-0025 mục 2) - chủ dự án quyết.
+- [x] **TM7b B9** (05/12/2026, nhánh `feat/tm7b-b9-issuer-tsumind`): `sync-api` issuer OIDC + kênh RP sang `tsumind.com` (gộp phần máy chủ
+  của HD-0027); rà soát `docs/security-reviews/20261205-b9-issuer-tsumind.md`. `[OWNER]` gộp PR (deploy tự chạy sau CI) rồi đo một lần
+  đăng nhập thật trên bản app cũ. Kế TM7b: Email (chờ TM10), B10 (updater `*.tsumind.com` - làm được, B8+B9 xong), B7 cổng CI.
 - [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
   `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
   tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.

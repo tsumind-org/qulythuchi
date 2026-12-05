@@ -10,12 +10,12 @@ export interface Env {
   /** HMAC ký access token của app. >= 32 ký tự ngẫu nhiên, `wrangler secret put`. */
   SESSION_SECRET: string;
   /**
-   * Kênh RP của máy chủ quyền lợi tsudev.com (PRODUCT_POLICY 7.4), ví dụ `https://tsudev.com/api/rp/entitlements`.
+   * Kênh RP của máy chủ quyền lợi tsudev.com (PRODUCT_POLICY 7.4), ví dụ `https://tsumind.com/api/rp/entitlements`.
    * Cũng là `aud` của client assertion.
    */
   ENTITLEMENTS_URL: string;
   /**
-   * Kênh trạng thái tsudev.com (PRODUCT_POLICY 7.4, ADR-0018), ví dụ `https://tsudev.com/api/rp/entitlements/status`.
+   * Kênh trạng thái tsudev.com (PRODUCT_POLICY 7.4, ADR-0018), ví dụ `https://tsumind.com/api/rp/entitlements/status`.
    * Hỏi ngay trước mọi lần xoá bản mã vì hết Pro; cũng là `aud` của client assertion gửi kèm. Thiếu ⇒ không bao giờ xoá.
    */
   ENTITLEMENTS_STATUS_URL?: string;
