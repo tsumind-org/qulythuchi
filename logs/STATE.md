@@ -47,6 +47,8 @@
 - [x] **TM7b B9** (05/12/2026, nhánh `feat/tm7b-b9-issuer-tsumind`): `sync-api` issuer OIDC + kênh RP sang `tsumind.com` (gộp phần máy chủ
   của HD-0027); rà soát `docs/security-reviews/20261205-b9-issuer-tsumind.md`. PR #131 (rà độc lập opus ĐẠT); deploy tự chạy sau CI. 👤 đo một lần
   đăng nhập thật trên bản app cũ bằng tài khoản đã có (không thêm dòng `users`). Kế TM7b: Email (chờ TM10), B10 (updater `*.tsumind.com` - làm được, B8+B9 xong), B7 cổng CI.
+- [x] **TM7b Email** (06/12/2026, nhánh `feat/tm7b-email-tsumind`): `security@`/`contact@` → `@tsumind.com` (TM10 email đã xong) + URL sót
+  B9 (README, gói, DAST, og-image). Kế TM7b: B10 (updater `*.tsumind.com` + manifest `tsumind.QulyThuChi`), B7 cổng CI.
 - [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
   `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
   tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.

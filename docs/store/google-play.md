@@ -35,19 +35,19 @@ tải ảnh qua bảng "Tải lên" bên phải, tệp phải nằm trên ổ C:
 
 | Tờ khai | Giá trị | Cơ sở |
 | --- | --- | --- |
-| Chính sách quyền riêng tư | `https://qulythuchi.tsudev.com/bao-mat` | IDENTITY 1 |
+| Chính sách quyền riêng tư | `https://qulythuchi.tsumind.com/bao-mat` | IDENTITY 1 |
 | Quảng cáo | Không | không SDK quảng cáo |
 | Thông tin đăng nhập | Có hạn chế. Bộ "Google Play review account (TsuMIND Pro)": hướng dẫn tiếng Anh (441 ký tự, dưới đây); ô "truy cập đầy đủ" ✓; cho Google dùng để kiểm thử trước ra mắt: bật. **👤 điền tên đăng nhập + mật khẩu** của tài khoản tsudev MEMBER riêng cho Google, đã cấp Pro, TRƯỚC khi gửi duyệt | GP1 4.2 |
-| Mức phân loại nội dung (IARC) | Email `contact@tsudev.com`; "Mọi loại ứng dụng khác"; nội dung tải xuống: Không; chia sẻ nội dung người dùng: **Có** (ví chung: ghi chú/ảnh hóa đơn giữa người được mời) - không phải nguồn chính, không khỏa thân/bạo lực công khai, chặn được (chủ ví thu hồi thành viên), không báo cáo, không kiểm duyệt chat, giới hạn "bạn bè được mời"; nội dung trực tuyến: Không; hàng giới hạn tuổi: Không; vị trí chính xác: Không; mua hàng kỹ thuật số: **Có**, không ngẫu nhiên; phần thưởng tiền/NFT: Không; trình duyệt: Không; giáo dục/tin tức: Không. Kết quả: PEGI 3, ESRB Everyone, ClassInd 14+, "Người dùng tương tác", "Mua hàng trong ứng dụng" | mã app |
+| Mức phân loại nội dung (IARC) | Email `contact@tsumind.com`; "Mọi loại ứng dụng khác"; nội dung tải xuống: Không; chia sẻ nội dung người dùng: **Có** (ví chung: ghi chú/ảnh hóa đơn giữa người được mời) - không phải nguồn chính, không khỏa thân/bạo lực công khai, chặn được (chủ ví thu hồi thành viên), không báo cáo, không kiểm duyệt chat, giới hạn "bạn bè được mời"; nội dung trực tuyến: Không; hàng giới hạn tuổi: Không; vị trí chính xác: Không; mua hàng kỹ thuật số: **Có**, không ngẫu nhiên; phần thưởng tiền/NFT: Không; trình duyệt: Không; giáo dục/tin tức: Không. Kết quả: PEGI 3, ESRB Everyone, ClassInd 14+, "Người dùng tương tác", "Mua hàng trong ứng dụng" | mã app |
 | Đối tượng mục tiêu | 18 tuổi trở lên | app tài chính |
 | An toàn dữ liệu | Xem mục dưới | mã máy chủ + app |
 | Mã nhận dạng quảng cáo | Không | manifest không có `AD_ID` |
 | Ứng dụng chính phủ | Không | |
 | Tính năng tài chính | Khác: "Sổ ghi chép thu chi và lập ngân sách cá nhân do người dùng tự nhập; ứng dụng không xử lý tiền thật. Không cho vay, không thanh toán, không chuyển tiền, không đầu tư, không ví điện tử." Không cần tài liệu | GP1 mục 3 |
 | Sức khoẻ | Không có tính năng sức khoẻ | |
-| Tư cách người bán | Có (app bán Pro); Điều khoản dịch vụ `https://tsudev.com/terms` | |
+| Tư cách người bán | Có (app bán Pro); Điều khoản dịch vụ `https://tsumind.com/terms` | |
 | Danh mục | Ứng dụng › Tài chính; thẻ: chưa chọn (tùy chọn) | IDENTITY 1 |
-| Liên hệ | `contact@tsudev.com`, `https://qulythuchi.tsudev.com`, không số điện thoại | IDENTITY 1 |
+| Liên hệ | `contact@tsumind.com`, `https://qulythuchi.tsumind.com`, không số điện thoại | IDENTITY 1 |
 
 Hướng dẫn cho người duyệt (nguyên văn, khớp nhãn thật `welcomeGuest`/`signInTsuMind`/`syncTitle` trong `app_en.arb`):
 
@@ -68,8 +68,8 @@ Quy tắc Google (đọc 20/11/2026, support.google.com/googleplay/android-devel
 Dữ liệu xử lý tạm thời vẫn phải khai (không hiện trên Play). Cloudflare là nhà cung cấp dịch vụ ⇒ không tính "chia sẻ".
 
 - Thu thập/chia sẻ: Có. Mã hóa khi truyền: Có. Tạo tài khoản: Tên người dùng và mật khẩu (tsudev email) + OAuth (Google, GitHub).
-- URL xoá tài khoản: `https://qulythuchi.tsudev.com/bao-mat#xoa-tai-khoan`; xoá một phần dữ liệu: Có,
-  `https://qulythuchi.tsudev.com/bao-mat#xoa-du-lieu` (mục mới trên trang bảo mật - phải lên production trước khi gửi duyệt).
+- URL xoá tài khoản: `https://qulythuchi.tsumind.com/bao-mat#xoa-tai-khoan`; xoá một phần dữ liệu: Có,
+  `https://qulythuchi.tsumind.com/bao-mat#xoa-du-lieu` (mục mới trên trang bảo mật - phải lên production trước khi gửi duyệt).
 - Không chia sẻ dữ liệu với bên thứ ba.
 
 | Loại | Thu thập | Tạm thời | Bắt buộc? | Mục đích | Nguồn trong mã |
@@ -95,7 +95,7 @@ Dữ liệu xử lý tạm thời vẫn phải khai (không hiện trên Play). 
 | Khai thành phần do AI tạo | Không gắn nhãn | |
 
 Biểu tượng + ảnh đầu trang sinh bằng `npm --prefix apps/site run brand` (dây chuyền thương hiệu, `--check` trên CI).
-Ảnh điện thoại: chụp bản web thật `qulythuchi.tsudev.com/app/` ở 360x640 @3x, chế độ khách, dữ liệu HƯ CẤU nhập tay
+Ảnh điện thoại: chụp bản web thật `qulythuchi.tsumind.com/app/` ở 360x640 @3x, chế độ khách, dữ liệu HƯ CẤU nhập tay
 (9 giao dịch), không tài khoản/email. Khi có bản Android (P10) ⇒ thay bằng ảnh chụp máy thật, thêm ≥ 4 ảnh để đủ điều
 kiện quảng bá, bản en.
 

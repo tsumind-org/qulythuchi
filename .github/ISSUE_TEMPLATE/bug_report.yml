@@ -16,8 +16,8 @@ body:
         - Android app
         - iOS / iPadOS
         - Windows / macOS / Linux app
-        - Web app (qulythuchi.tsudev.com/app)
-        - Website (qulythuchi.tsudev.com)
+        - Web app (qulythuchi.tsumind.com/app)
+        - Website (qulythuchi.tsumind.com)
         - Sync server / Máy chủ đồng bộ
     validations:
       required: true

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dựng toàn bộ qulythuchi.tsudev.com: web app Flutter (/app/) + site Astro, gom vào apps/site/dist (ADR-0013).
+# Dựng toàn bộ qulythuchi.tsumind.com: web app Flutter (/app/) + site Astro, gom vào apps/site/dist (ADR-0013).
 # Worker `qulythuchi` phục vụ thư mục đó bằng Workers Static Assets (services/sync-api/wrangler.jsonc).
 #   ./scripts/build-web.sh            # build app + site
 #   ./scripts/build-web.sh --bo-app   # chỉ site, dùng lại apps/app/build/web có sẵn

@@ -3,7 +3,7 @@
   "name": "qulythuchi",
   "winget": "tsumind.QulyThuChi",
   "publisher": "TsuMIND",
-  "homepage": "https://qulythuchi.tsudev.com",
+  "homepage": "https://qulythuchi.tsumind.com",
   "license": "AGPL-3.0-only",
   "description": {
     "vi": "Quản lý thu chi cá nhân mã hoá đầu cuối: ghi chép, ngân sách, mục tiêu, báo cáo, ví chung gia đình",
