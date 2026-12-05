@@ -30,8 +30,6 @@
 ^packaging/package.json:51:
 
 # --- B7 (TM7b, 06/12/2026): giữ VĨNH VIỄN
-# ID sản phẩm Play không đổi được (ADR-0008 bộ quy ước): thuê bao tsudev_pro
-^[^:]*:[0-9]*:.*tsudev_pro
 # Danh tính ký Sigstore của bản phát hành trước 30/11/2026 (tên repo cũ, không đổi được)
 ^docs/RELEASE.md:[0-9]*:Kiểm các bản đó bằng
 # ID Linux/macOS giữ (B8, TSUMIND_MIGRATION 0.5.1)

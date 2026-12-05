@@ -113,10 +113,10 @@ Security and privacy: https://qulythuchi.tsumind.com/bao-mat
 | Dữ liệu tài chính | Chỉ nằm trên thiết bị, CSDL mã hóa (SQLCipher); sao lưu là tệp mã hóa người dùng tự giữ | ADR-0025, ADR-0002, `privacy.astro` |
 | Máy chủ giữ ở dạng đọc được | Không: bản mới không gửi dữ liệu nào. Máy chủ đồng bộ cũ chỉ phục vụ bản trước NB1b-2, đóng có nhật ký xoá ở NB1d | ADR-0025, `bao-mat.astro` |
 | Email chuyển tiếp | Đã gỡ ở NB1b-2 | ADR-0025 |
-| Mua hàng | Google Play Billing: `tsudev_pro` (gói trả trước `nam`), `ung_ho_20k/50k/100k/200k` - xác minh trên thiết bị; ngoài cửa hàng: giấy phép `.tsulic` | `apps/app/lib/pro/purchases.dart`, ADR-0008 bộ quy ước |
+| Mua hàng | Google Play Billing: `tsudev_pro` (gói trả trước `nam`), `ung_ho_20k/50k/100k/200k` <!-- TMNC-EXCEPTION: ID sản phẩm Play --> - xác minh trên thiết bị; ngoài cửa hàng: giấy phép `.tsulic` | `apps/app/lib/pro/purchases.dart`, ADR-0008 bộ quy ước |
 | Quyền Android | Bản phát hành KHÔNG có `INTERNET` (NB1b-3); `USE_BIOMETRIC`, `RECORD_AUDIO` (ghi bằng giọng nói, chỉ xin khi bấm "Nói"), `RECEIVE_BOOT_COMPLETED` (nhắc hóa đơn), dịch vụ `BIND_NOTIFICATION_LISTENER_SERVICE` (người dùng tự bật, chỉ app ngân hàng đã chọn) | `AndroidManifest.xml` |
 | Máy ảnh | Không xin quyền CAMERA; quét hóa đơn/QR qua `image_picker` (app máy ảnh hệ thống) + Google ML Kit trên máy | `pubspec.yaml`, `bao-mat.astro` |
-| SDK bên thứ ba gửi dữ liệu | Google ML Kit có thể gửi số liệu sử dụng ẩn danh cho Google (không gồm ảnh/chữ); nhận dạng giọng nói của Google chỉ khi người dùng đồng ý mỗi lần; VietQR.io chỉ khi người dùng bấm "Mở app ngân hàng" | `bao-mat.astro` |
+| SDK bên thứ ba gửi dữ liệu | Không: Google ML Kit đóng gói sẵn, bản Android không có quyền Internet nên không gửi được số liệu (NB1b-3); nhận dạng giọng nói dùng dịch vụ của hệ điều hành khi máy không có gói ngoại tuyến, app hỏi trước mỗi lần và không nhận âm thanh; nút VietQR.io đã gỡ (NB1b-3) | `privacy.astro` |
 | Sao lưu Android | `allowBackup=false` | `AndroidManifest.xml` |
 | Đối tượng | Người lớn (18+), quản lý tài chính cá nhân | bản chất app |
 | Tính năng tài chính | CHỈ ghi chép/quản lý chi tiêu cá nhân; KHÔNG cho vay, đầu tư, ví tiền, chuyển tiền, ngân hàng (nút VietQR chỉ mở app ngân hàng của người dùng) | phiếu GP1 mục 3 |

@@ -234,7 +234,13 @@ void main() {
         expect(RegExp(r'(?<!không )tự gia hạn').hasMatch(t), isFalse, reason: f);
         expect(RegExp(r'(?<!not )renews? automatically').hasMatch(t), isFalse, reason: f);
       }
-      expect(PlayIds.all, {'tsudev_pro', 'ung_ho_20k', 'ung_ho_50k', 'ung_ho_100k', 'ung_ho_200k'});
+      expect(PlayIds.all, {
+        'tsudev_pro', // TMNC-EXCEPTION: ID sản phẩm Play
+        'ung_ho_20k',
+        'ung_ho_50k',
+        'ung_ho_100k',
+        'ung_ho_200k',
+      });
       expect(PlayIds.proBasePlan, 'nam');
     });
   });
@@ -348,7 +354,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('bản Play: "Gia hạn" mở Play Billing gói tsudev_pro - không ra web', (tester) async {
+    testWidgets('bản Play: "Gia hạn" mở Play Billing gói PlayIds.pro - không ra web', (tester) async {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock, channel: DistChannel.play);
       await emit(tester, h, TsuProStatus(proUntil: t0.add(const Duration(days: 2))));
@@ -436,7 +442,7 @@ void main() {
   group('Cửa hàng trên thiết bị (Play Billing, không máy chủ)', () {
     final now = DateTime.utc(2026, 12, 5, 3);
 
-    test('Play còn gói tsudev_pro ⇒ Pro activeNow (không ngày hết hạn ⇒ không nhắc gia hạn)', () async {
+    test('Play còn gói PlayIds.pro ⇒ Pro activeNow (không ngày hết hạn ⇒ không nhắc gia hạn)', () async {
       final c = await proContainer(store: FakeStore(owns: true), now: now);
       final s = c.read(proProvider);
       expect(s.isPro(now), isTrue);
