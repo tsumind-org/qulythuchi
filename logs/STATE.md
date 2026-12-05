@@ -32,7 +32,7 @@
   Android release gỡ `INTERNET` (`tools:node="remove"`, chặn cả số liệu ML Kit); gỡ nút `dl.vietqr.io` (URL kèm số tài khoản - ADR-0008
   2.2); test máy bay mở rộng. Rà soát: `docs/security-reviews/20261205-nb1b-go-dong-bo-may-chu.md` mục 8. 👤 khi phát hành bản NB1b:
   khai lại An toàn dữ liệu Play = không thu thập + đổi URL chính sách sang `/privacy/` (`docs/store/google-play.md`); đo proxy trên
-  máy thật. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
+  máy thật. Phiếu **WEB-0007** (website chính: không tài khoản + `/privacy/`) ĐÓNG 05/12 - tagline thẻ `/apps` đã đổi, PR tsumind#506. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
 - [ ] **NB1r lịch phát hành** (chủ dự án ủy quyền 05/12/2026, PLAN Phase NB1r): beta GitHub từ `main` sau khi gộp #126/#127, không sớm
   hơn 12/12/2026 ⇒ báo số phiên bản cho HD-0027; **Play Console sau 25/12/2026** theo quy trình báo trước + chủ dự án đăng nhập
   trình duyệt + agent tự điền (phiếu toàn hệ **DP-0008** gửi bộ quy ước 05/12, chờ phiên điều phối). `[OWNER]` gộp PR #126 (STATE) và
