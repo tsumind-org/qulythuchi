@@ -1,7 +1,3 @@
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
-
 /// Mã sản phẩm Google Play của hợp đồng chung (PRODUCT_POLICY 7.4) - KHÔNG có gói tháng `thang`.
 abstract final class PlayIds {
   static const pro = 'tsudev_pro';
@@ -18,38 +14,32 @@ const donationVnd = {'ung_ho_20k': 20000, 'ung_ho_50k': 50000, 'ung_ho_100k': 10
 /// Giá Pro trên web (đồng, số nguyên, đã gồm thuế - PRODUCT_POLICY 7.2).
 const proWebPriceVnd = 490000;
 
-/// `obfuscatedAccountId` = base64url(SHA-256(`tsudev-pro|` + `sub`)), 43 ký tự (PRODUCT_POLICY 7.4) - tsudev.com so khớp
-/// để biên nhận không dùng lại được cho tài khoản khác.
-String obfuscatedAccountId(String sub) =>
-    base64Url.encode(sha256.convert(utf8.encode('tsudev-pro|$sub')).bytes).replaceAll('=', '');
-
 enum PurchaseOutcome {
-  /// tsudev.com đã xác minh ⇒ giao dịch đã hoàn tất.
-  verified,
+  /// Cửa hàng báo đã thanh toán và app đã hoàn tất giao dịch.
+  completed,
 
-  /// Chờ thanh toán (tiền mặt/chuyển khoản ở Play) hoặc chưa xác minh được - giữ lại, tự thử lại lần mở sau.
+  /// Chờ thanh toán (tiền mặt/chuyển khoản ở Play) - Play giao lại khi xong.
   pending,
   cancelled,
 
   /// Cửa hàng không sẵn sàng / sản phẩm chưa có.
   unavailable,
-
-  /// tsudev.com từ chối biên nhận.
-  invalid,
   error,
 }
 
-/// Gửi biên nhận lên máy chủ (`POST /api/v1/me/purchases/play`). Trả kết quả để quyết có hoàn tất giao dịch không.
-typedef ReceiptVerifier = Future<PurchaseOutcome> Function(String productId, String purchaseToken);
-
-/// Cửa hàng trong app. Chỉ có ở bản cửa hàng; bản ngoài cửa hàng dùng trang tsudev.com.
+/// Cửa hàng trong app (ADR-0008 mục 2.4: quyền lợi kiểm bằng thư viện cửa hàng TRÊN THIẾT BỊ, không máy chủ).
+/// Chỉ có ở bản cửa hàng; bản ngoài cửa hàng mua ở `tsumind.com/pro` rồi nhập `.tsulic`.
 abstract interface class StorePurchases {
   /// Giá cửa hàng đã định dạng theo id (Play tự quy đổi tiền tệ). Thiếu id ⇒ sản phẩm chưa có.
   Future<Map<String, String>> prices();
 
-  /// Mở luồng mua. [accountId] = [obfuscatedAccountId] của người đang đăng nhập.
-  Future<PurchaseOutcome> buy(String productId, {required String accountId});
+  /// Mở luồng mua.
+  Future<PurchaseOutcome> buy(String productId);
 
-  /// Nhận giao dịch còn dở (Play giao lại khi mở app) và xác minh bằng [verify]. Gọi một lần.
-  void start(ReceiptVerifier verify);
+  /// Nghe giao dịch (kể cả giao dịch dở Play giao lại khi mở app). [onCompleted] chạy sau khi một giao dịch đã
+  /// hoàn tất. Gọi một lần.
+  void start(void Function(String productId) onCompleted);
+
+  /// Gói Pro đang hiệu lực theo cửa hàng. Play không trả ngày hết hạn phía app ⇒ chỉ biết có/không.
+  Future<bool> ownsPro();
 }

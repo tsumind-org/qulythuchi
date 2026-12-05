@@ -54,15 +54,16 @@ enum BlobState {
   deleting,
 }
 
-/// Tệp đang ở không gian nào trên máy chủ. Chỉ số lưu xuống CSDL - CHỈ thêm vào cuối.
+/// Tệp từng ở không gian nào trên máy chủ đồng bộ cũ (gỡ ở NB1b-2; giữ để đọc CSDL cũ). Chỉ số lưu xuống CSDL - CHỈ
+/// thêm vào cuối.
 enum BlobRemote {
   /// Chưa biết/chưa tải lên (tệp do thiết bị khác tạo: có thể ở cả hai chỗ).
   unknown,
 
-  /// `/api/v1/files/:id` (tài khoản).
+  /// Không gian tài khoản.
   account,
 
-  /// `/api/v1/wallets/:wid/files/:id` (ví chung).
+  /// Không gian ví chung.
   wallet,
 }
 

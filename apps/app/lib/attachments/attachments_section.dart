@@ -6,9 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
 
-import '../data/record_store.dart';
 import '../state/providers.dart';
-import '../state/sync_controller.dart';
 import '../theme/tokens.g.dart';
 import '../ui/widgets/common.dart';
 import 'attachment_picker.dart';
@@ -22,14 +20,13 @@ final imageSanitizerProvider = Provider<Future<SanitizedImage> Function(Uint8Lis
       (bytes) => compute(ImageSanitizer.sanitize, bytes),
 );
 
-/// Bản rõ của ảnh: bản mã cục bộ, không có thì tải về (khi đã đăng nhập đồng bộ). null = chưa có ở đâu.
+/// Bản rõ của ảnh từ bản mã cục bộ. null = máy này không có ảnh (chưa từng tải về trước khi gỡ đồng bộ máy chủ).
 final attachmentBytesProvider = FutureProvider.autoDispose.family<Uint8List?, String>((ref, id) async {
   final repo = ref.read(repositoryProvider);
   final a = repo.attachment(id);
   if (a == null) return null;
   final local = repo.openAttachment(a);
-  if (local != null) return local;
-  return ref.read(syncProvider.notifier).fetchAttachment(a);
+  return local;
 });
 
 /// Ảnh nháp của giao dịch chưa lưu - gắn vào khi lưu ([commit]).
@@ -140,22 +137,18 @@ class _AttachmentsSectionState extends ConsumerState<AttachmentsSection> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final data = ref.watch(ledgerProvider);
-    final sync = ref.watch(syncProvider);
+    ref.watch(ledgerProvider); // dựng lại khi thêm/xoá ảnh
     final notifier = ref.read(ledgerProvider.notifier);
-    final canEdit = data.canWrite(widget.walletId);
     final saved = widget.txnId == null ? const <Attachment>[] : notifier.attachmentsOf(widget.txnId!);
     final count = saved.length + widget.draft.items.length;
-    final anyPending = saved.any((a) => notifier.attachmentState(a.id) == BlobState.pending);
     final small = Theme.of(context).textTheme.bodySmall;
-    if (!canEdit && saved.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
             Expanded(child: Text(l.attTitle, style: Theme.of(context).textTheme.titleSmall)),
-            if (canEdit && count < Attachment.maxPerTxn)
+            if (count < Attachment.maxPerTxn)
               _busy
                   ? Semantics(
                       label: l.attProcessing,
@@ -177,13 +170,9 @@ class _AttachmentsSectionState extends ConsumerState<AttachmentsSection> {
               for (final (i, a) in saved.indexed)
                 _Thumb(
                   label: l.attView(i + 1),
-                  pending: notifier.attachmentState(a.id) == BlobState.pending,
-                  pendingLabel: l.attPending,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => AttachmentViewerPage(id: a.id, canEdit: canEdit),
-                    ),
-                  ),
+                  onTap: () =>
+                      Navigator.of(context)
+                          .push(MaterialPageRoute<void>(builder: (_) => AttachmentViewerPage(id: a.id))),
                   child: _SavedImage(id: a.id, cacheWidth: 160),
                 ),
               for (final (i, img) in widget.draft.items.indexed)
@@ -198,29 +187,18 @@ class _AttachmentsSectionState extends ConsumerState<AttachmentsSection> {
         ],
         const SizedBox(height: QtSpace.s1),
         if (widget.txnId == null && widget.draft.items.isNotEmpty) Text(l.attNewHint, style: small),
-        if (anyPending && sync.filesBlocked) Text(l.attProBlocked, style: small),
-        if (canEdit) Text('${l.attPrivacy} ${l.attLimit(Attachment.maxPerTxn)}', style: small),
+        Text('${l.attPrivacy} ${l.attLimit(Attachment.maxPerTxn)}', style: small),
       ],
     );
   }
 }
 
 class _Thumb extends StatelessWidget {
-  const _Thumb({
-    required this.label,
-    required this.child,
-    this.onTap,
-    this.pending = false,
-    this.pendingLabel,
-    this.onRemove,
-    this.removeLabel,
-  });
+  const _Thumb({required this.label, required this.child, this.onTap, this.onRemove, this.removeLabel});
 
   final String label;
   final Widget child;
   final VoidCallback? onTap;
-  final bool pending;
-  final String? pendingLabel;
   final VoidCallback? onRemove;
   final String? removeLabel;
 
@@ -242,15 +220,6 @@ class _Thumb extends StatelessWidget {
                 child: InkWell(onTap: onTap, child: child),
               ),
             ),
-            if (pending)
-              Positioned(
-                right: 2,
-                bottom: 2,
-                child: Tooltip(
-                  message: pendingLabel ?? '',
-                  child: Icon(Icons.cloud_off_outlined, size: 18, color: scheme.onSurface, semanticLabel: pendingLabel),
-                ),
-              ),
             if (onRemove != null)
               Positioned(
                 right: 0,
@@ -296,9 +265,8 @@ class _SavedImage extends ConsumerWidget {
 
 /// Xem ảnh toàn màn hình (phóng to được); xóa nếu có quyền ghi.
 class AttachmentViewerPage extends ConsumerWidget {
-  const AttachmentViewerPage({super.key, required this.id, required this.canEdit});
+  const AttachmentViewerPage({super.key, required this.id});
   final String id;
-  final bool canEdit;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -307,17 +275,16 @@ class AttachmentViewerPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.attTitle),
         actions: [
-          if (canEdit)
-            IconButton(
-              tooltip: l.attDelete,
-              icon: const Icon(Icons.delete_outline),
-              onPressed: () async {
-                final ok = await confirmDialog(context, message: l.attDeleteConfirm, confirmLabel: l.attDelete);
-                if (!ok || !context.mounted) return;
-                ref.read(ledgerProvider.notifier).deleteAttachment(id);
-                Navigator.of(context).pop();
-              },
-            ),
+          IconButton(
+            tooltip: l.attDelete,
+            icon: const Icon(Icons.delete_outline),
+            onPressed: () async {
+              final ok = await confirmDialog(context, message: l.attDeleteConfirm, confirmLabel: l.attDelete);
+              if (!ok || !context.mounted) return;
+              ref.read(ledgerProvider.notifier).deleteAttachment(id);
+              Navigator.of(context).pop();
+            },
+          ),
         ],
       ),
       body: InteractiveViewer(

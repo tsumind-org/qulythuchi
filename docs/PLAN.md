@@ -98,11 +98,18 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
 
 ## Phase NB1b - App: gỡ đăng nhập/đồng bộ máy chủ, Pro ngoại tuyến
 
-- [ ] Nâng `tsumind_ui` v0.14.0 (HD-0010, HD-0012); thay `EntitlementsRepository` bằng `TsuLicenseStore` + `TsuProStatus`; Play
+- [x] Nâng `tsumind_ui` v0.14.0 (HD-0010, HD-0012); thay `EntitlementsRepository` bằng `TsuLicenseStore` + `TsuProStatus`; Play
       Billing ⇒ `TsuProStatus.activeNow()`; nhập `.tsulic` (tệp/dán/QR). 👤 cấp khoá công khai `.tsulic` thật.
-- [ ] Gỡ `lib/sync/*`, `state/sync_controller.dart`, `attachments/file_sync.dart`, `ui/account`, màn chào đăng nhập (LG4/UIF3),
+      NB1b-2 (05/12/2026): `lib/pro/pro_controller.dart` (`.tsulic` + Play `queryPurchasesAsync`, hoàn tất giao dịch trên máy,
+      huy hiệu ẩn/hiện lưu cục bộ), `lib/ui/pro/license_import.dart`; khoá công khai ở `lib/pro/license_keys.dart` CÒN RỖNG ⇒ bản
+      ngoài cửa hàng chưa bán Pro web/chưa nhận `.tsulic` tới khi 👤 cấp khoá (HD-0012). `revoked_lic` rỗng tới khi có bản kê
+      phiên bản ký (HD9R). Test `test/t7_pro_test.dart` (`.tsulic` ký thật bằng khoá thử).
+- [x] Gỡ `lib/sync/*`, `state/sync_controller.dart`, `attachments/file_sync.dart`, `ui/account`, màn chào đăng nhập (LG4/UIF3),
       ghim CA, email chuyển tiếp; chế độ khách là mặc định duy nhất; xoá khoá cục bộ `tsu.entitlements.*`, `tsu.installation_id`,
       token máy chủ ở lần chạy đầu bản mới (có test).
+      NB1b-2 (05/12/2026): gỡ cả lời mời/thành viên ví chung (ví chung cũ thành ví của máy, giữ khoá), `tool/sync_smoke.dart`,
+      `tool/gen_pinned_roots.sh`, 190 chuỗi thừa; `ecosystemDomain` = `tsumind.com`; bước dọn `lib/state/legacy_cleanup.dart`
+      (cờ `qt.nb1b.cleaned`, test `test/nb1b_cleanup_test.dart` theo phiếu rà soát mục 4 ca 1-3).
 - [x] Bản cuối còn đồng bộ (nếu người dùng đã đăng nhập): thông báo ngừng + nút "Kéo về và xuất `.tsubak`" trước khi gỡ.
       NB1b-1 (05/12/2026): `SyncShutdownCard` ở trang Tài khoản + Tổng quan; `pullForShutdown()` = `syncNow()` + tải mọi ảnh
       còn thiếu vào CSDL cục bộ (kiểm mở được mới lưu) rồi lưu `.qtbak` (`.tsubak` thay ở NB1c). Test

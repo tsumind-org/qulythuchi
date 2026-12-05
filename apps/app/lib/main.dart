@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -12,6 +14,7 @@ import 'data/legacy_dir.dart';
 import 'data/record_store.dart';
 import 'security/vault.dart';
 import 'startup_probe.dart';
+import 'state/legacy_cleanup.dart';
 import 'state/providers.dart';
 import 'state/settings.dart';
 import 'theme/font_licenses.dart';
@@ -44,6 +47,14 @@ Future<void> main() async {
   final hadPrefs = prefs.getKeys().isNotEmpty;
   try {
     final services = await bootstrap();
+    // NB1b-2: xoá token/khoá cục bộ của đồng bộ máy chủ đã gỡ (lỗi ⇒ thử lại lần mở sau, không chặn khởi động).
+    unawaited(
+      LegacyServerCleanup.run(
+        prefs: prefs,
+        keys: services.keyStorage,
+        store: services.store,
+      ).catchError((Object _) => false),
+    );
     await migrateFirstRunDefaults(
       prefs,
       installedBefore: hadPrefs || _dbExisted,

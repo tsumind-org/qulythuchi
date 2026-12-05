@@ -139,10 +139,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get restoreBody => 'Nhập 24 từ cách nhau bằng dấu cách.';
 
   @override
-  String get restoreNeedsSync =>
-      'Khôi phục dữ liệu từ máy chủ có ở bản đồng bộ (sắp ra mắt). Hiện tại chỉ mở khóa được dữ liệu trên chính thiết bị này.';
-
-  @override
   String get restoreInvalid => '24 từ không hợp lệ';
 
   @override
@@ -1058,7 +1054,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get ratesInvalid => 'Tỉ giá không hợp lệ';
 
   @override
-  String get ratesNote => 'Tỉ giá nhập tay. Tự cập nhật qua máy chủ Quly Thu Chi sẽ có khi bật đồng bộ.';
+  String get ratesNote => 'Tỉ giá nhập tay, lưu trên thiết bị.';
 
   @override
   String ratesMissing(String codes) {
@@ -1456,173 +1452,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get syncTitle => 'Tài khoản & đồng bộ';
-
-  @override
-  String get syncWelcomeSignIn => 'Đăng nhập để lấy dữ liệu đã đồng bộ';
-
-  @override
-  String get syncSignIn => 'Đăng nhập bằng tài khoản TsuMIND';
-
-  @override
-  String get syncWaitingBrowser => 'Đang chờ đăng nhập trong trình duyệt…';
-
-  @override
-  String get syncSignedOutTitle => 'Chưa bật đồng bộ';
-
-  @override
-  String get syncSignedOutBody => 'Đăng nhập để sao lưu bản mã lên máy chủ và dùng chung dữ liệu giữa các thiết bị.';
-
-  @override
-  String get syncE2eeNote => 'Máy chủ chỉ nhận bản mã. Mật khẩu mã hóa và 24 từ không bao giờ rời thiết bị.';
-
-  @override
-  String get syncStatusSyncing => 'Đang đồng bộ…';
-
-  @override
-  String get syncStatusNever => 'Chưa đồng bộ lần nào';
-
-  @override
-  String syncStatusLast(String time) {
-    return 'Đồng bộ lần cuối $time';
-  }
-
-  @override
-  String syncPending(int n) {
-    return '$n thay đổi chờ gửi';
-  }
-
-  @override
-  String get syncQuotaFull => 'Đã hết dung lượng đồng bộ';
-
-  @override
-  String syncRejected(int n) {
-    return '$n bản ghi bị máy chủ từ chối';
-  }
-
-  @override
-  String get syncNow => 'Đồng bộ ngay';
-
-  @override
-  String get syncRetry => 'Thử lại';
-
-  @override
-  String get syncSignOut => 'Đăng xuất';
-
-  @override
-  String get syncSignOutBody => 'Dừng đồng bộ trên thiết bị này. Dữ liệu trên máy vẫn giữ nguyên.';
-
-  @override
-  String get syncSignOutConfirm =>
-      'Đăng xuất khỏi đồng bộ? Thiết bị này bị thu hồi trên máy chủ; dữ liệu trên máy vẫn giữ nguyên.';
-
-  @override
-  String get syncUsage => 'Dung lượng máy chủ';
-
-  @override
-  String syncUsageDetail(int count, String recMb, String recQuota, String fileMb, String fileQuota) {
-    return '$count bản ghi · $recMb/$recQuota MB · tệp $fileMb/$fileQuota MB';
-  }
-
-  @override
-  String get syncDevices => 'Thiết bị đang đăng nhập';
-
-  @override
-  String get syncThisDevice => 'Thiết bị này';
-
-  @override
-  String syncLastSeen(String time) {
-    return 'Hoạt động $time';
-  }
-
-  @override
-  String get syncRevoke => 'Thu hồi';
-
-  @override
-  String syncRevokeConfirm(String name) {
-    return 'Thu hồi \"$name\"? Thiết bị đó bị đăng xuất ngay và không đồng bộ được nữa.';
-  }
-
-  @override
-  String get syncExport => 'Xuất dữ liệu máy chủ';
-
-  @override
-  String get syncExportBody => 'Tệp JSON mọi thứ máy chủ đang giữ (vẫn là bản mã).';
-
-  @override
-  String get syncExportDone => 'Đã lưu tệp xuất';
-
-  @override
-  String get syncDeleteAccount => 'Xóa tài khoản đồng bộ';
-
-  @override
-  String get syncDeleteBody => 'Xóa toàn bộ dữ liệu trên máy chủ sau 30 ngày. Hủy được trong thời gian chờ.';
-
-  @override
-  String get syncDeleteConfirm =>
-      'Xóa tài khoản đồng bộ? Sau 30 ngày mọi bản mã, khóa và tệp trên máy chủ bị xóa hẳn. Trong thời gian chờ chỉ đọc được, hủy được. Dữ liệu trên máy này không bị xóa.';
-
-  @override
-  String syncDeletionPending(int days) {
-    return 'Tài khoản sẽ bị xóa sau $days ngày';
-  }
-
-  @override
-  String get syncDeletionCancel => 'Hủy xóa';
-
-  @override
-  String get syncNoRemoteAccount => 'Tài khoản chưa có dữ liệu đồng bộ. Hãy tạo mật khẩu mã hóa mới.';
-
-  @override
-  String get syncUnlockRemoteTitle => 'Mở dữ liệu đã đồng bộ';
-
-  @override
-  String get syncUnlockRemoteBody => 'Nhập mật khẩu mã hóa (hoặc 24 từ khôi phục) đã đặt trên thiết bị trước.';
-
-  @override
-  String get syncRemoteInvalid => 'Dữ liệu khóa trên máy chủ không hợp lệ.';
-
-  @override
-  String get syncErrNetwork => 'Không kết nối được máy chủ. Sẽ thử lại sau.';
-
-  @override
-  String get syncErrTls =>
-      'Kết nối không an toàn (chứng chỉ máy chủ không khớp). Đồng bộ đã dừng; dữ liệu trên máy vẫn dùng bình thường.';
-
-  @override
-  String get syncErrSignedOut => 'Phiên đăng nhập đã hết hoặc thiết bị đã bị thu hồi. Hãy đăng nhập lại.';
-
-  @override
-  String get syncErrDenied => 'Bạn đã từ chối đăng nhập.';
-
-  @override
-  String get syncErrNoBrowser => 'Không mở được trình duyệt.';
-
-  @override
-  String get syncErrRateLimited => 'Thao tác quá nhanh. Hãy thử lại sau ít phút.';
-
-  @override
-  String get syncErrGeneric => 'Đồng bộ gặp lỗi. Sẽ thử lại sau.';
-
-  @override
-  String get syncBlockDifferentAccount =>
-      'Tài khoản đồng bộ đã có dữ liệu mã hóa bằng mật khẩu KHÁC dữ liệu trên máy này. Không trộn hai bộ dữ liệu: hãy sao lưu, rồi đặt lại app và chọn \"Đăng nhập để lấy dữ liệu đã đồng bộ\", hoặc đăng xuất.';
-
-  @override
-  String get syncBlockIdentityChanged =>
-      'Khóa mã hóa trên máy chủ đã đổi bất thường. Đồng bộ đã dừng để bảo vệ dữ liệu. Nếu bạn không đặt lại tài khoản, hãy báo cho chúng tôi.';
-
-  @override
-  String get syncBlockRollback => 'Dữ liệu trên máy chủ bị quay lui bất thường. Đồng bộ đã dừng để bảo vệ dữ liệu.';
-
-  @override
-  String get syncBlockPendingDeletion => 'Tài khoản đang chờ xóa - máy chủ không nhận thay đổi mới.';
-
-  @override
-  String get syncBlockOtherUser =>
-      'Máy này đã đồng bộ với tài khoản TsuMIND khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.';
-
-  @override
   String get autoImportTitle => 'Tự nhập';
 
   @override
@@ -1774,46 +1603,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get moreAutoImport => 'Tự nhập';
 
   @override
-  String get emailTitle => 'Email chuyển tiếp';
-
-  @override
-  String get emailExplain =>
-      'Chuyển tiếp email báo giao dịch của ngân hàng tới một địa chỉ riêng; app tạo giao dịch chờ xác nhận. Tắt mặc định.';
-
-  @override
-  String get emailNeedSignIn => 'Đăng nhập đồng bộ để dùng';
-
-  @override
-  String get emailEnable => 'Bật email chuyển tiếp';
-
-  @override
-  String get emailDisclosure =>
-      'Đây là NGOẠI LỆ DUY NHẤT của mã hóa đầu-cuối: email đi qua Internet ở dạng thường, và máy chủ Quly Thu Chi thấy nội dung trong vài mili giây khi nhận để niêm phong bằng khóa của bạn. Máy chủ không lưu bản rõ; thư niêm phong bị xóa khi app tải về hoặc sau 30 ngày. Chỉ chuyển tiếp email báo giao dịch, đừng chuyển thư có mật khẩu/OTP.';
-
-  @override
-  String get emailCopy => 'Sao chép';
-
-  @override
-  String get emailCopied => 'Đã sao chép địa chỉ';
-
-  @override
-  String get emailRotate => 'Đổi địa chỉ';
-
-  @override
-  String get emailRotateConfirm =>
-      'Địa chỉ hiện tại sẽ ngừng nhận thư ngay. Bạn cần cập nhật quy tắc chuyển tiếp ở hộp thư của mình.';
-
-  @override
-  String get emailDisable => 'Tắt';
-
-  @override
-  String get emailDisableConfirm => 'Tắt email chuyển tiếp? Địa chỉ bị xóa cùng mọi thư chưa tải về.';
-
-  @override
-  String get emailWarning =>
-      'Ngoại lệ E2EE: máy chủ thấy nội dung email trong lúc niêm phong. Địa chỉ là bí mật - ai biết địa chỉ đều gửi thư vào được.';
-
-  @override
   String get copied => 'Đã sao chép';
 
   @override
@@ -1834,30 +1623,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get currencyNone => 'Không tìm thấy tiền tệ phù hợp.';
 
   @override
-  String get guestModeNote =>
-      'Không đăng nhập vẫn dùng đầy đủ mọi tính năng ở chế độ khách: dữ liệu chỉ nằm trên máy này, mã hóa bằng mật khẩu của bạn.';
-
-  @override
-  String get welcomeGuest => 'Dùng ngay, không cần tài khoản';
-
-  @override
   String get welcomeGuestNote =>
-      'Chế độ khách: dữ liệu chỉ lưu trên máy này. Có thể đăng nhập để đồng bộ bất cứ lúc nào.';
-
-  @override
-  String get signInGoogle => 'Tiếp tục với Google';
-
-  @override
-  String get signInGithub => 'Tiếp tục với GitHub';
-
-  @override
-  String get signInApple => 'Tiếp tục với Apple';
-
-  @override
-  String get signInTsuMind => 'Tài khoản TsuMIND (email)';
-
-  @override
-  String get signInLastUsed => 'Lần trước bạn dùng cách này';
+      'Không cần tài khoản: dữ liệu chỉ lưu trên thiết bị này. Sao lưu ra tệp bất cứ lúc nào trong mục Dữ liệu.';
 
   @override
   String get signInOr => 'hoặc';
@@ -2528,213 +2295,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get shareTitle => 'Ví chung';
-
-  @override
-  String get shareMembersEntry => 'Chia sẻ và thành viên';
-
-  @override
-  String get shareBadge => 'Ví chung';
-
-  @override
-  String get shareIntro =>
-      'Mời người trong gia đình cùng ghi chép ví này. Khóa ví được trao qua mã hóa đầu-cuối: máy chủ chỉ thấy bản mã, không đọc được số tiền hay ghi chú.';
-
-  @override
-  String get shareStart => 'Chia sẻ ví này';
-
-  @override
-  String get shareNeedSignIn => 'Cần đăng nhập và đồng bộ để dùng ví chung.';
-
-  @override
-  String get shareGoSignIn => 'Đến Tài khoản và đồng bộ';
-
-  @override
-  String get shareNotLoaded => 'Chưa tải được danh sách thành viên.';
-
-  @override
-  String get shareRetry => 'Thử lại';
-
-  @override
-  String get shareMembers => 'Thành viên';
-
-  @override
-  String get shareInvites => 'Lời mời đang mở';
-
-  @override
-  String get shareInvite => 'Mời thành viên';
-
-  @override
-  String get shareRoleOwner => 'Chủ ví';
-
-  @override
-  String get shareRoleEditor => 'Người ghi';
-
-  @override
-  String get shareRoleViewer => 'Người xem';
-
-  @override
-  String get shareRoleEditorHint => 'Thêm, sửa, xóa giao dịch trong ví';
-
-  @override
-  String get shareRoleViewerHint => 'Chỉ xem, không ghi';
-
-  @override
-  String shareYourRole(String role) {
-    return 'Quyền của bạn: $role';
-  }
-
-  @override
-  String get shareYou => 'Bạn';
-
-  @override
-  String shareSafetyCode(String code) {
-    return 'Mã an toàn: $code';
-  }
-
-  @override
-  String shareMySafetyCode(String code) {
-    return 'Mã an toàn của bạn: $code. Hai người cùng ví nên so mã an toàn qua điện thoại hoặc gặp mặt.';
-  }
-
-  @override
-  String shareChangeTo(String role) {
-    return 'Đổi thành $role';
-  }
-
-  @override
-  String get shareRemove => 'Thu hồi quyền';
-
-  @override
-  String shareRemoveConfirm(String name) {
-    return 'Thu hồi quyền của $name? Ví sẽ được đổi khóa mới và mã hóa lại; người này không đọc được dữ liệu mới nữa.';
-  }
-
-  @override
-  String get shareRemoved => 'Đã thu hồi và đổi khóa ví.';
-
-  @override
-  String get shareInviteWaiting => 'Chờ người nhận';
-
-  @override
-  String shareInviteAccepted(String name) {
-    return '$name đã nhận - đang hoàn tất';
-  }
-
-  @override
-  String get shareInviteCancel => 'Hủy lời mời';
-
-  @override
-  String get shareInviteRoleTitle => 'Mời với quyền';
-
-  @override
   String get shareInviteCreate => 'Tạo lời mời';
 
   @override
-  String get shareInviteCodeTitle => 'Gửi mã mời';
-
-  @override
-  String get shareInviteCodeBody =>
-      'Gửi mã hoặc liên kết này cho người được mời qua tin nhắn riêng, hoặc cho họ quét mã QR. Mã dùng được một lần trong 7 ngày. Ai có mã đều có thể nhận lời mời, nên đừng đăng công khai.';
-
-  @override
-  String get shareCopyCode => 'Sao chép mã';
-
-  @override
-  String get shareCopyLink => 'Sao chép liên kết';
-
-  @override
-  String get shareCopied => 'Đã sao chép.';
-
-  @override
-  String get shareLeave => 'Rời ví chung';
-
-  @override
-  String shareLeaveConfirm(String name) {
-    return 'Rời ví \"$name\"? Dữ liệu của ví sẽ bị xóa khỏi máy này.';
-  }
-
-  @override
-  String get shareLeft => 'Đã rời ví chung.';
-
-  @override
-  String get shareReadOnlyNote => 'Ví chung: chỉ chủ ví sửa được thông tin ví.';
-
-  @override
-  String shareBadInvites(int count) {
-    return 'Đã hủy $count lời mời vì bằng chứng không khớp (có thể ai đó không có mã thật).';
-  }
-
-  @override
   String get joinTitle => 'Tham gia ví chung';
-
-  @override
-  String get joinCodeLabel => 'Mã hoặc liên kết mời';
-
-  @override
-  String get joinPreview => 'Xem lời mời';
-
-  @override
-  String get joinInvalidCode => 'Mã mời không đúng định dạng.';
-
-  @override
-  String joinFrom(String name) {
-    return 'Lời mời từ $name';
-  }
-
-  @override
-  String joinRole(String role) {
-    return 'Quyền: $role';
-  }
-
-  @override
-  String get joinAccept => 'Tham gia';
-
-  @override
-  String get joinSent => 'Đã nhận lời mời. Ví sẽ xuất hiện khi chủ ví mở app.';
-
-  @override
-  String get joinPending => 'Đang chờ chủ ví xác nhận';
-
-  @override
-  String get joinOwnerUnknown => 'chủ ví';
-
-  @override
-  String get joinAlreadyAccepted => 'Bạn đã nhận lời mời này.';
-
-  @override
-  String get shareErrInviteGone => 'Lời mời không tồn tại hoặc đã hết hạn.';
-
-  @override
-  String get shareErrInviteTaken => 'Lời mời đã được người khác dùng. Hãy xin chủ ví mã mới.';
-
-  @override
-  String get shareErrInviteOwn => 'Đây là lời mời vào ví của chính bạn.';
-
-  @override
-  String get shareErrAlreadyMember => 'Bạn đã ở trong ví này.';
-
-  @override
-  String get shareErrNoKeys => 'Hãy đồng bộ một lần để tải khóa mã hóa lên trước.';
-
-  @override
-  String get shareErrLimit => 'Đã đạt giới hạn số ví chung hoặc thành viên.';
-
-  @override
-  String get shareErrStale => 'Ví vừa thay đổi. Hãy đồng bộ rồi thử lại.';
-
-  @override
-  String get shareErrMissingSecret =>
-      'Máy này chưa có đủ thông tin của một thành viên. Hãy đồng bộ hoặc thử trên máy đã tạo lời mời.';
-
-  @override
-  String get shareErrForbidden => 'Chỉ chủ ví được làm việc này.';
-
-  @override
-  String get errReadOnly => 'Bạn chỉ có quyền xem ví chung này.';
-
-  @override
-  String get errOwnerOnly => 'Chỉ chủ ví được sửa thông tin ví chung.';
 
   @override
   String get attTitle => 'Ảnh hóa đơn';
@@ -2757,8 +2321,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get attPrivacy =>
-      'Ảnh được thu nhỏ, xóa vị trí GPS và thông tin máy chụp, rồi mã hóa trên máy trước khi đồng bộ.';
+  String get attPrivacy => 'Ảnh được thu nhỏ, xóa vị trí GPS và thông tin máy chụp, rồi mã hóa trên máy.';
 
   @override
   String get attNewHint => 'Ảnh sẽ được gắn khi bạn lưu giao dịch.';
@@ -2767,18 +2330,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get attProcessing => 'Đang xử lý ảnh…';
 
   @override
-  String get attPending => 'Chưa đồng bộ - ảnh đang lưu an toàn trên máy này';
-
-  @override
-  String get attProBlocked => 'Đồng bộ ảnh cần TsuMIND Pro. Ảnh vẫn lưu đầy đủ trên máy này.';
-
-  @override
-  String attFilesPending(int count) {
-    return '$count ảnh chờ đồng bộ (đang lưu trên máy)';
-  }
-
-  @override
-  String get attNotAvailable => 'Ảnh chưa có trên máy này. Đăng nhập đồng bộ để tải về.';
+  String get attNotAvailable => 'Ảnh không có trên máy này (chưa được tải về trước khi ngừng đồng bộ qua máy chủ).';
 
   @override
   String get attOpenFailed => 'Không mở được ảnh (tệp hỏng hoặc không đúng giao dịch).';
@@ -2814,7 +2366,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get proMenu => 'TsuMIND Pro và Ủng hộ';
 
   @override
-  String get proMenuSub => 'Đồng bộ, sao lưu đám mây, ví chung';
+  String get proMenuSub => 'Huy hiệu Pro, ủng hộ tác giả';
 
   @override
   String proStatusActive(String date) {
@@ -2827,26 +2379,65 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get proStatusFree =>
-      'Bạn đang dùng bản miễn phí: đủ mọi tính năng trên máy, dữ liệu chỉ lưu trên thiết bị này.';
+  String get proStatusFree => 'Bạn đang dùng bản miễn phí: đủ mọi tính năng, dữ liệu chỉ lưu trên thiết bị.';
+
+  @override
+  String get proStatusActiveStore => 'Pro đang có hiệu lực (gói Google Play)';
+
+  @override
+  String get proFeatBadge => 'Huy hiệu Pro trên thiết bị (ẩn/hiện được)';
+
+  @override
+  String get proFeatSupport => 'Ủng hộ tác giả duy trì ứng dụng mã nguồn mở';
+
+  @override
+  String get proFeatFree => 'Mọi tính năng và dữ liệu vẫn miễn phí, không cần tài khoản';
+
+  @override
+  String get proBadgeShow => 'Hiện huy hiệu';
+
+  @override
+  String get proBadgeShowSub => 'Ẩn huy hiệu không ảnh hưởng gói Pro.';
+
+  @override
+  String get proLicenseTitle => 'Giấy phép TsuMIND Pro (.tsulic)';
+
+  @override
+  String get proLicenseBody =>
+      'Mua trên web TsuMIND sẽ nhận một giấy phép .tsulic. Nhập giấy phép để bật Pro trên máy này - không cần tài khoản, không cần mạng.';
+
+  @override
+  String get proLicenseUnavailable => 'Bản này chưa nhận giấy phép .tsulic. Hãy cập nhật ứng dụng khi có bản mới.';
+
+  @override
+  String get proLicenseFile => 'Chọn tệp';
+
+  @override
+  String get proLicensePaste => 'Dán mã';
+
+  @override
+  String get proLicensePasteHint => 'Dán nội dung giấy phép';
+
+  @override
+  String get proLicenseScan => 'Quét mã QR';
+
+  @override
+  String get proLicenseScanHint => 'Đưa mã QR của giấy phép vào khung hình.';
+
+  @override
+  String get proLicenseImport => 'Nhập';
+
+  @override
+  String get proLicenseOk => 'Đã nhập giấy phép. Cảm ơn bạn!';
+
+  @override
+  String get proLicenseBad => 'Giấy phép không hợp lệ cho Quly Thu Chi.';
+
+  @override
+  String get proLicenseRevoked => 'Giấy phép này đã bị thu hồi.';
 
   @override
   String get proFeaturesTitle => 'TsuMIND Pro gồm';
-
-  @override
-  String get proFeatSync => 'Đồng bộ và sao lưu đám mây mã hóa đầu-cuối giữa các thiết bị';
-
-  @override
-  String get proFeatShared => 'Tạo ví chung và mời người nhà (người được mời không cần Pro)';
-
-  @override
-  String get proFeatAttach => 'Đồng bộ ảnh hóa đơn, hộp thư nhập tự động';
-
-  @override
-  String get proFeatQuota => 'Hạn mức 200 MiB dữ liệu + 1 GiB ảnh';
-
-  @override
-  String get proFeatOneAccount => 'Một gói dùng cho mọi ứng dụng TsuMIND cùng tài khoản';
 
   @override
   String get proPlanYear => 'TsuMIND Pro - 1 năm';
@@ -2866,28 +2457,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get proBuyWeb => 'Mua trên web TsuMIND';
 
   @override
-  String get proCheckAgain => 'Tôi đã thanh toán - kiểm tra lại';
-
-  @override
-  String get proSignInFirst => 'Đăng nhập tài khoản TsuMIND để mua Pro hoặc ủng hộ.';
-
-  @override
-  String get proSignIn => 'Đăng nhập';
-
-  @override
   String get proAppStoreSoon => 'Mua trong ứng dụng trên iPhone/iPad sẽ có khi ứng dụng phát hành trên App Store.';
 
   @override
   String get proStoreUnavailable => 'Cửa hàng chưa sẵn sàng. Hãy thử lại sau.';
 
   @override
-  String get proOutcomeVerified => 'Cảm ơn bạn! Giao dịch đã được xác nhận.';
+  String get proOutcomeVerified => 'Cảm ơn bạn! Giao dịch đã hoàn tất.';
 
   @override
-  String get proOutcomePending => 'Giao dịch đang chờ xác nhận. Ứng dụng sẽ tự kiểm tra lại.';
-
-  @override
-  String get proOutcomeInvalid => 'Không xác nhận được giao dịch này.';
+  String get proOutcomePending => 'Giao dịch đang chờ thanh toán. Ứng dụng sẽ tự kiểm tra lại.';
 
   @override
   String get proOutcomeError => 'Không mở được giao dịch. Hãy thử lại.';
@@ -2897,45 +2476,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get donateBody =>
-      'Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên được xác nhận sẽ có huy hiệu Ủng hộ.';
+      'Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên hoàn tất sẽ có huy hiệu Ủng hộ.';
 
   @override
   String get donateWeb => 'Ủng hộ trên web TsuMIND';
-
-  @override
-  String proServerDataUntil(String date) {
-    return 'Bản sao trên đám mây còn tải về được tới ngày $date, sau đó bị xoá. Dữ liệu trên thiết bị không bị ảnh hưởng.';
-  }
-
-  @override
-  String get proBlockNoPro => 'Đồng bộ lên đám mây cần TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.';
-
-  @override
-  String get proBlockReauth => 'Cần đăng nhập lại để xác nhận gói TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.';
-
-  @override
-  String get proBlockOwner =>
-      'Chủ ví chung chưa có TsuMIND Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.';
-
-  @override
-  String get proSeePlans => 'Xem gói Pro';
-
-  @override
-  String get proSignInAgain => 'Đăng nhập lại';
-
-  @override
-  String get proPurgeTitle => 'Bản sao đám mây sắp bị xoá';
-
-  @override
-  String proPurgeBody(int days, String date) {
-    return 'Gói TsuMIND Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau $days ngày (ngày $date). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.';
-  }
-
-  @override
-  String get proClose => 'Đóng';
-
-  @override
-  String get proRenew => 'Gia hạn';
 
   @override
   String get importPdfPasswordTitle => 'Sao kê PDF có mật khẩu';
@@ -2950,79 +2494,4 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get importPdfNoText =>
       'PDF không có lớp chữ (ảnh quét). Hãy tải bản PDF điện tử, CSV hoặc Excel từ ngân hàng, hoặc chụp từng trang ở Tự nhập > Hóa đơn.';
-
-  @override
-  String get xdScanTitle => 'Quét để đăng nhập';
-
-  @override
-  String get xdScanHint =>
-      'Trên máy tính đã đăng nhập tài khoản TsuMIND, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.';
-
-  @override
-  String get xdNotTsuMind => 'Mã QR này không phải của TsuMIND.';
-
-  @override
-  String get xdApproveElsewhere =>
-      'Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tài khoản TsuMIND), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.';
-
-  @override
-  String get xdBrowserFailed => 'Không mở được trình duyệt. Hãy thử lại.';
-
-  @override
-  String get xdContinueTitle => 'Đã xác nhận trên trình duyệt?';
-
-  @override
-  String get xdContinueBody =>
-      'Khi trình duyệt báo đăng nhập xong, bấm Tiếp tục để hoàn tất đăng nhập vào Quly Thu Chi. Mã QR chỉ đăng nhập tài khoản - dữ liệu vẫn mở bằng mật khẩu hoặc 24 từ khôi phục của bạn.';
-
-  @override
-  String get xdContinue => 'Tiếp tục';
-
-  @override
-  String get xdScanAccount => 'Quét để đăng nhập';
-
-  @override
-  String get shutdownTitle => 'Đồng bộ qua máy chủ sắp ngừng';
-
-  @override
-  String get shutdownBody =>
-      'Quly Thu Chi chuyển sang giữ dữ liệu hoàn toàn trên thiết bị. Bản cập nhật kế tiếp sẽ gỡ đăng nhập và đồng bộ qua máy chủ. Hãy kéo mọi dữ liệu và ảnh đính kèm về máy này rồi lưu một tệp sao lưu mã hóa.';
-
-  @override
-  String get shutdownLocalNote =>
-      'Dữ liệu đã có trên máy vẫn giữ nguyên và dùng bình thường. Ảnh đính kèm được tải về máy; tệp sao lưu chưa gồm ảnh.';
-
-  @override
-  String get shutdownAction => 'Kéo về và sao lưu';
-
-  @override
-  String get shutdownPulling => 'Đang kéo dữ liệu và ảnh về…';
-
-  @override
-  String get shutdownPulled => 'Đã kéo về đủ dữ liệu';
-
-  @override
-  String shutdownDownloaded(int n) {
-    return 'Đã tải $n ảnh về máy';
-  }
-
-  @override
-  String shutdownNotOnServer(int n) {
-    return '$n ảnh không còn trên máy chủ';
-  }
-
-  @override
-  String shutdownFailed(int n) {
-    return '$n ảnh tải về bị lỗi, chưa lưu - bấm lại để thử';
-  }
-
-  @override
-  String get shutdownPartialTitle => 'Chưa kéo về đủ';
-
-  @override
-  String get shutdownPartialBody =>
-      'Vẫn lưu tệp sao lưu với dữ liệu đang có trên máy? Khi có mạng, bấm \"Kéo về và sao lưu\" lần nữa để lấy phần còn thiếu.';
-
-  @override
-  String get shutdownPartialSave => 'Vẫn lưu sao lưu';
 }

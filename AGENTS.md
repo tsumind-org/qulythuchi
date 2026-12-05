@@ -39,7 +39,8 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Loại**: app di động + desktop + web app + website + dịch vụ (monorepo, hình trạng B của `PROJECT_STRUCTURE.md`)
 - **Stack**: Dart thuần (`packages/core`), Flutter (`apps/app`, 6 đích kể cả web), TypeScript + Cloudflare Workers +
   Hono + D1 + R2 (`services/sync-api`), Astro (`apps/site`). Lý do: `docs/ARCHITECTURE.md`, `docs/adr/0001-*`.
-- **Hạng xác thực**: B - app có kết nối; IdP tsudev.com (OIDC) qua máy chủ (ADR-0003).
+- **Hạng xác thực**: app không tài khoản từ NB1b-2 (ADR-0025, thay ADR-0003 phần app); `services/sync-api` còn OIDC tới khi
+  đóng ở NB1d. Pro trên thiết bị: `.tsulic` + Google Play Billing (ADR-0008 bộ quy ước).
 - **Mức phân loại dữ liệu cao nhất**: **D3** (dữ liệu tài chính) - mọi thay đổi đụng mã hóa/đồng bộ/xác thực `MUST`
   có phiếu rà soát theo `.standards/docs/templates/SECURITY_REVIEW.md`.
 - **Người liên hệ khi có sự cố**: chủ dự án tsudev (GitHub `tsudev-tsudev`).

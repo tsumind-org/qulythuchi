@@ -33,7 +33,7 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Đăng nhập tsudev (ADR-0003): máy chủ trả mã một lần về com.tsudev.qulythuchi:/auth/callback. -->
+            <!-- Lối tắt Ghi nhanh: com.tsudev.qulythuchi:/quick?mode=... (lib/services/quick_links.dart). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
@@ -80,7 +80,7 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
-        <!-- url_launcher mở trang đăng nhập bằng trình duyệt hệ thống (không WebView). -->
+        <!-- url_launcher mở trang Pro/Ủng hộ/chính sách bằng trình duyệt hệ thống (không WebView). -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>

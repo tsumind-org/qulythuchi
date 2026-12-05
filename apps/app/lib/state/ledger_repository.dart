@@ -10,7 +10,6 @@ import '../domain/extra_models.dart';
 import '../domain/txn_filter.dart';
 import '../domain/vn_search.dart';
 import '../security/vault.dart';
-import '../sync/shared_wallets.dart';
 
 /// Ảnh chụp bất biến của dữ liệu đã giải mã, đưa cho giao diện.
 @immutable
@@ -30,23 +29,11 @@ final class LedgerData {
     this.incomePlans = const [],
     this.taxProfile = const TaxProfile(),
     this.skipped = 0,
-    this.walletRoles = const {},
     this.sharedCategories = const [],
   });
 
-  /// Quyền của mình trong từng ví chung (ví không có ở đây là ví riêng - toàn quyền).
-  final Map<String, WalletRole> walletRoles;
-
   /// Danh mục người khác dùng trong ví chung mà mình không có (chỉ để hiện tên).
   final List<Category> sharedCategories;
-
-  /// Được thêm/sửa/xóa giao dịch trong ví này.
-  bool canWrite(String? walletId) => walletRoles[walletId]?.canWrite ?? true;
-
-  /// Được sửa/xóa thông tin ví (tên, loại, tiền tệ) và quản lý thành viên.
-  bool canManage(String? walletId) => walletRoles[walletId]?.canManage ?? true;
-
-  bool isShared(String? walletId) => walletRoles.containsKey(walletId);
 
   final List<Wallet> wallets;
   final List<Category> categories;
@@ -157,7 +144,7 @@ final class LedgerException implements Exception {
 }
 
 /// Đọc/ghi bản ghi: mọi thứ ra khỏi lớp này xuống SQLite đều đã niêm phong bằng khóa ví/khóa tài khoản.
-final class LedgerRepository implements SharingBook {
+final class LedgerRepository {
   LedgerRepository(this._store, this._vault) : _clock = HlcClock(_vault.nodeId);
 
   final RecordStore _store;
@@ -300,7 +287,6 @@ final class LedgerRepository implements SharingBook {
         }),
       taxProfile: taxProfile,
       skipped: skipped,
-      walletRoles: {for (final w in _store.sharedWallets()) w.walletId: ?WalletRole.fromName(w.role)},
       sharedCategories: [
         for (final c in sharedCats.values)
           if (!categories.any((m) => m.id == c.id)) c,
@@ -329,14 +315,6 @@ final class LedgerRepository implements SharingBook {
   static bool _same(Object? a, Object? b) => canonicalJson(a) == canonicalJson(b);
 
   void _persist(List<SyncRecord> records) {
-    final roles = {for (final w in _store.sharedWallets()) w.walletId: WalletRole.fromName(w.role)};
-    for (final r in records) {
-      if (r.walletId == null || !roles.containsKey(r.walletId)) continue;
-      final role = roles[r.walletId];
-      // Máy chủ cũng chặn (read_only / forbidden) - chặn sớm để không sinh bản ghi dirty vĩnh viễn.
-      if (role == null || !role.canWrite) throw const LedgerException('readOnly');
-      if (r.type == RecordTypes.wallet && !role.canManage) throw const LedgerException('ownerOnly');
-    }
     final rows = [
       for (final r in records)
         SealedRow(
@@ -378,56 +356,6 @@ final class LedgerRepository implements SharingBook {
       );
     }
     return out;
-  }
-
-  @override
-  List<ShareSecret> shareSecrets() => [
-    for (final r in _records.values)
-      if (r.type == ShareSecret.recordType && !r.isDeleted) ?ShareSecret.fromRecord(r),
-  ];
-
-  @override
-  void saveShareSecret(ShareSecret s) => _persist([_apply(_base(s.id, ShareSecret.recordType, null), s.toValues())]);
-
-  @override
-  void forgetShareSecrets(String walletId) {
-    final gone = [
-      for (final r in _records.values)
-        if (r.type == ShareSecret.recordType && !r.isDeleted && r['walletId'] == walletId) r.markDeleted(_clock),
-    ];
-    if (gone.isNotEmpty) _persist(gone);
-  }
-
-  @override
-  void publishWalletCategories(String walletId) {
-    final mine = {
-      for (final r in _records.values)
-        if (r.type == RecordTypes.category && !r.isDeleted) r.id: r,
-    };
-    final used = <String>{};
-    for (final r in _records.values) {
-      if (r.type != RecordTypes.transaction || r.isDeleted || r.walletId != walletId) continue;
-      final id = r['categoryId'];
-      if (id is String && mine.containsKey(id)) {
-        used.add(id);
-        final parent = mine[id]!['parentId'];
-        if (parent is String && mine.containsKey(parent)) used.add(parent);
-      }
-    }
-    final cats = [
-      for (final id in used.toList()..sort())
-        {'id': id, ...Category.fromRecord(mine[id]!).toValues()..remove('archived')},
-    ];
-    final metaKey = 'wcats.$walletId';
-    final raw = _store.getMeta(metaKey);
-    final id = raw == null ? newId() : String.fromCharCodes(raw);
-    final existing = _records[id];
-    if (existing == null && cats.isEmpty) return;
-    if (existing != null && canonicalJson(existing['cats']) == canonicalJson(cats)) return;
-    if (raw == null) _store.putMeta(metaKey, Uint8List.fromList(id.codeUnits));
-    _persist([
-      _apply(_base(id, walletCatsType, walletId), {'cats': cats}),
-    ]);
   }
 
   // ------------------------------------------------------------------ Ví
@@ -798,7 +726,7 @@ final class LedgerRepository implements SharingBook {
     );
     final sealed = _vault.attachments.seal(image.bytes, a);
     _store.transaction(() {
-      // Ghi tệp trước: _persist ném readOnly (người xem ví chung) ⇒ cả giao tác hủy, không sót tệp mồ côi.
+      // Ghi tệp và bản ghi trong cùng giao tác ⇒ lỗi thì cả hai hủy, không sót tệp mồ côi.
       _store.putBlob(BlobRow(id: a.id, walletId: a.walletId, sealed: sealed, state: BlobState.pending));
       _persist([_apply(SyncRecord(id: a.id, type: RecordTypes.attachment, walletId: a.walletId), a.toValues())]);
     });

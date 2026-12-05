@@ -57,6 +57,8 @@
    **Chặn ở**: `TsuLicenseVerifier(product: 'qulythuchi')` + `revokedIds`. **Test**: vector sai chữ ký/sản phẩm ⇒ không Pro, không lưu.
 6. **Ca**: Còn đường mạng ẩn (URL ghép chuỗi) sau gỡ - cổng tĩnh không bắt (AKB `LES-20261204-2132-0ef3`).
    **Chặn ở**: gỡ `config/ecosystem.dart` phần host máy chủ; test chạy app với `HttpOverrides` ném lỗi mọi kết nối (chế độ máy bay).
+   **Đã làm (NB1b-2)**: `test/airplane_mode_test.dart` chặn mọi `HttpClient` + `Socket.connect` (`IOOverrides`), mở khoá và đi qua
+   12 màn chính + làm mới Pro ở bản ngoài cửa hàng và bản Play: 0 lần thử kết nối. Bước dọn: `test/nb1b_cleanup_test.dart` (ca 1-3).
 
 ## 5. Kiểm tra bắt buộc
 
@@ -78,10 +80,17 @@
   nằm trong CSDL cục bộ sau "Kéo về".
 - Chưa có khoá công khai `.tsulic` THẬT (👤 HD-0012) ⇒ bản dựng chưa nhận `.tsulic`, chỉ Play Billing; không ghim khoá mẫu.
 - Người dùng cập nhật thẳng lên NB1b-2 mà bỏ qua NB1b-1: dữ liệu trên máy giữ nguyên (local-first); chỉ mất ảnh/bản ghi CHƯA từng
-  về máy này. Giảm bằng: API kéo về còn >= 30 ngày (NB1d) + bản cũ vẫn kéo được.
+  về máy này. Giảm bằng: API kéo về còn >= 30 ngày (NB1d) + bản cũ vẫn kéo được. Lưu ý: Google Play không cho hạ phiên bản ⇒ máy đã
+  lên NB1b-2 chỉ kéo về được bằng một thiết bị khác còn bản cũ (hoặc APK/bản desktop cũ trên GitHub Releases).
+- Bỏ kiểm quyền vai trò ví chung: người từng chỉ có quyền xem nay sửa được bản sao trên máy mình - chấp nhận, không còn máy chủ để đẩy.
+- Bản Play kiểm Pro bằng `queryPurchasesAsync` trên máy, không xác minh biên nhận phía máy chủ (ADR-0008 mục 2.4); Pro chỉ là huy hiệu/
+  giao diện (PRODUCT_POLICY 3.7.1) nên giả mạo không mở tính năng hay dữ liệu nào.
 
 ## 7. Kết luận của người rà soát
 
-- [ ] Đạt - được merge
+- [x] Đạt - được merge (rà độc lập subagent opus 05/12/2026: "Đạt có điều kiện", không mục CHẶN; hai điều kiện đã sửa cùng PR:
+  `_buy`/`PlayPurchases.buy` không còn kẹt nút khi Play ném lỗi, thêm test chế độ máy bay ca 6; ghi chú đã xử lý: gỡ mã lỗi
+  `readOnly`/`ownerOnly`, `ownsPro` chỉ tính giao dịch đã acknowledge, mục 6 ghi rõ Play không hạ phiên bản. Test máy bay còn bắt
+  thêm một lỗi: kênh Play không có cửa hàng ⇒ màn Pro quay vòng mãi - đã sửa.)
 - [ ] Đạt có điều kiện - phải sửa các điểm ghi ở mục 6 trước khi phát hành
 - [ ] Không đạt - lý do:

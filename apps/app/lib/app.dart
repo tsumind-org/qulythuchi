@@ -16,9 +16,7 @@ import 'state/auto_import_controller.dart';
 import 'state/capture_providers.dart';
 import 'state/providers.dart';
 import 'state/settings.dart';
-import 'state/sync_controller.dart';
 import 'theme/app_theme.dart';
-import 'ui/account/account_page.dart';
 import 'ui/auto_import/auto_import_page.dart';
 import 'ui/categories/categories_page.dart';
 import 'ui/data/data_page.dart';
@@ -47,8 +45,6 @@ import 'ui/shell.dart';
 import 'ui/tax/tax_page.dart';
 import 'ui/transactions/txn_form_page.dart';
 import 'ui/transactions/txn_list_page.dart';
-import 'ui/wallets/join_wallet_page.dart';
-import 'ui/wallets/shared_wallet_page.dart';
 import 'ui/wallets/wallet_form_page.dart';
 import 'ui/wallets/wallets_page.dart';
 import 'ui/widgets/brand.dart';
@@ -83,11 +79,6 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/welcome', builder: (_, _) => const OnboardingFlow()),
       GoRoute(path: '/lock', builder: (_, _) => const LockPage()),
-      // Liên kết mời `…/app/#/moi/<mã>` (ADR-0015): mã nằm sau # nên không tới máy chủ.
-      GoRoute(
-        path: '/moi/:code',
-        redirect: (_, s) => Uri(path: '/wallets/join', queryParameters: {'code': s.pathParameters['code']}).toString(),
-      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => ProPromptHost(child: AppShell(shell: shell)),
         branches: [
@@ -148,18 +139,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(path: 'new', builder: (_, _) => const WalletFormPage()),
                   GoRoute(
-                    path: 'join',
-                    builder: (_, s) => JoinWalletPage(initialCode: s.uri.queryParameters['code']),
-                  ),
-                  GoRoute(
                     path: ':id',
                     builder: (_, s) => WalletFormPage(walletId: s.pathParameters['id']),
-                    routes: [
-                      GoRoute(
-                        path: 'members',
-                        builder: (_, s) => SharedWalletPage(walletId: s.pathParameters['id']!),
-                      ),
-                    ],
                   ),
                 ],
               ),
@@ -173,7 +154,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(path: 'categories', builder: (_, _) => const CategoriesPage()),
                   GoRoute(path: 'settings', builder: (_, _) => const SettingsPage()),
-                  GoRoute(path: 'account', builder: (_, _) => const AccountPage()),
                   GoRoute(path: 'pro', builder: (_, _) => const ProPage()),
                   GoRoute(path: 'rates', builder: (_, _) => const RatesPage()),
                   GoRoute(path: 'reports', builder: (_, _) => const ReportsPage()),
@@ -261,7 +241,6 @@ class _QulyAppState extends ConsumerState<QulyApp> {
       onShow: _onShow,
       onResume: () {
         _onShow();
-        ref.read(syncProvider.notifier).onResume();
         // Quay lại app: làm mới quyền lợi ⇒ màn chính hỏi nhắc gia hạn (7.6 tự lọc "lần mở mới" ≥ 30 phút).
         unawaited(ref.read(proProvider.notifier).refresh());
         unawaited(ref.read(autoImportProvider.notifier).pull());
@@ -317,8 +296,6 @@ class _QulyAppState extends ConsumerState<QulyApp> {
     final settings = ref.watch(settingsProvider);
     final router = ref.watch(routerProvider);
     ref.listen(ledgerProvider, (_, _) => _syncReminders());
-    // Giữ bộ điều khiển đồng bộ sống suốt vòng đời app (nó tự nghe mở khóa/sửa dữ liệu).
-    ref.listen(syncProvider, (_, _) {});
     // Quyền lợi Pro + bộ điều khiển nhắc gia hạn sống suốt tiến trình (một controller, nối vòng đời app).
     ref.listen(proProvider, (_, _) {});
     ref.listen(proRenewalControllerProvider, (_, _) {});

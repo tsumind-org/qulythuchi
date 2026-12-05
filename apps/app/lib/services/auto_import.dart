@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:qulythuchi_core/qulythuchi_core.dart';
 
 import '../state/ledger_repository.dart';
@@ -158,61 +155,4 @@ NoticeImport txnsFromNotifications(
     out.add(t);
   }
   return NoticeImport(out, ignored: ignored, duplicates: duplicates);
-}
-
-/// Thư chuyển tiếp đã mở (JSON do Email Worker niêm phong: `{v, from, subject, date, text}`).
-RawNotification? openedEmailToRaw(Uint8List plain, DateTime receivedAt) {
-  try {
-    final m = (jsonDecode(utf8.decode(plain)) as Map).cast<String, Object?>();
-    if (m['v'] != 1) return null;
-    return RawNotification(
-      packageName: 'email:${m['from'] is String ? m['from'] : ''}',
-      title: m['subject'] is String ? m['subject']! as String : '',
-      text: m['text'] is String ? m['text']! as String : '',
-      postedAt: receivedAt,
-    );
-  } on Object {
-    return null;
-  }
-}
-
-/// Xử lý một trang hộp thư: mở từng thư bằng [open] (lỗi ⇒ bỏ thư đó), đọc như thông báo ngân hàng, gửi vào ví
-/// [walletId]. Trả giao dịch chờ xác nhận và id MỌI thư đã xử lý (kể cả thư không phải giao dịch) để xóa khỏi máy chủ.
-(NoticeImport, List<String>) txnsFromInbox(
-  List<Map<String, Object?>> items,
-  Uint8List Function(Uint8List sealed) open,
-  LedgerData data,
-  String? walletId,
-  String Function() newId, {
-  bool autoConfirm = false,
-}) {
-  final raws = <RawNotification>[];
-  final done = <String>[];
-  var broken = 0;
-  for (final it in items) {
-    final id = it['id'];
-    final sealed = it['sealed'];
-    if (id is! String || sealed is! String) continue;
-    done.add(id);
-    try {
-      final at = DateTime.fromMillisecondsSinceEpoch(it['received_at'] is int ? it['received_at']! as int : 0);
-      final raw = openedEmailToRaw(open(base64.decode(sealed)), at);
-      if (raw == null) {
-        broken++;
-      } else {
-        raws.add(raw);
-      }
-    } on Object {
-      broken++;
-    }
-  }
-  final r = txnsFromNotifications(
-    raws,
-    data,
-    (_) => walletId,
-    newId,
-    autoConfirm: autoConfirm,
-    source: TxnSource.email,
-  );
-  return (NoticeImport(r.txns, ignored: r.ignored + broken, duplicates: r.duplicates), done);
 }

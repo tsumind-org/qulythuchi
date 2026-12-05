@@ -5,8 +5,8 @@ Kiến trúc lưu trữ và khóa: `docs/adr/0008-*`; rà soát bảo mật: `do
 
 - `lib/data` - SQLite (sqlite3mc trên máy, WASM trên web), kho bí mật của thiết bị
 - `lib/security` - kho khóa: mật khẩu, 24 từ, PIN, sinh trắc
-- `lib/sync` - đồng bộ P6 (ADR-0011): `ApiClient`, ghim CA (`pinned_roots.g.dart` sinh bởi `tool/gen_pinned_roots.sh`),
-  đăng nhập PKCE, `SyncEngine`. Kiểm đầu-cuối với máy chủ thật: `dart run tool/sync_smoke.dart [health|login]`
+- `lib/pro` - TsuMIND Pro trên thiết bị (ADR-0008, ADR-0025): giấy phép `.tsulic` + Google Play Billing, không tài khoản,
+  không máy chủ. Đồng bộ qua máy chủ (P6) đã gỡ ở NB1b-2; đồng bộ mạng nội bộ ở NB1c
 - `lib/state` - repository sổ sách (niêm phong/giải mã), Riverpod
 - `lib/ui` - màn hình; `lib/theme` - token TsuMIND (`tokens.g.dart` sinh bởi `tool/gen_tokens.dart`)
 - `lib/l10n` - chuỗi vi (mặc định) + en

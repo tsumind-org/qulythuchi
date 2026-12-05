@@ -51,8 +51,6 @@ dependencies:
   pdf: ^3.13.1
   archive: ^4.7.1
   file_saver: ^0.7.0
-  http: ^1.6.0
-  crypto: ^3.0.8
   url_launcher: ^6.3.3
   app_links: ^7.2.2
   google_mlkit_text_recognition: ^1.0.3
@@ -60,12 +58,12 @@ dependencies:
   speech_to_text: ^7.5.0
   mobile_scanner: ^7.5.0
   qr: ^3.0.2
-  # Huy hiệu, quyền lợi, nhắc gia hạn dùng chung của hệ TsuMIND (PRODUCT_POLICY 4.2, 7.4, 7.6) - ghim tag.
+  # Huy hiệu, giấy phép .tsulic, nhắc gia hạn dùng chung của hệ TsuMIND (PRODUCT_POLICY 4.2, 7.4, 7.6) - ghim tag.
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.12.0
-  # Google Play Billing (chỉ bản TSU_CHANNEL=play): tsudev_pro/nam + ung_ho_* - biên nhận xác minh ở tsudev.com.
+      ref: v0.14.0
+  # Google Play Billing (chỉ bản TSU_CHANNEL=play): tsudev_pro/nam + ung_ho_* - kiểm trên thiết bị (ADR-0008).
   in_app_purchase: ^3.2.3
   in_app_purchase_android: ^0.5.5
   pdfrx: 3.1.0
@@ -83,8 +81,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  # Ký JWS thử (ES256) trong test quyền lợi - đã là phụ thuộc của tsumind_ui.
-  pointycastle: ^4.0.0
+  # Ký .tsulic thử (Ed25519) trong test Pro - đã là phụ thuộc của tsumind_ui.
+  cryptography: ^2.7.0
 flutter:
   generate: true
 

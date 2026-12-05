@@ -54,7 +54,6 @@
   "recoveryVerifyWrong": "Chưa đúng. Kiểm tra lại bản chép tay.",
   "restoreTitle": "Khôi phục bằng 24 từ",
   "restoreBody": "Nhập 24 từ cách nhau bằng dấu cách.",
-  "restoreNeedsSync": "Khôi phục dữ liệu từ máy chủ có ở bản đồng bộ (sắp ra mắt). Hiện tại chỉ mở khóa được dữ liệu trên chính thiết bị này.",
   "restoreInvalid": "24 từ không hợp lệ",
   "pinSetupTitle": "Đặt PIN mở nhanh",
   "pinSetupBody": "PIN 6-12 chữ số để mở app nhanh trên thiết bị này. Sai 10 lần, PIN bị vô hiệu và cần mật khẩu.",
@@ -570,7 +569,7 @@
     }
   },
   "ratesInvalid": "Tỉ giá không hợp lệ",
-  "ratesNote": "Tỉ giá nhập tay. Tự cập nhật qua máy chủ Quly Thu Chi sẽ có khi bật đồng bộ.",
+  "ratesNote": "Tỉ giá nhập tay, lưu trên thiết bị.",
   "ratesMissing": "Chưa có tỉ giá cho: {codes}",
   "@ratesMissing": {
     "placeholders": {
@@ -834,116 +833,6 @@
       }
     }
   },
-  "syncTitle": "Tài khoản & đồng bộ",
-  "syncWelcomeSignIn": "Đăng nhập để lấy dữ liệu đã đồng bộ",
-  "syncSignIn": "Đăng nhập bằng tài khoản TsuMIND",
-  "syncWaitingBrowser": "Đang chờ đăng nhập trong trình duyệt…",
-  "syncSignedOutTitle": "Chưa bật đồng bộ",
-  "syncSignedOutBody": "Đăng nhập để sao lưu bản mã lên máy chủ và dùng chung dữ liệu giữa các thiết bị.",
-  "syncE2eeNote": "Máy chủ chỉ nhận bản mã. Mật khẩu mã hóa và 24 từ không bao giờ rời thiết bị.",
-  "syncStatusSyncing": "Đang đồng bộ…",
-  "syncStatusNever": "Chưa đồng bộ lần nào",
-  "syncStatusLast": "Đồng bộ lần cuối {time}",
-  "@syncStatusLast": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "syncPending": "{n} thay đổi chờ gửi",
-  "@syncPending": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "syncQuotaFull": "Đã hết dung lượng đồng bộ",
-  "syncRejected": "{n} bản ghi bị máy chủ từ chối",
-  "@syncRejected": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "syncNow": "Đồng bộ ngay",
-  "syncRetry": "Thử lại",
-  "syncSignOut": "Đăng xuất",
-  "syncSignOutBody": "Dừng đồng bộ trên thiết bị này. Dữ liệu trên máy vẫn giữ nguyên.",
-  "syncSignOutConfirm": "Đăng xuất khỏi đồng bộ? Thiết bị này bị thu hồi trên máy chủ; dữ liệu trên máy vẫn giữ nguyên.",
-  "syncUsage": "Dung lượng máy chủ",
-  "syncUsageDetail": "{count} bản ghi · {recMb}/{recQuota} MB · tệp {fileMb}/{fileQuota} MB",
-  "@syncUsageDetail": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "recMb": {
-        "type": "String"
-      },
-      "recQuota": {
-        "type": "String"
-      },
-      "fileMb": {
-        "type": "String"
-      },
-      "fileQuota": {
-        "type": "String"
-      }
-    }
-  },
-  "syncDevices": "Thiết bị đang đăng nhập",
-  "syncThisDevice": "Thiết bị này",
-  "syncLastSeen": "Hoạt động {time}",
-  "@syncLastSeen": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "syncRevoke": "Thu hồi",
-  "syncRevokeConfirm": "Thu hồi \"{name}\"? Thiết bị đó bị đăng xuất ngay và không đồng bộ được nữa.",
-  "@syncRevokeConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "syncExport": "Xuất dữ liệu máy chủ",
-  "syncExportBody": "Tệp JSON mọi thứ máy chủ đang giữ (vẫn là bản mã).",
-  "syncExportDone": "Đã lưu tệp xuất",
-  "syncDeleteAccount": "Xóa tài khoản đồng bộ",
-  "syncDeleteBody": "Xóa toàn bộ dữ liệu trên máy chủ sau 30 ngày. Hủy được trong thời gian chờ.",
-  "syncDeleteConfirm": "Xóa tài khoản đồng bộ? Sau 30 ngày mọi bản mã, khóa và tệp trên máy chủ bị xóa hẳn. Trong thời gian chờ chỉ đọc được, hủy được. Dữ liệu trên máy này không bị xóa.",
-  "syncDeletionPending": "Tài khoản sẽ bị xóa sau {days} ngày",
-  "@syncDeletionPending": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "syncDeletionCancel": "Hủy xóa",
-  "syncNoRemoteAccount": "Tài khoản chưa có dữ liệu đồng bộ. Hãy tạo mật khẩu mã hóa mới.",
-  "syncUnlockRemoteTitle": "Mở dữ liệu đã đồng bộ",
-  "syncUnlockRemoteBody": "Nhập mật khẩu mã hóa (hoặc 24 từ khôi phục) đã đặt trên thiết bị trước.",
-  "syncRemoteInvalid": "Dữ liệu khóa trên máy chủ không hợp lệ.",
-  "syncErrNetwork": "Không kết nối được máy chủ. Sẽ thử lại sau.",
-  "syncErrTls": "Kết nối không an toàn (chứng chỉ máy chủ không khớp). Đồng bộ đã dừng; dữ liệu trên máy vẫn dùng bình thường.",
-  "syncErrSignedOut": "Phiên đăng nhập đã hết hoặc thiết bị đã bị thu hồi. Hãy đăng nhập lại.",
-  "syncErrDenied": "Bạn đã từ chối đăng nhập.",
-  "syncErrNoBrowser": "Không mở được trình duyệt.",
-  "syncErrRateLimited": "Thao tác quá nhanh. Hãy thử lại sau ít phút.",
-  "syncErrGeneric": "Đồng bộ gặp lỗi. Sẽ thử lại sau.",
-  "syncBlockDifferentAccount": "Tài khoản đồng bộ đã có dữ liệu mã hóa bằng mật khẩu KHÁC dữ liệu trên máy này. Không trộn hai bộ dữ liệu: hãy sao lưu, rồi đặt lại app và chọn \"Đăng nhập để lấy dữ liệu đã đồng bộ\", hoặc đăng xuất.",
-  "syncBlockIdentityChanged": "Khóa mã hóa trên máy chủ đã đổi bất thường. Đồng bộ đã dừng để bảo vệ dữ liệu. Nếu bạn không đặt lại tài khoản, hãy báo cho chúng tôi.",
-  "syncBlockRollback": "Dữ liệu trên máy chủ bị quay lui bất thường. Đồng bộ đã dừng để bảo vệ dữ liệu.",
-  "syncBlockPendingDeletion": "Tài khoản đang chờ xóa - máy chủ không nhận thay đổi mới.",
-  "syncBlockOtherUser": "Máy này đã đồng bộ với tài khoản TsuMIND khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.",
   "autoImportTitle": "Tự nhập",
   "autoConfirm": "Tự xác nhận",
   "autoConfirmHint": "Ghi thẳng vào số dư, không qua hàng chờ. Nên để tắt cho tới khi bạn tin bộ đọc.",
@@ -1013,18 +902,6 @@
   "voiceDenied": "Chưa cấp quyền micro",
   "voiceUnavailable": "Không nhận dạng được giọng nói",
   "moreAutoImport": "Tự nhập",
-  "emailTitle": "Email chuyển tiếp",
-  "emailExplain": "Chuyển tiếp email báo giao dịch của ngân hàng tới một địa chỉ riêng; app tạo giao dịch chờ xác nhận. Tắt mặc định.",
-  "emailNeedSignIn": "Đăng nhập đồng bộ để dùng",
-  "emailEnable": "Bật email chuyển tiếp",
-  "emailDisclosure": "Đây là NGOẠI LỆ DUY NHẤT của mã hóa đầu-cuối: email đi qua Internet ở dạng thường, và máy chủ Quly Thu Chi thấy nội dung trong vài mili giây khi nhận để niêm phong bằng khóa của bạn. Máy chủ không lưu bản rõ; thư niêm phong bị xóa khi app tải về hoặc sau 30 ngày. Chỉ chuyển tiếp email báo giao dịch, đừng chuyển thư có mật khẩu/OTP.",
-  "emailCopy": "Sao chép",
-  "emailCopied": "Đã sao chép địa chỉ",
-  "emailRotate": "Đổi địa chỉ",
-  "emailRotateConfirm": "Địa chỉ hiện tại sẽ ngừng nhận thư ngay. Bạn cần cập nhật quy tắc chuyển tiếp ở hộp thư của mình.",
-  "emailDisable": "Tắt",
-  "emailDisableConfirm": "Tắt email chuyển tiếp? Địa chỉ bị xóa cùng mọi thư chưa tải về.",
-  "emailWarning": "Ngoại lệ E2EE: máy chủ thấy nội dung email trong lúc niêm phong. Địa chỉ là bí mật - ai biết địa chỉ đều gửi thư vào được.",
   "copied": "Đã sao chép",
   "currencyPick": "Chọn tiền tệ",
   "currencySearch": "Tìm theo mã hoặc tên (USD, yên, bảng Anh...)",
@@ -1038,14 +915,7 @@
     }
   },
   "currencyNone": "Không tìm thấy tiền tệ phù hợp.",
-  "guestModeNote": "Không đăng nhập vẫn dùng đầy đủ mọi tính năng ở chế độ khách: dữ liệu chỉ nằm trên máy này, mã hóa bằng mật khẩu của bạn.",
-  "welcomeGuest": "Dùng ngay, không cần tài khoản",
-  "welcomeGuestNote": "Chế độ khách: dữ liệu chỉ lưu trên máy này. Có thể đăng nhập để đồng bộ bất cứ lúc nào.",
-  "signInGoogle": "Tiếp tục với Google",
-  "signInGithub": "Tiếp tục với GitHub",
-  "signInApple": "Tiếp tục với Apple",
-  "signInTsuMind": "Tài khoản TsuMIND (email)",
-  "signInLastUsed": "Lần trước bạn dùng cách này",
+  "welcomeGuestNote": "Không cần tài khoản: dữ liệu chỉ lưu trên thiết bị này. Sao lưu ra tệp bất cứ lúc nào trong mục Dữ liệu.",
   "signInOr": "hoặc",
   "settingsCarryOver": "Chuyển số dư sang tháng sau",
   "settingsCarryOverSub": "Số dư cuối tháng trước thành số dư đầu tháng này trên thẻ Số dư theo tháng. Tắt để chỉ xem thu, chi trong tháng.",
@@ -1556,138 +1426,8 @@
       }
     }
   },
-  "shareTitle": "Ví chung",
-  "shareMembersEntry": "Chia sẻ và thành viên",
-  "shareBadge": "Ví chung",
-  "shareIntro": "Mời người trong gia đình cùng ghi chép ví này. Khóa ví được trao qua mã hóa đầu-cuối: máy chủ chỉ thấy bản mã, không đọc được số tiền hay ghi chú.",
-  "shareStart": "Chia sẻ ví này",
-  "shareNeedSignIn": "Cần đăng nhập và đồng bộ để dùng ví chung.",
-  "shareGoSignIn": "Đến Tài khoản và đồng bộ",
-  "shareNotLoaded": "Chưa tải được danh sách thành viên.",
-  "shareRetry": "Thử lại",
-  "shareMembers": "Thành viên",
-  "shareInvites": "Lời mời đang mở",
-  "shareInvite": "Mời thành viên",
-  "shareRoleOwner": "Chủ ví",
-  "shareRoleEditor": "Người ghi",
-  "shareRoleViewer": "Người xem",
-  "shareRoleEditorHint": "Thêm, sửa, xóa giao dịch trong ví",
-  "shareRoleViewerHint": "Chỉ xem, không ghi",
-  "shareYourRole": "Quyền của bạn: {role}",
-  "@shareYourRole": {
-    "placeholders": {
-      "role": {
-        "type": "String"
-      }
-    }
-  },
-  "shareYou": "Bạn",
-  "shareSafetyCode": "Mã an toàn: {code}",
-  "@shareSafetyCode": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "shareMySafetyCode": "Mã an toàn của bạn: {code}. Hai người cùng ví nên so mã an toàn qua điện thoại hoặc gặp mặt.",
-  "@shareMySafetyCode": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "shareChangeTo": "Đổi thành {role}",
-  "@shareChangeTo": {
-    "placeholders": {
-      "role": {
-        "type": "String"
-      }
-    }
-  },
-  "shareRemove": "Thu hồi quyền",
-  "shareRemoveConfirm": "Thu hồi quyền của {name}? Ví sẽ được đổi khóa mới và mã hóa lại; người này không đọc được dữ liệu mới nữa.",
-  "@shareRemoveConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shareRemoved": "Đã thu hồi và đổi khóa ví.",
-  "shareInviteWaiting": "Chờ người nhận",
-  "shareInviteAccepted": "{name} đã nhận - đang hoàn tất",
-  "@shareInviteAccepted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shareInviteCancel": "Hủy lời mời",
-  "shareInviteRoleTitle": "Mời với quyền",
   "shareInviteCreate": "Tạo lời mời",
-  "shareInviteCodeTitle": "Gửi mã mời",
-  "shareInviteCodeBody": "Gửi mã hoặc liên kết này cho người được mời qua tin nhắn riêng, hoặc cho họ quét mã QR. Mã dùng được một lần trong 7 ngày. Ai có mã đều có thể nhận lời mời, nên đừng đăng công khai.",
-  "shareCopyCode": "Sao chép mã",
-  "shareCopyLink": "Sao chép liên kết",
-  "shareCopied": "Đã sao chép.",
-  "shareLeave": "Rời ví chung",
-  "shareLeaveConfirm": "Rời ví \"{name}\"? Dữ liệu của ví sẽ bị xóa khỏi máy này.",
-  "@shareLeaveConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shareLeft": "Đã rời ví chung.",
-  "shareReadOnlyNote": "Ví chung: chỉ chủ ví sửa được thông tin ví.",
-  "shareBadInvites": "Đã hủy {count} lời mời vì bằng chứng không khớp (có thể ai đó không có mã thật).",
-  "@shareBadInvites": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "joinTitle": "Tham gia ví chung",
-  "joinCodeLabel": "Mã hoặc liên kết mời",
-  "joinPreview": "Xem lời mời",
-  "joinInvalidCode": "Mã mời không đúng định dạng.",
-  "joinFrom": "Lời mời từ {name}",
-  "@joinFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "joinRole": "Quyền: {role}",
-  "@joinRole": {
-    "placeholders": {
-      "role": {
-        "type": "String"
-      }
-    }
-  },
-  "joinAccept": "Tham gia",
-  "joinSent": "Đã nhận lời mời. Ví sẽ xuất hiện khi chủ ví mở app.",
-  "joinPending": "Đang chờ chủ ví xác nhận",
-  "joinOwnerUnknown": "chủ ví",
-  "joinAlreadyAccepted": "Bạn đã nhận lời mời này.",
-  "shareErrInviteGone": "Lời mời không tồn tại hoặc đã hết hạn.",
-  "shareErrInviteTaken": "Lời mời đã được người khác dùng. Hãy xin chủ ví mã mới.",
-  "shareErrInviteOwn": "Đây là lời mời vào ví của chính bạn.",
-  "shareErrAlreadyMember": "Bạn đã ở trong ví này.",
-  "shareErrNoKeys": "Hãy đồng bộ một lần để tải khóa mã hóa lên trước.",
-  "shareErrLimit": "Đã đạt giới hạn số ví chung hoặc thành viên.",
-  "shareErrStale": "Ví vừa thay đổi. Hãy đồng bộ rồi thử lại.",
-  "shareErrMissingSecret": "Máy này chưa có đủ thông tin của một thành viên. Hãy đồng bộ hoặc thử trên máy đã tạo lời mời.",
-  "shareErrForbidden": "Chỉ chủ ví được làm việc này.",
-  "errReadOnly": "Bạn chỉ có quyền xem ví chung này.",
-  "errOwnerOnly": "Chỉ chủ ví được sửa thông tin ví chung.",
   "attTitle": "Ảnh hóa đơn",
   "attAdd": "Thêm ảnh",
   "attCamera": "Chụp ảnh",
@@ -1701,20 +1441,10 @@
       }
     }
   },
-  "attPrivacy": "Ảnh được thu nhỏ, xóa vị trí GPS và thông tin máy chụp, rồi mã hóa trên máy trước khi đồng bộ.",
+  "attPrivacy": "Ảnh được thu nhỏ, xóa vị trí GPS và thông tin máy chụp, rồi mã hóa trên máy.",
   "attNewHint": "Ảnh sẽ được gắn khi bạn lưu giao dịch.",
   "attProcessing": "Đang xử lý ảnh…",
-  "attPending": "Chưa đồng bộ - ảnh đang lưu an toàn trên máy này",
-  "attProBlocked": "Đồng bộ ảnh cần TsuMIND Pro. Ảnh vẫn lưu đầy đủ trên máy này.",
-  "attFilesPending": "{count} ảnh chờ đồng bộ (đang lưu trên máy)",
-  "@attFilesPending": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "attNotAvailable": "Ảnh chưa có trên máy này. Đăng nhập đồng bộ để tải về.",
+  "attNotAvailable": "Ảnh không có trên máy này (chưa được tải về trước khi ngừng đồng bộ qua máy chủ).",
   "attOpenFailed": "Không mở được ảnh (tệp hỏng hoặc không đúng giao dịch).",
   "attDelete": "Xóa ảnh",
   "attDeleteConfirm": "Xóa ảnh này khỏi giao dịch trên mọi thiết bị?",
@@ -1732,7 +1462,7 @@
   "errTooManyAttachments": "Đã đủ số ảnh tối đa cho giao dịch này.",
   "errAttachmentsNotLocal": "Ảnh đính kèm của giao dịch này chưa tải về máy. Hãy mở xem các ảnh (để tải về) rồi đổi ví.",
   "proMenu": "TsuMIND Pro và Ủng hộ",
-  "proMenuSub": "Đồng bộ, sao lưu đám mây, ví chung",
+  "proMenuSub": "Huy hiệu Pro, ủng hộ tác giả",
   "proStatusActive": "Pro còn hạn tới ngày {date}",
   "@proStatusActive": {
     "placeholders": {
@@ -1749,13 +1479,26 @@
       }
     }
   },
-  "proStatusFree": "Bạn đang dùng bản miễn phí: đủ mọi tính năng trên máy, dữ liệu chỉ lưu trên thiết bị này.",
+  "proStatusFree": "Bạn đang dùng bản miễn phí: đủ mọi tính năng, dữ liệu chỉ lưu trên thiết bị.",
+  "proStatusActiveStore": "Pro đang có hiệu lực (gói Google Play)",
+  "proFeatBadge": "Huy hiệu Pro trên thiết bị (ẩn/hiện được)",
+  "proFeatSupport": "Ủng hộ tác giả duy trì ứng dụng mã nguồn mở",
+  "proFeatFree": "Mọi tính năng và dữ liệu vẫn miễn phí, không cần tài khoản",
+  "proBadgeShow": "Hiện huy hiệu",
+  "proBadgeShowSub": "Ẩn huy hiệu không ảnh hưởng gói Pro.",
+  "proLicenseTitle": "Giấy phép TsuMIND Pro (.tsulic)",
+  "proLicenseBody": "Mua trên web TsuMIND sẽ nhận một giấy phép .tsulic. Nhập giấy phép để bật Pro trên máy này - không cần tài khoản, không cần mạng.",
+  "proLicenseUnavailable": "Bản này chưa nhận giấy phép .tsulic. Hãy cập nhật ứng dụng khi có bản mới.",
+  "proLicenseFile": "Chọn tệp",
+  "proLicensePaste": "Dán mã",
+  "proLicensePasteHint": "Dán nội dung giấy phép",
+  "proLicenseScan": "Quét mã QR",
+  "proLicenseScanHint": "Đưa mã QR của giấy phép vào khung hình.",
+  "proLicenseImport": "Nhập",
+  "proLicenseOk": "Đã nhập giấy phép. Cảm ơn bạn!",
+  "proLicenseBad": "Giấy phép không hợp lệ cho Quly Thu Chi.",
+  "proLicenseRevoked": "Giấy phép này đã bị thu hồi.",
   "proFeaturesTitle": "TsuMIND Pro gồm",
-  "proFeatSync": "Đồng bộ và sao lưu đám mây mã hóa đầu-cuối giữa các thiết bị",
-  "proFeatShared": "Tạo ví chung và mời người nhà (người được mời không cần Pro)",
-  "proFeatAttach": "Đồng bộ ảnh hóa đơn, hộp thư nhập tự động",
-  "proFeatQuota": "Hạn mức 200 MiB dữ liệu + 1 GiB ảnh",
-  "proFeatOneAccount": "Một gói dùng cho mọi ứng dụng TsuMIND cùng tài khoản",
   "proPlanYear": "TsuMIND Pro - 1 năm",
   "proTerms": "TsuMIND Pro {price} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.",
   "@proTerms": {
@@ -1768,89 +1511,16 @@
   "proBuyStore": "Mua 1 năm",
   "proRenewStore": "Gia hạn thêm 1 năm",
   "proBuyWeb": "Mua trên web TsuMIND",
-  "proCheckAgain": "Tôi đã thanh toán - kiểm tra lại",
-  "proSignInFirst": "Đăng nhập tài khoản TsuMIND để mua Pro hoặc ủng hộ.",
-  "proSignIn": "Đăng nhập",
   "proAppStoreSoon": "Mua trong ứng dụng trên iPhone/iPad sẽ có khi ứng dụng phát hành trên App Store.",
   "proStoreUnavailable": "Cửa hàng chưa sẵn sàng. Hãy thử lại sau.",
-  "proOutcomeVerified": "Cảm ơn bạn! Giao dịch đã được xác nhận.",
-  "proOutcomePending": "Giao dịch đang chờ xác nhận. Ứng dụng sẽ tự kiểm tra lại.",
-  "proOutcomeInvalid": "Không xác nhận được giao dịch này.",
+  "proOutcomeVerified": "Cảm ơn bạn! Giao dịch đã hoàn tất.",
+  "proOutcomePending": "Giao dịch đang chờ thanh toán. Ứng dụng sẽ tự kiểm tra lại.",
   "proOutcomeError": "Không mở được giao dịch. Hãy thử lại.",
   "donateTitle": "Ủng hộ TsuMIND",
-  "donateBody": "Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên được xác nhận sẽ có huy hiệu Ủng hộ.",
+  "donateBody": "Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên hoàn tất sẽ có huy hiệu Ủng hộ.",
   "donateWeb": "Ủng hộ trên web TsuMIND",
-  "proServerDataUntil": "Bản sao trên đám mây còn tải về được tới ngày {date}, sau đó bị xoá. Dữ liệu trên thiết bị không bị ảnh hưởng.",
-  "@proServerDataUntil": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "proBlockNoPro": "Đồng bộ lên đám mây cần TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.",
-  "proBlockReauth": "Cần đăng nhập lại để xác nhận gói TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.",
-  "proBlockOwner": "Chủ ví chung chưa có TsuMIND Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.",
-  "proSeePlans": "Xem gói Pro",
-  "proSignInAgain": "Đăng nhập lại",
-  "proPurgeTitle": "Bản sao đám mây sắp bị xoá",
-  "proPurgeBody": "Gói TsuMIND Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau {days} ngày (ngày {date}). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.",
-  "@proPurgeBody": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "proClose": "Đóng",
-  "proRenew": "Gia hạn",
   "importPdfPasswordTitle": "Sao kê PDF có mật khẩu",
   "importPdfPasswordBody": "Nhập mật khẩu ngân hàng đặt cho tệp (thường là ngày sinh hoặc số giấy tờ). Mật khẩu chỉ dùng để mở tệp trên máy này, không được lưu.",
   "importPdfPasswordWrong": "Mật khẩu PDF không đúng",
-  "importPdfNoText": "PDF không có lớp chữ (ảnh quét). Hãy tải bản PDF điện tử, CSV hoặc Excel từ ngân hàng, hoặc chụp từng trang ở Tự nhập > Hóa đơn.",
-  "xdScanTitle": "Quét để đăng nhập",
-  "xdScanHint": "Trên máy tính đã đăng nhập tài khoản TsuMIND, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.",
-  "xdNotTsuMind": "Mã QR này không phải của TsuMIND.",
-  "xdApproveElsewhere": "Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tài khoản TsuMIND), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.",
-  "xdBrowserFailed": "Không mở được trình duyệt. Hãy thử lại.",
-  "xdContinueTitle": "Đã xác nhận trên trình duyệt?",
-  "xdContinueBody": "Khi trình duyệt báo đăng nhập xong, bấm Tiếp tục để hoàn tất đăng nhập vào Quly Thu Chi. Mã QR chỉ đăng nhập tài khoản - dữ liệu vẫn mở bằng mật khẩu hoặc 24 từ khôi phục của bạn.",
-  "xdContinue": "Tiếp tục",
-  "xdScanAccount": "Quét để đăng nhập",
-  "shutdownTitle": "Đồng bộ qua máy chủ sắp ngừng",
-  "shutdownBody": "Quly Thu Chi chuyển sang giữ dữ liệu hoàn toàn trên thiết bị. Bản cập nhật kế tiếp sẽ gỡ đăng nhập và đồng bộ qua máy chủ. Hãy kéo mọi dữ liệu và ảnh đính kèm về máy này rồi lưu một tệp sao lưu mã hóa.",
-  "shutdownLocalNote": "Dữ liệu đã có trên máy vẫn giữ nguyên và dùng bình thường. Ảnh đính kèm được tải về máy; tệp sao lưu chưa gồm ảnh.",
-  "shutdownAction": "Kéo về và sao lưu",
-  "shutdownPulling": "Đang kéo dữ liệu và ảnh về…",
-  "shutdownPulled": "Đã kéo về đủ dữ liệu",
-  "shutdownDownloaded": "Đã tải {n} ảnh về máy",
-  "@shutdownDownloaded": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "shutdownNotOnServer": "{n} ảnh không còn trên máy chủ",
-  "@shutdownNotOnServer": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "shutdownFailed": "{n} ảnh tải về bị lỗi, chưa lưu - bấm lại để thử",
-  "@shutdownFailed": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "shutdownPartialTitle": "Chưa kéo về đủ",
-  "shutdownPartialBody": "Vẫn lưu tệp sao lưu với dữ liệu đang có trên máy? Khi có mạng, bấm \"Kéo về và sao lưu\" lần nữa để lấy phần còn thiếu.",
-  "shutdownPartialSave": "Vẫn lưu sao lưu"
+  "importPdfNoText": "PDF không có lớp chữ (ảnh quét). Hãy tải bản PDF điện tử, CSV hoặc Excel từ ngân hàng, hoặc chụp từng trang ở Tự nhập > Hóa đơn."
 }
