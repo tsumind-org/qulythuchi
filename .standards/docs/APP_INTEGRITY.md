@@ -1,4 +1,4 @@
-# TOÀN VẸN ỨNG DỤNG - CHỐNG CAN THIỆP, BẮT BUỘC CẬP NHẬT, LÀM RỐI MÃ (v2.4.0)
+# TOÀN VẸN ỨNG DỤNG - CHỐNG CAN THIỆP, BẮT BUỘC CẬP NHẬT, LÀM RỐI MÃ (v2.4.1)
 
 > **Bắt buộc cho mọi website, phần mềm, tool, app, trò chơi của hệ TsuMIND** (chủ dự án 25/11/2026, bộ quy ước
 > v7.0.0). Mục tiêu: một bản app bị sửa, bị dịch ngược hay quá cũ **không lấy được gì** từ hệ thống - không tài khoản,
@@ -115,7 +115,7 @@ mà không có gì để cập nhật. Cách khai:
     và **Xuất dữ liệu** (`LOCAL_SYNC.md` mục 9).
   - Nội dung nguyên văn (`{mới}`, `{cũ}` là chuỗi phiên bản):
 
-    | | vi | en |
+    | | vi (bắt buộc) | en (chỉ khi có Phase thêm ngôn ngữ, ADR-0021) |
     | --- | --- | --- |
     | Tiêu đề | Cần cập nhật ứng dụng | Update required |
     | Thân | Đã có phiên bản {mới}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản {cũ} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất. | Version {mới} is available. To keep you and the system safe, version {cũ} can no longer be used. Please update to the latest version. |
@@ -363,7 +363,7 @@ hệ thống khi người dùng chưa chọn (`DISTRIBUTION_TRUST` mục 3).
 ## 6. Kiểm thử bắt buộc
 
 - Cổng phiên bản: bản kê chữ ký sai ⇒ bỏ; hết hạn ⇒ bỏ; `issued_at` cũ hơn bản đệm ⇒ bỏ; có bản mới ⇒ modal khoá, không
-  đóng được, hai nút đúng nguyên văn vi/en; `426` từ máy chủ ⇒ modal khoá; ngoại tuyến + bản đệm cũ ⇒ không chặn; chốt
+  đóng được, hai nút đúng nguyên văn tiếng Việt; `426` từ máy chủ ⇒ modal khoá; ngoại tuyến + bản đệm cũ ⇒ không chặn; chốt
   chặn theo kênh (bản kê có `latest` mới ở `play` không ảnh hưởng bản `github`); chốt chặn theo nền tảng (nâng `platforms.windows` không
   khoá bản macOS; nền tảng `paused` không bị khoá; thiếu `platforms` ⇒ dùng `latest` của kênh).
 - **"Bản cũ thấy yêu cầu cập nhật"** (`MUST`, mỗi bản phát hành): chạy bản vừa dựng với phiên bản giả lập thấp hơn (biến dựng/cờ test)

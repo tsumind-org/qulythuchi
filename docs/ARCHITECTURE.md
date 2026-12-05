@@ -57,3 +57,10 @@ GIỮ trong repo (không xoá) để mở lại khi chủ dự án ấn định 
 
 Hướng dữ liệu (chủ dự án chốt 04/12/2026, ADR-0008 bộ quy ước): dữ liệu tuyệt đối ở thiết bị - bỏ máy chủ đồng bộ, đăng nhập,
 email chuyển tiếp; chi tiết Phase NB1 ở `docs/PLAN.md` và `docs/adr/0025-*`.
+
+## 7. Đường mạng của sản phẩm (`network-egress.json`, ADR-0008 bộ quy ước, ADR-0025)
+
+- Sản phẩm (app + website) chỉ dùng E1 (bản kê phiên bản/gói ký trên `tsumind.com`/GitHub), E3 (Play) và E4 (mạng nội bộ).
+- `scan_exclude: services/sync-api/**`: đó là mã MÁY CHỦ đang chờ đóng (ADR-0025 mục 2.4, Phase NB1d), không phải mã chạy trên
+  thiết bị người dùng; cổng egress đo đường mạng của sản phẩm. Mục loại trừ gỡ cùng lúc gỡ thư mục ở NB1d. Mã đồng bộ phía app
+  (`apps/app/lib/sync`) KHÔNG được loại trừ - gỡ ở NB1b.

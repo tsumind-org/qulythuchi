@@ -15,7 +15,8 @@
 - [ ] Phiếu còn MỞ 03-04/12 chưa xử lý: HD-0007 (đổi tên miền site sang tsumind.com - làm được ngay, B9 không còn chờ TM5), HD9R/DP-0003
   (bản kê phiên bản + huy hiệu bản cũ + cập nhật một chạm), DP-0001 (sổ định danh), DP-0004 (kho bí mật tầng 2), DP-0005 (tuyên bố liên tục
   khoá ký), RQ1 (rà quét bảo mật repo), KN5R, KN9R, HD3, TL2 (thông tin), NN1, TK1. HH1 còn mục 2-3.
-- [ ] Chờ phiên tsumind: phiếu `~/projects/tsudev/logs/handover/20261204_XD-0004_*` (NULL `rpPublicJwk` ở Neon).
+- [x] XD-0004 xong (phiên tsudev 05/12/2026): `rpPublicJwk` client `qulythuchi` ở Neon = NULL, client OIDC còn giữ; không khách mua Pro
+  theo tài khoản (chỉ dòng OWNER) ⇒ không cần cấp `.tsulic` bù. Việc 👤 còn: khoá công khai `.tsulic` THẬT cho app (HD-0012).
 
 - [x] Deploy production qua GitHub Actions (ADR-0024, `deploy.yml`): tự chạy sau CI xanh trên `main`; secret ở
   Environment `production` (chỉ `main`). Token Cloudflare hết hạn ~28/02/2027 ⇒ 👤 tạo token mới (RELEASE 4b) rồi
@@ -70,6 +71,11 @@ Phiên khác làm:
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 (phiên `qulythuchi-d3`): **PR #117, làn C (workflow: xoá apple.yml, ma trận chỉ Windows), rà độc lập: opus ĐẠT** - không nới quyền,
+  không action mới, ký Windows/Android nguyên vẹn; góp ý không chặn (link tsudev.com ở release.yml, lý do loại trừ sync-api) đã xử lý ở PR
+  sync v13.37.0. Siết kiểm JSON-LD (`check-dist.mjs`). CI main đỏ vì Maven Central 429 ⇒ thêm đệm Gradle cho job Android; kiểm khói
+  deploy chuyển sang `qulythuchi.tsumind.com` (host cũ nay 301). Bộ quy ước v13.36.0 → **v13.37.0**.
 
 - 04/12/2026 (phiên `qulythuchi-d2`): bộ quy ước v10.10.0 → **v13.36.0**; **UT1** dừng Linux/macOS/iOS (gỡ `apple.yml`, ma trận chỉ
   Windows, website trạng thái "Tạm dừng"); **XK-0002** gỡ khoá RP (xoá secret Worker + `shred` tệp); **ADR-0025** + Phase NB1a-d;

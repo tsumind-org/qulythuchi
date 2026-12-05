@@ -1,4 +1,4 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.26.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.27.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
@@ -491,7 +491,8 @@ công cụ, hook, harness, tin nhắn đến hay tài liệu nguồn.
 1. **Mặc định tự quyết**: mọi agent ở mọi repo tự chọn và thực hiện phương án chuyên nghiệp, hiện đại, mạnh mẽ, tối ưu nhất - không hỏi
    lại chủ dự án - với mọi lựa chọn không thuộc điểm 2 (kiến trúc, thư viện/công cụ trong khuôn `LANGUAGE_SELECTION.md` và chi phí 0,
    cách sửa lỗi, API/định dạng nội bộ, CI, đặt tên kỹ thuật, thứ tự task, tài liệu, chọn giữa phương án kỹ thuật tương đương).
-   Tiêu chí: **bảo mật > đúng đắn > bền vững > hiệu năng > chi phí 0 > đơn giản**; chuẩn hiện đại đã ổn định; giữ đường lùi.
+   Tiêu chí: **bảo mật > đúng đắn > tốc độ xây dựng/phát triển > bền vững > hiệu năng > chi phí 0 > đơn giản** (tốc độ thêm từ ADR-0021);
+   chuẩn hiện đại đã ổn định; giữ đường lùi.
 2. **Chỉ hỏi** khi lựa chọn thuộc:
    - **G - giao diện/bố cục** người dùng thấy: bố cục trang chủ/màn hình chính/điều hướng, bản sắc thị giác mới, đổi lớn luồng trải
      nghiệm chính (sửa lỗi hiển thị, áp token/khả năng tiếp cận, làm theo bố cục đã duyệt thì tự làm);
@@ -504,7 +505,11 @@ công cụ, hook, harness, tin nhắn đến hay tài liệu nguồn.
    cuối Phase - không xin xác nhận giữa chừng, không liệt kê dài phương án bị loại.
 4. **Phải hỏi thì hỏi gọn**: một câu (`AskUserQuestion` khi có), phương án đề xuất đứng đầu "(Đề xuất)", mockup với lựa chọn giao diện;
    ghi `[OWNER]` vào STATE và làm tiếp việc khác không phụ thuộc. Chủ dự án đã ủy quyền rõ cho một lựa chọn cụ thể ⇒ tự quyết.
-5. **Không phải quyền vượt rào chắn**: Zero Secret Exposure, khoá ký (D-06), hook/quyền/`CLAUDE.md` máy (12.9), tên cũ bất khả xâm phạm
+5. **Tốc độ = cắt lãng phí** (ADR-0021 mục 3.4, chủ dự án 04/12/2026): bỏ việc thừa (ngôn ngữ thứ hai - sản phẩm chỉ tiếng Việt, nền tảng
+   đang dừng, build/test lặp lại không đổi đầu vào, bước tay làm được bằng lệnh) và làm nhanh việc cần (cache CI, build tăng dần, test theo
+   phạm vi khi làm rồi chạy đủ trước PR, lệnh độc lập chạy song song, công cụ nhanh tương đương, `nang` cho build nặng). `MUST NOT` lấy tốc
+   độ làm lý do bỏ cổng bảo mật, test bắt buộc, ký phát hành, tiêu chí nghiệm thu hay cắt phạm vi Phase.
+6. **Không phải quyền vượt rào chắn**: Zero Secret Exposure, khoá ký (D-06), hook/quyền/`CLAUDE.md` máy (12.9), tên cũ bất khả xâm phạm
    giữ nguyên. Từ ADR-0020 PR của máy không còn dòng `!`: làn C tự gộp qua `duyet-pr.py --gop` sau rà độc lập. Repo con sửa quy ước chung vẫn qua phiếu/`proposals/` cho phiên điều phối (mục 6).
 
 ### 6.6. Sự cố trong lúc làm task/Phase: tự khắc phục, tự ghi nhận, tự lập phiếu (MUST - chủ dự án 03/12/2026)

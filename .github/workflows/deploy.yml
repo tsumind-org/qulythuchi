@@ -1,4 +1,4 @@
-# Triển khai production (Worker + website + web app tại qulythuchi.tsudev.com) - ADR-0024.
+# Triển khai production (Worker + website + web app tại qulythuchi.tsumind.com) - ADR-0024.
 # Tự chạy sau khi workflow CI xanh trên main (push); chạy tay được từ main. Token Cloudflare chỉ nằm trong
 # Environment `production` (chỉ nhánh main dùng được). Action ghim SHA, Flutter ghim commit, npm ghim phiên bản.
 name: Deploy
@@ -26,7 +26,7 @@ jobs:
         github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' )
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    environment: { name: production, url: 'https://qulythuchi.tsudev.com' }
+    environment: { name: production, url: 'https://qulythuchi.tsumind.com' }
     permissions: { contents: write } # chỉ để đẩy thẻ deploy-YYYY.MM.DD.N
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,7 +76,11 @@ jobs:
           set -euo pipefail
           sleep 10
           for p in / /app/ /bao-mat/ /tai-ve/ /api/v1/health; do
-            c=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "https://qulythuchi.tsudev.com$p")
+            c=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "https://qulythuchi.tsumind.com$p")
             echo "$p $c"; [ "$c" = 200 ] || { echo "::error::$p trả $c"; exit 1; }
           done
+          curl -sf https://qulythuchi.tsumind.com/api/v1/health | grep -q '"ok":true'
+          # Host cũ (HD-0007): website 301 sang tsumind.com, API giữ cho app đã cài tới NB1d.
+          c=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --retry 3 --retry-delay 5 https://qulythuchi.tsudev.com/)
+          echo "tsudev.com/ $c"; [ "$c" = "301 https://qulythuchi.tsumind.com/" ] || { echo "::error::host cũ trả $c"; exit 1; }
           curl -sf https://qulythuchi.tsudev.com/api/v1/health | grep -q '"ok":true'

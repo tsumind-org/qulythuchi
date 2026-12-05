@@ -31,6 +31,8 @@
   làm bước web, nhóm D (khoá ký) chỉ chủ dự án. Chi tiết: [`SECURITY_BASELINE.md`](SECURITY_BASELINE.md) mục 12.3.
 - [ADR-0020](adr/0020-agent-tu-duyet-gop-ca-lan-c.md) - **agent tự duyệt và tự gộp mọi PR của máy, kể cả làn C** (cổng, workflow, cấu hình
   ký) sau rà độc lập bằng subagent opus; PR của tài khoản ngoài máy báo chủ dự án ngay.
+- [ADR-0021](adr/0021-chi-tieng-viet-uu-tien-toc-do.md) - **sản phẩm chỉ tiếng Việt** tới khi có người dùng ổn định (bản vi/en gỡ EN
+  ở lần phát hành kế, fork giữ bản dịch upstream); **tốc độ xây dựng** là tiêu chí ưu tiên, chỉ cắt lãng phí (04/12/2026, `v13.37.0`)
 - Các ADR khác: [`adr/`](adr/) (0001-0007, 0013-0017).
 
 ## Đọc theo vai trò
@@ -77,7 +79,7 @@
 3. [`VERSIONING.md`](VERSIONING.md) - đặt tên bản phát hành
 4. [`PACKAGING.md`](PACKAGING.md) - cài bằng lệnh: winget, Scoop, apt/rpm, Homebrew
 5. [`DISTRIBUTION_TRUST.md`](DISTRIBUTION_TRUST.md) - cửa hàng, ký mã, chống báo nhầm antivirus, hồ sơ nền tảng
-6. [`PRODUCT_POLICY.md`](PRODUCT_POLICY.md) - ngôn ngữ/giao diện theo hệ thống, không quảng cáo, Pro (gói tự nguyện ủng hộ tác giả, 3.7) + Ủng hộ, huy hiệu, nền tảng theo giai đoạn (iOS GĐ3), website riêng không trùng bố cục (5.1), ảnh/video website, dữ liệu chỉ ở thiết bị - đồng bộ trực tiếp giữa thiết bị (mục 7)
+6. [`PRODUCT_POLICY.md`](PRODUCT_POLICY.md) - chỉ tiếng Việt (ADR-0021), giao diện theo hệ thống, không quảng cáo, Pro (gói tự nguyện ủng hộ tác giả, 3.7) + Ủng hộ, huy hiệu, nền tảng theo giai đoạn (iOS GĐ3), website riêng không trùng bố cục (5.1), ảnh/video website, dữ liệu chỉ ở thiết bị - đồng bộ trực tiếp giữa thiết bị (mục 7)
 7. [`STORE_SUBMISSION.md`](STORE_SUBMISSION.md) - phiên agent tự điền biểu mẫu nộp duyệt cửa hàng/antivirus
    + [`CERTIFICATION.md`](CERTIFICATION.md) - kế hoạch + hồ sơ huy hiệu/chứng nhận/nhãn hiệu (ADR-0012)
 8. [`EMAIL.md`](EMAIL.md) - địa chỉ `@tsudev.com` công bố trên README, cửa hàng, SECURITY/PRIVACY phải có trong danh mục
