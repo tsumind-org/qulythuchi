@@ -4,7 +4,7 @@
 - **Loại**: HD - đổi hợp đồng dùng chung
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: qulythuchi
 - **Thời điểm**: 06/12/2026
-- **Trạng thái**: ĐANG LÀM
+- **Trạng thái**: ĐÓNG (mục 3 theo dõi ở BG-0005)
 - **Ưu tiên / hạn**: vừa - làm trong phiên kế của repo
 
 ## 1. Bối cảnh
@@ -17,10 +17,11 @@ repo thành tên cũ, CI xanh; cảnh báo bảo mật sửa rồi mới đóng 
 
 ## 2. Việc ở repo này
 
-- [ ] Đồng bộ bộ quy ước `v13.47.0` (`docs/SYNC.md`), PR riêng, CI xanh.
-- [ ] Gỡ mọi ghi chú "chờ chủ dự án duyệt" / "`duyet-pr.py` thoát 3" trong Phần B `AGENTS.md`, `logs/STATE.md`, `docs/PLAN.md` có gốc ở ADR-0014/0015/0020/0023 mà ADR-0024 đã mở (giữ 4 rào chắn: bí mật, khoá ký/updater, không vượt ruleset + CI xanh, cảnh báo bảo mật sửa rồi mới đóng).
+- [x] Đồng bộ bộ quy ước `v13.47.0` (`docs/SYNC.md`), PR riêng, CI xanh.
+- [x] Gỡ mọi ghi chú "chờ chủ dự án duyệt" / "`duyet-pr.py` thoát 3" trong Phần B `AGENTS.md`, `logs/STATE.md`, `docs/PLAN.md` có gốc ở ADR-0014/0015/0020/0023 mà ADR-0024 đã mở (giữ 4 rào chắn: bí mật, khoá ký/updater, không vượt ruleset + CI xanh, cảnh báo bảo mật sửa rồi mới đóng).
 - [ ] PR đang treo chỉ vì chờ chủ dự án duyệt (kể cả giấy phép/NOTICE/dòng bản quyền/kênh ủng hộ/workflow/cổng, Dependabot kể cả MAJOR): rà toàn diff, subagent opus rà độc lập, rồi `python3 ~/.claude/hooks/duyet-pr.py --repo <o/r> --pr <n> --da-ra "..." --ra-doc-lap "..." --gop`. PR `behind` ⇒ `gh pr update-branch` rồi chạy lại (Approve ghim theo SHA, xem XD-0015).
-- [ ] Đổi dòng bản quyền của chủ dự án `tsudev`/`TsuDEV` -> `TsuMIND` (chủ dự án quyết 05/12/2026 qua qulythuchi; NAMING_CONVENTION mục 21.3) ở `LICENSE`, `NOTICE`, giao diện, siêu dữ liệu: `git grep -IniE '(copyright|©|\(c\)).{0,40}tsu ?dev'`. GIỮ: bản quyền tác giả gốc/upstream, hồ sơ lịch sử (CHANGELOG mục cũ, nhật ký cập nhật đã phát hành, bản kê winget đã nộp, phiếu, ADR), dữ liệu test; KHÔNG đổi loại giấy phép hay chủ thể. PR này là làn C (giấy phép/NOTICE).
+- [x] Đổi dòng bản quyền của chủ dự án `tsudev`/`TsuDEV` -> `TsuMIND` (chủ dự án quyết 05/12/2026 qua qulythuchi; NAMING_CONVENTION mục 21.3) ở `LICENSE`, `NOTICE`, giao diện, siêu dữ liệu: `git grep -IniE '(copyright|©|\(c\)).{0,40}tsu ?dev'`. GIỮ: bản quyền tác giả gốc/upstream, hồ sơ lịch sử (CHANGELOG mục cũ, nhật ký cập nhật đã phát hành, bản kê winget đã nộp, phiếu, ADR), dữ liệu test; KHÔNG đổi loại giấy phép hay chủ thể. PR này là làn C (giấy phép/NOTICE).
+- [x] (KN-0028, bộ quy ước 13.48.0) Dòng STATE/phiếu còn ghi "lệnh gộp bị chặn ⇒ chủ dự án gộp" mà lệnh đã ghép `cd ... &&` / `| tail` / `; echo` ⇒ sửa dòng đó và chạy lại `python3 ~/.claude/hooks/duyet-pr.py ...` ĐỨNG RIÊNG (AGENT_PROTOCOL 6.3.1 điểm 4c).
 
 Lưu ý: nếu `duyet-pr.py` trên máy vẫn thoát 3 với làn bản quyền thì hook chưa được cài bản ADR-0024 - ghi 👤 [OWNER] "cài lại hook theo
 `scripts/agent-hooks/README.md` của bộ quy ước" vào STATE rồi làm việc khác, không tìm đường vòng.
@@ -32,5 +33,9 @@ Lưu ý: nếu `duyet-pr.py` trên máy vẫn thoát 3 với làn bản quyền 
 
 ## 4. Kết quả (phiên nhận điền)
 
-- **Đã làm**: (06/12/2026, agent-qulythuchi) đồng bộ `v13.46.1` - thẻ `v13.47.0` chưa phát hành, đồng bộ lại khi có (PR `chore/dong-bo-quy-uoc-13.47.0`); rà Phần B `AGENTS.md`/STATE/PLAN: không còn ghi chú "chờ chủ dự án" gốc ADR-0014/0015/0020/0023 bộ quy ước (số trùng là ADR riêng của repo); dòng bản quyền đã đổi ở PR #129 (`git grep` không còn kết quả); PR treo: 5 PR Dependabot #112-#118 xử lý theo làn.
+- **Đã làm**: (06/12/2026, agent-qulythuchi) (1) đồng bộ `v13.46.1` (#133) rồi `v13.47.0` khi thẻ có (XD-0016 đã đóng); (2) Phần B
+  `AGENTS.md`/STATE/PLAN không còn ghi chú "chờ chủ dự án" gốc ADR bộ quy ước (số ADR-0014/0015/0020/0023 trùng là ADR riêng của repo);
+  (3) PR treo: chỉ còn 5 PR Dependabot #112-#118 (không treo vì chờ duyệt mà vì CI đỏ trên `main` cũ) - đã `@dependabot rebase`, gộp qua
+  `duyet-pr.py` khi xanh (BG-0005 mục 3); (4) dòng bản quyền đã đổi ở #129, `git grep` không còn kết quả; (5) KN-0028: không còn dòng
+  "lệnh gộp bị chặn ⇒ chủ dự án gộp"; `duyet-pr.py` làn B/C chạy đứng riêng đã gộp #132, #133, #136.
 - **Ngày**: 06/12/2026
