@@ -5,12 +5,13 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
 import 'purchases.dart';
 
-/// Google Play Billing cho bản `TSU_CHANNEL=play` (ADR-0019 mục 4).
+/// Google Play Billing cho bản `TSU_CHANNEL=play` (ADR-0008 mục 2.4, ADR-0025: không máy chủ quyền lợi).
 ///
 /// - Pro: thuê bao `tsudev_pro`, CHỈ gói cơ sở trả trước `nam` (bỏ qua mọi gói/ưu đãi khác nếu lỡ tạo).
-/// - Ủng hộ: tiêu hao `ung_ho_*`, không tự tiêu thụ - chỉ tiêu thụ sau khi tsudev.com xác minh.
-/// - App KHÔNG tự tin biên nhận: chỉ hoàn tất (acknowledge/consume) sau khi máy chủ trả `verified`. Chưa xác minh được
-///   ⇒ để nguyên, Play giao lại ở lần mở sau (quá 3 ngày không acknowledge ⇒ Play tự hoàn tiền: không ai mất tiền).
+/// - Ủng hộ: tiêu hao `ung_ho_*`, tiêu thụ ngay khi Play báo đã thanh toán.
+/// - Hoàn tất (acknowledge/consume) ngay trên máy khi Play báo `purchased`/`restored`; quá 3 ngày không acknowledge
+///   Play tự hoàn tiền, nên lỗi hoàn tất được thử lại ở lần Play giao lại.
+/// - Có Pro hay không: hỏi Play (`queryPurchasesAsync`) mỗi lần làm mới. Gói trả trước hết hạn thì Play không trả nữa.
 final class PlayPurchases implements StorePurchases {
   PlayPurchases([InAppPurchase? iap]) : _iap = iap ?? InAppPurchase.instance;
 
@@ -18,11 +19,11 @@ final class PlayPurchases implements StorePurchases {
   final Map<String, ProductDetails> _details = {};
   final Map<String, Completer<PurchaseOutcome>> _waiting = {};
   StreamSubscription<List<PurchaseDetails>>? _sub;
-  ReceiptVerifier? _verify;
+  void Function(String productId)? _onCompleted;
 
   @override
-  void start(ReceiptVerifier verify) {
-    _verify = verify;
+  void start(void Function(String productId) onCompleted) {
+    _onCompleted = onCompleted;
     _sub ??= _iap.purchaseStream.listen(_onUpdates, onError: (_) {});
   }
 
@@ -44,19 +45,37 @@ final class PlayPurchases implements StorePurchases {
   }
 
   @override
-  Future<PurchaseOutcome> buy(String productId, {required String accountId}) async {
+  Future<bool> ownsPro() async {
+    if (!await _iap.isAvailable()) return false;
+    final res = await _iap.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>().queryPastPurchases();
+    // Chỉ tính giao dịch đã hoàn tất (acknowledged); giao dịch chưa hoàn tất Play giao lại qua purchaseStream.
+    return res.pastPurchases.any(
+      (p) =>
+          p.productID == PlayIds.pro &&
+          (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored) &&
+          p.billingClientPurchase.isAcknowledged,
+    );
+  }
+
+  @override
+  Future<PurchaseOutcome> buy(String productId) async {
     if (_details[productId] == null) await prices();
     final d = _details[productId];
     if (d == null) return PurchaseOutcome.unavailable;
     final param = GooglePlayPurchaseParam(
       productDetails: d,
-      applicationUserName: accountId,
       offerToken: d is GooglePlayProductDetails ? d.offerToken : null,
     );
     final done = _waiting[productId] = Completer<PurchaseOutcome>();
-    final started = productId == PlayIds.pro
-        ? await _iap.buyNonConsumable(purchaseParam: param)
-        : await _iap.buyConsumable(purchaseParam: param, autoConsume: false);
+    bool started;
+    try {
+      started = productId == PlayIds.pro
+          ? await _iap.buyNonConsumable(purchaseParam: param)
+          : await _iap.buyConsumable(purchaseParam: param, autoConsume: false);
+    } on Object {
+      // Play mất kết nối / đang có giao dịch dở (PlatformException) ⇒ báo lỗi, không treo nút mua.
+      started = false;
+    }
     if (!started) {
       _waiting.remove(productId);
       return PurchaseOutcome.error;
@@ -68,6 +87,7 @@ final class PlayPurchases implements StorePurchases {
     for (final p in updates) {
       final outcome = await _handle(p);
       _waiting.remove(p.productID)?.complete(outcome);
+      if (outcome == PurchaseOutcome.completed) _onCompleted?.call(p.productID);
     }
   }
 
@@ -80,11 +100,7 @@ final class PlayPurchases implements StorePurchases {
       case PurchaseStatus.error:
         return PurchaseOutcome.error;
       case PurchaseStatus.purchased || PurchaseStatus.restored:
-        if (!PlayIds.all.contains(p.productID)) return PurchaseOutcome.invalid;
-        final verify = _verify;
-        if (verify == null) return PurchaseOutcome.pending;
-        final outcome = await verify(p.productID, p.verificationData.serverVerificationData);
-        if (outcome != PurchaseOutcome.verified) return outcome;
+        if (!PlayIds.all.contains(p.productID)) return PurchaseOutcome.error;
         try {
           if (PlayIds.donations.contains(p.productID)) {
             await _iap.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>().consumePurchase(p);
@@ -92,9 +108,10 @@ final class PlayPurchases implements StorePurchases {
             await _iap.completePurchase(p);
           }
         } on Object {
-          // tsudev.com đã acknowledge phía máy chủ; lần mở sau Play giao lại thì xác minh lại (trùng ⇒ bỏ qua).
+          // Play giao lại ở lần mở sau ⇒ hoàn tất lại.
+          return PurchaseOutcome.pending;
         }
-        return PurchaseOutcome.verified;
+        return PurchaseOutcome.completed;
     }
   }
 }

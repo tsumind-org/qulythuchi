@@ -77,7 +77,7 @@ class _TxnFormPageState extends ConsumerState<TxnFormPage> {
     });
     final data = ref.read(ledgerProvider);
     // Ví chung chỉ xem không được chọn để ghi.
-    final active = data.wallets.where((w) => !w.archived && data.canWrite(w.id)).toList();
+    final active = data.wallets.where((w) => !w.archived).toList();
     _walletId = active.firstOrNull?.id;
     _mode = switch (widget.initialKind) {
       'income' => _Mode.income,
@@ -299,7 +299,7 @@ class _TxnFormPageState extends ConsumerState<TxnFormPage> {
   }
 
   List<DropdownMenuItem<String>> _walletItems(LedgerData data, {String? keep}) => [
-    for (final w in data.wallets.where((w) => (!w.archived && data.canWrite(w.id)) || w.id == keep))
+    for (final w in data.wallets.where((w) => !w.archived || w.id == keep))
       DropdownMenuItem(
         value: w.id,
         child: Text('${w.name} (${w.currency.code})', overflow: TextOverflow.ellipsis),

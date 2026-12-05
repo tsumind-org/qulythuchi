@@ -333,12 +333,6 @@ abstract class AppLocalizations {
   /// **'Nhập 24 từ cách nhau bằng dấu cách.'**
   String get restoreBody;
 
-  /// No description provided for @restoreNeedsSync.
-  ///
-  /// In vi, this message translates to:
-  /// **'Khôi phục dữ liệu từ máy chủ có ở bản đồng bộ (sắp ra mắt). Hiện tại chỉ mở khóa được dữ liệu trên chính thiết bị này.'**
-  String get restoreNeedsSync;
-
   /// No description provided for @restoreInvalid.
   ///
   /// In vi, this message translates to:
@@ -2040,7 +2034,7 @@ abstract class AppLocalizations {
   /// No description provided for @ratesNote.
   ///
   /// In vi, this message translates to:
-  /// **'Tỉ giá nhập tay. Tự cập nhật qua máy chủ Quly Thu Chi sẽ có khi bật đồng bộ.'**
+  /// **'Tỉ giá nhập tay, lưu trên thiết bị.'**
   String get ratesNote;
 
   /// No description provided for @ratesMissing.
@@ -2763,300 +2757,6 @@ abstract class AppLocalizations {
   /// **'{pct} so với kỳ trước'**
   String reportVsPrevious(String pct);
 
-  /// No description provided for @syncTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản & đồng bộ'**
-  String get syncTitle;
-
-  /// No description provided for @syncWelcomeSignIn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập để lấy dữ liệu đã đồng bộ'**
-  String get syncWelcomeSignIn;
-
-  /// No description provided for @syncSignIn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập bằng tài khoản TsuMIND'**
-  String get syncSignIn;
-
-  /// No description provided for @syncWaitingBrowser.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang chờ đăng nhập trong trình duyệt…'**
-  String get syncWaitingBrowser;
-
-  /// No description provided for @syncSignedOutTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa bật đồng bộ'**
-  String get syncSignedOutTitle;
-
-  /// No description provided for @syncSignedOutBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập để sao lưu bản mã lên máy chủ và dùng chung dữ liệu giữa các thiết bị.'**
-  String get syncSignedOutBody;
-
-  /// No description provided for @syncE2eeNote.
-  ///
-  /// In vi, this message translates to:
-  /// **'Máy chủ chỉ nhận bản mã. Mật khẩu mã hóa và 24 từ không bao giờ rời thiết bị.'**
-  String get syncE2eeNote;
-
-  /// No description provided for @syncStatusSyncing.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang đồng bộ…'**
-  String get syncStatusSyncing;
-
-  /// No description provided for @syncStatusNever.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa đồng bộ lần nào'**
-  String get syncStatusNever;
-
-  /// No description provided for @syncStatusLast.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ lần cuối {time}'**
-  String syncStatusLast(String time);
-
-  /// No description provided for @syncPending.
-  ///
-  /// In vi, this message translates to:
-  /// **'{n} thay đổi chờ gửi'**
-  String syncPending(int n);
-
-  /// No description provided for @syncQuotaFull.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã hết dung lượng đồng bộ'**
-  String get syncQuotaFull;
-
-  /// No description provided for @syncRejected.
-  ///
-  /// In vi, this message translates to:
-  /// **'{n} bản ghi bị máy chủ từ chối'**
-  String syncRejected(int n);
-
-  /// No description provided for @syncNow.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ ngay'**
-  String get syncNow;
-
-  /// No description provided for @syncRetry.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thử lại'**
-  String get syncRetry;
-
-  /// No description provided for @syncSignOut.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng xuất'**
-  String get syncSignOut;
-
-  /// No description provided for @syncSignOutBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dừng đồng bộ trên thiết bị này. Dữ liệu trên máy vẫn giữ nguyên.'**
-  String get syncSignOutBody;
-
-  /// No description provided for @syncSignOutConfirm.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng xuất khỏi đồng bộ? Thiết bị này bị thu hồi trên máy chủ; dữ liệu trên máy vẫn giữ nguyên.'**
-  String get syncSignOutConfirm;
-
-  /// No description provided for @syncUsage.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dung lượng máy chủ'**
-  String get syncUsage;
-
-  /// No description provided for @syncUsageDetail.
-  ///
-  /// In vi, this message translates to:
-  /// **'{count} bản ghi · {recMb}/{recQuota} MB · tệp {fileMb}/{fileQuota} MB'**
-  String syncUsageDetail(int count, String recMb, String recQuota, String fileMb, String fileQuota);
-
-  /// No description provided for @syncDevices.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thiết bị đang đăng nhập'**
-  String get syncDevices;
-
-  /// No description provided for @syncThisDevice.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thiết bị này'**
-  String get syncThisDevice;
-
-  /// No description provided for @syncLastSeen.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hoạt động {time}'**
-  String syncLastSeen(String time);
-
-  /// No description provided for @syncRevoke.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thu hồi'**
-  String get syncRevoke;
-
-  /// No description provided for @syncRevokeConfirm.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thu hồi \"{name}\"? Thiết bị đó bị đăng xuất ngay và không đồng bộ được nữa.'**
-  String syncRevokeConfirm(String name);
-
-  /// No description provided for @syncExport.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xuất dữ liệu máy chủ'**
-  String get syncExport;
-
-  /// No description provided for @syncExportBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tệp JSON mọi thứ máy chủ đang giữ (vẫn là bản mã).'**
-  String get syncExportBody;
-
-  /// No description provided for @syncExportDone.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã lưu tệp xuất'**
-  String get syncExportDone;
-
-  /// No description provided for @syncDeleteAccount.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xóa tài khoản đồng bộ'**
-  String get syncDeleteAccount;
-
-  /// No description provided for @syncDeleteBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xóa toàn bộ dữ liệu trên máy chủ sau 30 ngày. Hủy được trong thời gian chờ.'**
-  String get syncDeleteBody;
-
-  /// No description provided for @syncDeleteConfirm.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xóa tài khoản đồng bộ? Sau 30 ngày mọi bản mã, khóa và tệp trên máy chủ bị xóa hẳn. Trong thời gian chờ chỉ đọc được, hủy được. Dữ liệu trên máy này không bị xóa.'**
-  String get syncDeleteConfirm;
-
-  /// No description provided for @syncDeletionPending.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản sẽ bị xóa sau {days} ngày'**
-  String syncDeletionPending(int days);
-
-  /// No description provided for @syncDeletionCancel.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hủy xóa'**
-  String get syncDeletionCancel;
-
-  /// No description provided for @syncNoRemoteAccount.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản chưa có dữ liệu đồng bộ. Hãy tạo mật khẩu mã hóa mới.'**
-  String get syncNoRemoteAccount;
-
-  /// No description provided for @syncUnlockRemoteTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở dữ liệu đã đồng bộ'**
-  String get syncUnlockRemoteTitle;
-
-  /// No description provided for @syncUnlockRemoteBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Nhập mật khẩu mã hóa (hoặc 24 từ khôi phục) đã đặt trên thiết bị trước.'**
-  String get syncUnlockRemoteBody;
-
-  /// No description provided for @syncRemoteInvalid.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dữ liệu khóa trên máy chủ không hợp lệ.'**
-  String get syncRemoteInvalid;
-
-  /// No description provided for @syncErrNetwork.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không kết nối được máy chủ. Sẽ thử lại sau.'**
-  String get syncErrNetwork;
-
-  /// No description provided for @syncErrTls.
-  ///
-  /// In vi, this message translates to:
-  /// **'Kết nối không an toàn (chứng chỉ máy chủ không khớp). Đồng bộ đã dừng; dữ liệu trên máy vẫn dùng bình thường.'**
-  String get syncErrTls;
-
-  /// No description provided for @syncErrSignedOut.
-  ///
-  /// In vi, this message translates to:
-  /// **'Phiên đăng nhập đã hết hoặc thiết bị đã bị thu hồi. Hãy đăng nhập lại.'**
-  String get syncErrSignedOut;
-
-  /// No description provided for @syncErrDenied.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn đã từ chối đăng nhập.'**
-  String get syncErrDenied;
-
-  /// No description provided for @syncErrNoBrowser.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không mở được trình duyệt.'**
-  String get syncErrNoBrowser;
-
-  /// No description provided for @syncErrRateLimited.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thao tác quá nhanh. Hãy thử lại sau ít phút.'**
-  String get syncErrRateLimited;
-
-  /// No description provided for @syncErrGeneric.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ gặp lỗi. Sẽ thử lại sau.'**
-  String get syncErrGeneric;
-
-  /// No description provided for @syncBlockDifferentAccount.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản đồng bộ đã có dữ liệu mã hóa bằng mật khẩu KHÁC dữ liệu trên máy này. Không trộn hai bộ dữ liệu: hãy sao lưu, rồi đặt lại app và chọn \"Đăng nhập để lấy dữ liệu đã đồng bộ\", hoặc đăng xuất.'**
-  String get syncBlockDifferentAccount;
-
-  /// No description provided for @syncBlockIdentityChanged.
-  ///
-  /// In vi, this message translates to:
-  /// **'Khóa mã hóa trên máy chủ đã đổi bất thường. Đồng bộ đã dừng để bảo vệ dữ liệu. Nếu bạn không đặt lại tài khoản, hãy báo cho chúng tôi.'**
-  String get syncBlockIdentityChanged;
-
-  /// No description provided for @syncBlockRollback.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dữ liệu trên máy chủ bị quay lui bất thường. Đồng bộ đã dừng để bảo vệ dữ liệu.'**
-  String get syncBlockRollback;
-
-  /// No description provided for @syncBlockPendingDeletion.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản đang chờ xóa - máy chủ không nhận thay đổi mới.'**
-  String get syncBlockPendingDeletion;
-
-  /// No description provided for @syncBlockOtherUser.
-  ///
-  /// In vi, this message translates to:
-  /// **'Máy này đã đồng bộ với tài khoản TsuMIND khác. Đăng nhập đúng tài khoản đó, hoặc đặt lại app.'**
-  String get syncBlockOtherUser;
-
   /// No description provided for @autoImportTitle.
   ///
   /// In vi, this message translates to:
@@ -3333,78 +3033,6 @@ abstract class AppLocalizations {
   /// **'Tự nhập'**
   String get moreAutoImport;
 
-  /// No description provided for @emailTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Email chuyển tiếp'**
-  String get emailTitle;
-
-  /// No description provided for @emailExplain.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chuyển tiếp email báo giao dịch của ngân hàng tới một địa chỉ riêng; app tạo giao dịch chờ xác nhận. Tắt mặc định.'**
-  String get emailExplain;
-
-  /// No description provided for @emailNeedSignIn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập đồng bộ để dùng'**
-  String get emailNeedSignIn;
-
-  /// No description provided for @emailEnable.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bật email chuyển tiếp'**
-  String get emailEnable;
-
-  /// No description provided for @emailDisclosure.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đây là NGOẠI LỆ DUY NHẤT của mã hóa đầu-cuối: email đi qua Internet ở dạng thường, và máy chủ Quly Thu Chi thấy nội dung trong vài mili giây khi nhận để niêm phong bằng khóa của bạn. Máy chủ không lưu bản rõ; thư niêm phong bị xóa khi app tải về hoặc sau 30 ngày. Chỉ chuyển tiếp email báo giao dịch, đừng chuyển thư có mật khẩu/OTP.'**
-  String get emailDisclosure;
-
-  /// No description provided for @emailCopy.
-  ///
-  /// In vi, this message translates to:
-  /// **'Sao chép'**
-  String get emailCopy;
-
-  /// No description provided for @emailCopied.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã sao chép địa chỉ'**
-  String get emailCopied;
-
-  /// No description provided for @emailRotate.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đổi địa chỉ'**
-  String get emailRotate;
-
-  /// No description provided for @emailRotateConfirm.
-  ///
-  /// In vi, this message translates to:
-  /// **'Địa chỉ hiện tại sẽ ngừng nhận thư ngay. Bạn cần cập nhật quy tắc chuyển tiếp ở hộp thư của mình.'**
-  String get emailRotateConfirm;
-
-  /// No description provided for @emailDisable.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tắt'**
-  String get emailDisable;
-
-  /// No description provided for @emailDisableConfirm.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tắt email chuyển tiếp? Địa chỉ bị xóa cùng mọi thư chưa tải về.'**
-  String get emailDisableConfirm;
-
-  /// No description provided for @emailWarning.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ngoại lệ E2EE: máy chủ thấy nội dung email trong lúc niêm phong. Địa chỉ là bí mật - ai biết địa chỉ đều gửi thư vào được.'**
-  String get emailWarning;
-
   /// No description provided for @copied.
   ///
   /// In vi, this message translates to:
@@ -3441,53 +3069,11 @@ abstract class AppLocalizations {
   /// **'Không tìm thấy tiền tệ phù hợp.'**
   String get currencyNone;
 
-  /// No description provided for @guestModeNote.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không đăng nhập vẫn dùng đầy đủ mọi tính năng ở chế độ khách: dữ liệu chỉ nằm trên máy này, mã hóa bằng mật khẩu của bạn.'**
-  String get guestModeNote;
-
-  /// No description provided for @welcomeGuest.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dùng ngay, không cần tài khoản'**
-  String get welcomeGuest;
-
   /// No description provided for @welcomeGuestNote.
   ///
   /// In vi, this message translates to:
-  /// **'Chế độ khách: dữ liệu chỉ lưu trên máy này. Có thể đăng nhập để đồng bộ bất cứ lúc nào.'**
+  /// **'Không cần tài khoản: dữ liệu chỉ lưu trên thiết bị này. Sao lưu ra tệp bất cứ lúc nào trong mục Dữ liệu.'**
   String get welcomeGuestNote;
-
-  /// No description provided for @signInGoogle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tiếp tục với Google'**
-  String get signInGoogle;
-
-  /// No description provided for @signInGithub.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tiếp tục với GitHub'**
-  String get signInGithub;
-
-  /// No description provided for @signInApple.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tiếp tục với Apple'**
-  String get signInApple;
-
-  /// No description provided for @signInTsuMind.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản TsuMIND (email)'**
-  String get signInTsuMind;
-
-  /// No description provided for @signInLastUsed.
-  ///
-  /// In vi, this message translates to:
-  /// **'Lần trước bạn dùng cách này'**
-  String get signInLastUsed;
 
   /// No description provided for @signInOr.
   ///
@@ -4635,377 +4221,17 @@ abstract class AppLocalizations {
   /// **'Đã nhập {count} giao dịch, tạo {wallets} ví, {categories} danh mục.'**
   String importTemplateDone(int count, int wallets, int categories);
 
-  /// No description provided for @shareTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ví chung'**
-  String get shareTitle;
-
-  /// No description provided for @shareMembersEntry.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chia sẻ và thành viên'**
-  String get shareMembersEntry;
-
-  /// No description provided for @shareBadge.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ví chung'**
-  String get shareBadge;
-
-  /// No description provided for @shareIntro.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mời người trong gia đình cùng ghi chép ví này. Khóa ví được trao qua mã hóa đầu-cuối: máy chủ chỉ thấy bản mã, không đọc được số tiền hay ghi chú.'**
-  String get shareIntro;
-
-  /// No description provided for @shareStart.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chia sẻ ví này'**
-  String get shareStart;
-
-  /// No description provided for @shareNeedSignIn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Cần đăng nhập và đồng bộ để dùng ví chung.'**
-  String get shareNeedSignIn;
-
-  /// No description provided for @shareGoSignIn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đến Tài khoản và đồng bộ'**
-  String get shareGoSignIn;
-
-  /// No description provided for @shareNotLoaded.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa tải được danh sách thành viên.'**
-  String get shareNotLoaded;
-
-  /// No description provided for @shareRetry.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thử lại'**
-  String get shareRetry;
-
-  /// No description provided for @shareMembers.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thành viên'**
-  String get shareMembers;
-
-  /// No description provided for @shareInvites.
-  ///
-  /// In vi, this message translates to:
-  /// **'Lời mời đang mở'**
-  String get shareInvites;
-
-  /// No description provided for @shareInvite.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mời thành viên'**
-  String get shareInvite;
-
-  /// No description provided for @shareRoleOwner.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chủ ví'**
-  String get shareRoleOwner;
-
-  /// No description provided for @shareRoleEditor.
-  ///
-  /// In vi, this message translates to:
-  /// **'Người ghi'**
-  String get shareRoleEditor;
-
-  /// No description provided for @shareRoleViewer.
-  ///
-  /// In vi, this message translates to:
-  /// **'Người xem'**
-  String get shareRoleViewer;
-
-  /// No description provided for @shareRoleEditorHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thêm, sửa, xóa giao dịch trong ví'**
-  String get shareRoleEditorHint;
-
-  /// No description provided for @shareRoleViewerHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chỉ xem, không ghi'**
-  String get shareRoleViewerHint;
-
-  /// No description provided for @shareYourRole.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quyền của bạn: {role}'**
-  String shareYourRole(String role);
-
-  /// No description provided for @shareYou.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn'**
-  String get shareYou;
-
-  /// No description provided for @shareSafetyCode.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã an toàn: {code}'**
-  String shareSafetyCode(String code);
-
-  /// No description provided for @shareMySafetyCode.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã an toàn của bạn: {code}. Hai người cùng ví nên so mã an toàn qua điện thoại hoặc gặp mặt.'**
-  String shareMySafetyCode(String code);
-
-  /// No description provided for @shareChangeTo.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đổi thành {role}'**
-  String shareChangeTo(String role);
-
-  /// No description provided for @shareRemove.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thu hồi quyền'**
-  String get shareRemove;
-
-  /// No description provided for @shareRemoveConfirm.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thu hồi quyền của {name}? Ví sẽ được đổi khóa mới và mã hóa lại; người này không đọc được dữ liệu mới nữa.'**
-  String shareRemoveConfirm(String name);
-
-  /// No description provided for @shareRemoved.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã thu hồi và đổi khóa ví.'**
-  String get shareRemoved;
-
-  /// No description provided for @shareInviteWaiting.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chờ người nhận'**
-  String get shareInviteWaiting;
-
-  /// No description provided for @shareInviteAccepted.
-  ///
-  /// In vi, this message translates to:
-  /// **'{name} đã nhận - đang hoàn tất'**
-  String shareInviteAccepted(String name);
-
-  /// No description provided for @shareInviteCancel.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hủy lời mời'**
-  String get shareInviteCancel;
-
-  /// No description provided for @shareInviteRoleTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mời với quyền'**
-  String get shareInviteRoleTitle;
-
   /// No description provided for @shareInviteCreate.
   ///
   /// In vi, this message translates to:
   /// **'Tạo lời mời'**
   String get shareInviteCreate;
 
-  /// No description provided for @shareInviteCodeTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gửi mã mời'**
-  String get shareInviteCodeTitle;
-
-  /// No description provided for @shareInviteCodeBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gửi mã hoặc liên kết này cho người được mời qua tin nhắn riêng, hoặc cho họ quét mã QR. Mã dùng được một lần trong 7 ngày. Ai có mã đều có thể nhận lời mời, nên đừng đăng công khai.'**
-  String get shareInviteCodeBody;
-
-  /// No description provided for @shareCopyCode.
-  ///
-  /// In vi, this message translates to:
-  /// **'Sao chép mã'**
-  String get shareCopyCode;
-
-  /// No description provided for @shareCopyLink.
-  ///
-  /// In vi, this message translates to:
-  /// **'Sao chép liên kết'**
-  String get shareCopyLink;
-
-  /// No description provided for @shareCopied.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã sao chép.'**
-  String get shareCopied;
-
-  /// No description provided for @shareLeave.
-  ///
-  /// In vi, this message translates to:
-  /// **'Rời ví chung'**
-  String get shareLeave;
-
-  /// No description provided for @shareLeaveConfirm.
-  ///
-  /// In vi, this message translates to:
-  /// **'Rời ví \"{name}\"? Dữ liệu của ví sẽ bị xóa khỏi máy này.'**
-  String shareLeaveConfirm(String name);
-
-  /// No description provided for @shareLeft.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã rời ví chung.'**
-  String get shareLeft;
-
-  /// No description provided for @shareReadOnlyNote.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ví chung: chỉ chủ ví sửa được thông tin ví.'**
-  String get shareReadOnlyNote;
-
-  /// No description provided for @shareBadInvites.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã hủy {count} lời mời vì bằng chứng không khớp (có thể ai đó không có mã thật).'**
-  String shareBadInvites(int count);
-
   /// No description provided for @joinTitle.
   ///
   /// In vi, this message translates to:
   /// **'Tham gia ví chung'**
   String get joinTitle;
-
-  /// No description provided for @joinCodeLabel.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã hoặc liên kết mời'**
-  String get joinCodeLabel;
-
-  /// No description provided for @joinPreview.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xem lời mời'**
-  String get joinPreview;
-
-  /// No description provided for @joinInvalidCode.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã mời không đúng định dạng.'**
-  String get joinInvalidCode;
-
-  /// No description provided for @joinFrom.
-  ///
-  /// In vi, this message translates to:
-  /// **'Lời mời từ {name}'**
-  String joinFrom(String name);
-
-  /// No description provided for @joinRole.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quyền: {role}'**
-  String joinRole(String role);
-
-  /// No description provided for @joinAccept.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tham gia'**
-  String get joinAccept;
-
-  /// No description provided for @joinSent.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã nhận lời mời. Ví sẽ xuất hiện khi chủ ví mở app.'**
-  String get joinSent;
-
-  /// No description provided for @joinPending.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang chờ chủ ví xác nhận'**
-  String get joinPending;
-
-  /// No description provided for @joinOwnerUnknown.
-  ///
-  /// In vi, this message translates to:
-  /// **'chủ ví'**
-  String get joinOwnerUnknown;
-
-  /// No description provided for @joinAlreadyAccepted.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn đã nhận lời mời này.'**
-  String get joinAlreadyAccepted;
-
-  /// No description provided for @shareErrInviteGone.
-  ///
-  /// In vi, this message translates to:
-  /// **'Lời mời không tồn tại hoặc đã hết hạn.'**
-  String get shareErrInviteGone;
-
-  /// No description provided for @shareErrInviteTaken.
-  ///
-  /// In vi, this message translates to:
-  /// **'Lời mời đã được người khác dùng. Hãy xin chủ ví mã mới.'**
-  String get shareErrInviteTaken;
-
-  /// No description provided for @shareErrInviteOwn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đây là lời mời vào ví của chính bạn.'**
-  String get shareErrInviteOwn;
-
-  /// No description provided for @shareErrAlreadyMember.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn đã ở trong ví này.'**
-  String get shareErrAlreadyMember;
-
-  /// No description provided for @shareErrNoKeys.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hãy đồng bộ một lần để tải khóa mã hóa lên trước.'**
-  String get shareErrNoKeys;
-
-  /// No description provided for @shareErrLimit.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã đạt giới hạn số ví chung hoặc thành viên.'**
-  String get shareErrLimit;
-
-  /// No description provided for @shareErrStale.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ví vừa thay đổi. Hãy đồng bộ rồi thử lại.'**
-  String get shareErrStale;
-
-  /// No description provided for @shareErrMissingSecret.
-  ///
-  /// In vi, this message translates to:
-  /// **'Máy này chưa có đủ thông tin của một thành viên. Hãy đồng bộ hoặc thử trên máy đã tạo lời mời.'**
-  String get shareErrMissingSecret;
-
-  /// No description provided for @shareErrForbidden.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chỉ chủ ví được làm việc này.'**
-  String get shareErrForbidden;
-
-  /// No description provided for @errReadOnly.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn chỉ có quyền xem ví chung này.'**
-  String get errReadOnly;
-
-  /// No description provided for @errOwnerOnly.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chỉ chủ ví được sửa thông tin ví chung.'**
-  String get errOwnerOnly;
 
   /// No description provided for @attTitle.
   ///
@@ -5046,7 +4272,7 @@ abstract class AppLocalizations {
   /// No description provided for @attPrivacy.
   ///
   /// In vi, this message translates to:
-  /// **'Ảnh được thu nhỏ, xóa vị trí GPS và thông tin máy chụp, rồi mã hóa trên máy trước khi đồng bộ.'**
+  /// **'Ảnh được thu nhỏ, xóa vị trí GPS và thông tin máy chụp, rồi mã hóa trên máy.'**
   String get attPrivacy;
 
   /// No description provided for @attNewHint.
@@ -5061,28 +4287,10 @@ abstract class AppLocalizations {
   /// **'Đang xử lý ảnh…'**
   String get attProcessing;
 
-  /// No description provided for @attPending.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa đồng bộ - ảnh đang lưu an toàn trên máy này'**
-  String get attPending;
-
-  /// No description provided for @attProBlocked.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ ảnh cần TsuMIND Pro. Ảnh vẫn lưu đầy đủ trên máy này.'**
-  String get attProBlocked;
-
-  /// No description provided for @attFilesPending.
-  ///
-  /// In vi, this message translates to:
-  /// **'{count} ảnh chờ đồng bộ (đang lưu trên máy)'**
-  String attFilesPending(int count);
-
   /// No description provided for @attNotAvailable.
   ///
   /// In vi, this message translates to:
-  /// **'Ảnh chưa có trên máy này. Đăng nhập đồng bộ để tải về.'**
+  /// **'Ảnh không có trên máy này (chưa được tải về trước khi ngừng đồng bộ qua máy chủ).'**
   String get attNotAvailable;
 
   /// No description provided for @attOpenFailed.
@@ -5148,7 +4356,7 @@ abstract class AppLocalizations {
   /// No description provided for @proMenuSub.
   ///
   /// In vi, this message translates to:
-  /// **'Đồng bộ, sao lưu đám mây, ví chung'**
+  /// **'Huy hiệu Pro, ủng hộ tác giả'**
   String get proMenuSub;
 
   /// No description provided for @proStatusActive.
@@ -5166,44 +4374,122 @@ abstract class AppLocalizations {
   /// No description provided for @proStatusFree.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn đang dùng bản miễn phí: đủ mọi tính năng trên máy, dữ liệu chỉ lưu trên thiết bị này.'**
+  /// **'Bạn đang dùng bản miễn phí: đủ mọi tính năng, dữ liệu chỉ lưu trên thiết bị.'**
   String get proStatusFree;
+
+  /// No description provided for @proStatusActiveStore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Pro đang có hiệu lực (gói Google Play)'**
+  String get proStatusActiveStore;
+
+  /// No description provided for @proFeatBadge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Huy hiệu Pro trên thiết bị (ẩn/hiện được)'**
+  String get proFeatBadge;
+
+  /// No description provided for @proFeatSupport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ủng hộ tác giả duy trì ứng dụng mã nguồn mở'**
+  String get proFeatSupport;
+
+  /// No description provided for @proFeatFree.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi tính năng và dữ liệu vẫn miễn phí, không cần tài khoản'**
+  String get proFeatFree;
+
+  /// No description provided for @proBadgeShow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện huy hiệu'**
+  String get proBadgeShow;
+
+  /// No description provided for @proBadgeShowSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ẩn huy hiệu không ảnh hưởng gói Pro.'**
+  String get proBadgeShowSub;
+
+  /// No description provided for @proLicenseTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy phép TsuMIND Pro (.tsulic)'**
+  String get proLicenseTitle;
+
+  /// No description provided for @proLicenseBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mua trên web TsuMIND sẽ nhận một giấy phép .tsulic. Nhập giấy phép để bật Pro trên máy này - không cần tài khoản, không cần mạng.'**
+  String get proLicenseBody;
+
+  /// No description provided for @proLicenseUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản này chưa nhận giấy phép .tsulic. Hãy cập nhật ứng dụng khi có bản mới.'**
+  String get proLicenseUnavailable;
+
+  /// No description provided for @proLicenseFile.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tệp'**
+  String get proLicenseFile;
+
+  /// No description provided for @proLicensePaste.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán mã'**
+  String get proLicensePaste;
+
+  /// No description provided for @proLicensePasteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán nội dung giấy phép'**
+  String get proLicensePasteHint;
+
+  /// No description provided for @proLicenseScan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét mã QR'**
+  String get proLicenseScan;
+
+  /// No description provided for @proLicenseScanHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa mã QR của giấy phép vào khung hình.'**
+  String get proLicenseScanHint;
+
+  /// No description provided for @proLicenseImport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập'**
+  String get proLicenseImport;
+
+  /// No description provided for @proLicenseOk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhập giấy phép. Cảm ơn bạn!'**
+  String get proLicenseOk;
+
+  /// No description provided for @proLicenseBad.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy phép không hợp lệ cho Quly Thu Chi.'**
+  String get proLicenseBad;
+
+  /// No description provided for @proLicenseRevoked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy phép này đã bị thu hồi.'**
+  String get proLicenseRevoked;
 
   /// No description provided for @proFeaturesTitle.
   ///
   /// In vi, this message translates to:
   /// **'TsuMIND Pro gồm'**
   String get proFeaturesTitle;
-
-  /// No description provided for @proFeatSync.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ và sao lưu đám mây mã hóa đầu-cuối giữa các thiết bị'**
-  String get proFeatSync;
-
-  /// No description provided for @proFeatShared.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tạo ví chung và mời người nhà (người được mời không cần Pro)'**
-  String get proFeatShared;
-
-  /// No description provided for @proFeatAttach.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ ảnh hóa đơn, hộp thư nhập tự động'**
-  String get proFeatAttach;
-
-  /// No description provided for @proFeatQuota.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hạn mức 200 MiB dữ liệu + 1 GiB ảnh'**
-  String get proFeatQuota;
-
-  /// No description provided for @proFeatOneAccount.
-  ///
-  /// In vi, this message translates to:
-  /// **'Một gói dùng cho mọi ứng dụng TsuMIND cùng tài khoản'**
-  String get proFeatOneAccount;
 
   /// No description provided for @proPlanYear.
   ///
@@ -5235,24 +4521,6 @@ abstract class AppLocalizations {
   /// **'Mua trên web TsuMIND'**
   String get proBuyWeb;
 
-  /// No description provided for @proCheckAgain.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tôi đã thanh toán - kiểm tra lại'**
-  String get proCheckAgain;
-
-  /// No description provided for @proSignInFirst.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập tài khoản TsuMIND để mua Pro hoặc ủng hộ.'**
-  String get proSignInFirst;
-
-  /// No description provided for @proSignIn.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập'**
-  String get proSignIn;
-
   /// No description provided for @proAppStoreSoon.
   ///
   /// In vi, this message translates to:
@@ -5268,20 +4536,14 @@ abstract class AppLocalizations {
   /// No description provided for @proOutcomeVerified.
   ///
   /// In vi, this message translates to:
-  /// **'Cảm ơn bạn! Giao dịch đã được xác nhận.'**
+  /// **'Cảm ơn bạn! Giao dịch đã hoàn tất.'**
   String get proOutcomeVerified;
 
   /// No description provided for @proOutcomePending.
   ///
   /// In vi, this message translates to:
-  /// **'Giao dịch đang chờ xác nhận. Ứng dụng sẽ tự kiểm tra lại.'**
+  /// **'Giao dịch đang chờ thanh toán. Ứng dụng sẽ tự kiểm tra lại.'**
   String get proOutcomePending;
-
-  /// No description provided for @proOutcomeInvalid.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không xác nhận được giao dịch này.'**
-  String get proOutcomeInvalid;
 
   /// No description provided for @proOutcomeError.
   ///
@@ -5298,7 +4560,7 @@ abstract class AppLocalizations {
   /// No description provided for @donateBody.
   ///
   /// In vi, this message translates to:
-  /// **'Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên được xác nhận sẽ có huy hiệu Ủng hộ.'**
+  /// **'Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên hoàn tất sẽ có huy hiệu Ủng hộ.'**
   String get donateBody;
 
   /// No description provided for @donateWeb.
@@ -5306,66 +4568,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Ủng hộ trên web TsuMIND'**
   String get donateWeb;
-
-  /// No description provided for @proServerDataUntil.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bản sao trên đám mây còn tải về được tới ngày {date}, sau đó bị xoá. Dữ liệu trên thiết bị không bị ảnh hưởng.'**
-  String proServerDataUntil(String date);
-
-  /// No description provided for @proBlockNoPro.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ lên đám mây cần TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.'**
-  String get proBlockNoPro;
-
-  /// No description provided for @proBlockReauth.
-  ///
-  /// In vi, this message translates to:
-  /// **'Cần đăng nhập lại để xác nhận gói TsuMIND Pro. Dữ liệu vẫn lưu đầy đủ trên máy này.'**
-  String get proBlockReauth;
-
-  /// No description provided for @proBlockOwner.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chủ ví chung chưa có TsuMIND Pro nên thay đổi trong ví chung chưa đồng bộ được. Thay đổi vẫn lưu trên máy này.'**
-  String get proBlockOwner;
-
-  /// No description provided for @proSeePlans.
-  ///
-  /// In vi, this message translates to:
-  /// **'Xem gói Pro'**
-  String get proSeePlans;
-
-  /// No description provided for @proSignInAgain.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập lại'**
-  String get proSignInAgain;
-
-  /// No description provided for @proPurgeTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bản sao đám mây sắp bị xoá'**
-  String get proPurgeTitle;
-
-  /// No description provided for @proPurgeBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gói TsuMIND Pro đã hết hạn. Bản sao dữ liệu trên đám mây sẽ bị xoá sau {days} ngày (ngày {date}). Dữ liệu trên thiết bị vẫn giữ nguyên. Gia hạn để giữ bản sao, hoặc tải về trước ngày đó.'**
-  String proPurgeBody(int days, String date);
-
-  /// No description provided for @proClose.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đóng'**
-  String get proClose;
-
-  /// No description provided for @proRenew.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gia hạn'**
-  String get proRenew;
 
   /// No description provided for @importPdfPasswordTitle.
   ///
@@ -5390,132 +4592,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'PDF không có lớp chữ (ảnh quét). Hãy tải bản PDF điện tử, CSV hoặc Excel từ ngân hàng, hoặc chụp từng trang ở Tự nhập > Hóa đơn.'**
   String get importPdfNoText;
-
-  /// No description provided for @xdScanTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quét để đăng nhập'**
-  String get xdScanTitle;
-
-  /// No description provided for @xdScanHint.
-  ///
-  /// In vi, this message translates to:
-  /// **'Trên máy tính đã đăng nhập tài khoản TsuMIND, mở Tài khoản ⇒ Bảo mật ⇒ Mã QR, rồi hướng camera vào mã.'**
-  String get xdScanHint;
-
-  /// No description provided for @xdNotTsuMind.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mã QR này không phải của TsuMIND.'**
-  String get xdNotTsuMind;
-
-  /// No description provided for @xdApproveElsewhere.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đây là mã để máy kia đăng nhập. Hãy quét bằng camera của điện thoại (mở bằng trình duyệt đã đăng nhập tài khoản TsuMIND), hoặc dùng mã QR ở Tài khoản ⇒ Bảo mật trên máy đã đăng nhập.'**
-  String get xdApproveElsewhere;
-
-  /// No description provided for @xdBrowserFailed.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không mở được trình duyệt. Hãy thử lại.'**
-  String get xdBrowserFailed;
-
-  /// No description provided for @xdContinueTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã xác nhận trên trình duyệt?'**
-  String get xdContinueTitle;
-
-  /// No description provided for @xdContinueBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Khi trình duyệt báo đăng nhập xong, bấm Tiếp tục để hoàn tất đăng nhập vào Quly Thu Chi. Mã QR chỉ đăng nhập tài khoản - dữ liệu vẫn mở bằng mật khẩu hoặc 24 từ khôi phục của bạn.'**
-  String get xdContinueBody;
-
-  /// No description provided for @xdContinue.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tiếp tục'**
-  String get xdContinue;
-
-  /// No description provided for @xdScanAccount.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quét để đăng nhập'**
-  String get xdScanAccount;
-
-  /// No description provided for @shutdownTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đồng bộ qua máy chủ sắp ngừng'**
-  String get shutdownTitle;
-
-  /// No description provided for @shutdownBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quly Thu Chi chuyển sang giữ dữ liệu hoàn toàn trên thiết bị. Bản cập nhật kế tiếp sẽ gỡ đăng nhập và đồng bộ qua máy chủ. Hãy kéo mọi dữ liệu và ảnh đính kèm về máy này rồi lưu một tệp sao lưu mã hóa.'**
-  String get shutdownBody;
-
-  /// No description provided for @shutdownLocalNote.
-  ///
-  /// In vi, this message translates to:
-  /// **'Dữ liệu đã có trên máy vẫn giữ nguyên và dùng bình thường. Ảnh đính kèm được tải về máy; tệp sao lưu chưa gồm ảnh.'**
-  String get shutdownLocalNote;
-
-  /// No description provided for @shutdownAction.
-  ///
-  /// In vi, this message translates to:
-  /// **'Kéo về và sao lưu'**
-  String get shutdownAction;
-
-  /// No description provided for @shutdownPulling.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang kéo dữ liệu và ảnh về…'**
-  String get shutdownPulling;
-
-  /// No description provided for @shutdownPulled.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã kéo về đủ dữ liệu'**
-  String get shutdownPulled;
-
-  /// No description provided for @shutdownDownloaded.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã tải {n} ảnh về máy'**
-  String shutdownDownloaded(int n);
-
-  /// No description provided for @shutdownNotOnServer.
-  ///
-  /// In vi, this message translates to:
-  /// **'{n} ảnh không còn trên máy chủ'**
-  String shutdownNotOnServer(int n);
-
-  /// No description provided for @shutdownFailed.
-  ///
-  /// In vi, this message translates to:
-  /// **'{n} ảnh tải về bị lỗi, chưa lưu - bấm lại để thử'**
-  String shutdownFailed(int n);
-
-  /// No description provided for @shutdownPartialTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa kéo về đủ'**
-  String get shutdownPartialTitle;
-
-  /// No description provided for @shutdownPartialBody.
-  ///
-  /// In vi, this message translates to:
-  /// **'Vẫn lưu tệp sao lưu với dữ liệu đang có trên máy? Khi có mạng, bấm \"Kéo về và sao lưu\" lần nữa để lấy phần còn thiếu.'**
-  String get shutdownPartialBody;
-
-  /// No description provided for @shutdownPartialSave.
-  ///
-  /// In vi, this message translates to:
-  /// **'Vẫn lưu sao lưu'**
-  String get shutdownPartialSave;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

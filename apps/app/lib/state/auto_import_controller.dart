@@ -6,10 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../services/auto_import.dart';
 import '../services/notification_bridge.dart';
-import '../sync/api_client.dart';
 import 'providers.dart';
 import 'settings.dart';
-import 'sync_controller.dart';
 
 /// Cầu nối thông báo (ghi đè trong test).
 final notificationBridgeProvider = Provider<NotificationBridge>(
@@ -21,13 +19,7 @@ final notificationBridgeProvider = Provider<NotificationBridge>(
 /// SharedPreferences được.
 @immutable
 final class AutoImportSettings {
-  const AutoImportSettings({
-    this.notifications = false,
-    this.apps = const {},
-    this.autoConfirm = false,
-    this.email = false,
-    this.emailWalletId,
-  });
+  const AutoImportSettings({this.notifications = false, this.apps = const {}, this.autoConfirm = false});
 
   /// Bật đọc thông báo ngân hàng (Android).
   final bool notifications;
@@ -38,23 +30,12 @@ final class AutoImportSettings {
   /// Ghi thẳng vào số dư, không qua hàng chờ (ADR-0006: tắt mặc định).
   final bool autoConfirm;
 
-  /// Đã bật email chuyển tiếp (máy chủ có địa chỉ) ⇒ tải hộp thư khi mở khóa.
-  final bool email;
-  final String? emailWalletId;
-
-  AutoImportSettings copyWith({
-    bool? notifications,
-    Map<String, String>? apps,
-    bool? autoConfirm,
-    bool? email,
-    String? emailWalletId,
-  }) => AutoImportSettings(
-    notifications: notifications ?? this.notifications,
-    apps: apps ?? this.apps,
-    autoConfirm: autoConfirm ?? this.autoConfirm,
-    email: email ?? this.email,
-    emailWalletId: emailWalletId ?? this.emailWalletId,
-  );
+  AutoImportSettings copyWith({bool? notifications, Map<String, String>? apps, bool? autoConfirm}) =>
+      AutoImportSettings(
+        notifications: notifications ?? this.notifications,
+        apps: apps ?? this.apps,
+        autoConfirm: autoConfirm ?? this.autoConfirm,
+      );
 }
 
 /// Kết quả lượt nhập thông báo gần nhất (hiển thị trên màn Tự nhập).
@@ -73,8 +54,6 @@ final class AutoImportController extends Notifier<AutoImportState> {
   static const _kNotif = 'autoImport.notifications';
   static const _kApps = 'autoImport.apps';
   static const _kAutoConfirm = 'autoImport.autoConfirm';
-  static const _kEmail = 'autoImport.email';
-  static const _kEmailWallet = 'autoImport.emailWallet';
   Future<void>? _running;
 
   @override
@@ -94,8 +73,6 @@ final class AutoImportController extends Notifier<AutoImportState> {
       notifications: p.getBool(_kNotif) ?? false,
       apps: apps,
       autoConfirm: p.getBool(_kAutoConfirm) ?? false,
-      email: p.getBool(_kEmail) ?? false,
-      emailWalletId: p.getString(_kEmailWallet),
     );
     if (ref.read(sessionProvider) == SessionStatus.unlocked) Future.microtask(pull);
     return AutoImportState(settings: s);
@@ -112,8 +89,6 @@ final class AutoImportController extends Notifier<AutoImportState> {
     await p.setBool(_kNotif, s.notifications);
     await p.setString(_kApps, jsonEncode(s.apps));
     await p.setBool(_kAutoConfirm, s.autoConfirm);
-    await p.setBool(_kEmail, s.email);
-    if (s.emailWalletId != null) await p.setString(_kEmailWallet, s.emailWalletId!);
     final bridge = ref.read(notificationBridgeProvider);
     if (bridge.supported) await bridge.setWatched(s.notifications ? s.apps.keys.toSet() : const {});
   }
@@ -131,37 +106,11 @@ final class AutoImportController extends Notifier<AutoImportState> {
     return _save(state.settings.copyWith(apps: apps));
   }
 
-  Future<void> setEmailWallet(String id) => _save(state.settings.copyWith(emailWalletId: id));
-
-  /// Địa chỉ email chuyển tiếp hiện tại trên máy chủ (null = đang tắt). Cần đăng nhập đồng bộ.
-  Future<String?> emailAddress() async {
-    final r = await ref.read(syncProvider.notifier).api.getJson('/api/v1/inbox');
-    final addr = (r is Map ? r['address'] : null) as String?;
-    if ((addr != null) != state.settings.email) await _save(state.settings.copyWith(email: addr != null));
-    return addr;
-  }
-
-  /// Bật hoặc đổi địa chỉ (địa chỉ cũ hết hiệu lực).
-  Future<String> rotateEmailAddress() async {
-    final r = await ref.read(syncProvider.notifier).api.postJson('/api/v1/inbox/address', const <String, Object?>{});
-    final addr = (r is Map ? r['address'] : null);
-    if (addr is! String) throw const ApiException(0, ApiException.badResponse);
-    await _save(state.settings.copyWith(email: true));
-    return addr;
-  }
-
-  /// Tắt: máy chủ xóa địa chỉ và thư đang chờ.
-  Future<void> disableEmail() async {
-    await ref.read(syncProvider.notifier).api.delete('/api/v1/inbox/address');
-    await _save(state.settings.copyWith(email: false));
-  }
-
   /// Lấy thông báo đang chờ ⇒ giao dịch chờ xác nhận. Chỉ chạy khi đã mở khóa; gọi chồng ⇒ dùng chung một lượt.
   Future<void> pull() => _running ??= _pull().whenComplete(() => _running = null);
 
   Future<void> _pull() async {
     if (ref.read(sessionProvider) != SessionStatus.unlocked) return;
-    await _pullEmail();
     final bridge = ref.read(notificationBridgeProvider);
     if (!bridge.supported) return;
     final settings = state.settings;
@@ -184,47 +133,5 @@ final class AutoImportController extends Notifier<AutoImportState> {
       lastIgnored: r.ignored + r.duplicates,
       lastRun: DateTime.now(),
     );
-  }
-
-  /// Hộp thư email niêm phong: mở trên máy bằng khóa danh tính, nhập vào hàng chờ, rồi xóa thư khỏi máy chủ.
-  /// Lỗi mạng ⇒ bỏ qua lượt này (thư còn trên máy chủ tới 30 ngày).
-  Future<void> _pullEmail() async {
-    final settings = state.settings;
-    final sync = ref.read(syncProvider);
-    if (!settings.email || !sync.signedIn) return;
-    final api = ref.read(syncProvider.notifier).api;
-    final vault = ref.read(servicesProvider).vault;
-    final data = ref.read(ledgerProvider);
-    final walletId = data.wallet(settings.emailWalletId) != null
-        ? settings.emailWalletId
-        : data.wallets.where((w) => !w.archived && w.currency.code == 'VND').firstOrNull?.id;
-    try {
-      final r = await api.getJson('/api/v1/inbox');
-      if (r is! Map) return;
-      if (r['address'] == null) {
-        await _save(settings.copyWith(email: false));
-        return;
-      }
-      final items = [
-        for (final it in (r['items'] as List? ?? const []))
-          if (it is Map) it.cast<String, Object?>(),
-      ];
-      if (items.isEmpty || ref.read(sessionProvider) != SessionStatus.unlocked) return;
-      final ledger = ref.read(ledgerProvider.notifier);
-      final (res, done) = txnsFromInbox(
-        items,
-        vault.openSealedEmail,
-        ref.read(ledgerProvider),
-        walletId,
-        ledger.newId,
-        autoConfirm: settings.autoConfirm,
-      );
-      if (res.txns.isNotEmpty) ledger.importTxns(res.txns);
-      for (final id in done) {
-        await api.delete('/api/v1/inbox/$id');
-      }
-    } on ApiException {
-      return;
-    }
   }
 }

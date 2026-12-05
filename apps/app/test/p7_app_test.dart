@@ -35,10 +35,9 @@ void main() {
       GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/more/auto-import');
       await settle(tester);
       expect(find.text('Tự nhập'), findsWidgets);
-      // Máy test không phải Android: thông báo ngân hàng báo rõ chỉ có trên Android; email cần đăng nhập.
+      // Máy test không phải Android: thông báo ngân hàng báo rõ chỉ có trên Android. Email chuyển tiếp đã gỡ (NB1b-2).
       expect(find.textContaining('Chỉ có trên Android'), findsOneWidget);
-      await scrollTo(tester, find.text('Đăng nhập đồng bộ để dùng'));
-      expect(find.text('Đăng nhập đồng bộ để dùng'), findsOneWidget);
+      expect(find.textContaining('email'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

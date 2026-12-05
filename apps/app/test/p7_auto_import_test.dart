@@ -228,39 +228,6 @@ void main() {
     });
   });
 
-  group('email niêm phong', () {
-    test('mở bằng khóa danh tính, nhập vào hàng chờ, trả id để xóa kể cả thư hỏng', () {
-      final bundle = AccountKeyBundle.fromJson(
-        (jsonDecode(utf8.decode(store.getMeta('account.bundle') ?? store.getMeta('bundle')!)) as Map)
-            .cast<String, Object?>(),
-      );
-      Uint8List seal(Map<String, Object?> m) => sodium.crypto.box.seal(
-        message: Uint8List.fromList(utf8.encode(jsonEncode(m))),
-        publicKey: bundle.boxPublicKey,
-      );
-      final items = [
-        {
-          'id': 'a',
-          'sealed': base64.encode(
-            seal({'v': 1, 'from': 'alert@bank.example', 'subject': 'Bien dong', 'text': 'GD: -50,000VND ND: cafe'}),
-          ),
-          'received_at': DateTime(2026, 11, 18).millisecondsSinceEpoch,
-        },
-        {'id': 'b', 'sealed': base64.encode(Uint8List(80)), 'received_at': 0},
-        {
-          'id': 'c',
-          'sealed': base64.encode(seal({'v': 1, 'from': 'x', 'subject': 'Khuyen mai', 'text': 'Giam 50%'})),
-          'received_at': 0,
-        },
-      ];
-      final (res, done) = txnsFromInbox(items, vault.openSealedEmail, repo.snapshot(), bank.id, repo.newId);
-      expect(done, ['a', 'b', 'c']);
-      expect(res.ignored, 2);
-      final t = res.txns.single;
-      expect((t.amount, t.kind, t.source, t.pending, t.note), (50000, TxnKind.expense, TxnSource.email, true, 'cafe'));
-    });
-  });
-
   group('ghi nhanh', () {
     test('câu ⇒ giao dịch có gợi ý danh mục học từ lịch sử', () {
       final data0 = repo.snapshot();

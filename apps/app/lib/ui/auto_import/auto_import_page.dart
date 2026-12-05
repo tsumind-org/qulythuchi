@@ -12,9 +12,8 @@ import '../../state/providers.dart';
 import '../../theme/tokens.g.dart';
 import '../quick_entry/quick_entry_sheet.dart';
 import '../widgets/common.dart';
-import 'email_inbox_section.dart';
 
-/// Màn "Tự nhập": ghi nhanh, thông báo ngân hàng (Android), sao kê, email chuyển tiếp.
+/// Màn "Tự nhập": ghi nhanh, thông báo ngân hàng (Android), sao kê.
 class AutoImportPage extends ConsumerStatefulWidget {
   const AutoImportPage({super.key});
 
@@ -236,7 +235,6 @@ class _AutoImportPageState extends ConsumerState<AutoImportPage> with WidgetsBin
                 ),
               ],
             ),
-            const EmailInboxSection(),
           ],
         ),
       ),

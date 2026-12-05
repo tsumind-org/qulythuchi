@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0012
 - **Từ**: tsumind-ui-flutter (Phase NB1) - **Đến**: qulythuchi
 - **Thời điểm**: 20:29 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐANG XỬ LÝ (chờ khoá công khai thật)
 - **Ưu tiên / hạn**: cao - trước bản phát hành kế tiếp của app (phiếu `20261202-NB1R`, ADR-0008)
 - **AKB**: không
 
@@ -49,6 +49,13 @@ Không phải phiếu XD.
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: NB1b-2 (nhánh `feat/nb1b-2-go-dong-bo`): `ref: v0.14.0`; `ProController` dùng `TsuLicenseStore` +
+  `TsuLicenseVerifier(product: 'qulythuchi')` + `TsuProStatus` (Play `queryPurchasesAsync` có `tsudev_pro` đã acknowledge ⇒
+  `merge(TsuProStatus.activeNow())`); nhập `.tsulic` tệp/dán/QR (giới hạn 8 KiB); huy hiệu `status.badge(now, display:)` lưu cục bộ;
+  `maybeShowProRenewal(state: status)`. Gỡ đăng nhập, `/me/entitlements`, `InstallationId`, `EntitlementsRepository`; lần chạy đầu xoá
+  `tsu.entitlements.jws/jwks`, `tsu.installation_id`, `tsu.dpop.key`. App KHÔNG còn dùng JWS/JWKS/DPoP/đăng nhập của `tsumind_ui`.
+  CHƯA xong: khoá công khai THẬT (👤 - `apps/app/lib/pro/license_keys.dart` đang rỗng ⇒ chưa nhận `.tsulic`, không ghim khoá mẫu);
+  `revokedIds` rỗng tới khi có bản kê phiên bản ký (HD9R).
+- **Ngày**: 05/12/2026
+- **Ghi chú cho phiên gửi**: sau khi PR NB1b-2 gộp, app không còn chặn bản MAJOR gỡ API cũ của `tsumind_ui`. Không có khách mua Pro
+  theo tài khoản (XD-0004) ⇒ không cần cấp `.tsulic` bù.

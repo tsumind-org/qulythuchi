@@ -6,7 +6,7 @@ import 'package:qulythuchi/services/export.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('PDF xuất ra nhúng logo sản phẩm + logo tsudev và liên kết nhà làm tsudev.com', () async {
+  test('PDF xuất ra nhúng logo sản phẩm + logo tsudev và liên kết nhà làm tsumind.com', () async {
     final t = ExportTable(
       ['Ngày', 'Ví', 'Loại', 'Danh mục', 'Mục con', 'Số tiền', 'Tiền tệ', 'Ghi chú', 'Người nhận'],
       [
@@ -17,6 +17,6 @@ void main() {
     final raw = latin1.decode(pdf);
     expect(raw.startsWith('%PDF'), isTrue);
     expect(RegExp(r'/Subtype\s*/Image').allMatches(raw).length, greaterThanOrEqualTo(2));
-    expect(raw, contains('https://tsudev.com'));
+    expect(raw, contains('https://tsumind.com'));
   });
 }

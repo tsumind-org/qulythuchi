@@ -10,7 +10,6 @@ import '../../state/providers.dart';
 import '../../state/settings.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
-import '../account/sync_shutdown_card.dart';
 import '../plan/plan_page.dart';
 import '../quick_entry/quick_entry_sheet.dart';
 import '../recurring/recurring_page.dart';
@@ -103,8 +102,6 @@ class OverviewPage extends ConsumerWidget {
             : ListView(
                 padding: const EdgeInsets.fromLTRB(QtSpace.s4, 0, QtSpace.s4, 96),
                 children: [
-                  // NB1b-1 (ADR-0025 mục 4a): tự ẩn khi máy không đăng nhập đồng bộ.
-                  const SyncShutdownCard(bottomGap: QtSpace.s3),
                   if (data.skipped > 0) ...[
                     _Banner(text: l.skippedRecords(data.skipped)),
                     const SizedBox(height: QtSpace.s3),

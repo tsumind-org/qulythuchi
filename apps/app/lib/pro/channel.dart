@@ -6,7 +6,7 @@ import '../config/ecosystem.dart';
 ///
 /// - [play]: bản Google Play ⇒ CHỈ Google Play Billing, `MUST NOT` có liên kết thanh toán/ủng hộ ra web.
 /// - [appStore]: bản App Store (2027) ⇒ chỉ IAP; IAP chưa làm ⇒ ẩn nút mua, không có liên kết ra web.
-/// - [direct]: web, desktop tải trực tiếp, APK ngoài Play ⇒ mở `tsudev.com/pro` / `tsudev.com/ung-ho`.
+/// - [direct]: web, desktop tải trực tiếp, APK ngoài Play ⇒ mở `tsumind.com/pro` / `tsumind.com/ung-ho`.
 enum DistChannel {
   play,
   appStore,
@@ -38,23 +38,11 @@ enum DistChannel {
   static const _raw = String.fromEnvironment('TSU_CHANNEL');
 }
 
-/// `client_id` của sản phẩm ở IdP TsuMIND (`?app=` của trang Pro/Ủng hộ, `aud` của JWS quyền lợi).
+/// Mã sản phẩm TsuMIND (`?app=` của trang Pro/Ủng hộ, `product` của `.tsulic`).
 const tsuMindClientId = 'qulythuchi';
 
-/// Trang Pro cho bản ngoài cửa hàng (PRODUCT_POLICY 7.4). `tsumind_ui` 0.9.0 bỏ hàm này cùng `ProNotice`.
+/// Trang Pro cho bản ngoài cửa hàng (PRODUCT_POLICY 7.4): mua VietQR, nhận `.tsulic` để nhập vào app.
 Uri proWebUrl(String clientId) => Uri.https(ecosystemDomain, '/pro', {'app': clientId});
 
 /// Trang Ủng hộ cho bản ngoài cửa hàng (PRODUCT_POLICY 7.4).
 Uri donateWebUrl(String clientId) => Uri.https(ecosystemDomain, '/ung-ho', {'app': clientId});
-
-/// `X-Tsu-Platform` (AUTH_AND_ACCOUNT 14.3).
-String tsuPlatform({bool web = kIsWeb, TargetPlatform? platform}) {
-  if (web) return 'web';
-  return switch (platform ?? defaultTargetPlatform) {
-    TargetPlatform.android => 'android',
-    TargetPlatform.iOS => 'ios',
-    TargetPlatform.macOS => 'macos',
-    TargetPlatform.windows => 'windows',
-    _ => 'linux',
-  };
-}

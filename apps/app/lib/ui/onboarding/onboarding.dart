@@ -1,31 +1,20 @@
 import 'dart:math';
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
-// Màn chọn lối vào ngừng dùng ở tsumind_ui 0.11.0 (AUTH_AND_ACCOUNT 2.1 + 14.4.4); thay bằng luồng trình duyệt +
-// TsuAccountTile thuộc phiếu 20261126-LG4 (đổi trải nghiệm màn chào), không thuộc UIF2 (chỉ nâng gói).
-// ignore_for_file: deprecated_member_use
-import 'package:tsumind_ui/tsumind_ui.dart' show TsuSignInOption, TsuSignInScreen;
-import 'package:url_launcher/url_launcher.dart';
 
-import '../../config/ecosystem.dart';
 import '../../domain/default_categories.dart';
 import '../../security/vault.dart';
 import '../../state/providers.dart';
-import '../../state/settings.dart' show sharedPreferencesProvider;
-import '../../state/sync_controller.dart' show loginProvidersProvider;
-import '../../sync/pkce.dart' show fallbackLoginProviders;
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
-import '../account/remote_restore.dart';
-import '../account/xd_scan.dart';
 import '../data/data_page.dart' show restoreFromBackupFlow;
 import '../widgets/auth_widgets.dart';
 import '../widgets/brand.dart';
 import '../widgets/common.dart';
-import '../widgets/sign_in_buttons.dart' show kLastLoginProvider;
 
 enum _Step { welcome, password, words, verify, pin }
 
@@ -47,14 +36,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
   Widget build(BuildContext context) {
     final quick = ref.read(servicesProvider).vault.quickUnlockSupported;
     return switch (_step) {
-      _Step.welcome => _Welcome(
-        onStart: () => setState(() => _step = _Step.password),
-        onSyncSignIn: (provider) async {
-          if (await signInAndRestoreFlow(context, ref, provider: provider) && mounted) {
-            setState(() => _step = _Step.password);
-          }
-        },
-      ),
+      _Step.welcome => _Welcome(onStart: () => setState(() => _step = _Step.password)),
       _Step.password => _CreatePassword(
         onBack: () => setState(() => _step = _Step.welcome),
         onCreated: (words) => setState(() {
@@ -80,79 +62,44 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
 }
 
 class _Welcome extends ConsumerWidget {
-  const _Welcome({required this.onStart, required this.onSyncSignIn});
+  const _Welcome({required this.onStart});
   final VoidCallback onStart;
-  final Future<void> Function(String? provider) onSyncSignIn;
 
-  /// Màn chào = màn đăng nhập thống nhất (AUTH_AND_ACCOUNT 13.2 + ô đồng ý 13.4, CROSS_DEVICE_LOGIN v1.1.0, ADR-0023):
-  /// lối vào do IdP bật ([loginProvidersProvider]) rồi tài khoản tsudev; "Quét để đăng nhập" (Đ1) chỉ ở điện thoại;
-  /// "Dùng ngay" (khách) không bắt tích ô; "Khôi phục từ tệp sao lưu" ở `extra`.
+  /// Màn chào (ADR-0025: không tài khoản, không máy chủ): giới thiệu ngắn, "Bắt đầu" tạo khoá trên máy, hoặc khôi
+  /// phục từ tệp sao lưu.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final prefs = ref.watch(sharedPreferencesProvider);
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final providers = ref.watch(loginProvidersProvider).value ?? fallbackLoginProviders;
-
-    Future<void> go(String id, String? provider) async {
-      await prefs.setString(kLastLoginProvider, id);
-      await onSyncSignIn(provider);
-    }
-
-    TsuSignInOption provider(String id) {
-      const s = 18.0;
-      final (Widget icon, String label) = switch (id) {
-        'google' => (
-          Image.asset('assets/brand/providers/google.png', width: s, height: s, excludeFromSemantics: true),
-          l.signInGoogle,
-        ),
-        'apple' => (const Icon(Icons.apple, size: 20), l.signInApple),
-        _ => (
-          Image.asset(
-            'assets/brand/providers/github-${dark ? 'light' : 'dark'}.png',
-            width: s,
-            height: s,
-            excludeFromSemantics: true,
-          ),
-          l.signInGithub,
-        ),
-      };
-      return TsuSignInOption(id: id, label: label, icon: icon, onPressed: () => go(id, id));
-    }
-
-    void open(String path) => launchUrl(Uri.https(ecosystemDomain, path), mode: LaunchMode.externalApplication);
+    final theme = Theme.of(context);
     return Scaffold(
-      body: TsuSignInScreen(
-        logo: const BrandLogo(size: 48),
-        title: l.welcomeTitle,
-        tagline: l.welcomeBody,
-        primary: [
-          for (final id in providers) provider(id),
-          TsuSignInOption(
-            id: 'tsudev',
-            label: l.signInTsuMind,
-            icon: const Icon(Icons.mail_outline, size: 18),
-            onPressed: () => go('tsudev', null),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: ListView(
+              shrinkWrap: true,
+              padding: const EdgeInsets.all(QtSpace.s6),
+              children: [
+                const Align(alignment: AlignmentDirectional.centerStart, child: BrandLogo(size: 48)),
+                const SizedBox(height: QtSpace.s6),
+                Semantics(header: true, child: Text(l.welcomeTitle, style: theme.textTheme.headlineSmall)),
+                const SizedBox(height: QtSpace.s3),
+                Text(l.welcomeBody, style: theme.textTheme.bodyLarge),
+                const SizedBox(height: QtSpace.s2),
+                Text(l.welcomeGuestNote, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: QtSpace.s6),
+                FilledButton(key: const Key('welcome.start'), onPressed: onStart, child: Text(l.welcomeStart)),
+                const SizedBox(height: QtSpace.s3),
+                TextButton.icon(
+                  key: const Key('welcome.restore'),
+                  onPressed: () => restoreFromBackupFlow(context, ref),
+                  icon: const Icon(Icons.restore),
+                  label: Text(l.restoreFromBackup),
+                ),
+              ],
+            ),
           ),
-        ],
-        lastUsedId: prefs.getString(kLastLoginProvider),
-        onScanToSignIn: xdScanSupported ? () => scanToSignIn(context, () => go('tsudev', null)) : null,
-        // IdP chưa có /dieu-khoan, /quyen-rieng-tu (404 ngày 24/11) - dùng /terms, /privacy đang chạy.
-        onOpenTerms: () => open('/terms'),
-        onOpenPrivacy: () => open('/privacy'),
-        guestLabel: l.welcomeGuest,
-        onGuest: onStart,
-        guestNote: l.welcomeGuestNote,
-        extra: [
-          const SizedBox(height: QtSpace.s3),
-          TextButton.icon(
-            key: const Key('welcome.restore'),
-            onPressed: () => restoreFromBackupFlow(context, ref),
-            icon: const Icon(Icons.restore),
-            label: Text(l.restoreFromBackup),
-          ),
-        ],
-        locale: Localizations.localeOf(context),
+        ),
       ),
     );
   }

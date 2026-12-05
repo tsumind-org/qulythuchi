@@ -1,6 +1,9 @@
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:cryptography/cryptography.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -9,36 +12,37 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qulythuchi/l10n/app_localizations.dart';
 import 'package:qulythuchi/pro/channel.dart';
-import 'package:qulythuchi/pro/pro_block.dart';
+import 'package:qulythuchi/pro/license_keys.dart';
 import 'package:qulythuchi/pro/pro_controller.dart';
 import 'package:qulythuchi/pro/purchases.dart';
-import 'package:qulythuchi/state/sync_controller.dart';
+import 'package:qulythuchi/state/providers.dart';
+import 'package:qulythuchi/state/settings.dart';
 import 'package:qulythuchi/ui/pro/pro_page.dart';
 import 'package:qulythuchi/ui/pro/pro_prompts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tsumind_ui/tsumind_ui.dart';
 
-import 'fake_sync_server.dart';
 import 'helpers.dart';
-import 'support/jws_fixture.dart';
-import 'sync_test.dart' show cashOf, device, spend;
 
-/// T7 app + PRO2 phần app (ADR-0019): PRODUCT_POLICY 7.5 (nguyên văn), 7.6 (6 test bắt buộc), 7.3, 402 `reason`,
-/// kênh phát hành (bản Play không dẫn ra web), mã cài đặt.
+/// T7 app (ADR-0008, ADR-0025 - Pro trên thiết bị, không tài khoản): PRODUCT_POLICY 7.5 (nguyên văn), 7.6 (6 test bắt
+/// buộc), `.tsulic` ký thật bằng khoá thử, Play Billing ⇒ `activeNow`, kênh phát hành (bản Play không dẫn ra web).
 
 // ------------------------------------------------------------------ Khung test
 
-/// Quyền lợi giả: test đặt thẳng [EntitlementState] (từ JWS ký thật bằng khoá thử) rồi "làm mới xong".
+/// Quyền lợi giả cho test lời nhắc: đặt thẳng [TsuProStatus] rồi "làm mới xong".
 class FakePro extends ProController {
   @override
   ProState build() => const ProState();
 
-  void emit(EntitlementState ent, {ServerPro? server}) =>
-      state = ProState(ent: ent, server: server, checks: state.checks + 1);
+  void emit(TsuProStatus s) => state = ProState(status: s, checks: state.checks + 1);
 }
 
 /// Cửa hàng giả: ghi lại mọi lượt mua (để chứng minh bản Play đi IAP, không ra web).
 class FakeStore implements StorePurchases {
-  final bought = <(String, String)>[];
+  FakeStore({this.owns = false});
+  bool owns;
+  final bought = <String>[];
+  void Function(String productId)? onCompleted;
   Map<String, String> price = {
     PlayIds.pro: '499.000 ₫',
     'ung_ho_20k': '20.000 ₫',
@@ -49,37 +53,22 @@ class FakeStore implements StorePurchases {
   @override
   Future<Map<String, String>> prices() async => price;
   @override
-  Future<PurchaseOutcome> buy(String productId, {required String accountId}) async {
-    bought.add((productId, accountId));
+  Future<PurchaseOutcome> buy(String productId) async {
+    bought.add(productId);
     return PurchaseOutcome.pending;
   }
 
   @override
-  void start(ReceiptVerifier verify) {}
+  void start(void Function(String productId) onCompleted) => this.onCompleted = onCompleted;
+
+  @override
+  Future<bool> ownsPro() async => owns;
 }
 
 final class Clock {
   Clock(this.now);
   DateTime now;
   DateTime call() => now;
-}
-
-/// JWS thật (ES256, khoá thử) ⇒ [EntitlementState] qua đúng `EntitlementsRepository` của `tsumind_ui`.
-Future<EntitlementState> stateOf(
-  Clock clock, {
-  DateTime? proUntil,
-  int devices = 1,
-  String badge = 'none',
-  DateTime? iat,
-}) async {
-  final jws = signerA.sign(claims(iat: iat ?? clock.now, proUntil: proUntil, devices: devices, badge: badge));
-  final repo = EntitlementsRepository(
-    verifier: testVerifier(),
-    store: InMemoryKeyValueStore(),
-    fetchJws: () async => jws,
-    clock: clock.call,
-  );
-  return repo.refresh();
 }
 
 typedef Host = ({FakePro pro, InMemoryKeyValueStore store, FakeStore shop});
@@ -122,17 +111,82 @@ Future<Host> pumpHost(
   return (pro: pro, store: store, shop: shop);
 }
 
-const reminderTitle = 'Gia hạn TsuMIND Pro'; // chuỗi của gói tsumind_ui v0.12.0
-const expiredTitle = 'TsuMIND Pro đã hết hạn'; // chuỗi của gói tsumind_ui v0.12.0
+const reminderTitle = 'Gia hạn TsuMIND Pro'; // chuỗi của gói tsumind_ui
+const expiredTitle = 'TsuMIND Pro đã hết hạn'; // chuỗi của gói tsumind_ui
 
-Future<void> emit(WidgetTester tester, Host h, EntitlementState s, {ServerPro? server}) async {
-  h.pro.emit(s, server: server);
+Future<void> emit(WidgetTester tester, Host h, TsuProStatus s) async {
+  h.pro.emit(s);
   await tester.pumpAndSettle();
 }
 
 Future<void> close(WidgetTester tester, String label) async {
   await tester.tap(find.text(label));
   await tester.pumpAndSettle();
+}
+
+// ------------------------------------------------------------------ `.tsulic` thử (KHÔNG phải khoá thật)
+
+const testKid = 'tsu-lic-2026';
+final _ed = Ed25519();
+// Hạt giống cố định chỉ cho test - khoá này không bao giờ ghim vào app (license_keys.dart).
+final _seed = List<int>.generate(32, (i) => i + 1);
+final _otherSeed = List<int>.generate(32, (i) => 200 - i);
+
+Future<List<int>> testPublicKey([List<int>? seed]) async {
+  final kp = await _ed.newKeyPairFromSeed(seed ?? _seed);
+  return (await kp.extractPublicKey()).bytes;
+}
+
+String _b64(List<int> b) => base64Url.encode(b).replaceAll('=', '');
+
+/// Ký `.tsulic` theo PRODUCT_POLICY 7.4: JSON chuẩn hoá (khoá sắp xếp, không khoảng trắng), chữ ký trên byte payload.
+Future<String> signLicense({
+  String product = 'qulythuchi',
+  String kind = 'pro',
+  DateTime? proUntil,
+  required DateTime issuedAt,
+  String licId = 'AAAAAAAAAAAAAAAAAAAAAA',
+  List<int>? seed,
+  String kid = testKid,
+}) async {
+  int secs(DateTime t) => t.millisecondsSinceEpoch ~/ 1000;
+  final payload = SplayTreeMap<String, Object>.from({
+    'v': 1,
+    'product': product,
+    'kind': kind,
+    'pro_until': proUntil == null ? 0 : secs(proUntil),
+    'issued_at': secs(issuedAt),
+    'lic_id': licId,
+  });
+  final bytes = Uint8List.fromList(utf8.encode(jsonEncode(payload)));
+  final kp = await _ed.newKeyPairFromSeed(seed ?? _seed);
+  final sig = await _ed.sign(bytes, keyPair: kp);
+  return '${_b64(bytes)}.${_b64(sig.bytes)}.$kid';
+}
+
+/// Bộ điều khiển Pro THẬT trong ProviderContainer (khoá thử, cửa hàng giả tuỳ chọn).
+Future<ProviderContainer> proContainer({
+  Map<String, List<int>>? keys,
+  StorePurchases? store,
+  Map<String, Object> prefs = const {},
+  DateTime? now,
+}) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final sp = await SharedPreferences.getInstance();
+  final services = makeServices(await testSodium());
+  final c = ProviderContainer(
+    overrides: [
+      servicesProvider.overrideWithValue(services),
+      sharedPreferencesProvider.overrideWithValue(sp),
+      licensePublicKeysProvider.overrideWithValue(keys ?? {testKid: await testPublicKey()}),
+      storePurchasesProvider.overrideWithValue(store),
+      if (now != null) proClockProvider.overrideWithValue(() => now),
+    ],
+  );
+  addTearDown(c.dispose);
+  c.read(proProvider);
+  await c.read(proProvider.notifier).refresh();
+  return c;
 }
 
 /// Lấy đoạn nguyên văn trong PRODUCT_POLICY.md (gộp xuống dòng + thụt lề thành một dấu cách).
@@ -193,7 +247,7 @@ void main() {
     testWidgets('1. còn 8 ngày ⇒ không nhắc', (tester) async {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock);
-      await emit(tester, h, await stateOf(clock, proUntil: t0.add(const Duration(days: 8))));
+      await emit(tester, h, TsuProStatus(proUntil: t0.add(const Duration(days: 8))));
       expect(find.text(reminderTitle), findsNothing);
     });
 
@@ -201,7 +255,7 @@ void main() {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock);
       final until = t0.add(const Duration(days: 7));
-      await emit(tester, h, await stateOf(clock, proUntil: until));
+      await emit(tester, h, TsuProStatus(proUntil: until));
       expect(find.text(reminderTitle), findsOneWidget);
       expect(
         find.text(
@@ -222,7 +276,7 @@ void main() {
       final until = t0.add(const Duration(days: 5));
       final renewal = ProviderScope.containerOf(tester.element(find.text('màn chính')))
           .read(proRenewalControllerProvider);
-      await emit(tester, h, await stateOf(clock, proUntil: until));
+      await emit(tester, h, TsuProStatus(proUntil: until));
       expect(find.text(reminderTitle), findsOneWidget);
       await close(tester, 'Để sau');
 
@@ -230,14 +284,14 @@ void main() {
       renewal.handleAppLifecycleState(AppLifecycleState.paused);
       clock.now = clock.now.add(const Duration(minutes: 10));
       renewal.handleAppLifecycleState(AppLifecycleState.resumed);
-      await emit(tester, h, await stateOf(clock, proUntil: until));
+      await emit(tester, h, TsuProStatus(proUntil: until));
       expect(find.text(reminderTitle), findsNothing);
 
       // Quay lại sau 31 phút ⇒ lần mở mới ⇒ nhắc lần 2.
       renewal.handleAppLifecycleState(AppLifecycleState.paused);
       clock.now = clock.now.add(const Duration(minutes: 31));
       renewal.handleAppLifecycleState(AppLifecycleState.resumed);
-      await emit(tester, h, await stateOf(clock, proUntil: until));
+      await emit(tester, h, TsuProStatus(proUntil: until));
       expect(find.text(reminderTitle), findsOneWidget);
     });
 
@@ -247,121 +301,176 @@ void main() {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock);
       final until = t0.add(const Duration(days: 20));
-      await emit(tester, h, await stateOf(clock, proUntil: until)); // thiết bị thấy Pro còn hạn
+      await emit(tester, h, TsuProStatus(proUntil: until)); // thiết bị thấy Pro còn hạn
       expect(find.byType(AlertDialog), findsNothing);
 
       clock.now = until.add(const Duration(hours: 1));
-      await emit(tester, h, await stateOf(clock, proUntil: until));
+      await emit(tester, h, TsuProStatus(proUntil: until));
       expect(find.text(expiredTitle), findsOneWidget);
       final del = formatProRenewalDate(until.add(const Duration(days: 90)).toLocal(), const Locale('vi'));
       expect(find.text(ProRenewalStrings.expiredVi.body(date: del)), findsOneWidget);
       expect(h.store.snapshot[ProRenewalPolicy.notifiedUntilKey], '${until.millisecondsSinceEpoch ~/ 1000}');
       await close(tester, 'Đóng');
 
-      await emit(tester, h, await stateOf(clock, proUntil: until));
+      await emit(tester, h, TsuProStatus(proUntil: until));
       expect(find.text(expiredTitle), findsNothing);
     });
 
-    testWidgets('5. gia hạn (JWS mới, pro_until xa hơn) ⇒ thôi nhắc; lần hết kỳ sau báo lại', (tester) async {
+    testWidgets('5. gia hạn (.tsulic mới, pro_until xa hơn) ⇒ thôi nhắc; lần hết kỳ sau báo lại', (tester) async {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock);
       final renewal = ProviderScope.containerOf(tester.element(find.text('màn chính')))
           .read(proRenewalControllerProvider);
       final first = t0.add(const Duration(days: 3));
-      await emit(tester, h, await stateOf(clock, proUntil: first));
+      await emit(tester, h, TsuProStatus(proUntil: first));
       expect(find.text(reminderTitle), findsOneWidget);
       await close(tester, 'Để sau');
 
-      // Gia hạn trên web: JWS mới cộng 1 năm ⇒ lần mở sau không nhắc.
+      // Gia hạn trên web: .tsulic mới cộng 1 năm ⇒ lần mở sau không nhắc.
       final second = first.add(const Duration(days: 365));
       renewal.handleAppLifecycleState(AppLifecycleState.paused);
       clock.now = clock.now.add(const Duration(hours: 2));
       renewal.handleAppLifecycleState(AppLifecycleState.resumed);
-      await emit(tester, h, await stateOf(clock, proUntil: second));
+      await emit(tester, h, TsuProStatus(proUntil: second));
       expect(find.byType(AlertDialog), findsNothing);
 
       // Kỳ mới cũng hết ⇒ báo hết kỳ lại (khoá theo từng giá trị pro_until).
       clock.now = second.add(const Duration(days: 1));
-      await emit(tester, h, await stateOf(clock, proUntil: second));
+      await emit(tester, h, TsuProStatus(proUntil: second));
       expect(find.text(expiredTitle), findsOneWidget);
     });
 
-    testWidgets('6. ngoại tuyến với JWS đệm đã hết hạn ⇒ không nhắc, không lỗi', (tester) async {
+    testWidgets('6. Pro từ cửa hàng không có ngày hết hạn (Play) ⇒ không nhắc, không lỗi', (tester) async {
       final clock = Clock(t0);
-      final h = await pumpHost(tester, clock);
-      final until = t0.add(const Duration(days: 3));
-      final store = InMemoryKeyValueStore({
-        EntitlementsRepository.cacheKey: signerA.sign(
-          claims(iat: t0.subtract(const Duration(days: 8)), proUntil: until),
-        ),
-      });
-      final repo = EntitlementsRepository(
-        verifier: testVerifier(),
-        store: store,
-        fetchJws: () async => throw const SocketException('ngoại tuyến'),
-        clock: clock.call,
-      );
-      final offline = await repo.refresh();
-      expect(offline.entitlement, isNull);
-      await emit(tester, h, offline);
+      final h = await pumpHost(tester, clock, channel: DistChannel.play);
+      await emit(tester, h, const TsuProStatus.activeNow());
       expect(find.byType(AlertDialog), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('bản Play: "Gia hạn" mở Play Billing gói tsudev_pro với obfuscatedAccountId - không ra web', (
-      tester,
-    ) async {
+    testWidgets('bản Play: "Gia hạn" mở Play Billing gói tsudev_pro - không ra web', (tester) async {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock, channel: DistChannel.play);
-      await emit(tester, h, await stateOf(clock, proUntil: t0.add(const Duration(days: 2))));
+      await emit(tester, h, TsuProStatus(proUntil: t0.add(const Duration(days: 2))));
       await close(tester, 'Gia hạn');
-      expect(h.shop.bought, [(PlayIds.pro, obfuscatedAccountId('user-018f'))]);
+      expect(h.shop.bought, [PlayIds.pro]);
     });
 
     testWidgets('tiếng Anh: nội dung nguyên văn en', (tester) async {
       final clock = Clock(t0);
       final h = await pumpHost(tester, clock, locale: const Locale('en'));
-      await emit(tester, h, await stateOf(clock, proUntil: t0.add(const Duration(days: 1))));
+      await emit(tester, h, TsuProStatus(proUntil: t0.add(const Duration(days: 1))));
       expect(find.text('Renew TsuMIND Pro'), findsOneWidget);
       expect(find.text('Later'), findsOneWidget);
     });
   });
 
-  // ---------------------------------------------------------------- 7.2 qua màn chính (7.3 bỏ ở PRODUCT_POLICY v2.0.0)
+  // ---------------------------------------------------------------- Pro trên thiết bị (ADR-0008, HD-0012)
 
-  group('Thông báo khác ở màn chính', () {
-    final t0 = DateTime.utc(2026, 11, 20, 3);
+  group('.tsulic (PRODUCT_POLICY 7.4) qua ProController thật', () {
+    final now = DateTime.utc(2026, 12, 5, 3);
 
-    test('7.2: mốc báo trước xoá bản sao đám mây 30 và 7 ngày', () {
-      final until = t0.add(const Duration(days: 40));
-      expect(cloudPurgeMilestone(until, t0), isNull);
-      expect(cloudPurgeMilestone(until, until.subtract(const Duration(days: 30))), 30);
-      expect(cloudPurgeMilestone(until, until.subtract(const Duration(days: 8))), 30);
-      expect(cloudPurgeMilestone(until, until.subtract(const Duration(days: 7))), 7);
-      expect(cloudPurgeMilestone(until, until.add(const Duration(seconds: 1))), isNull);
-      expect(cloudPurgeMilestone(null, t0), isNull);
+    test(
+      'giấy phép hợp lệ ⇒ Pro tới pro_until, lưu ở tsu.licenses, huy hiệu Pro; mở lại vẫn còn (kiểm lại chữ ký)',
+      () async {
+        final c = await proContainer(now: now);
+        expect(c.read(proProvider).isPro(now), isFalse);
+        final until = now.add(const Duration(days: 365));
+        final lic = await c.read(proProvider.notifier).importLicense(await signLicense(proUntil: until, issuedAt: now));
+        expect(lic.product, 'qulythuchi');
+        final s = c.read(proProvider);
+        expect(s.isPro(now), isTrue);
+        expect(s.status.proUntil, until.subtract(Duration(microseconds: until.microsecond)));
+        expect(s.badge(now), TsuBadgeKind.pro);
+        final saved = c.read(sharedPreferencesProvider).getString(TsuLicenseStore.storageKey);
+        expect(saved, isNotNull);
+
+        // "Mở app" lần sau: container mới cùng kho cài đặt.
+        final c2 = await proContainer(now: now, prefs: {TsuLicenseStore.storageKey: saved!});
+        expect(c2.read(proProvider).isPro(now), isTrue);
+      },
+    );
+
+    for (final (name, make) in <(String, Future<String> Function(DateTime))>[
+      ('ký bằng khoá khác', (t) => signLicense(proUntil: t, issuedAt: t, seed: _otherSeed)),
+      ('sản phẩm khác', (t) => signLicense(proUntil: t, issuedAt: t, product: 'tsufiles')),
+      ('kid lạ', (t) => signLicense(proUntil: t, issuedAt: t, kid: 'tsu-lic-2099')),
+    ]) {
+      test('từ chối: $name ⇒ TsuLicenseException, không Pro, không lưu gì', () async {
+        final c = await proContainer(now: now);
+        final text = await make(now.add(const Duration(days: 30)));
+        await expectLater(c.read(proProvider.notifier).importLicense(text), throwsA(isA<TsuLicenseException>()));
+        expect(c.read(proProvider).isPro(now), isFalse);
+        expect(c.read(sharedPreferencesProvider).getString(TsuLicenseStore.storageKey), isNull);
+      });
+    }
+
+    test('chuỗi dán quá 8 KiB ⇒ từ chối trước khi kiểm', () async {
+      final c = await proContainer(now: now);
+      await expectLater(
+        c.read(proProvider.notifier).importLicense('a' * (licenseMaxInput + 1)),
+        throwsA(isA<TsuLicenseException>()),
+      );
     });
 
-    testWidgets('7.2: hết Pro, còn 25 ngày tới mốc xoá ⇒ báo một lần cho mốc 30', (tester) async {
-      final clock = Clock(t0);
-      final h = await pumpHost(tester, clock);
-      final server = ServerPro(
-        enforce: true,
-        status: 'ok',
-        canSync: false,
-        serverDataUntil: t0.add(const Duration(days: 25)),
+    test('bản dựng chưa có khoá công khai thật ⇒ không nhận .tsulic (StateError), app vẫn chạy miễn phí', () async {
+      final c = await proContainer(keys: const {}, now: now);
+      expect(c.read(licenseStoreProvider), isNull);
+      await expectLater(
+        c.read(proProvider.notifier).importLicense(await signLicense(proUntil: now, issuedAt: now)),
+        throwsA(isA<StateError>()),
       );
-      await emit(tester, h, await stateOf(clock), server: server);
-      expect(find.text('Bản sao đám mây sắp bị xoá'), findsOneWidget);
-      await close(tester, 'Đóng');
-      await emit(tester, h, await stateOf(clock), server: server);
-      expect(find.text('Bản sao đám mây sắp bị xoá'), findsNothing);
+      expect(c.read(proProvider).isPro(now), isFalse);
+    });
+
+    test('khoá công khai ghim trong mã KHÔNG phải khoá mẫu của bộ quy ước (vectors.json)', () {
+      final vectors = File('../../.standards/templates/tsulic/vectors.json');
+      if (!vectors.existsSync()) return;
+      final text = vectors.readAsStringSync();
+      for (final k in licensePublicKeysB64.values) {
+        expect(text.contains(k), isFalse, reason: 'khoá mẫu bị ghim vào app');
+      }
     });
   });
 
-  // ---------------------------------------------------------------- Kênh phát hành, định danh
+  group('Cửa hàng trên thiết bị (Play Billing, không máy chủ)', () {
+    final now = DateTime.utc(2026, 12, 5, 3);
 
-  group('Kênh phát hành và định danh', () {
+    test('Play còn gói tsudev_pro ⇒ Pro activeNow (không ngày hết hạn ⇒ không nhắc gia hạn)', () async {
+      final c = await proContainer(store: FakeStore(owns: true), now: now);
+      final s = c.read(proProvider);
+      expect(s.isPro(now), isTrue);
+      expect(s.status.proUntil, isNull);
+    });
+
+    test('Play không còn gói ⇒ miễn phí; đã ủng hộ qua Play ⇒ huy hiệu Ủng hộ (nhớ cục bộ)', () async {
+      final shop = FakeStore();
+      final c = await proContainer(store: shop, now: now);
+      expect(c.read(proProvider).badge(now), TsuBadgeKind.none);
+      shop.onCompleted!('ung_ho_50k');
+      await pumpEventQueue();
+      expect(c.read(sharedPreferencesProvider).getBool(storeDonorKey), isTrue);
+      expect(c.read(proProvider).badge(now), TsuBadgeKind.donor);
+      expect(c.read(proProvider).isPro(now), isFalse);
+    });
+
+    test('ẩn huy hiệu (PRODUCT_POLICY 4.1) ⇒ badge none, vẫn Pro; lựa chọn lưu cục bộ', () async {
+      final c = await proContainer(store: FakeStore(owns: true), now: now);
+      await c.read(proProvider.notifier).setBadgeDisplay(TsuBadgeKind.none);
+      expect(c.read(proProvider).badge(now), TsuBadgeKind.none);
+      expect(c.read(proProvider).isPro(now), isTrue);
+      expect(c.read(sharedPreferencesProvider).getString(proBadgeDisplayKey), 'none');
+    });
+
+    test('mua qua cửa hàng: đi Play Billing, không cần tài khoản', () async {
+      final shop = FakeStore();
+      final c = await proContainer(store: shop, now: now);
+      expect(await c.read(proProvider.notifier).buy(PlayIds.pro), PurchaseOutcome.pending);
+      expect(shop.bought, [PlayIds.pro]);
+    });
+  });
+
+  group('Kênh phát hành', () {
     test('mặc định an toàn: Android ⇒ Play, iOS ⇒ App Store, web/desktop ⇒ ngoài cửa hàng; cờ thắng mặc định', () {
       expect(DistChannel.resolve(raw: '', web: false, platform: TargetPlatform.android), DistChannel.play);
       expect(DistChannel.resolve(raw: '', web: false, platform: TargetPlatform.iOS), DistChannel.appStore);
@@ -370,106 +479,20 @@ void main() {
       expect(DistChannel.resolve(raw: 'direct', web: false, platform: TargetPlatform.android), DistChannel.direct);
       expect(DistChannel.resolve(raw: 'play', web: false, platform: TargetPlatform.windows), DistChannel.play);
     });
-
-    test('obfuscatedAccountId = base64url(SHA-256("tsudev-pro|" + sub)), 43 ký tự', () {
-      // python3 -c "import hashlib,base64;print(base64.urlsafe_b64encode(hashlib.sha256(b'tsudev-pro|user-018f').digest()).rstrip(b'='))"
-      final id = obfuscatedAccountId('user-018f');
-      expect(id.length, 43);
-      expect(id, matches(RegExp(r'^[A-Za-z0-9_-]{43}$')));
-      expect(id, isNot(obfuscatedAccountId('user-018g')));
-    });
-
-    test('402 reason: lạ/thiếu ⇒ no_pro; gộp: reauth > no_pro > owner_no_pro', () {
-      expect(ProBlock.parse('reauth'), ProBlock.reauth);
-      expect(ProBlock.parse('owner_no_pro'), ProBlock.ownerNoPro);
-      expect(ProBlock.parse(null), ProBlock.noPro);
-      expect(ProBlock.parse('lạ'), ProBlock.noPro);
-      expect(ProBlock.worst(ProBlock.ownerNoPro, ProBlock.reauth), ProBlock.reauth);
-      expect(ProBlock.worst(ProBlock.ownerNoPro, ProBlock.noPro), ProBlock.noPro);
-      expect(ProBlock.worst(null, ProBlock.ownerNoPro), ProBlock.ownerNoPro);
-    });
-
-    test('ServerPro đọc đúng /me/entitlements; thiếu trường ⇒ cho đồng bộ (máy chủ tự kiểm)', () {
-      final s = ServerPro.fromJson({
-        'enforce': true,
-        'status': 'reauth',
-        'can_sync': false,
-        'server_data_until': '2027-02-18T00:00:00.000Z',
-      });
-      expect(s.needsReauth, isTrue);
-      expect(s.canSync, isFalse);
-      expect(s.serverDataUntil, DateTime.utc(2027, 2, 18));
-      expect(ServerPro.fromJson(const {}).canSync, isTrue);
-    });
   });
-
-  // ---------------------------------------------------------------- 402 khi đồng bộ
-
-  group('Đồng bộ gặp 402 (ADR-0019 mục 5)', () {
-    late FakeSyncServer server;
-    setUp(() => server = FakeSyncServer());
-
-    for (final (reason, block) in [
-      ('no_pro', ProBlock.noPro),
-      ('reauth', ProBlock.reauth),
-      ('owner_no_pro', ProBlock.ownerNoPro),
-    ]) {
-      test('reason=$reason ⇒ $block, không lỗi, bản ghi giữ chờ trên máy, vẫn kéo', () async {
-        final a = await device(server, 'u-$reason');
-        spend(a, cashOf(a), 12000);
-        expect(await a.sync.signIn(), isNull);
-        server.pushProReason = reason;
-        await a.sync.syncNow();
-        expect(a.state.phase, SyncPhase.idle);
-        expect(a.state.proBlock, block);
-        expect(a.state.pending, greaterThan(0));
-        expect(server.paths, contains('GET /api/v1/sync/pull'));
-
-        server.pushProReason = null;
-        await a.sync.syncNow();
-        expect(a.state.proBlock, isNull);
-        expect(a.state.pending, 0);
-      });
-    }
-
-    test('UIF2: mở app xoá khoá cục bộ của tính năng đã bỏ (tsu.pro_notice.*, tsu.signin_reminder.*)', () async {
-      final a = await device(server, 'u-legacy');
-      final store = a.c.read(tsuStoreProvider);
-      for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
-        await store.write(k, '1');
-      }
-      await store.write('tsu.installation_id_khac', 'giu');
-      a.c.invalidate(proProvider);
-      a.c.read(proProvider);
-      await Future<void>.delayed(Duration.zero);
-      for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
-        expect(await store.read(k), isNull, reason: k);
-      }
-      expect(await store.read('tsu.installation_id_khac'), 'giu');
-    });
-
-    test('can_sync=false ⇒ KHÔNG gọi đẩy (miễn phí không gửi dữ liệu lên mạng); mọi lượt gửi mã cài đặt', () async {
-      final a = await device(server, 'u-free');
-      spend(a, cashOf(a), 12000);
-      server.entitlements = {'enforce': true, 'status': 'ok', 'pro': false, 'can_sync': false, 'jws': null};
-      expect(await a.sync.signIn(), isNull);
-      await a.c.read(proProvider.notifier).refresh();
-      expect(a.c.read(proProvider).canSync, isFalse);
-      server.paths.clear();
-      await a.sync.syncNow();
-      expect(server.paths.where((p) => p.contains('/push')), isEmpty);
-      expect(a.state.proBlock, ProBlock.noPro);
-      expect(server.lastInstallation, matches(RegExp(r'^[A-Za-z0-9_-]{22}$')));
-      expect(server.lastPlatform, isNotNull);
-    });
-  });
-
-  // ---------------------------------------------------------------- Màn Pro theo kênh
 
   group('Màn Pro / Ủng hộ (PRODUCT_POLICY 3.3, 4.3, 7.5)', () {
-    Future<FakeStore> openPro(WidgetTester tester, DistChannel channel, Size size) async {
+    Future<FakeStore> openPro(
+      WidgetTester tester,
+      DistChannel channel,
+      Size size, {
+      Map<String, List<int>> keys = const {
+        testKid: [1],
+      },
+    }) async {
       await setSurface(tester, size);
       final sodium = await tester.runAsync(testSodium);
+      final pub = await tester.runAsync(testPublicKey);
       final services = makeServices(sodium!);
       services.vault.createAccount(testPassword);
       final shop = FakeStore();
@@ -479,6 +502,7 @@ void main() {
         extra: [
           distChannelProvider.overrideWithValue(channel),
           storePurchasesProvider.overrideWithValue(channel == DistChannel.play ? shop : null),
+          licensePublicKeysProvider.overrideWithValue(keys.isEmpty ? const {} : {testKid: pub!}),
         ],
       );
       GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/more/pro');
@@ -489,33 +513,71 @@ void main() {
     }
 
     for (final (name, size) in [('điện thoại', Size(390, 844)), ('máy tính', Size(1280, 800))]) {
-      testWidgets('ngoài cửa hàng: 490.000 ₫, điều khoản TRƯỚC nút mua, có trang Ủng hộ web ($name)', (tester) async {
+      testWidgets('ngoài cửa hàng: 490.000 ₫, điều khoản TRƯỚC nút mua, nhập .tsulic, Ủng hộ web ($name)', (
+        tester,
+      ) async {
         await openPro(tester, DistChannel.direct, size);
         final terms = find.byKey(const ValueKey('pro-terms'));
         final buy = find.byKey(const ValueKey('pro-buy'));
         expect(terms, findsOneWidget);
-        expect((tester.widget(terms) as Text).data, contains('490.000'));
         // Bộ định dạng tiền dùng dấu cách không ngắt trước "₫".
         expect(
-          (tester.widget(terms) as Text).data!.replaceAll('\u00a0', ' '),
+          (tester.widget(terms) as Text).data!.replaceAll(' ', ' '),
           startsWith('TsuMIND Pro 490.000 ₫ cho 1 năm, KHÔNG tự gia hạn.'),
         );
         expect(tester.getTopLeft(terms).dy, lessThan(tester.getTopLeft(buy).dy));
+        await scrollTo(tester, find.byKey(const Key('license.paste')));
+        expect(find.byKey(const Key('license.file')), findsOneWidget);
         await scrollTo(tester, find.byKey(const ValueKey('donate-web')));
         expect(find.byKey(const ValueKey('donate-web')), findsOneWidget);
       });
     }
 
-    testWidgets('bản Play: giá cửa hàng, KHÔNG có liên kết web; chưa đăng nhập ⇒ nút mua tắt + mời đăng nhập', (
+    testWidgets('ngoài cửa hàng, chưa có khoá công khai thật: KHÔNG bán Pro trên web, báo chưa nhận .tsulic', (
       tester,
     ) async {
-      await openPro(tester, DistChannel.play, const Size(390, 844));
+      await openPro(tester, DistChannel.direct, const Size(390, 844), keys: const {});
+      expect(find.byKey(const ValueKey('pro-buy')), findsNothing);
+      expect(find.byKey(const Key('license.paste')), findsNothing);
+      expect(find.textContaining('chưa nhận giấy phép .tsulic'), findsWidgets);
+    });
+
+    testWidgets('dán .tsulic hợp lệ ⇒ trạng thái Pro còn hạn', (tester) async {
+      await openPro(tester, DistChannel.direct, const Size(390, 844));
+      final text = await tester.runAsync(
+        () => signLicense(proUntil: DateTime.now().add(const Duration(days: 300)), issuedAt: DateTime.now()),
+      );
+      await scrollTo(tester, find.byKey(const Key('license.paste')));
+      await tester.tap(find.byKey(const Key('license.paste')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('license.paste.field')), text!);
+      await tester.tap(find.byKey(const Key('license.paste.ok')));
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump();
+      }
+      // Huy hiệu Pro có hoạt ảnh lặp ⇒ không pumpAndSettle sau khi Pro bật.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('Đã nhập giấy phép. Cảm ơn bạn!'), findsOneWidget);
+      final c = ProviderScope.containerOf(tester.element(find.byType(ProPage)));
+      expect(c.read(proProvider).isPro(DateTime.now()), isTrue);
+      expect(c.read(proProvider).status.proUntil, isNotNull);
+    });
+
+    testWidgets('bản Play: giá cửa hàng, KHÔNG có liên kết web, KHÔNG nhập .tsulic; mua được ngay (không đăng nhập)', (
+      tester,
+    ) async {
+      final shop = await openPro(tester, DistChannel.play, const Size(390, 844));
       final terms = find.byKey(const ValueKey('pro-terms'));
       expect((tester.widget(terms) as Text).data, startsWith('TsuMIND Pro 499.000 ₫ cho 1 năm'));
-      expect(find.text('Mua trên tsudev.com'), findsNothing);
       expect(find.byKey(const ValueKey('donate-web')), findsNothing);
-      expect(tester.widget<FilledButton>(find.byKey(const ValueKey('pro-buy'))).onPressed, isNull);
-      expect(find.text('Đăng nhập tài khoản TsuMIND để mua Pro hoặc ủng hộ.'), findsWidgets);
+      expect(find.byKey(const Key('license-card')), findsNothing);
+      await scrollTo(tester, find.byKey(const ValueKey('pro-buy')));
+      await tester.tap(find.byKey(const ValueKey('pro-buy')));
+      await tester.pump();
+      expect(shop.bought, [PlayIds.pro]);
       await scrollTo(tester, find.byKey(const ValueKey('donate-ung_ho_200k')));
       expect(find.byKey(const ValueKey('donate-ung_ho_200k')), findsOneWidget);
     });

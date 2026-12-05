@@ -138,10 +138,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreBody => 'Enter the 24 words separated by spaces.';
 
   @override
-  String get restoreNeedsSync =>
-      'Restoring data from the server arrives with sync (coming soon). For now, this only unlocks data already on this device.';
-
-  @override
   String get restoreInvalid => 'Invalid recovery phrase';
 
   @override
@@ -1059,7 +1055,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ratesInvalid => 'Invalid rate';
 
   @override
-  String get ratesNote => 'Rates are entered manually. Automatic updates via the Quly Thu Chi server arrive with sync.';
+  String get ratesNote => 'Rates are entered manually and stored on this device.';
 
   @override
   String ratesMissing(String codes) {
@@ -1458,175 +1454,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncTitle => 'Account & sync';
-
-  @override
-  String get syncWelcomeSignIn => 'Sign in to get your synced data';
-
-  @override
-  String get syncSignIn => 'Sign in with TsuMIND account';
-
-  @override
-  String get syncWaitingBrowser => 'Waiting for sign-in in the browser…';
-
-  @override
-  String get syncSignedOutTitle => 'Sync is off';
-
-  @override
-  String get syncSignedOutBody => 'Sign in to back up encrypted data to the server and share it across devices.';
-
-  @override
-  String get syncE2eeNote =>
-      'The server only receives ciphertext. Your encryption password and 24 words never leave the device.';
-
-  @override
-  String get syncStatusSyncing => 'Syncing…';
-
-  @override
-  String get syncStatusNever => 'Not synced yet';
-
-  @override
-  String syncStatusLast(String time) {
-    return 'Last synced $time';
-  }
-
-  @override
-  String syncPending(int n) {
-    return '$n changes waiting';
-  }
-
-  @override
-  String get syncQuotaFull => 'Sync storage is full';
-
-  @override
-  String syncRejected(int n) {
-    return '$n records rejected by the server';
-  }
-
-  @override
-  String get syncNow => 'Sync now';
-
-  @override
-  String get syncRetry => 'Retry';
-
-  @override
-  String get syncSignOut => 'Sign out';
-
-  @override
-  String get syncSignOutBody => 'Stop syncing on this device. Data on this device is kept.';
-
-  @override
-  String get syncSignOutConfirm =>
-      'Sign out of sync? This device is revoked on the server; data on this device is kept.';
-
-  @override
-  String get syncUsage => 'Server storage';
-
-  @override
-  String syncUsageDetail(int count, String recMb, String recQuota, String fileMb, String fileQuota) {
-    return '$count records · $recMb/$recQuota MB · files $fileMb/$fileQuota MB';
-  }
-
-  @override
-  String get syncDevices => 'Signed-in devices';
-
-  @override
-  String get syncThisDevice => 'This device';
-
-  @override
-  String syncLastSeen(String time) {
-    return 'Active $time';
-  }
-
-  @override
-  String get syncRevoke => 'Revoke';
-
-  @override
-  String syncRevokeConfirm(String name) {
-    return 'Revoke \"$name\"? That device is signed out immediately and can no longer sync.';
-  }
-
-  @override
-  String get syncExport => 'Export server data';
-
-  @override
-  String get syncExportBody => 'A JSON file of everything the server holds (still encrypted).';
-
-  @override
-  String get syncExportDone => 'Export saved';
-
-  @override
-  String get syncDeleteAccount => 'Delete sync account';
-
-  @override
-  String get syncDeleteBody => 'Deletes all server data after 30 days. Can be cancelled meanwhile.';
-
-  @override
-  String get syncDeleteConfirm =>
-      'Delete the sync account? After 30 days all ciphertext, keys and files on the server are permanently deleted. Meanwhile it is read-only and can be cancelled. Data on this device is not deleted.';
-
-  @override
-  String syncDeletionPending(int days) {
-    return 'Account will be deleted in $days days';
-  }
-
-  @override
-  String get syncDeletionCancel => 'Cancel deletion';
-
-  @override
-  String get syncNoRemoteAccount => 'This account has no synced data yet. Create a new encryption password.';
-
-  @override
-  String get syncUnlockRemoteTitle => 'Open synced data';
-
-  @override
-  String get syncUnlockRemoteBody =>
-      'Enter the encryption password (or 24 recovery words) you set on your other device.';
-
-  @override
-  String get syncRemoteInvalid => 'The key data on the server is invalid.';
-
-  @override
-  String get syncErrNetwork => 'Can\'t reach the server. Will retry later.';
-
-  @override
-  String get syncErrTls =>
-      'Insecure connection (server certificate mismatch). Sync stopped; data on this device still works.';
-
-  @override
-  String get syncErrSignedOut => 'Session ended or this device was revoked. Please sign in again.';
-
-  @override
-  String get syncErrDenied => 'Sign-in was declined.';
-
-  @override
-  String get syncErrNoBrowser => 'Couldn\'t open a browser.';
-
-  @override
-  String get syncErrRateLimited => 'Too many requests. Try again in a few minutes.';
-
-  @override
-  String get syncErrGeneric => 'Sync failed. Will retry later.';
-
-  @override
-  String get syncBlockDifferentAccount =>
-      'The sync account already holds data encrypted with a DIFFERENT key than this device. The two will not be mixed: back up, then reset the app and choose \"Sign in to get your synced data\", or sign out.';
-
-  @override
-  String get syncBlockIdentityChanged =>
-      'The encryption key on the server changed unexpectedly. Sync stopped to protect your data. If you didn\'t reset your account, please contact us.';
-
-  @override
-  String get syncBlockRollback => 'Server data was rolled back unexpectedly. Sync stopped to protect your data.';
-
-  @override
-  String get syncBlockPendingDeletion => 'Account is pending deletion - the server accepts no new changes.';
-
-  @override
-  String get syncBlockOtherUser =>
-      'This device already syncs with another TsuMIND account. Sign in with that account or reset the app.';
-
-  @override
   String get autoImportTitle => 'Auto import';
 
   @override
@@ -1778,46 +1605,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreAutoImport => 'Auto import';
 
   @override
-  String get emailTitle => 'Email forwarding';
-
-  @override
-  String get emailExplain =>
-      'Forward your bank\'s transaction emails to a private address; the app turns them into transactions to review. Off by default.';
-
-  @override
-  String get emailNeedSignIn => 'Sign in to sync to use this';
-
-  @override
-  String get emailEnable => 'Turn on email forwarding';
-
-  @override
-  String get emailDisclosure =>
-      'This is the ONLY exception to end-to-end encryption: email travels the Internet unencrypted, and the Quly Thu Chi server sees the content for a few milliseconds while sealing it with your key. The server never stores the plain text; sealed mail is deleted once the app downloads it or after 30 days. Forward only transaction alerts, never mail with passwords/OTPs.';
-
-  @override
-  String get emailCopy => 'Copy';
-
-  @override
-  String get emailCopied => 'Address copied';
-
-  @override
-  String get emailRotate => 'New address';
-
-  @override
-  String get emailRotateConfirm =>
-      'The current address stops accepting mail immediately. You\'ll need to update the forwarding rule in your mailbox.';
-
-  @override
-  String get emailDisable => 'Turn off';
-
-  @override
-  String get emailDisableConfirm => 'Turn off email forwarding? The address and any undownloaded mail are deleted.';
-
-  @override
-  String get emailWarning =>
-      'E2EE exception: the server sees email content while sealing it. Keep the address private - anyone who knows it can send mail to it.';
-
-  @override
   String get copied => 'Copied';
 
   @override
@@ -1838,29 +1625,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currencyNone => 'No matching currency.';
 
   @override
-  String get guestModeNote =>
-      'Without signing in you can use every feature in guest mode: data stays on this device, encrypted with your password.';
-
-  @override
-  String get welcomeGuest => 'Use now without an account';
-
-  @override
-  String get welcomeGuestNote => 'Guest mode: data stays on this device. You can sign in to sync at any time.';
-
-  @override
-  String get signInGoogle => 'Continue with Google';
-
-  @override
-  String get signInGithub => 'Continue with GitHub';
-
-  @override
-  String get signInApple => 'Continue with Apple';
-
-  @override
-  String get signInTsuMind => 'TsuMIND account (email)';
-
-  @override
-  String get signInLastUsed => 'You used this last time';
+  String get welcomeGuestNote => 'No account needed: data stays on this device. Back up to a file any time under Data.';
 
   @override
   String get signInOr => 'or';
@@ -2531,213 +2296,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shareTitle => 'Shared wallet';
-
-  @override
-  String get shareMembersEntry => 'Sharing and members';
-
-  @override
-  String get shareBadge => 'Shared';
-
-  @override
-  String get shareIntro =>
-      'Invite family members to record in this wallet together. The wallet key is handed over end-to-end encrypted: the server only sees ciphertext and cannot read amounts or notes.';
-
-  @override
-  String get shareStart => 'Share this wallet';
-
-  @override
-  String get shareNeedSignIn => 'Sign in and sync to use shared wallets.';
-
-  @override
-  String get shareGoSignIn => 'Go to Account and sync';
-
-  @override
-  String get shareNotLoaded => 'Could not load the member list.';
-
-  @override
-  String get shareRetry => 'Retry';
-
-  @override
-  String get shareMembers => 'Members';
-
-  @override
-  String get shareInvites => 'Open invitations';
-
-  @override
-  String get shareInvite => 'Invite a member';
-
-  @override
-  String get shareRoleOwner => 'Owner';
-
-  @override
-  String get shareRoleEditor => 'Editor';
-
-  @override
-  String get shareRoleViewer => 'Viewer';
-
-  @override
-  String get shareRoleEditorHint => 'Add, edit and delete transactions in the wallet';
-
-  @override
-  String get shareRoleViewerHint => 'View only';
-
-  @override
-  String shareYourRole(String role) {
-    return 'Your role: $role';
-  }
-
-  @override
-  String get shareYou => 'You';
-
-  @override
-  String shareSafetyCode(String code) {
-    return 'Safety code: $code';
-  }
-
-  @override
-  String shareMySafetyCode(String code) {
-    return 'Your safety code: $code. Compare safety codes by phone or in person with people in this wallet.';
-  }
-
-  @override
-  String shareChangeTo(String role) {
-    return 'Change to $role';
-  }
-
-  @override
-  String get shareRemove => 'Remove from wallet';
-
-  @override
-  String shareRemoveConfirm(String name) {
-    return 'Remove $name? The wallet gets a new key and is re-encrypted; this person can no longer read new data.';
-  }
-
-  @override
-  String get shareRemoved => 'Removed and the wallet key was rotated.';
-
-  @override
-  String get shareInviteWaiting => 'Waiting for the recipient';
-
-  @override
-  String shareInviteAccepted(String name) {
-    return '$name accepted - finishing up';
-  }
-
-  @override
-  String get shareInviteCancel => 'Cancel invitation';
-
-  @override
-  String get shareInviteRoleTitle => 'Invite as';
-
-  @override
   String get shareInviteCreate => 'Create invitation';
 
   @override
-  String get shareInviteCodeTitle => 'Send the invitation code';
-
-  @override
-  String get shareInviteCodeBody =>
-      'Send this code or link privately, or let them scan the QR code. It works once within 7 days. Anyone with the code can accept, so do not post it publicly.';
-
-  @override
-  String get shareCopyCode => 'Copy code';
-
-  @override
-  String get shareCopyLink => 'Copy link';
-
-  @override
-  String get shareCopied => 'Copied.';
-
-  @override
-  String get shareLeave => 'Leave shared wallet';
-
-  @override
-  String shareLeaveConfirm(String name) {
-    return 'Leave \"$name\"? The wallet\'s data will be removed from this device.';
-  }
-
-  @override
-  String get shareLeft => 'You left the shared wallet.';
-
-  @override
-  String get shareReadOnlyNote => 'Shared wallet: only the owner can edit wallet details.';
-
-  @override
-  String shareBadInvites(int count) {
-    return 'Cancelled $count invitation(s) because the proof did not match (someone may not have the real code).';
-  }
-
-  @override
   String get joinTitle => 'Join a shared wallet';
-
-  @override
-  String get joinCodeLabel => 'Invitation code or link';
-
-  @override
-  String get joinPreview => 'View invitation';
-
-  @override
-  String get joinInvalidCode => 'The invitation code is not valid.';
-
-  @override
-  String joinFrom(String name) {
-    return 'Invitation from $name';
-  }
-
-  @override
-  String joinRole(String role) {
-    return 'Role: $role';
-  }
-
-  @override
-  String get joinAccept => 'Join';
-
-  @override
-  String get joinSent => 'Invitation accepted. The wallet appears once the owner opens the app.';
-
-  @override
-  String get joinPending => 'Waiting for the owner';
-
-  @override
-  String get joinOwnerUnknown => 'the owner';
-
-  @override
-  String get joinAlreadyAccepted => 'You already accepted this invitation.';
-
-  @override
-  String get shareErrInviteGone => 'The invitation does not exist or has expired.';
-
-  @override
-  String get shareErrInviteTaken => 'Someone else already used this invitation. Ask the owner for a new code.';
-
-  @override
-  String get shareErrInviteOwn => 'This invitation is for your own wallet.';
-
-  @override
-  String get shareErrAlreadyMember => 'You are already in this wallet.';
-
-  @override
-  String get shareErrNoKeys => 'Sync once to upload your encryption keys first.';
-
-  @override
-  String get shareErrLimit => 'The limit of shared wallets or members was reached.';
-
-  @override
-  String get shareErrStale => 'The wallet just changed. Sync and try again.';
-
-  @override
-  String get shareErrMissingSecret =>
-      'This device lacks a member\'s sharing secret. Sync, or try on the device that created the invitation.';
-
-  @override
-  String get shareErrForbidden => 'Only the owner can do this.';
-
-  @override
-  String get errReadOnly => 'You can only view this shared wallet.';
-
-  @override
-  String get errOwnerOnly => 'Only the owner can edit shared wallet details.';
 
   @override
   String get attTitle => 'Receipt photos';
@@ -2761,7 +2323,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attPrivacy =>
-      'Photos are resized, stripped of GPS location and camera details, then encrypted on this device before syncing.';
+      'Photos are resized, stripped of GPS location and camera details, then encrypted on this device.';
 
   @override
   String get attNewHint => 'Photos will be attached when you save the transaction.';
@@ -2770,18 +2332,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attProcessing => 'Processing photo…';
 
   @override
-  String get attPending => 'Not synced yet - the photo is stored safely on this device';
-
-  @override
-  String get attProBlocked => 'Syncing photos requires TsuMIND Pro. Photos stay fully stored on this device.';
-
-  @override
-  String attFilesPending(int count) {
-    return '$count photos waiting to sync (stored on this device)';
-  }
-
-  @override
-  String get attNotAvailable => 'This photo isn\'t on this device yet. Sign in to sync to download it.';
+  String get attNotAvailable => 'This photo isn\'t on this device (it was not downloaded before server sync ended).';
 
   @override
   String get attOpenFailed => 'Couldn\'t open the photo (damaged or not from this transaction).';
@@ -2834,22 +2385,63 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are on the free version: every feature works on this device, and data stays on this device only.';
 
   @override
+  String get proStatusActiveStore => 'Pro is active (Google Play plan)';
+
+  @override
+  String get proFeatBadge => 'Pro badge on your devices (can be hidden)';
+
+  @override
+  String get proFeatSupport => 'Support the author of this open-source app';
+
+  @override
+  String get proFeatFree => 'All features and data stay free, no account needed';
+
+  @override
+  String get proBadgeShow => 'Show badge';
+
+  @override
+  String get proBadgeShowSub => 'Hiding the badge does not affect your Pro plan.';
+
+  @override
+  String get proLicenseTitle => 'TsuMIND Pro license (.tsulic)';
+
+  @override
+  String get proLicenseBody =>
+      'Buying on the TsuMIND website gives you a .tsulic license. Import it to turn on Pro on this device - no account, no network.';
+
+  @override
+  String get proLicenseUnavailable =>
+      'This version cannot accept .tsulic licenses yet. Please update when a new version is out.';
+
+  @override
+  String get proLicenseFile => 'Choose file';
+
+  @override
+  String get proLicensePaste => 'Paste code';
+
+  @override
+  String get proLicensePasteHint => 'Paste the license text';
+
+  @override
+  String get proLicenseScan => 'Scan QR code';
+
+  @override
+  String get proLicenseScanHint => 'Point the camera at the license QR code.';
+
+  @override
+  String get proLicenseImport => 'Import';
+
+  @override
+  String get proLicenseOk => 'License imported. Thank you!';
+
+  @override
+  String get proLicenseBad => 'This license is not valid for Quly Thu Chi.';
+
+  @override
+  String get proLicenseRevoked => 'This license has been revoked.';
+
+  @override
   String get proFeaturesTitle => 'TsuMIND Pro includes';
-
-  @override
-  String get proFeatSync => 'End-to-end encrypted cloud sync and backup across devices';
-
-  @override
-  String get proFeatShared => 'Create shared wallets and invite family (invitees don\'t need Pro)';
-
-  @override
-  String get proFeatAttach => 'Receipt photo sync and auto-import inbox';
-
-  @override
-  String get proFeatQuota => '200 MiB of data + 1 GiB of photos';
-
-  @override
-  String get proFeatOneAccount => 'One plan for every TsuMIND app on the same account';
 
   @override
   String get proPlanYear => 'TsuMIND Pro - 1 year';
@@ -2869,15 +2461,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proBuyWeb => 'Buy on the TsuMIND website';
 
   @override
-  String get proCheckAgain => 'I\'ve paid - check again';
-
-  @override
-  String get proSignInFirst => 'Sign in with your TsuMIND account to buy Pro or donate.';
-
-  @override
-  String get proSignIn => 'Sign in';
-
-  @override
   String get proAppStoreSoon =>
       'In-app purchase on iPhone/iPad will be available when the app launches on the App Store.';
 
@@ -2885,13 +2468,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proStoreUnavailable => 'The store isn\'t available right now. Please try again later.';
 
   @override
-  String get proOutcomeVerified => 'Thank you! Your purchase is confirmed.';
+  String get proOutcomeVerified => 'Thank you! The transaction is complete.';
 
   @override
   String get proOutcomePending => 'Your purchase is waiting for confirmation. The app will check again automatically.';
-
-  @override
-  String get proOutcomeInvalid => 'This purchase couldn\'t be confirmed.';
 
   @override
   String get proOutcomeError => 'Couldn\'t start the purchase. Please try again.';
@@ -2906,42 +2486,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateWeb => 'Support on the TsuMIND website';
 
   @override
-  String proServerDataUntil(String date) {
-    return 'Your cloud copy can be downloaded until $date, then it is deleted. Data on this device is not affected.';
-  }
-
-  @override
-  String get proBlockNoPro => 'Cloud sync requires TsuMIND Pro. Your data stays fully stored on this device.';
-
-  @override
-  String get proBlockReauth =>
-      'Please sign in again to confirm your TsuMIND Pro plan. Your data stays fully stored on this device.';
-
-  @override
-  String get proBlockOwner =>
-      'The shared wallet\'s owner doesn\'t have TsuMIND Pro, so shared wallet changes can\'t sync yet. They stay saved on this device.';
-
-  @override
-  String get proSeePlans => 'See Pro plans';
-
-  @override
-  String get proSignInAgain => 'Sign in again';
-
-  @override
-  String get proPurgeTitle => 'Your cloud copy will be deleted soon';
-
-  @override
-  String proPurgeBody(int days, String date) {
-    return 'Your TsuMIND Pro has expired. Your cloud copy will be deleted in $days days (on $date). Data on this device stays intact. Renew to keep it, or download it before then.';
-  }
-
-  @override
-  String get proClose => 'Close';
-
-  @override
-  String get proRenew => 'Renew';
-
-  @override
   String get importPdfPasswordTitle => 'Password-protected PDF statement';
 
   @override
@@ -2954,79 +2498,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get importPdfNoText =>
       'This PDF has no text layer (scanned image). Download the electronic PDF, CSV or Excel statement from your bank, or capture pages under Auto import > Receipt.';
-
-  @override
-  String get xdScanTitle => 'Scan to sign in';
-
-  @override
-  String get xdScanHint =>
-      'On a computer signed in to your TsuMIND account, open Account ⇒ Security ⇒ QR code, then point the camera at the code.';
-
-  @override
-  String get xdNotTsuMind => 'This QR code is not from TsuMIND.';
-
-  @override
-  String get xdApproveElsewhere =>
-      'This code is for signing in the other device. Scan it with your phone camera (opens in a browser signed in to your TsuMIND account), or use the QR code under Account ⇒ Security on a signed-in device.';
-
-  @override
-  String get xdBrowserFailed => 'Could not open the browser. Please try again.';
-
-  @override
-  String get xdContinueTitle => 'Confirmed in the browser?';
-
-  @override
-  String get xdContinueBody =>
-      'When the browser says you\'re signed in, tap Continue to finish signing in to Quly Thu Chi. The QR code only signs in your account - your data still unlocks with your password or 24 recovery words.';
-
-  @override
-  String get xdContinue => 'Continue';
-
-  @override
-  String get xdScanAccount => 'Scan to sign in';
-
-  @override
-  String get shutdownTitle => 'Đồng bộ qua máy chủ sắp ngừng';
-
-  @override
-  String get shutdownBody =>
-      'Quly Thu Chi chuyển sang giữ dữ liệu hoàn toàn trên thiết bị. Bản cập nhật kế tiếp sẽ gỡ đăng nhập và đồng bộ qua máy chủ. Hãy kéo mọi dữ liệu và ảnh đính kèm về máy này rồi lưu một tệp sao lưu mã hóa.';
-
-  @override
-  String get shutdownLocalNote =>
-      'Dữ liệu đã có trên máy vẫn giữ nguyên và dùng bình thường. Ảnh đính kèm được tải về máy; tệp sao lưu chưa gồm ảnh.';
-
-  @override
-  String get shutdownAction => 'Kéo về và sao lưu';
-
-  @override
-  String get shutdownPulling => 'Đang kéo dữ liệu và ảnh về…';
-
-  @override
-  String get shutdownPulled => 'Đã kéo về đủ dữ liệu';
-
-  @override
-  String shutdownDownloaded(int n) {
-    return 'Đã tải $n ảnh về máy';
-  }
-
-  @override
-  String shutdownNotOnServer(int n) {
-    return '$n ảnh không còn trên máy chủ';
-  }
-
-  @override
-  String shutdownFailed(int n) {
-    return '$n ảnh tải về bị lỗi, chưa lưu - bấm lại để thử';
-  }
-
-  @override
-  String get shutdownPartialTitle => 'Chưa kéo về đủ';
-
-  @override
-  String get shutdownPartialBody =>
-      'Vẫn lưu tệp sao lưu với dữ liệu đang có trên máy? Khi có mạng, bấm \"Kéo về và sao lưu\" lần nữa để lấy phần còn thiếu.';
-
-  @override
-  String get shutdownPartialSave => 'Vẫn lưu sao lưu';
 }

@@ -32,6 +32,18 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
 
 ## [Chưa phát hành]
 
+### Đổi
+- **Không còn tài khoản và máy chủ** (ADR-0025): gỡ đăng nhập, đồng bộ qua máy chủ, email chuyển tiếp, lời mời và quản lý
+  thành viên ví chung. Mọi dữ liệu đã có trên máy giữ nguyên; ví chung cũ trở thành ví của máy này (giữ khoá, ghi được).
+  Lần mở đầu tiên của bản này xoá mã đăng nhập, mã cài đặt và trạng thái đồng bộ cũ khỏi máy. Màn chào chỉ còn "Bắt đầu"
+  và "Khôi phục từ tệp sao lưu".
+- **TsuMIND Pro trên thiết bị**: bản Google Play mua và kiểm gói Pro ngay bằng Google Play (không cần tài khoản); bản ngoài
+  cửa hàng nhập giấy phép `.tsulic` bằng chọn tệp, dán mã hoặc quét QR (bật khi có khoá kiểm giấy phép chính thức). Ẩn/hiện
+  huy hiệu ở màn Pro. Trang Pro/Ủng hộ chuyển sang `tsumind.com`.
+
+### Gỡ
+- Thẻ "Đồng bộ qua máy chủ sắp ngừng" (bản 26.12.0502-beta.1), "Quét để đăng nhập", thông báo xoá bản sao đám mây.
+
 ## [26.12.0502-beta.1] - 05/12/2026
 
 Thẻ `v26.12.0501-beta.1` không thành bản phát hành: workflow kiểm phiên bản Windows trượt với ngày 01-09 (sửa trong bản này).
