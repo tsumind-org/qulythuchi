@@ -87,7 +87,12 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       `ENTITLEMENTS_URL`/`_STATUS_URL` sang `https://tsumind.com` (cùng `kid` JWKS - rà soát
       `docs/security-reviews/20261205-b9-issuer-tsumind.md`); app/site đã ở `tsumind.com` từ NB1b-2. Ghim CA app đã gỡ cùng mã
       đồng bộ. Còn: email (mục kế, TM10), `PUBLIC_ORIGIN`/route/CORS host cũ giữ tới TM11/NB1d, 👤 đo đăng nhập thật sau deploy.
-- [ ] **Email** `security@`/`contact@tsudev.com` → `@tsumind.com`. Mở khoá: TM10.
+- [x] **Email** `security@`/`contact@tsudev.com` → `@tsumind.com`. Mở khoá: TM10.
+      Xong 06/12/2026 (nhánh `feat/tm7b-email-tsumind`): TM10 phần email đã xong (Email Routing `contact@`/`security@` trong
+      `tsumind-infra` `iac/zone-tsumind/zone.json`). Đổi `security.txt` + `check-dist.mjs`, trang `bao-mat`/`privacy`/`security`,
+      hồ sơ cửa hàng, `package-linux.sh`. Kèm URL sót của B9: README, `packaging/package.json`, mẫu báo lỗi, DAST (ZAP quét host mới,
+      VirusTotal kiểm cả hai), `brand.json` `domain` (og-image sinh lại). GIỮ: dòng lịch sử `antivirus.md` (thư đã gửi), `trust.json`
+      (liên kết số đo theo ngày, đo lại khi làm mới), kiểm 301 host cũ trong `deploy.yml`.
 - [ ] **B10 updater + gói**: kênh cập nhật `*.tsumind.com`; manifest gói lần đầu phát hành dùng `tsumind.QulyThuChi`.
       Mở khoá: B8 + B9.
 - [x] **Gói `tsumind_ui`** thay `tsudev_ui` (import, khoá `tsu-sign-in-tsudev`). Xong 01/12/2026 (phiếu UIF2): ghim

@@ -12,10 +12,10 @@
 | Package / mã app | `com.tsumind.qulythuchi` (Android/iOS, từ B8 05/12/2026); Linux/macOS giữ `com.tsudev.qulythuchi` (thư mục dữ liệu + kho khoá D3, TSUMIND_MIGRATION 0.5.1) | `apps/app/android/app/build.gradle.kts` `applicationId`; `docs/PLAN.md` Phase TM7b B8 |
 | Nhà phát triển | TsuMIND (tài khoản Play cá nhân `6673606179625007616`) | phiếu GP1 mục 1 |
 | Danh mục | Ứng dụng › **Tài chính** (Finance) | bản chất app: sổ thu chi cá nhân |
-| Website | `https://qulythuchi.tsudev.com` | ADR-0013 |
-| Email liên hệ | `contact@tsudev.com` | chân trang site, `SECURITY.md` |
+| Website | `https://qulythuchi.tsumind.com` | ADR-0013 |
+| Email liên hệ | `contact@tsumind.com` | chân trang site, `SECURITY.md` |
 | Chính sách quyền riêng tư | `https://qulythuchi.tsumind.com/privacy/` (NB1b-3, ADR-0025: chính sách riêng của app, không thu thập dữ liệu; 👤 đổi URL trong Play Console khi phát hành bản NB1b) | `apps/site/src/pages/privacy.astro` |
-| Xoá tài khoản / dữ liệu | Trang `https://qulythuchi.tsudev.com/bao-mat#xoa-tai-khoan` và `#xoa-du-lieu`: trong app Thêm › Tài khoản & đồng bộ › Xóa tài khoản đồng bộ (30 ngày đổi ý); tài khoản TsuMIND ở `https://tsudev.com/settings/security` | phiếu GP1 mục 4.2; ADR-0010 |
+| Xoá tài khoản / dữ liệu | Trang `https://qulythuchi.tsumind.com/bao-mat#xoa-tai-khoan` và `#xoa-du-lieu`: trong app Thêm › Tài khoản & đồng bộ › Xóa tài khoản đồng bộ (30 ngày đổi ý); tài khoản TsuMIND ở `https://tsumind.com/settings/security` | phiếu GP1 mục 4.2; ADR-0010 |
 | Giấy phép | AGPL-3.0-only, mã nguồn `https://github.com/tsumind-org/qulythuchi` | ADR-0005 |
 | Ngôn ngữ app | Tiếng Việt (mặc định), English | `apps/app/lib/l10n/*.arb` |
 | Icon | `assets/store/play-icon-512.png` (sinh từ `assets/brand/source/logo-qulythuchi.png`) | `BRAND_ASSETS.md` mục 15 |
@@ -62,7 +62,7 @@ TSUMIND PRO (TÙY CHỌN)
 
 Bạn cũng có thể ủng hộ nhà phát triển bằng một khoản tùy chọn trong app.
 
-Bảo mật và quyền riêng tư: https://qulythuchi.tsudev.com/bao-mat
+Bảo mật và quyền riêng tư: https://qulythuchi.tsumind.com/bao-mat
 ```
 
 **Mô tả đầy đủ** - en:
@@ -100,7 +100,7 @@ Multi-device sync and end-to-end encrypted cloud backup, shared family wallets, 
 
 You can also support the developer with an optional tip in the app.
 
-Security and privacy: https://qulythuchi.tsudev.com/bao-mat
+Security and privacy: https://qulythuchi.tsumind.com/bao-mat
 ```
 
 ## 3. Hành vi thật (cơ sở cho tờ khai)

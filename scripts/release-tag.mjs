@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Gắn thẻ cho MỖI lần phát hành production (Worker + web app + site) của qulythuchi.tsudev.com.
+// Gắn thẻ cho MỖI lần phát hành production (Worker + web app + site) của qulythuchi.tsumind.com.
 //
 // Phần web/máy chủ của qulythuchi triển khai liên tục, không có bản phát hành dạng tệp (app cài đặt có thẻ `vYY.M.DDNN`
 // riêng khi phát hành - P10). "Bản đang chạy trên production" vẫn phải có một tên duy nhất trong git để đối chiếu được
@@ -83,7 +83,7 @@ function main() {
   const range = prev ? `${prev}..HEAD` : 'HEAD~20..HEAD';
   const lines = git('log', '--first-parent', '--format=- %s', range).split('\n').filter(Boolean);
   const msg = [
-    `qulythuchi.tsudev.com ${name}`,
+    `qulythuchi.tsumind.com ${name}`,
     '',
     `Production deployment at ${t.hm} ${t.d}/${t.m}/${t.y} (UTC+7), commit ${head.slice(0, 12)}.`,
     prev ? `Changes since ${prev}:` : 'Changes (first tagged deployment, last 20 commits on main):',

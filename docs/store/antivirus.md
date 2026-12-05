@@ -26,7 +26,7 @@ Cynet/Skyhigh gắn cờ theo hành vi/điểm học máy - không làm tệp zi
 ```text
 Hello AhnLab V3 team,
 
-We are TsuMIND (https://tsudev.com), the publisher of the files below. AhnLab-V3 on VirusTotal reports them as
+We are TsuMIND (https://tsumind.com), the publisher of the files below. AhnLab-V3 on VirusTotal reports them as
 Trojan/Win.Generic.C5980531. We believe this is a false positive and kindly ask you to review and whitelist them.
 
 1) qulythuchi_26.11.2401-beta.1_windows-x64-portable.zip
@@ -49,11 +49,11 @@ SHA256SUMS.txt signed with Sigstore. Each file carries SLSA build provenance, ve
   gh attestation verify <file> -R tsumind-org/qulythuchi
 The files are not yet Authenticode-signed.
 
-Please reply to security@tsudev.com if you need anything else.
+Please reply to security@tsumind.com if you need anything else.
 
 Thank you,
 TsuMIND
-https://tsudev.com
+https://tsumind.com
 ```
 
 ## 2. Cynet - email soc@cynet.com (tuỳ chọn - cờ chỉ trên DLL lẻ, không trên tệp phát hành)
@@ -63,7 +63,7 @@ https://tsudev.com
 ```text
 Hello Cynet team,
 
-We are TsuMIND (https://tsudev.com). Cynet on VirusTotal reports the following DLLs, shipped inside our open-source
+We are TsuMIND (https://tsumind.com). Cynet on VirusTotal reports the following DLLs, shipped inside our open-source
 app Quly Thu Chi (https://github.com/tsumind-org/qulythuchi), as "Malicious (score: 100)". They are well-known
 open-source libraries; we believe these are false positives and kindly ask you to review them.
 
@@ -77,11 +77,11 @@ open-source libraries; we believe these are false positives and kindly ask you t
 Release: https://github.com/tsumind-org/qulythuchi/releases/tag/v26.11.2401-beta.1 (SHA256SUMS.txt signed with
 Sigstore; SLSA provenance: gh attestation verify <file> -R tsumind-org/qulythuchi).
 
-Please reply to security@tsudev.com if you need anything else.
+Please reply to security@tsumind.com if you need anything else.
 
 Thank you,
 TsuMIND
-https://tsudev.com
+https://tsumind.com
 ```
 
 ## 3. Sau khi hãng gỡ cờ

@@ -59,13 +59,13 @@ cat > "$pkg/DEBIAN/control" <<EOF
 Package: $name
 Version: $ver-1
 Architecture: amd64
-Maintainer: TsuMIND <contact@tsudev.com>
+Maintainer: TsuMIND <contact@tsumind.com>
 Installed-Size: $size
 Depends: libc6 (>= $glibc), libgtk-3-0 | libgtk-3-0t64, libsecret-1-0
 Recommends: tesseract-ocr, tesseract-ocr-vie
 Section: misc
 Priority: optional
-Homepage: https://qulythuchi.tsudev.com
+Homepage: https://qulythuchi.tsumind.com
 Description: Quly Thu Chi - quản lý thu chi cá nhân mã hoá đầu cuối
  Ghi thu chi, ngân sách, mục tiêu, báo cáo; dữ liệu mã hoá trên máy và khi
  đồng bộ. Mã nguồn AGPL-3.0: https://github.com/tsumind-org/qulythuchi

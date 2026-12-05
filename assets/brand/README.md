@@ -31,4 +31,4 @@ nền đặc `solidBg` bo góc cho mọi bản "icon", vì navy `#122545` của 
 | `apps/app/assets/brand/` | `logo-qulythuchi-256.png` (giao diện, PDF xuất, icon cửa sổ Linux), `logo-tsumind-128.png` (khối nhà làm) |
 | `assets/brand/app/` | Bộ đóng gói desktop: `qulythuchi.ico`, `qulythuchi.icns`, `linux/qulythuchi-<cỡ>.png` |
 
-URL logo công khai cho danh bạ tsudev.com/apps (mục 15.6): `https://qulythuchi.tsudev.com/brand/logo-qulythuchi.png`.
+URL logo công khai cho danh bạ tsudev.com/apps (mục 15.6): `https://qulythuchi.tsumind.com/brand/logo-qulythuchi.png`.
