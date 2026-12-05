@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -23,8 +24,12 @@ final class ErrorLog {
   /// Số khung ngăn xếp tối đa mỗi mục.
   static const maxFrames = 25;
 
+  /// Gom các lần ghi đĩa khi lỗi dồn dập (lỗi ở mỗi khung hình ⇒ tối đa một lần ghi mỗi [persistDelay]).
+  static const persistDelay = Duration(seconds: 2);
+
   final List<ErrorEntry> _entries = [];
   SharedPreferences? _prefs;
+  Timer? _pending;
 
   /// Gắn kho lưu: nạp mục của các lần chạy trước, ghi bù mục phát sinh trước khi gắn.
   void attach(SharedPreferences prefs) {
@@ -36,12 +41,14 @@ final class ErrorLog {
     }
     _entries.insertAll(0, earlier);
     _trim();
-    _persist();
+    _persistNow();
   }
 
   /// Gỡ kho lưu và xoá bộ nhớ (chỉ dùng trong test).
   @visibleForTesting
   void resetForTest() {
+    _pending?.cancel();
+    _pending = null;
     _prefs = null;
     _entries.clear();
   }
@@ -70,6 +77,8 @@ final class ErrorLog {
 
   /// Xoá toàn bộ nhật ký (trên máy).
   Future<void> clear() async {
+    _pending?.cancel();
+    _pending = null;
     _entries.clear();
     await _prefs?.remove(prefsKey);
   }
@@ -79,6 +88,17 @@ final class ErrorLog {
   }
 
   void _persist() {
+    if (_prefs == null || _pending != null) return;
+    _pending = Timer(persistDelay, _persistNow);
+  }
+
+  /// Ghi ngay (gắn kho, test). Bình thường đi qua [_persist] để gom.
+  @visibleForTesting
+  void flush() => _persistNow();
+
+  void _persistNow() {
+    _pending?.cancel();
+    _pending = null;
     final prefs = _prefs;
     if (prefs == null) return;
     prefs.setStringList(prefsKey, [for (final e in _entries) e.encode()]).ignore();
@@ -88,7 +108,7 @@ final class ErrorLog {
   void installGlobalHandlers() {
     final previousFlutter = FlutterError.onError;
     FlutterError.onError = (details) {
-      record(details.exception, details.stack, source: 'flutter', where: details.library);
+      record(details.exception, details.stack, source: 'flutter', where: safeLibraryLabel(details.library));
       if (previousFlutter != null) {
         previousFlutter(details);
       } else {
@@ -152,15 +172,28 @@ final class ErrorEntry {
 }
 
 final _homePath = RegExp(
-  r'(/home/|/Users/|[A-Za-z]:[/\\]Users[/\\]|/data/user/\d+/|/data/data/)[^/\\\s:]+',
+  r'(/home/|/Users/|[A-Za-z]:[/\\]Users[/\\]|/data/user/\d+/|/data/data/|/data/app/)[^/\\\s:]+',
   caseSensitive: false,
 );
+
+/// Thư mục cài app Android `/data/app/~~<ngẫu nhiên>==/<gói>-<ngẫu nhiên>==/`: chuỗi ngẫu nhiên theo lần cài ⇒ gần như định danh máy.
+final _androidInstall = RegExp(r'/data/app/[^\s)]*?/lib/');
+
+/// `FlutterErrorDetails.library` của framework là chuỗi cố định ("widgets library"); gói khác đặt gì cũng được ⇒ chỉ giữ khi đúng
+/// khuôn chữ thường ngắn.
+String safeLibraryLabel(String? library) {
+  if (library == null) return 'other';
+  return RegExp(r'^[a-z ]{1,40}$').hasMatch(library) ? library : 'other';
+}
 
 /// Làm sạch vết ngăn xếp: tối đa [ErrorLog.maxFrames] khung, che phần thư mục người dùng/gói trong đường dẫn.
 List<String> sanitizeStack(StackTrace? stack) {
   if (stack == null) return const [];
   final lines = stack.toString().split('\n').map((l) => l.trimRight()).where((l) => l.isNotEmpty);
-  return [for (final l in lines.take(ErrorLog.maxFrames)) l.replaceAllMapped(_homePath, (m) => '${m[1]}<…>')];
+  return [
+    for (final l in lines.take(ErrorLog.maxFrames))
+      l.replaceAll(_androidInstall, '/data/app/<…>/lib/').replaceAllMapped(_homePath, (m) => '${m[1]}<…>'),
+  ];
 }
 
 /// Văn bản báo lỗi để người dùng tự xem, lưu tệp, rồi tự gửi.

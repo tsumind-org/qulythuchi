@@ -1,3 +1,4 @@
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qulythuchi/diagnostics/error_log.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -24,6 +25,7 @@ void main() {
     expect(report, contains('FormatException'));
     expect(report, isNot(contains('1.234.567')));
     expect(report, isNot(contains('bí mật')));
+    log.flush();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList(ErrorLog.prefsKey)!.join(), isNot(contains('bí mật')));
   });
@@ -33,13 +35,16 @@ void main() {
       StackTrace.fromString(
         '#0 a (file:///home/nguyenvana/app/lib/x.dart:1:1)\n'
         '#1 b (C:\\Users\\Tran Thi B\\app\\y.dart:2:2)\n'
-        '#2 c (/data/user/0/com.tsudev.qulythuchi/z.dart:3:3)',
+        '#2 c (/data/user/0/com.tsudev.qulythuchi/z.dart:3:3)\n'
+        '#3 d (/data/app/~~Zx9QaB1c==/com.tsumind.qulythuchi-Kp2Lm3==/lib/arm64/libapp.so)',
       ),
     );
+    expect(frames.join('\n'), isNot(contains('Zx9QaB1c')));
+    expect(frames.join('\n'), isNot(contains('Kp2Lm3')));
     expect(frames.join('\n'), isNot(contains('nguyenvana')));
     expect(frames.join('\n'), isNot(contains('Tran')));
     expect(frames.join('\n'), isNot(contains('com.tsudev.qulythuchi')));
-    expect(frames, hasLength(3));
+    expect(frames, hasLength(4));
   });
 
   test('lỗi lặp gộp một dòng, giới hạn số mục và khung', () async {
@@ -68,10 +73,13 @@ void main() {
       )
       ..attach(prefs);
     expect(prefs.getStringList(ErrorLog.prefsKey), hasLength(1));
+    log.record(StateError('sau'), StackTrace.fromString('#0 b (package:x/b.dart:1:1)'), source: 'flutter');
+    log.flush();
     log.resetForTest();
     log.attach(prefs);
-    expect(log.entries.single.type, 'ArgumentError');
-    expect(log.entries.single.source, 'startup');
+    expect(log.entries.first.type, 'ArgumentError');
+    expect(log.entries, hasLength(2));
+    expect(log.entries.first.source, 'startup');
     await log.clear();
     expect(log.entries, isEmpty);
     expect(prefs.getStringList(ErrorLog.prefsKey), isNull);
@@ -84,6 +92,30 @@ void main() {
     log.attach(await SharedPreferences.getInstance());
     expect(log.entries, hasLength(1));
     expect(log.entries.single.count, 2);
+  });
+
+  test('nhãn library lạ (gói bên thứ ba) thành other', () {
+    expect(safeLibraryLabel('widgets library'), 'widgets library');
+    expect(safeLibraryLabel('Tiền điện 1.234.567'), 'other');
+    expect(safeLibraryLabel(null), 'other');
+  });
+
+  test('lỗi dồn dập: gom ghi đĩa, tối đa một lần mỗi chu kỳ', () {
+    fakeAsync((fa) {
+      SharedPreferences.setMockInitialValues({});
+      late SharedPreferences prefs;
+      SharedPreferences.getInstance().then((p) => prefs = p);
+      fa.flushMicrotasks();
+      log.attach(prefs);
+      for (var i = 0; i < 120; i++) {
+        log.record(StateError('khung $i'), StackTrace.fromString('#0 f$i (package:x/y.dart:1:1)'), source: 'flutter');
+      }
+      fa.flushMicrotasks();
+      expect(prefs.getStringList(ErrorLog.prefsKey), isEmpty, reason: 'chưa tới chu kỳ ghi');
+      fa.elapse(ErrorLog.persistDelay);
+      fa.flushMicrotasks();
+      expect(prefs.getStringList(ErrorLog.prefsKey), hasLength(ErrorLog.maxEntries));
+    });
   });
 
   test('báo cáo rỗng vẫn có thông tin phiên bản và lời nhắc tự gửi', () {
