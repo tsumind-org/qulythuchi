@@ -51,6 +51,9 @@
   B9 (README, gói, DAST, og-image) - PR #132 đã gộp. **B10** xong (kiểm, app chưa có updater - HD9R/DP-0003). **B7** cổng
   `NAMING_LEGACY=full NAMING_STRICT=1` trong CI (nhánh `chore/tm7b-b7-cong-ten-cu`). Còn TM7b: Play Console đổi tên "TsuMIND Pro" +
   email Liên hệ/IARC `contact@tsumind.com` (chủ dự án ủy quyền 06/12, làm trong đợt Play - cần chủ dự án đăng nhập trình duyệt).
+- [ ] `[OWNER]` (06/12/2026, HD-0042) `duyet-pr.py` trong thư mục hook của máy chưa phải bản ADR-0024: PR Dependabot thoát 4
+  "NGOÀI-MÁY" thay vì duyệt thẳng ⇒ 👤 cài lại hook theo `scripts/agent-hooks/README.md` của bộ quy ước. Tạm thời gom Dependabot vào PR
+  của máy (ADR-0004): 06/12 gom #112 #114 #118 #134 #135 (nhánh `chore/deps-gom-dependabot-0612`, lockfile sinh lại, test đạt).
 - [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
   `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
   tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.
