@@ -32,7 +32,13 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
 
 ## [Chưa phát hành]
 
+## [26.12.0501-beta.1] - 05/12/2026
+
 ### Thêm
+- **Đồng bộ qua máy chủ sắp ngừng** (ADR-0025): khi máy còn đăng nhập đồng bộ, trang Tài khoản và màn Tổng quan có thẻ
+  thông báo cùng nút "Kéo về và sao lưu" - kéo mọi bản ghi và ảnh đính kèm còn nằm trên máy chủ về máy này (ảnh phải mở
+  được mới lưu), rồi lưu tệp sao lưu mã hóa `.qtbak`. Chưa kéo về đủ (mất mạng, ảnh hỏng) thì hỏi trước khi lưu. Bản cập
+  nhật kế tiếp gỡ hẳn đăng nhập và đồng bộ qua máy chủ; dữ liệu trên máy giữ nguyên.
 - Trang <https://qulythuchi.tsudev.com/security/> "Bảo mật và tin cậy": mỗi bằng chứng (OpenSSF Best Practices,
   Scorecard, SSL Labs, Mozilla Observatory, VirusTotal, chữ ký Sigstore và chứng thực build của bản phát hành) có liên
   kết tới trang kết quả của bên thứ ba và ngày đo; mục "Chưa có" ghi lý do thật. `security.txt` thêm
