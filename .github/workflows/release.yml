@@ -2,10 +2,9 @@
 # VERSIONING.md mục 2.2, DISTRIBUTION_TRUST.md mục 2 + 7.
 #
 # Tệp lên Release (tên `qulythuchi_<V>_<os>-<arch>[-<loại>].<ext>`):
-#   - Linux: `linux-x64.tar.gz` (portable) + `linux-x64.deb` (dựng trên ubuntu-22.04 ⇒ glibc 2.35, chạy Ubuntu 22.04+).
+#   - Linux, macOS, iOS: TẠM DỪNG từ 02/12/2026 (ADR-0009 bộ quy ước, phiếu UT1) - bản đã phát hành giữ nguyên; dựng lại
+#     từ lịch sử git khi chủ dự án ấn định ngày.
 #   - Windows: `windows-x64-portable.zip` (chưa ký Authenticode - mục 1.1.3).
-#   - macOS: `macos-universal.zip` (Xcode ký ad-hoc KÈM entitlements sandbox; chưa notarize - mục 1.2). Có bí mật
-#     APPLE_* thì ký Developer ID + notarize + staple tự bật.
 #   - Android: `android-universal.apk` (TSU_CHANNEL=direct, khoá APK RIÊNG - mục 1.3.3) CHỈ khi có bí mật
 #     ANDROID_APK_*; `.aab` (TSU_CHANNEL=play, khoá upload) chỉ là artifact để nộp Play, KHÔNG lên Release. Thiếu bí mật
 #     ⇒ bỏ qua Android, KHÔNG BAO GIỜ ký bằng khoá debug (QLTC_REQUIRE_RELEASE_KEY).
@@ -59,9 +58,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-22.04, target: linux }
           - { os: windows-2025, target: windows }
-          - { os: macos-26, target: macos }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env:
@@ -77,11 +74,6 @@ jobs:
           git clone --depth 1 -b "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - name: Gói hệ thống Linux
-        if: matrix.target == 'linux'
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -yq clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev >/dev/null
       - name: Dựng + đóng gói
         working-directory: apps/app
         run: |
@@ -91,10 +83,6 @@ jobs:
           out="$GITHUB_WORKSPACE/out"; mkdir -p "$out"
           defs=(--dart-define=APP_VERSION="$V" --dart-define=TSU_CHANNEL=direct)
           case "${{ matrix.target }}" in
-            linux)
-              flutter build linux --release --build-name="$BASE" --build-number="$CODE" "${defs[@]}"
-              "$GITHUB_WORKSPACE/scripts/package-linux.sh" build/linux/x64/release/bundle "$BASE" "$out"
-              if [ "$V" != "$BASE" ]; then for f in "$out"/*; do mv "$f" "${f//_${BASE}_/_${V}_}"; done; fi ;;
             windows)
               # FileVersion 4 phần 16 bit = YY.M.DDNN.0 (VERSIONING.md 2.2) ⇒ build-number 0, không phải versionCode.
               flutter build windows --release --build-name="$BASE" --build-number=0 "${defs[@]}"
@@ -103,44 +91,7 @@ jobs:
               echo "Thông tin phiên bản: $vi"
               [ "$vi" = "$BASE.0|$BASE.0|TsuMIND" ] || { echo "::error::Thông tin phiên bản sai: $vi (cần $BASE.0|$BASE.0|TsuMIND)"; exit 1; }
               (cd build/windows/x64/runner/Release && 7z a "$out/qulythuchi_${V}_windows-x64-portable.zip" . >/dev/null) ;;
-            macos)
-              flutter build macos --release --build-name="$BASE" --build-number="$CODE" "${defs[@]}"
-              app="build/macos/Build/Products/Release/Quly Thu Chi.app"
-              codesign -d --entitlements :- "$app" 2>/dev/null | grep -q 'com.apple.security.app-sandbox' \
-                || { echo "::error::Bản macOS mất entitlements sandbox"; exit 1; }
-              echo "MAC_APP=$PWD/$app" >> "$GITHUB_ENV" ;;
           esac
-      - name: Ký Developer ID + notarize (tự bỏ qua khi chưa có tài khoản Apple)
-        if: matrix.target == 'macos'
-        env:
-          APPLE_CERT_P12_BASE64: ${{ secrets.APPLE_CERT_P12_BASE64 }}
-          APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
-          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          if [ -z "$APPLE_CERT_P12_BASE64" ]; then
-            echo "::notice::Chưa có bí mật APPLE_* - bản macOS giữ chữ ký ad-hoc, chưa notarize (DISTRIBUTION_TRUST 1.2)."
-          else
-            kc="$RUNNER_TEMP/ky.keychain-db"; kp=$(openssl rand -hex 16)
-            echo "$APPLE_CERT_P12_BASE64" | base64 -d > "$RUNNER_TEMP/cert.p12"
-            security create-keychain -p "$kp" "$kc"; security unlock-keychain -p "$kp" "$kc"
-            security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$APPLE_CERT_PASSWORD" -T /usr/bin/codesign
-            security set-key-partition-list -S apple-tool:,apple: -k "$kp" "$kc" >/dev/null
-            security list-keychains -d user -s "$kc"
-            rm -f "$RUNNER_TEMP/cert.p12"
-            codesign --force --options runtime --timestamp --sign "$APPLE_SIGNING_IDENTITY" \
-              --entitlements apps/app/macos/Runner/Release.entitlements "$MAC_APP"
-            ditto -c -k --keepParent "$MAC_APP" "$RUNNER_TEMP/notarize.zip"
-            xcrun notarytool submit "$RUNNER_TEMP/notarize.zip" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
-              --password "$APPLE_APP_PASSWORD" --wait
-            xcrun stapler staple "$MAC_APP"
-            security delete-keychain "$kc"
-          fi
-          mkdir -p out
-          ditto -c -k --keepParent "$MAC_APP" "out/qulythuchi_${V}_macos-universal.zip"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: 'build-${{ matrix.target }}', path: out/*, if-no-files-found: error }
 
@@ -270,14 +221,13 @@ jobs:
 
           **Trạng thái ký** (nói thật, DISTRIBUTION_TRUST.md):
           - Windows: chưa ký Authenticode - SmartScreen có thể hỏi; đối chiếu SHA-256 trước khi chạy.
-          - macOS: ký ad-hoc, chưa notarize - lần đầu mở, vào System Settings > Privacy & Security > Open Anyway.
-          - Linux: \`.deb\` cho Ubuntu 22.04+/Debian 12+, hoặc \`.tar.gz\` chạy \`./qulythuchi\`.
+          - Linux, macOS: tạm dừng phát triển (bản cũ vẫn ở các Release trước).
           - Android: $android
           - iPhone/iPad: chưa có trên App Store - dùng bản web https://qulythuchi.tsudev.com/app/
 
           English: Quly Thu Chi $V, an end-to-end encrypted personal finance app (AGPL-3.0-only). Verify downloads with
           SHA256SUMS.txt (Sigstore-signed) and \`gh attestation verify <file> --repo tsumind-org/qulythuchi\`.
-          Windows build is not Authenticode-signed yet; macOS build is ad-hoc signed, not notarized.
+          Windows build is not Authenticode-signed yet. Linux and macOS builds are paused.
           EOF
           sed -i 's/^          //' notes.md
           args=(--draft --title "Quly Thu Chi $V" --notes-file notes.md --verify-tag)

@@ -20,12 +20,23 @@ function kiemTra(tep, html) {
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?Quly Thu Chi \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
-  if (!/<link rel="canonical" href="https:\/\/qulythuchi\.tsudev\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
+  if (!/<link rel="canonical" href="https:\/\/qulythuchi\.tsumind\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script[^>]*>/gi)];
   for (const [, attrs, body] of scripts) {
+    // Khối dữ liệu JSON-LD không chạy mã (CSP script-src không áp) - cho phép khi thuộc tính DUY NHẤT là đúng
+    // type="application/ld+json" (chặn `data-type=`, thêm src/on*), thân là đối tượng JSON hợp lệ và không chứa `<`
+    // (JSON-LD do repo sinh phải thoát `<` thành \u003c - chặn `</script` / `<!--` thoát khỏi khối).
+    if (/type=/i.test(attrs) && /ld\+json/i.test(attrs)) {
+      if (!/^\s+type="application\/ld\+json"\s*$/.test(attrs)) { loi.push(`${ten}: JSON-LD có thuộc tính lạ: ${attrs}`); continue; }
+      if (body.includes('<')) { loi.push(`${ten}: JSON-LD chứa ký tự < chưa thoát`); continue; }
+      let duLieu;
+      try { duLieu = JSON.parse(body); } catch { loi.push(`${ten}: JSON-LD hỏng`); continue; }
+      if (duLieu === null || typeof duLieu !== 'object') loi.push(`${ten}: JSON-LD phải là đối tượng/mảng`);
+      continue;
+    }
     if (!/\bsrc="\//.test(attrs) || body.trim()) loi.push(`${ten}: script nội tuyến (CSP chặn): ${attrs}`);
   }
   const viTriTheme = html.indexOf('<script src="/theme.js">');
@@ -64,7 +75,7 @@ if (stxt.match(/^Contact: (.+)$/m)?.[1] !== 'mailto:security@tsudev.com') loi.pu
 const hetHan = Date.parse(stxt.match(/^Expires: (.+)$/m)?.[1] ?? '');
 const conNgay = (hetHan - Date.now()) / 86_400_000;
 if (!(conNgay > 0 && conNgay <= 366)) loi.push(`security.txt: Expires phải còn hạn và không quá 1 năm (còn ${Math.round(conNgay)} ngày)`);
-if (!/^Policy: https:\/\/qulythuchi\.tsudev\.com\/security\/$/m.test(stxt)) loi.push('security.txt: Policy phải trỏ https://qulythuchi.tsudev.com/security/');
+if (!/^Policy: https:\/\/qulythuchi\.tsumind\.com\/security\/$/m.test(stxt)) loi.push('security.txt: Policy phải trỏ https://qulythuchi.tsumind.com/security/');
 // /security/ phải là trang thật (SPA trả 200 cho mọi đường dẫn - kiểm nội dung, phiếu SEC2 mục 2).
 const trangSec = existsSync(join(dist, 'security/index.html')) ? readFileSync(join(dist, 'security/index.html'), 'utf8') : '';
 if (!trangSec.includes('Báo lỗ hổng') || !trangSec.includes('Kiểm chứng')) loi.push('security/index.html: thiếu mục Báo lỗ hổng hoặc bảng Kiểm chứng');

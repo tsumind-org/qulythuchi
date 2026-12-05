@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "product": "qulythuchi",
+  "update_hosts": [
+    "tsumind.com",
+    "github.com",
+    "objects.githubusercontent.com"
+  ],
+  "store": [
+    "play"
+  ],
+  "local_network": true,
+  "allow_open_in_browser": [
+    "qulythuchi.tsumind.com",
+    "tsumind.com",
+    "github.com"
+  ],
+  "exceptions": [],
+  "os_components": [],
+  "scan_exclude": [
+    "services/sync-api/**"
+  ]
+}

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261201-TK1
 - **Từ**: phiên `tsugamelabs/tsudev-game-kit` (tsudev-game-kit-3a), theo hướng chủ dự án chốt 01/12/2026 - **Đến**: phiên repo `qulythuchi`
 - **Thời điểm**: 01/12/2026
-- **Trạng thái**: MỞ - **CHƯA làm** tới khi ADR-0003 bộ quy ước ở trạng thái ĐÃ CHẤP NHẬN (phiên điều phối báo)
+- **Trạng thái**: MỞ - **LÀM ĐƯỢC NGAY**: ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026 (chủ dự án merge PR #134, bộ quy ước v10.11.0). Kèm HT1: báo phiên điều phối tên tệp + hạn + tên dashboard của token mới để ghi sổ hạn (12.6 điểm 4).
 - **Nhánh git**: chưa tạo
 
 ## 1. Bối cảnh

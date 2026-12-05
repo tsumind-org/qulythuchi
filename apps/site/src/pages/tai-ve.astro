@@ -3,27 +3,25 @@ import Trang from '../layouts/Trang.astro';
 import { REPO_URL } from '../lib/site';
 
 const PHAT_HANH = `${REPO_URL}/releases`;
-const nenTang: { ten: string; trangThai: 'san' | 'thu' | 'sap'; moTa: string; nut?: [string, string] }[] = [
+const nenTang: { ten: string; trangThai: 'san' | 'thu' | 'sap' | 'dung'; moTa: string; nut?: [string, string] }[] = [
   { ten: 'Web', trangThai: 'san', moTa: 'Chạy ngay trên Chrome, Edge, Firefox, Safari. Cài lên màn hình chính như một app (PWA). iPhone, iPad dùng bản này.', nut: ['/app/', 'Mở bản web'] },
   { ten: 'Windows', trangThai: 'thu', moTa: 'Tệp zip portable cho Windows 10/11 x64. Chưa ký Authenticode nên SmartScreen có thể hỏi khi mở lần đầu - đối chiếu SHA-256 trước khi chạy.', nut: [PHAT_HANH, 'Tải trên GitHub'] },
-  { ten: 'macOS', trangThai: 'thu', moTa: 'Tệp zip cho macOS 12+ (Intel và Apple Silicon). Chưa công chứng với Apple: lần đầu mở, vào Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Vẫn mở.', nut: [PHAT_HANH, 'Tải trên GitHub'] },
-  { ten: 'Linux', trangThai: 'thu', moTa: 'Gói .deb cho Ubuntu 22.04+, Debian 12+ và bản .tar.gz chạy không cần cài.', nut: [PHAT_HANH, 'Tải trên GitHub'] },
   { ten: 'Android', trangThai: 'thu', moTa: 'Tệp APK ký số trên GitHub (SHA-256 chứng chỉ bắt đầu 34:41:64:51). Bản Google Play sắp có; APK và bản Play dùng khoá khác nên không cập nhật chéo được.', nut: [PHAT_HANH, 'Tải trên GitHub'] },
-  { ten: 'iOS', trangThai: 'sap', moTa: 'Chưa phát hành trên App Store. Trong lúc chờ, hãy dùng bản web và chọn "Thêm vào màn hình chính".' },
+  { ten: 'Linux, macOS, iOS', trangThai: 'dung', moTa: 'Tạm dừng phát triển để tập trung hoàn thiện Windows và Android. Bản Linux, macOS đã phát hành trước đây vẫn có trên GitHub. iPhone, iPad, Mac và Linux dùng bản web.' },
 ];
-const NHAN = { san: 'Dùng được ngay', thu: 'Bản thử nghiệm', sap: 'Sắp phát hành' } as const;
+const NHAN = { san: 'Dùng được ngay', thu: 'Bản thử nghiệm', sap: 'Sắp phát hành', dung: 'Tạm dừng' } as const;
 ---
-<Trang tieuDe="Tải về" moTa="Tải Quly Thu Chi: bản web dùng ngay trên mọi trình duyệt; bản Android, Windows, macOS, Linux thử nghiệm kèm SHA-256 ký Sigstore." duongDan="/tai-ve/">
+<Trang tieuDe="Tải về" moTa="Tải Quly Thu Chi: bản web dùng ngay trên mọi trình duyệt; bản Windows, Android thử nghiệm kèm SHA-256 ký Sigstore để tự kiểm chứng tệp." duongDan="/tai-ve/">
   <div class="khung van-ban">
     <h1>Tải về</h1>
-    <p>Bản web đã sẵn sàng. Bản Android, Windows, macOS, Linux đang ở giai đoạn thử nghiệm và được dựng tự động từ mã nguồn
+    <p>Bản web đã sẵn sàng. Bản Windows và Android đang ở giai đoạn thử nghiệm và được dựng tự động từ mã nguồn
       công khai trên <a href={PHAT_HANH} target="_blank" rel="noopener noreferrer">trang phát hành GitHub</a>.</p>
   </div>
   <section class="khung">
     <div class="luoi">
       {nenTang.map((n) => (
         <div class="the the--hoa-tiet" data-hoa-tiet="giay-ke">
-          <span class={n.trangThai === 'sap' ? 'the__nhan' : 'the__nhan the__nhan--san'}>{NHAN[n.trangThai]}</span>
+          <span class={n.trangThai === 'sap' || n.trangThai === 'dung' ? 'the__nhan' : 'the__nhan the__nhan--san'}>{NHAN[n.trangThai]}</span>
           <h3>{n.ten}</h3>
           <p>{n.moTa}</p>
           {n.nut && (n.nut[0].startsWith('http')
@@ -36,7 +34,7 @@ const NHAN = { san: 'Dùng được ngay', thu: 'Bản thử nghiệm', sap: 'S�
   <div class="khung van-ban">
     <h2>Chỉ tải từ nguồn chính thức</h2>
     <ul class="danh-sach-kiem">
-      <li>Tệp cài của Quly Thu Chi chỉ đến từ <code>qulythuchi.tsudev.com</code>, <code>github.com/tsumind-org/qulythuchi</code>
+      <li>Tệp cài của Quly Thu Chi chỉ đến từ <code>qulythuchi.tsumind.com</code>, <code>github.com/tsumind-org/qulythuchi</code>
         và các kho gói của TsuMIND. Không dùng bản do người khác đăng lại.</li>
       <li>Mỗi bản phát hành kèm <code>SHA256SUMS.txt</code> ký bằng Sigstore và chứng thực nguồn gốc bản dựng: đối chiếu
         bằng <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> hoặc

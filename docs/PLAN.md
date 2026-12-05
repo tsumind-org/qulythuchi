@@ -71,7 +71,8 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       Tiến độ 01/12/2026: rà soát `docs/security-reviews/20261201-b8-thu-muc-du-lieu-windows.md` mục 4 (Linux libsecret
       `account` biên dịch cứng theo ID, macOS sandbox không đọc được container cũ ⇒ đề xuất giữ ID Linux/macOS); Windows
       (`CompanyName`, PR #100) đã có bước chép lần chạy đầu.
-- [ ] **B9 tên miền**: đổi `ecosystemDomain` (app) + `ECOSYSTEM_DOMAIN` (site) + `astro.config.mjs` `site` +
+- [ ] **B9 tên miền** (04/12/2026: ADR-0025 bỏ đăng nhập ⇒ không còn chờ IdP TM5. Website ĐÃ đổi sang `qulythuchi.tsumind.com` - canonical, sitemap,
+      security.txt, liên kết chính sách; email `security@`/`contact@` giữ tsudev.com tới TM10; phần app gỡ cùng mã đồng bộ ở NB1b): đổi `ecosystemDomain` (app) + `ECOSYSTEM_DOMAIN` (site) + `astro.config.mjs` `site` +
       `security.txt` + `wrangler.jsonc` (route/biến IdP) + ghim CA (`tool/gen_pinned_roots.sh`) sang `tsumind.com`. Mở khoá:
       `curl -sI https://qulythuchi.tsumind.com` và `https://tsumind.com` trả 200 (TM4/TM6), IdP `id.tsumind.com` (TM5).
       CORS/CSP/OAuth redirect giữ tên cũ tới TM11. Văn bản trang `bao-mat`, `security`, `tai-ve`, tài liệu đổi cùng lúc.
@@ -86,3 +87,52 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       `tsu-sign-in-tsudev` (id lối vào đã lưu ở máy người dùng) giữ trong allowlist tới khi thay màn chào.
 - [ ] **B7 cổng CI** `NAMING_LEGACY=full NAMING_STRICT=1` trong `ci.yml` sau khi B8-B9 xong (trước đó cổng đỏ thường trực).
 - [ ] **Play Console** (👤 hoặc agent có quyền): tên sản phẩm "TsuDEV Pro" → "TsuMIND Pro" (ID `tsudev_pro` giữ).
+
+## Phase NB1a - Dữ liệu ở thiết bị: quyết định + khai báo (ADR-0025, phiếu NB1R)
+
+- [x] Chủ dự án chốt 04/12/2026: bỏ máy chủ hoàn toàn, không E5 (ADR-0025).
+- [x] Gỡ khoá RP `RP_PRIVATE_JWK` (phiếu XK-0002; thu hồi phía IdP: phiếu tsudev `XD-0004`).
+- [x] `network-egress.json` ở gốc (E1 `tsumind.com`/GitHub, E3 Play, E4 mạng nội bộ; `services/sync-api/**` loại trừ tới NB1d),
+      `check-network-egress.sh` ĐẠT (04/12/2026). Lưu ý: cổng tĩnh không bắt URL ghép chuỗi - mã đồng bộ app (`lib/sync`, host từ
+      `config/ecosystem.dart`) vẫn còn tới NB1b; nghiệm thu thật bằng test chế độ máy bay + đo proxy.
+
+## Phase NB1b - App: gỡ đăng nhập/đồng bộ máy chủ, Pro ngoại tuyến
+
+- [ ] Nâng `tsumind_ui` v0.14.0 (HD-0010, HD-0012); thay `EntitlementsRepository` bằng `TsuLicenseStore` + `TsuProStatus`; Play
+      Billing ⇒ `TsuProStatus.activeNow()`; nhập `.tsulic` (tệp/dán/QR). 👤 cấp khoá công khai `.tsulic` thật.
+- [ ] Gỡ `lib/sync/*`, `state/sync_controller.dart`, `attachments/file_sync.dart`, `ui/account`, màn chào đăng nhập (LG4/UIF3),
+      ghim CA, email chuyển tiếp; chế độ khách là mặc định duy nhất; xoá khoá cục bộ `tsu.entitlements.*`, `tsu.installation_id`,
+      token máy chủ ở lần chạy đầu bản mới (có test).
+- [ ] Bản cuối còn đồng bộ (nếu người dùng đã đăng nhập): thông báo ngừng + nút "Kéo về và xuất `.tsubak`" trước khi gỡ.
+- [ ] "Xuất báo lỗi ra tệp"; `/privacy` + trang `bao-mat` website theo ADR-0008; bỏ quyền `INTERNET` nếu E1/E2 chưa cần.
+- [ ] Test chế độ máy bay (mọi tính năng trừ kiểm cập nhật).
+Nghiệm thu: test app/lõi xanh; `grep` không còn host máy chủ trong `apps/app/lib`; cổng egress đạt.
+
+## Phase NB1c - Đồng bộ mạng nội bộ + sao lưu `.tsubak` (LOCAL_SYNC.md)
+
+- [ ] `.tsubak` qua `tsulink` v0.7.0 Dart (phiếu TL2), vector đối chiếu chéo; nhập/xuất ở Cài đặt.
+- [ ] Màn "Đồng bộ thiết bị" của `tsumind_ui` + `tsulink` (ghép đôi QR, mTLS, chỉ mạng nội bộ); ví chung qua ghép đôi; dùng lại
+      CRDT/HLC + khoá theo ví của lõi.
+Nghiệm thu: hai thiết bị cùng LAN đồng bộ được; địa chỉ công cộng bị từ chối (test); `LOCAL_SYNC.md` mục 10 đạt.
+
+## Phase NB1d - Đóng máy chủ (Luật 91/2025, ADR-0025 mục 2.4)
+
+- [ ] Thông báo trên website + trong app >= 30 ngày; API chỉ cho kéo về.
+- [ ] Xoá D1/R2 có nhật ký xoá; gỡ Email Routing, secret Worker, client OIDC (phiếu tsudev); Worker chỉ còn tài nguyên tĩnh.
+- [ ] Gỡ `services/sync-api` khỏi repo (giữ lịch sử), cập nhật CI/check bắt buộc (phiên điều phối đổi ruleset).
+
+## Kế hoạch huy hiệu
+
+| Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
+| --- | --- | --- | --- | --- | --- |
+| C1 | OpenSSF Best Practices | đạt passing (id 16946) ⇒ silver; cần sửa `homepage_url` sang `tsumind.com` | `docs/best-practices.md`, `docs/best-practices.json` | 31/01/2027 | agent |
+| C2 | OpenSSF Scorecard | đang chạy (`scorecard.yml`) - đích >= 7 | `.github/workflows/scorecard.yml` | liên tục | agent |
+| C3 | Sigstore + attestation + SBOM | đạt (mọi tệp phát hành) | `.github/workflows/release.yml` | mỗi bản | agent (CI) |
+| C4 | Microsoft Store | chưa (chỉ đường miễn phí) | `docs/certification/microsoft-store.md` (chưa lập) | sau bản chính thức | 👤 + agent |
+| C5 | winget-pkgs / Scoop | chưa (kênh gói chưa phát hành, `docs/RELEASE.md` mục 6) | `packaging/` | bản chính thức đầu | agent (CI) |
+| C6 | Ký mã Windows (SignPath Foundation) | chưa | - | khi đủ điều kiện SignPath | 👤 |
+| C7 | WDSI báo nhầm | theo dõi VirusTotal mỗi bản | `docs/store/antivirus.md` | mỗi bản | agent + 👤 |
+| C8 | Google Play Console | đang soạn (Thử nghiệm kín) | `docs/store/google-play.md` | bản chính thức | 👤 + agent |
+| C9 | Search Console + Bing (Domain `tsumind.com`) | website có sitemap/robots/canonical/JSON-LD | `apps/site/public/robots.txt` | khi đổi tên miền | phiên điều phối + agent |
+| C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+| C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
