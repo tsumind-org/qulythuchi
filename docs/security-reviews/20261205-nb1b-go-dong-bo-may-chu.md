@@ -51,7 +51,8 @@
    lỗi ⇒ app vẫn mở khoá được, cờ chưa đặt.
 4. **Ca**: Ảnh đính kèm chỉ có trên R2 (tải từ máy khác, chưa tải về) bị mất khi máy chủ đóng.
    **Chặn ở**: NB1b-1 "Kéo về và sao lưu" kéo bản ghi + tải mọi ảnh còn thiếu về CSDL cục bộ rồi tạo `.qtbak`. **Test**: máy chủ giả
-   có ảnh chưa tải ⇒ sau nút, blob có trong CSDL cục bộ.
+   có ảnh chưa tải ⇒ sau nút, blob có trong CSDL cục bộ. **Đã làm (NB1b-1)**: `test/nb1b_shutdown_pull_test.dart` - tải đủ + mở được
+   khi máy chủ đã tắt; ảnh không còn trên máy chủ; máy chủ độc tráo bản mã ⇒ không lưu; mất mạng ⇒ báo, bấm lại tải tiếp.
 5. **Ca**: `.tsulic` giả (ký khoá khác / sản phẩm khác / đã thu hồi) mở Pro.
    **Chặn ở**: `TsuLicenseVerifier(product: 'qulythuchi')` + `revokedIds`. **Test**: vector sai chữ ký/sản phẩm ⇒ không Pro, không lưu.
 6. **Ca**: Còn đường mạng ẩn (URL ghép chuỗi) sau gỡ - cổng tĩnh không bắt (AKB `LES-20261204-2132-0ef3`).

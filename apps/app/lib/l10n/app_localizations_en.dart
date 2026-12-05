@@ -2984,4 +2984,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get xdScanAccount => 'Scan to sign in';
+
+  @override
+  String get shutdownTitle => 'Đồng bộ qua máy chủ sắp ngừng';
+
+  @override
+  String get shutdownBody =>
+      'Quly Thu Chi chuyển sang giữ dữ liệu hoàn toàn trên thiết bị. Bản cập nhật kế tiếp sẽ gỡ đăng nhập và đồng bộ qua máy chủ. Hãy kéo mọi dữ liệu và ảnh đính kèm về máy này rồi lưu một tệp sao lưu mã hóa.';
+
+  @override
+  String get shutdownLocalNote =>
+      'Dữ liệu đã có trên máy vẫn giữ nguyên và dùng bình thường. Ảnh đính kèm được tải về máy; tệp sao lưu chưa gồm ảnh.';
+
+  @override
+  String get shutdownAction => 'Kéo về và sao lưu';
+
+  @override
+  String get shutdownPulling => 'Đang kéo dữ liệu và ảnh về…';
+
+  @override
+  String get shutdownPulled => 'Đã kéo về đủ dữ liệu';
+
+  @override
+  String shutdownDownloaded(int n) {
+    return 'Đã tải $n ảnh về máy';
+  }
+
+  @override
+  String shutdownNotOnServer(int n) {
+    return '$n ảnh không còn trên máy chủ';
+  }
+
+  @override
+  String shutdownFailed(int n) {
+    return '$n ảnh tải về bị lỗi, chưa lưu - bấm lại để thử';
+  }
+
+  @override
+  String get shutdownPartialTitle => 'Chưa kéo về đủ';
+
+  @override
+  String get shutdownPartialBody =>
+      'Vẫn lưu tệp sao lưu với dữ liệu đang có trên máy? Khi có mạng, bấm \"Kéo về và sao lưu\" lần nữa để lấy phần còn thiếu.';
+
+  @override
+  String get shutdownPartialSave => 'Vẫn lưu sao lưu';
 }

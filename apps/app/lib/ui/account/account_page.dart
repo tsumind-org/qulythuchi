@@ -19,6 +19,7 @@ import '../data/data_page.dart' show saveBytes;
 import '../pro/pro_page.dart' show proStatusText;
 import '../widgets/common.dart';
 import '../widgets/sign_in_buttons.dart';
+import 'sync_shutdown_card.dart';
 import 'xd_scan.dart';
 
 /// Thông điệp cho mã lỗi đồng bộ/đăng nhập. KHÔNG in chi tiết lỗi (có thể chứa dữ liệu).
@@ -244,6 +245,11 @@ class _AccountPageState extends ConsumerState<AccountPage> {
       _ => s.lastSyncAt == null ? l.syncStatusNever : l.syncStatusLast(formatDateTime(s.lastSyncAt!)),
     };
     return [
+      // NB1b-1 (ADR-0025 mục 4a): báo ngừng đồng bộ + "Kéo về và sao lưu".
+      const Padding(
+        padding: EdgeInsets.symmetric(horizontal: QtSpace.s4, vertical: QtSpace.s2),
+        child: SyncShutdownCard(),
+      ),
       ListTile(
         leading: const Icon(Icons.account_circle_outlined),
         // Huy hiệu ngay sau tên (PRODUCT_POLICY 4.1) - theo `badge` của JWS đã kiểm.

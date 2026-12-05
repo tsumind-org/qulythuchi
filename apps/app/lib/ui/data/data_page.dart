@@ -34,7 +34,8 @@ Future<bool> saveBytes(String name, String ext, Uint8List bytes, MimeType mime) 
   return path != null && path.isNotEmpty;
 }
 
-String _stamp() {
+/// Dấu thời gian cho tên tệp xuất/sao lưu (giờ máy).
+String fileStamp() {
   final n = DateTime.now();
   String two(int v) => v.toString().padLeft(2, '0');
   return '${n.year}${two(n.month)}${two(n.day)}-${two(n.hour)}${two(n.minute)}';
@@ -160,7 +161,7 @@ class _ExportCardState extends ConsumerState<_ExportCard> {
         l.txnNote,
         l.txnPayee,
       ], (k) => txnKindName(l, k));
-      final name = 'qulythuchi-${_stamp()}';
+      final name = 'qulythuchi-${fileStamp()}';
       final saved = switch (_format) {
         ExportFormat.csv => await saveBytes(name, 'csv', toCsv(table), MimeType.csv),
         ExportFormat.xlsx => await saveBytes(name, 'xlsx', toXlsx(table), MimeType.microsoftExcel),
@@ -597,7 +598,7 @@ class _BackupCardState extends ConsumerState<_BackupCard> {
     try {
       final vault = ref.read(servicesProvider).vault;
       final bytes = vault.createBackup(ref.read(ledgerProvider.notifier).newId());
-      final saved = await saveBytes('qulythuchi-${_stamp()}', 'qtbak', bytes, MimeType.other);
+      final saved = await saveBytes('qulythuchi-${fileStamp()}', 'qtbak', bytes, MimeType.other);
       if (mounted) context.toast(saved ? l.backupDone : l.exportCancelled);
     } on Object {
       if (mounted) context.toast(l.errGeneric);
