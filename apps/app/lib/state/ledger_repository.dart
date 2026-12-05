@@ -811,6 +811,12 @@ final class LedgerRepository implements SharingBook {
     return sealed == null ? null : _vault.attachments.open(sealed, a);
   }
 
+  /// Ảnh còn sống mà máy chưa có bản mã (chỉ nằm trên máy chủ) - NB1b-1 tải về trước khi gỡ đồng bộ (ADR-0025 mục 4a).
+  List<Attachment> attachmentsMissingLocally() => [
+    for (final r in _records.values)
+      if (!r.isDeleted && r.type == RecordTypes.attachment && _store.blobState(r.id) == null) ?Attachment.fromRecord(r),
+  ];
+
   /// Trạng thái bản mã trên máy (null = chưa tải về).
   BlobState? attachmentState(String id) => _store.blobState(id);
 

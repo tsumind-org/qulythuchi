@@ -13,6 +13,7 @@ import 'package:qulythuchi/state/providers.dart';
 import 'package:qulythuchi/state/settings.dart';
 import 'package:qulythuchi/state/sync_controller.dart';
 import 'package:qulythuchi/sync/pkce.dart';
+import 'package:qulythuchi_core/qulythuchi_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_sync_server.dart';
@@ -29,7 +30,8 @@ Future<void> realSettle(WidgetTester tester) async {
 
 void main() {
   testWidgets('màn Tài khoản: đăng nhập ⇒ trạng thái, dung lượng, thiết bị; đăng xuất', (tester) async {
-    await setSurface(tester, const Size(390, 844));
+    // Cao hơn điện thoại thường: thẻ NB1b-1 ở đầu danh sách; mục thiết bị (FutureBuilder trên mạng giả) phải dựng sẵn.
+    await setSurface(tester, const Size(390, 1400));
     final server = FakeSyncServer();
     final services = makeServices((await tester.runAsync(testSodium))!);
     services.vault.createAccount(testPassword);
@@ -64,8 +66,18 @@ void main() {
     await tester.runAsync(() => container.read(syncProvider.notifier).syncNow());
     await realSettle(tester);
     expect(find.textContaining('Đồng bộ lần cuối'), findsOneWidget);
+    // NB1b-1: còn đăng nhập ⇒ thẻ báo ngừng đồng bộ + nút "Kéo về và sao lưu" ở trang Tài khoản và màn chính.
+    expect(find.byKey(const Key('sync-shutdown-card')), findsOneWidget);
+    expect(find.text('Kéo về và sao lưu'), findsOneWidget);
     expect(find.text('Thiết bị này'), findsOneWidget);
     expect(find.textContaining('bản ghi ·'), findsOneWidget);
+    final ledger = container.read(ledgerProvider.notifier);
+    ledger.saveWallet(Wallet(id: ledger.newId(), name: 'Tiền mặt', type: WalletType.cash, currency: Currency.vnd));
+    container.read(routerProvider).go('/overview');
+    await realSettle(tester);
+    expect(find.byKey(const Key('sync-shutdown-card')), findsOneWidget);
+    container.read(routerProvider).go('/more/account');
+    await realSettle(tester);
 
     await scrollTo(tester, find.text('Đăng xuất'));
     await tester.tap(find.text('Đăng xuất'));
@@ -80,6 +92,7 @@ void main() {
     expect(find.text('Chưa bật đồng bộ'), findsOneWidget);
     expect(find.byKey(const ValueKey('account-pro')), findsOneWidget);
     expect(container.read(syncProvider).signedIn, isFalse);
+    expect(find.byKey(const Key('sync-shutdown-card')), findsNothing, reason: 'khách (chưa đăng nhập) không thấy thẻ');
     expect(GoRouter.of(tester.element(find.byType(Scaffold).first)), isNotNull);
   });
 

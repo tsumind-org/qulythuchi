@@ -103,7 +103,12 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
 - [ ] Gỡ `lib/sync/*`, `state/sync_controller.dart`, `attachments/file_sync.dart`, `ui/account`, màn chào đăng nhập (LG4/UIF3),
       ghim CA, email chuyển tiếp; chế độ khách là mặc định duy nhất; xoá khoá cục bộ `tsu.entitlements.*`, `tsu.installation_id`,
       token máy chủ ở lần chạy đầu bản mới (có test).
-- [ ] Bản cuối còn đồng bộ (nếu người dùng đã đăng nhập): thông báo ngừng + nút "Kéo về và xuất `.tsubak`" trước khi gỡ.
+- [x] Bản cuối còn đồng bộ (nếu người dùng đã đăng nhập): thông báo ngừng + nút "Kéo về và xuất `.tsubak`" trước khi gỡ.
+      NB1b-1 (05/12/2026): `SyncShutdownCard` ở trang Tài khoản + Tổng quan; `pullForShutdown()` = `syncNow()` + tải mọi ảnh
+      còn thiếu vào CSDL cục bộ (kiểm mở được mới lưu) rồi lưu `.qtbak` (`.tsubak` thay ở NB1c). Test
+      `test/nb1b_shutdown_pull_test.dart`. 👤 phát hành một bản beta từ NB1b-1 trước NB1b-2. Giới hạn: `.qtbak` chưa gồm ảnh ⇒
+      tới NB1c (`.tsubak`) ảnh chỉ còn trong CSDL của máy đã kéo về (đổi máy là mất ảnh); màn Tổng quan chưa có ví không hiện thẻ
+      (trang Tài khoản luôn hiện). Rà độc lập opus 05/12: ĐẠT, 3 điểm nên sửa đã sửa cùng PR.
 - [ ] "Xuất báo lỗi ra tệp"; `/privacy` + trang `bao-mat` website theo ADR-0008; bỏ quyền `INTERNET` nếu E1/E2 chưa cần.
 - [ ] Test chế độ máy bay (mọi tính năng trừ kiểm cập nhật).
 Nghiệm thu: test app/lõi xanh; `grep` không còn host máy chủ trong `apps/app/lib`; cổng egress đạt.

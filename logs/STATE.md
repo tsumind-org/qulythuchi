@@ -15,6 +15,15 @@
 - [ ] Phiếu còn MỞ 03-04/12 chưa xử lý: HD-0007 (đổi tên miền site sang tsumind.com - làm được ngay, B9 không còn chờ TM5), HD9R/DP-0003
   (bản kê phiên bản + huy hiệu bản cũ + cập nhật một chạm), DP-0001 (sổ định danh), DP-0004 (kho bí mật tầng 2), DP-0005 (tuyên bố liên tục
   khoá ký), RQ1 (rà quét bảo mật repo), KN5R, KN9R, HD3, TL2 (thông tin), NN1, TK1. HH1 còn mục 2-3.
+- [x] **NB1b-1** (05/12/2026, nhánh `feat/nb1b-1-thong-bao-ngung-dong-bo`): thẻ "Đồng bộ qua máy chủ sắp ngừng" (Tài khoản + Tổng quan,
+  chỉ khi đăng nhập) + "Kéo về và sao lưu" = `pullForShutdown()` (kéo bản ghi + tải mọi ảnh còn thiếu, kiểm mở được mới lưu) rồi
+  `.qtbak`. Test `test/nb1b_shutdown_pull_test.dart` (6 ca). 👤 phát hành một bản beta từ NB1b-1 TRƯỚC NB1b-2. Kế: NB1b-2 (phiếu BG-0003 mục 2.3).
+- [ ] **HD-0025** (phiên tsumind-standards 05/12/2026, ADR-0022 tự duyệt Environment `release`/`production` qua `duyet-moi-truong.py`):
+  thẻ v13.38.0 đã có ⇒ PR `chore(standards)` riêng sau NB1b-1: `./scripts/sync-standards.sh --ref v13.38.0`. `[OWNER]` cài
+  `duyet-moi-truong.py` vào thư mục hook của máy (05/12 chưa có ⇒ agent KHÔNG duyệt Environment, kể cả bằng `gh api`).
+- [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
+  `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
+  tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.
 - [x] XD-0004 xong (phiên tsudev 05/12/2026): `rpPublicJwk` client `qulythuchi` ở Neon = NULL, client OIDC còn giữ; không khách mua Pro
   theo tài khoản (chỉ dòng OWNER) ⇒ không cần cấp `.tsulic` bù. Việc 👤 còn: khoá công khai `.tsulic` THẬT cho app (HD-0012).
 

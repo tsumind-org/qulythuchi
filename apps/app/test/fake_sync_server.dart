@@ -51,7 +51,11 @@ final class FakeSyncServer {
 
   late final http.Client client = MockClient(_handle);
 
+  /// Giả lập mất mạng: mọi lượt gọi ném lỗi truyền tải (ApiClient ⇒ `ApiException.network`).
+  var offline = false;
+
   Future<http.Response> _handle(http.Request req) async {
+    if (offline) throw http.ClientException('offline');
     requests++;
     paths.add('${req.method} ${req.url.path}');
     lastInstallation = req.headers['X-Tsu-Installation'];

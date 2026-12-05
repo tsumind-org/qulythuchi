@@ -5444,6 +5444,78 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Quét để đăng nhập'**
   String get xdScanAccount;
+
+  /// No description provided for @shutdownTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ qua máy chủ sắp ngừng'**
+  String get shutdownTitle;
+
+  /// No description provided for @shutdownBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quly Thu Chi chuyển sang giữ dữ liệu hoàn toàn trên thiết bị. Bản cập nhật kế tiếp sẽ gỡ đăng nhập và đồng bộ qua máy chủ. Hãy kéo mọi dữ liệu và ảnh đính kèm về máy này rồi lưu một tệp sao lưu mã hóa.'**
+  String get shutdownBody;
+
+  /// No description provided for @shutdownLocalNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu đã có trên máy vẫn giữ nguyên và dùng bình thường. Ảnh đính kèm được tải về máy; tệp sao lưu chưa gồm ảnh.'**
+  String get shutdownLocalNote;
+
+  /// No description provided for @shutdownAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kéo về và sao lưu'**
+  String get shutdownAction;
+
+  /// No description provided for @shutdownPulling.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang kéo dữ liệu và ảnh về…'**
+  String get shutdownPulling;
+
+  /// No description provided for @shutdownPulled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã kéo về đủ dữ liệu'**
+  String get shutdownPulled;
+
+  /// No description provided for @shutdownDownloaded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã tải {n} ảnh về máy'**
+  String shutdownDownloaded(int n);
+
+  /// No description provided for @shutdownNotOnServer.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ảnh không còn trên máy chủ'**
+  String shutdownNotOnServer(int n);
+
+  /// No description provided for @shutdownFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ảnh tải về bị lỗi, chưa lưu - bấm lại để thử'**
+  String shutdownFailed(int n);
+
+  /// No description provided for @shutdownPartialTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kéo về đủ'**
+  String get shutdownPartialTitle;
+
+  /// No description provided for @shutdownPartialBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vẫn lưu tệp sao lưu với dữ liệu đang có trên máy? Khi có mạng, bấm \"Kéo về và sao lưu\" lần nữa để lấy phần còn thiếu.'**
+  String get shutdownPartialBody;
+
+  /// No description provided for @shutdownPartialSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vẫn lưu sao lưu'**
+  String get shutdownPartialSave;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -5,7 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:qulythuchi_core/qulythuchi_core.dart' show Attachment, InviteCode, WalletRole;
+import 'package:qulythuchi_core/qulythuchi_core.dart' show Attachment, EnvelopeException, InviteCode, WalletRole;
 import 'package:tsumind_ui/tsumind_ui.dart' show InstallationId;
 
 import '../attachments/file_sync.dart';
@@ -154,6 +154,27 @@ final class SyncState {
   );
 }
 
+/// Kết quả "Kéo về trước khi ngừng đồng bộ" (NB1b-1, ADR-0025 mục 4a). Chỉ đếm - không bao giờ giữ id/tên ảnh.
+@immutable
+final class ShutdownPullReport {
+  const ShutdownPullReport({this.error, this.downloaded = 0, this.notOnServer = 0, this.failed = 0});
+
+  /// Mã lỗi để dịch (`ApiException.code`, `locked`, `signedOut`); null = bản ghi đã kéo về đủ.
+  final String? error;
+
+  /// Ảnh vừa tải về CSDL cục bộ.
+  final int downloaded;
+
+  /// Ảnh máy chủ không còn (đã xoá hoặc chưa từng tải lên từ máy khác).
+  final int notOnServer;
+
+  /// Ảnh tải về không mở được (bản mã hỏng/bị tráo) hoặc máy chủ từ chối - không lưu.
+  final int failed;
+
+  /// Đã kéo về đủ: không lỗi và không ảnh nào tải hỏng (ảnh máy chủ không còn thì không lấy lại được nữa).
+  bool get complete => error == null && failed == 0;
+}
+
 /// Tài khoản mã hóa đang có trên máy chủ (cho thiết bị mới nhận về).
 final class RemoteAccount {
   const RemoteAccount(this.bundle, this.wrappedAccountKey, this.walletKeys);
@@ -265,6 +286,52 @@ final class SyncController extends Notifier<SyncState> {
     final got = await FileSync(api: _api, store: ref.read(servicesProvider).store).download(a);
     if (got == null) return null;
     return ref.read(repositoryProvider).cacheDownloaded(a, got.$1, got.$2);
+  }
+
+  /// NB1b-1 (ADR-0025 mục 4a "bản cuối còn đồng bộ"): kéo mọi bản ghi về rồi tải mọi ảnh còn thiếu vào CSDL cục bộ, để
+  /// dữ liệu không còn phụ thuộc máy chủ trước khi bản sau gỡ đồng bộ. Ảnh đi qua [LedgerRepository.cacheDownloaded]
+  /// (phải mở được đúng ngữ cảnh mới lưu). Lỗi mạng ⇒ dừng, báo mã; ảnh đã tải vẫn giữ, bấm lại tải tiếp phần còn thiếu.
+  Future<ShutdownPullReport> pullForShutdown() async {
+    if (!state.signedIn) return const ShutdownPullReport(error: 'signedOut');
+    if (!ref.read(servicesProvider).vault.isUnlocked) return const ShutdownPullReport(error: 'locked');
+    var downloaded = 0;
+    var notOnServer = 0;
+    var failed = 0;
+    ShutdownPullReport stop(String? code) =>
+        ShutdownPullReport(error: code ?? 'generic', downloaded: downloaded, notOnServer: notOnServer, failed: failed);
+    try {
+      await syncNow();
+      if (!state.signedIn) return stop(state.error ?? 'signedOut');
+      if (state.phase == SyncPhase.error) return stop(state.error);
+      if (state.phase == SyncPhase.blocked) return stop('blocked');
+      final repo = ref.read(repositoryProvider);
+      final files = FileSync(api: _api, store: ref.read(servicesProvider).store);
+      for (final a in repo.attachmentsMissingLocally()) {
+        try {
+          final got = await files.download(a);
+          if (got == null) {
+            notOnServer++;
+            continue;
+          }
+          // Người dùng xoá ảnh (hoặc lượt khác đã tải) trong lúc chờ ⇒ không ghi đè trạng thái mới.
+          if (repo.attachmentState(a.id) != null) continue;
+          repo.cacheDownloaded(a, got.$1, got.$2);
+          downloaded++;
+        } on ApiException catch (e) {
+          // Mất mạng hoặc phiên hết giữa chừng (_endSession đã chạy) ⇒ dừng, ảnh còn lại để lượt bấm sau.
+          if (e.status == 0 || !state.signedIn) return stop(e.code);
+          failed++;
+        } on EnvelopeException {
+          failed++;
+        }
+      }
+    } on ApiException catch (e) {
+      return stop(e.code);
+    } on Object {
+      // Lỗi lạ (CSDL, bản ghi hỏng...) ⇒ vẫn trả báo cáo để giao diện hỏi lưu sao lưu phần đang có. Không ghi chi tiết (D3).
+      return stop('generic');
+    }
+    return ShutdownPullReport(downloaded: downloaded, notOnServer: notOnServer, failed: failed);
   }
 
   SyncEngine _engine() {

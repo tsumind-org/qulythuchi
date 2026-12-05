@@ -1819,5 +1819,38 @@
   "xdContinueTitle": "Đã xác nhận trên trình duyệt?",
   "xdContinueBody": "Khi trình duyệt báo đăng nhập xong, bấm Tiếp tục để hoàn tất đăng nhập vào Quly Thu Chi. Mã QR chỉ đăng nhập tài khoản - dữ liệu vẫn mở bằng mật khẩu hoặc 24 từ khôi phục của bạn.",
   "xdContinue": "Tiếp tục",
-  "xdScanAccount": "Quét để đăng nhập"
+  "xdScanAccount": "Quét để đăng nhập",
+  "shutdownTitle": "Đồng bộ qua máy chủ sắp ngừng",
+  "shutdownBody": "Quly Thu Chi chuyển sang giữ dữ liệu hoàn toàn trên thiết bị. Bản cập nhật kế tiếp sẽ gỡ đăng nhập và đồng bộ qua máy chủ. Hãy kéo mọi dữ liệu và ảnh đính kèm về máy này rồi lưu một tệp sao lưu mã hóa.",
+  "shutdownLocalNote": "Dữ liệu đã có trên máy vẫn giữ nguyên và dùng bình thường. Ảnh đính kèm được tải về máy; tệp sao lưu chưa gồm ảnh.",
+  "shutdownAction": "Kéo về và sao lưu",
+  "shutdownPulling": "Đang kéo dữ liệu và ảnh về…",
+  "shutdownPulled": "Đã kéo về đủ dữ liệu",
+  "shutdownDownloaded": "Đã tải {n} ảnh về máy",
+  "@shutdownDownloaded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shutdownNotOnServer": "{n} ảnh không còn trên máy chủ",
+  "@shutdownNotOnServer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shutdownFailed": "{n} ảnh tải về bị lỗi, chưa lưu - bấm lại để thử",
+  "@shutdownFailed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shutdownPartialTitle": "Chưa kéo về đủ",
+  "shutdownPartialBody": "Vẫn lưu tệp sao lưu với dữ liệu đang có trên máy? Khi có mạng, bấm \"Kéo về và sao lưu\" lần nữa để lấy phần còn thiếu.",
+  "shutdownPartialSave": "Vẫn lưu sao lưu"
 }
