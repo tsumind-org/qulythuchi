@@ -1,5 +1,12 @@
 # Google Play Console - hồ sơ Quly Thu Chi (`com.tsudev.qulythuchi`)
 
+> **B8 (05/12/2026)**: app đổi `applicationId` sang `com.tsumind.qulythuchi` ⇒ trên Play là **ứng dụng MỚI** (tên gói Play không
+> đổi được). Hồ sơ dưới đây (`com.tsudev.qulythuchi`, mã 4975262284467716976) chỉ có Thử nghiệm nội bộ, GIỮ nguyên, KHÔNG gỡ
+> (TSUMIND_MIGRATION 0.5: gỡ sau TM11). 👤 + agent (quy trình Play sau 25/12/2026, DP-0008): tạo ứng dụng mới tên gói
+> `com.tsumind.qulythuchi`, điền lại theo các bước dưới; sản phẩm GIỮ mã `tsudev_pro` (gói `nam`) + `ung_ho_*` (ADR-0008 bộ quy
+> ước: không đổi SKU). Khoá tải lên/keystore giữ nguyên. Không còn máy chủ kiểm giao dịch (ADR-0025) ⇒ không cần
+> `PLAY_SERVICE_ACCOUNT_JSON`.
+>
 > Phiếu toàn hệ `~/projects/logs/handover/20261120-GP1_*` mục 4. Nguồn chữ: [`IDENTITY.md`](IDENTITY.md).
 > Điền 20-21/11/2026 (phiên `qulythuchi-dd7b`) bằng `~/projects/logs/tools/browser/tsb.sh` hồ sơ `play`; mỗi trang
 > đã đọc lại bằng `fields` và đối chiếu. Chưa có nút gửi/phát hành nào được bấm.

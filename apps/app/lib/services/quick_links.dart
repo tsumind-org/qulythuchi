@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 
-/// Đường dẫn ghi nhanh từ widget màn hình chính / lối tắt: `com.tsudev.qulythuchi:/quick?mode=type|voice|scan`.
+/// Đường dẫn ghi nhanh từ widget màn hình chính / lối tắt: `com.tsumind.qulythuchi:/quick?mode=type|voice|scan`.
 /// Chỉ mang chế độ mở, không mang dữ liệu.
 const quickLinkPath = '/quick';
 
@@ -15,7 +15,7 @@ StreamSubscription<void>? listenQuickLinks(void Function(String mode) onQuick) {
     return null;
   }
   void handle(Uri? uri) {
-    if (uri == null || uri.scheme != 'com.tsudev.qulythuchi' || uri.path != quickLinkPath) return;
+    if (uri == null || uri.scheme != 'com.tsumind.qulythuchi' || uri.path != quickLinkPath) return;
     onQuick(uri.queryParameters['mode'] ?? 'type');
   }
 

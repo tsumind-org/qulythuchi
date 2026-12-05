@@ -14,10 +14,10 @@ abstract interface class OcrEngine {
   Future<String> recognize(Uint8List image);
 }
 
-/// Windows (`Windows.Media.Ocr`) và macOS (Vision) - mã native trong runner, kênh `com.tsudev.qulythuchi/ocr`.
+/// Windows (`Windows.Media.Ocr`) và macOS (Vision) - mã native trong runner, kênh `com.tsumind.qulythuchi/ocr`.
 final class ChannelOcrEngine implements OcrEngine {
   const ChannelOcrEngine();
-  static const channel = MethodChannel('com.tsudev.qulythuchi/ocr');
+  static const channel = MethodChannel('com.tsumind.qulythuchi/ocr');
 
   @override
   bool get available => true;

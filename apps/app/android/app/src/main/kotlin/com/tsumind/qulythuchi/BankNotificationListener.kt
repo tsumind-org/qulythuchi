@@ -1,4 +1,4 @@
-package com.tsudev.qulythuchi
+package com.tsumind.qulythuchi
 
 import android.app.Notification
 import android.service.notification.NotificationListenerService

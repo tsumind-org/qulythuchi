@@ -7,7 +7,7 @@ project(runner LANGUAGES CXX)
 set(BINARY_NAME "qulythuchi")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "com.tsudev.qulythuchi")
+set(APPLICATION_ID "com.tsudev.qulythuchi")  # TMNC-EXCEPTION: giữ ID - quyết định ~/.local/share/<id> + libsecret account (khoá + CSDL D3), NAMING_CONVENTION/TSUMIND_MIGRATION 0.5.1
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.

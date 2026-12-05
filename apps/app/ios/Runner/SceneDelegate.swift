@@ -2,9 +2,9 @@ import Flutter
 import UIKit
 
 /// Lối tắt nhấn giữ biểu tượng app (Quick Actions, ADR-0022): Gõ/Nói/Quét ⇒ mở liên kết ghi nhanh
-/// `com.tsudev.qulythuchi:/quick?mode=…` - cùng đường với widget, app_links chuyển vào Dart. Không mang dữ liệu.
+/// `com.tsumind.qulythuchi:/quick?mode=…` - cùng đường với widget, app_links chuyển vào Dart. Không mang dữ liệu.
 class SceneDelegate: FlutterSceneDelegate {
-  private static let prefix = "com.tsudev.qulythuchi.quick."
+  private static let prefix = "com.tsumind.qulythuchi.quick."
 
   override func scene(
     _ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions
@@ -29,7 +29,7 @@ class SceneDelegate: FlutterSceneDelegate {
     guard item.type.hasPrefix(prefix) else { return false }
     let mode = String(item.type.dropFirst(prefix.count))
     guard ["type", "voice", "scan"].contains(mode),
-      let url = URL(string: "com.tsudev.qulythuchi:/quick?mode=\(mode)")
+      let url = URL(string: "com.tsumind.qulythuchi:/quick?mode=\(mode)")
     else { return false }
     UIApplication.shared.open(url)
     return true

@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-// Widget "Ghi nhanh" (ADR-0022): chỉ ba lối tắt Gõ/Nói/Quét mở `com.tsudev.qulythuchi:/quick?mode=…`.
+// Widget "Ghi nhanh" (ADR-0022): chỉ ba lối tắt Gõ/Nói/Quét mở `com.tsumind.qulythuchi:/quick?mode=…`.
 // KHÔNG đọc, KHÔNG hiển thị số dư hay bất kỳ dữ liệu nào (widget nằm ngoài khoá app, hiện cả trên màn hình khoá);
 // không App Group, không mạng. App vẫn đòi mở khoá trước khi ghi - giống widget Android (ADR-0012 mục 11).
 
@@ -20,7 +20,7 @@ struct QuickProvider: TimelineProvider {
 enum QuickMode: String, CaseIterable {
   case type, voice, scan
 
-  var url: URL { URL(string: "com.tsudev.qulythuchi:/quick?mode=\(rawValue)")! }
+  var url: URL { URL(string: "com.tsumind.qulythuchi:/quick?mode=\(rawValue)")! }
   var symbol: String {
     switch self {
     case .type: return "square.and.pencil"

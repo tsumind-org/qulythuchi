@@ -9,7 +9,7 @@
 | Trường | Giá trị | Nguồn |
 | --- | --- | --- |
 | Tên sản phẩm | **Quly Thu Chi** (12 ký tự, giống nhau vi/en) | `AndroidManifest.xml` `android:label`; `apps/site/src/lib/site` |
-| Package / mã app | `com.tsudev.qulythuchi` | `apps/app/android/app/build.gradle.kts` `applicationId`; `docs/PLAN.md` |
+| Package / mã app | `com.tsumind.qulythuchi` (Android/iOS, từ B8 05/12/2026); Linux/macOS giữ `com.tsudev.qulythuchi` (thư mục dữ liệu + kho khoá D3, TSUMIND_MIGRATION 0.5.1) | `apps/app/android/app/build.gradle.kts` `applicationId`; `docs/PLAN.md` Phase TM7b B8 |
 | Nhà phát triển | TsuMIND (tài khoản Play cá nhân `6673606179625007616`) | phiếu GP1 mục 1 |
 | Danh mục | Ứng dụng › **Tài chính** (Finance) | bản chất app: sổ thu chi cá nhân |
 | Website | `https://qulythuchi.tsudev.com` | ADR-0013 |

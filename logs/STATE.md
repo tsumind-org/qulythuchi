@@ -59,8 +59,9 @@
   `onboarding.dart` (TM11 của `tsumind_ui` sẽ xoá); xong nhắn phiên `tsudev-ui-flutter` hoặc ghi STATE repo đó.
 - [ ] **TM7b** (phần chờ đổi tên TsuMIND, `docs/PLAN.md` Phase TM7b): kiểm điều kiện mở khoá đầu mỗi phiên
   (`curl -sI https://qulythuchi.tsumind.com`, tag `tsumind-ui-flutter` có gói `tsumind_ui`, phiếu TM5/TM10). Đạt ⇒ làm ngay.
-- [ ] **B8 `com.tsumind.qulythuchi`**: lập phiếu rà soát bảo mật D3 (kho bí mật OS + CSDL mã hoá + bước chuyển lần chạy
-  đầu có test) TRƯỚC khi sửa; ghi việc 👤 listing Play mới.
+- [x] **B8 `com.tsumind.qulythuchi`** (05/12/2026, nhánh `feat/tm7b-b8-dinh-danh-tsumind`): Android/iOS/kênh/URL scheme đổi; Linux/macOS
+  giữ ID (0.5.1); SKU giữ. Rà soát `docs/security-reviews/20261205-b8-dinh-danh-tsumind.md`. 👤 ứng dụng Play MỚI `com.tsumind.qulythuchi`
+  (giữ app cũ tới TM11) - gộp vào đợt Play sau 25/12 (NB1r). Ghi chú beta kế: cài như app mới, chuyển dữ liệu bằng Xuất/Nhập `.qtbak`.
 - [ ] **PRO3 + PRODUCT_POLICY 7.5 (v10.7.0 bỏ Q3)**: điều khoản app đã đổi (hết Pro giữ mọi tính năng) nhưng mã máy chủ
   vẫn có cổng 402 đồng bộ khi `PRO_ENFORCE=on` ⇒ gỡ cổng đồng bộ/tệp (giữ huy hiệu/giao diện Pro); 👤 KHÔNG bật
   `PRO_ENFORCE` cho tới khi xong.

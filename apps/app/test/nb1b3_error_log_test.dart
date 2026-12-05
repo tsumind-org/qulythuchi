@@ -35,7 +35,7 @@ void main() {
       StackTrace.fromString(
         '#0 a (file:///home/nguyenvana/app/lib/x.dart:1:1)\n'
         '#1 b (C:\\Users\\Tran Thi B\\app\\y.dart:2:2)\n'
-        '#2 c (/data/user/0/com.tsudev.qulythuchi/z.dart:3:3)\n'
+        '#2 c (/data/user/0/com.tsumind.qulythuchi/z.dart:3:3)\n'
         '#3 d (/data/app/~~Zx9QaB1c==/com.tsumind.qulythuchi-Kp2Lm3==/lib/arm64/libapp.so)',
       ),
     );
@@ -43,7 +43,7 @@ void main() {
     expect(frames.join('\n'), isNot(contains('Kp2Lm3')));
     expect(frames.join('\n'), isNot(contains('nguyenvana')));
     expect(frames.join('\n'), isNot(contains('Tran')));
-    expect(frames.join('\n'), isNot(contains('com.tsudev.qulythuchi')));
+    expect(frames.join('\n'), isNot(contains('/data/user/0/com.tsumind.qulythuchi')));
     expect(frames, hasLength(4));
   });
 

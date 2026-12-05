@@ -16,14 +16,14 @@ class MainFlutterWindow: NSWindow {
   }
 }
 
-/// OCR hóa đơn trên máy bằng Vision (ADR-0021). Kênh `com.tsudev.qulythuchi/ocr`, `recognize(Uint8List) -> String`
+/// OCR hóa đơn trên máy bằng Vision (ADR-0021). Kênh `com.tsumind.qulythuchi/ocr`, `recognize(Uint8List) -> String`
 /// (mỗi dòng một dòng, từ trên xuống). Ảnh chỉ trong bộ nhớ, không ghi tệp, không gửi đi.
 enum OcrChannel {
   static let maxImageBytes = 25 * 1024 * 1024
   static var channel: FlutterMethodChannel?
 
   static func register(messenger: FlutterBinaryMessenger) {
-    let ch = FlutterMethodChannel(name: "com.tsudev.qulythuchi/ocr", binaryMessenger: messenger)
+    let ch = FlutterMethodChannel(name: "com.tsumind.qulythuchi/ocr", binaryMessenger: messenger)
     ch.setMethodCallHandler { call, result in
       guard call.method == "recognize" else {
         result(FlutterMethodNotImplemented)

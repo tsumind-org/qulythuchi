@@ -1,4 +1,4 @@
-package com.tsudev.qulythuchi
+package com.tsumind.qulythuchi
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -22,7 +22,7 @@ class QuickAddWidget : AppWidgetProvider() {
     }
 
     private fun link(context: Context, mode: String, code: Int): PendingIntent {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("com.tsudev.qulythuchi:/quick?mode=$mode"))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("com.tsumind.qulythuchi:/quick?mode=$mode"))
             .setClass(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         return PendingIntent.getActivity(
