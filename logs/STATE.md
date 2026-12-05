@@ -38,6 +38,8 @@
   trình duyệt + agent tự điền (phiếu toàn hệ **DP-0008** gửi bộ quy ước 05/12, chờ phiên điều phối). `[OWNER]` gộp PR #126 (STATE) và
   #127 (NB1b-3): CI xanh, `duyet-pr.py --thu` ĐẠT cả hai; lệnh `--gop` bị bộ phân loại quyền của phiên chặn 05/12 ⇒ chủ dự án gộp hoặc
   cho phép; #127 cần rà độc lập opus trước khi gộp theo làn C.
+  Chủ dự án ủy quyền toàn quyền duyệt/gộp + Dependabot + cảnh báo bảo mật (05/12) ⇒ phiếu **DP-0009** gửi bộ quy ước (ADR mới); luật `allow`
+  của Claude Code chỉ chủ dự án tự thêm (agent bị chặn `[Undermining Oversight]`, không lách).
 - [x] **HD-0025** (ADR-0022): PR #121 đồng bộ v13.38.0 đã gộp. `duyet-moi-truong.py` có ở thư mục hook của máy.
 - [ ] `[OWNER]` Environment `release` (khoá ký APK) và `production` chỉ có `branch_policy`, KHÔNG có required reviewer ⇒ job ký chạy không
   chờ duyệt, công cụ ADR-0022 không có tác dụng (rà độc lập opus 05/12). `production` bỏ người duyệt có chủ đích (ADR-0024); `release`:
