@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/app_localizations.dart';
 import '../state/settings.dart';
 import '../theme/app_theme.dart';
+import 'settings/error_report_dialog.dart';
 
 /// Màn hình khi không mở được kho bí mật/CSDL (ví dụ: libsecret chưa chạy trên Linux, kho khóa bị xóa).
 class StartupErrorApp extends StatelessWidget {
@@ -53,6 +54,13 @@ class StartupErrorApp extends StatelessWidget {
                       child: Text(AppLocalizations.of(context).errStorageLinuxHint, textAlign: TextAlign.center),
                     ),
                   ],
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    key: const Key('startup.diag'),
+                    onPressed: () => showErrorReportDialog(context),
+                    icon: const Icon(Icons.bug_report_outlined),
+                    label: Text(AppLocalizations.of(context).diagExport),
+                  ),
                 ],
               ),
             ),

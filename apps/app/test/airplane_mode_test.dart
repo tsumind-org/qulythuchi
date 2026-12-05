@@ -5,8 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:qulythuchi/domain/default_categories.dart';
 import 'package:qulythuchi/pro/channel.dart';
 import 'package:qulythuchi/pro/pro_controller.dart';
+import 'package:qulythuchi/state/ledger_repository.dart';
+import 'package:qulythuchi_core/qulythuchi_core.dart';
 
 import 'helpers.dart';
 
@@ -49,6 +52,14 @@ void main() {
       final sodium = await tester.runAsync(testSodium);
       final services = makeServices(sodium!);
       services.vault.createAccount(testPassword);
+      // NB1b-3: có dữ liệu thật để các màn báo cáo/ngân sách/thuế chạy đủ nhánh tính toán.
+      final repo = LedgerRepository(services.store, services.vault)..seedDefaultCategories(DefaultCategoryLocale.vi);
+      final w = repo.saveWallet(
+        Wallet(id: repo.newId(), name: 'Ví', type: WalletType.cash, currency: Currency.vnd, openingBalance: 1000000),
+      );
+      final today = CivilDate.fromDateTime(DateTime.now());
+      repo.saveTxn(Txn(id: repo.newId(), walletId: w.id, kind: TxnKind.expense, amount: 50000, date: today));
+      repo.saveTxn(Txn(id: repo.newId(), walletId: w.id, kind: TxnKind.income, amount: 300000, date: today));
       final http = _NoNetworkHttp();
       final io = _NoNetworkIo();
       final oldHttp = HttpOverrides.current;
@@ -89,6 +100,28 @@ void main() {
         await settle(tester);
         expect(tester.takeException(), isNull, reason: path);
       }
+      // QR thanh toán: đọc mã VietQR rồi chỉ sao chép/ghi khoản chi - không còn liên kết dl.vietqr.io (ADR-0025).
+      router.go('/more/qr');
+      await settle(tester);
+      await scrollTo(tester, find.byKey(const Key('qr.paste')));
+      await tester.enterText(
+        find.byKey(const Key('qr.paste')),
+        VietQr.build(bin: '970436', account: '0011001234567', amount: 150000, message: 'Tien dien'),
+      );
+      await centerOn(tester, find.byKey(const Key('qr.read')));
+      await tester.tap(find.byKey(const Key('qr.read')));
+      await settle(tester);
+      expect(find.byKey(const Key('qr.openBank')), findsNothing);
+      // Xuất báo lỗi ra tệp: hộp thoại hiện nội dung cục bộ, không có đường mạng.
+      router.go('/more/settings');
+      await settle(tester);
+      await scrollTo(tester, find.byKey(const Key('settings.diag')));
+      await tester.tap(find.byKey(const Key('settings.diag')));
+      await settle(tester);
+      expect(find.byKey(const Key('diag.text')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('diag.copy')));
+      await settle(tester);
+      expect(tester.takeException(), isNull);
       final c = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
       await tester.runAsync(() => c.read(proProvider.notifier).refresh());
       await settle(tester);

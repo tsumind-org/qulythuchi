@@ -96,3 +96,13 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.tap(finder.first);
   await settle(tester);
 }
+
+/// Cuộn để [finder] nằm giữa vùng cuộn - tránh bị thanh điều hướng dưới che khi bấm.
+Future<void> centerOn(WidgetTester tester, Finder finder) async {
+  for (final m in tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))) {
+    m.removeCurrentSnackBar();
+  }
+  await scrollTo(tester, finder);
+  await Scrollable.ensureVisible(tester.element(finder.first), alignment: 0.5);
+  await tester.pumpAndSettle();
+}

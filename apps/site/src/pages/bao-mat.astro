@@ -2,44 +2,42 @@
 import Trang from '../layouts/Trang.astro';
 import { REPO_URL } from '../lib/site';
 ---
-<Trang tieuDe="Bảo mật và quyền riêng tư" moTa="Quly Thu Chi mã hóa đầu-cuối dữ liệu tài chính: máy chủ chỉ giữ bản mã. Trang này nói rõ máy chủ thấy gì, các ngoại lệ và quyền app xin." duongDan="/bao-mat/">
+<Trang tieuDe="Bảo mật và quyền riêng tư" moTa="Quly Thu Chi mã hóa dữ liệu tài chính ngay trên thiết bị, không tài khoản, không máy chủ: cách mã hóa, quyền app xin và cách xóa dữ liệu của bản cũ." duongDan="/bao-mat/">
   <div class="khung van-ban">
     <h1>Bảo mật và quyền riêng tư</h1>
-    <p>Trang này bổ sung <a href="https://tsumind.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách riêng
-      tư chung của TsuMIND</a> và <a href="https://tsumind.com/terms" target="_blank" rel="noopener noreferrer">Điều khoản
-      sử dụng</a>. Chính sách chung áp dụng cho tài khoản TsuMIND; các mục dưới đây là phần <strong>riêng của Quly Thu
-      Chi</strong> vì app xử lý dữ liệu tài chính.</p>
+    <p>Chính sách đầy đủ: <a href="/privacy/">Chính sách quyền riêng tư</a>. Tóm tắt: dữ liệu chỉ nằm trên thiết bị của
+      bạn; app không tài khoản, không quảng cáo, không phân tích, không báo lỗi qua mạng; bản Android không có quyền
+      Internet.</p>
 
-    <h2>Mã hóa đầu-cuối</h2>
+    <h2>Mã hóa trên thiết bị</h2>
     <ul class="danh-sach-kiem">
-      <li>Mọi giao dịch, ví, danh mục, ngân sách, ghi chú được mã hóa trên thiết bị bằng libsodium (XChaCha20-Poly1305)
-        trước khi rời máy. Khóa chủ sinh ngẫu nhiên trên máy, được bọc bằng mật khẩu mã hóa của bạn (Argon2id).</li>
-      <li>Mật khẩu mã hóa và 24 từ khôi phục không bao giờ gửi lên máy chủ. Quên cả hai thì <strong>không ai</strong>,
+      <li>Mọi giao dịch, ví, danh mục, ngân sách, ghi chú được mã hóa trên thiết bị bằng libsodium (XChaCha20-Poly1305). Khóa chủ sinh ngẫu nhiên trên máy, được bọc bằng mật khẩu mã hóa của bạn (Argon2id).</li>
+      <li>Mật khẩu mã hóa và 24 từ khôi phục không bao giờ rời thiết bị. Quên cả hai thì <strong>không ai</strong>,
         kể cả chúng tôi, khôi phục được dữ liệu.</li>
       <li>Dữ liệu trên máy nằm trong cơ sở dữ liệu mã hóa (SQLCipher). Bản web lưu bản ghi còn mã hóa trong trình
         duyệt và chỉ giải mã trong bộ nhớ khi app đang mở khóa.</li>
-      <li>App gốc chỉ tin một tập chứng chỉ gốc ghim sẵn khi nói chuyện với máy chủ đồng bộ.</li>
     </ul>
 
-    <h2>Máy chủ đồng bộ thấy gì</h2>
-    <p>Đồng bộ là tùy chọn. Khi bạn đăng nhập, máy chủ <code>qulythuchi.tsumind.com</code> (Cloudflare Workers, D1, R2)
-      lưu:</p>
+    <h2 id="may-chu-cu">Máy chủ đồng bộ của bản cũ (đang đóng)</h2>
+    <p>Các phiên bản tới <code>26.12.0502-beta.1</code> có đồng bộ tùy chọn. Nếu bạn từng đăng nhập ở bản đó, máy chủ
+      <code>qulythuchi.tsumind.com</code> (Cloudflare Workers, D1, R2) đang giữ tới khi đóng:</p>
     <ul class="danh-sach-kiem">
-      <li>Thông tin tài khoản TsuMIND nhận khi đăng nhập: mã tài khoản, email, tên hiển thị và đường dẫn ảnh đại diện (để
-        hiện tài khoản trong app và cho thành viên ví chung nhận ra nhau); danh sách thiết bị (tên, nền tảng, mã cài đặt,
-        lần cuối hoạt động).</li>
-      <li>Các bản ghi đã mã hóa cùng siêu dữ liệu tối thiểu để đồng bộ: mã ngẫu nhiên, ví chứa nó, số thứ tự, kích
-        thước, thời điểm. Máy chủ không biết số tiền, danh mục, ghi chú hay tên ví.</li>
-      <li>Gói khóa đã bọc (máy chủ không mở được) và băm của địa chỉ IP để chống lạm dụng, không lưu IP gốc.</li>
-      <li>Nếu bạn mua TsuMIND Pro hoặc ủng hộ: tsudev.com (máy chủ quyền lợi chung của TsuMIND) lưu lịch sử mua và thời hạn
-        Pro; thanh toán do Google Play hoặc kênh thanh toán bạn chọn xử lý, chúng tôi không nhận số thẻ.</li>
+      <li>Thông tin tài khoản TsuMIND nhận khi đăng nhập (mã tài khoản, email, tên hiển thị, đường dẫn ảnh đại diện) và
+        danh sách thiết bị.</li>
+      <li>Các bản ghi đã mã hóa cùng siêu dữ liệu tối thiểu (mã ngẫu nhiên, ví chứa nó, số thứ tự, kích thước, thời
+        điểm). Máy chủ không biết số tiền, danh mục, ghi chú hay tên ví.</li>
+      <li>Gói khóa đã bọc (máy chủ không mở được) và băm của địa chỉ IP để chống lạm dụng.</li>
+      <li>Nếu bạn từng bật email chuyển tiếp: thư được niêm phong bằng khóa công khai của bạn ngay khi nhận, không ghi
+        bản rõ ra đĩa hay nhật ký.</li>
     </ul>
-    <p>Bạn xuất được toàn bộ dữ liệu máy chủ đang giữ ngay trong app.</p>
+    <p>Trước khi cập nhật, bản <code>26.12.0502-beta.1</code> có nút <em>Kéo về và sao lưu</em> để lấy đủ dữ liệu về máy.
+      Máy chủ đóng sau thông báo trước ít nhất 30 ngày; khi đóng, mọi dữ liệu trên máy chủ bị xóa và có nhật ký xóa.</p>
 
     <h2 id="xoa-tai-khoan">Xóa tài khoản và dữ liệu</h2>
-    <p>Áp dụng cho ứng dụng Quly Thu Chi của TsuMIND.</p>
+    <p>Áp dụng cho ứng dụng Quly Thu Chi của TsuMIND. Bản mới không có tài khoản: dữ liệu chỉ nằm trên máy, xóa trong app
+      hoặc gỡ app. Các bước dưới đây dành cho dữ liệu mà bản cũ đã đồng bộ lên máy chủ.</p>
     <ol>
-      <li><strong>Xóa tài khoản đồng bộ Quly Thu Chi:</strong> trong app mở <em>Thêm › Tài khoản &amp; đồng bộ › Xóa tài khoản
+      <li><strong>Xóa tài khoản đồng bộ Quly Thu Chi</strong> (bản tới <code>26.12.0502-beta.1</code>): trong app mở <em>Thêm › Tài khoản &amp; đồng bộ › Xóa tài khoản
         đồng bộ</em>. Máy chủ xóa toàn bộ bản ghi đã mã hóa, gói khóa, tệp đính kèm, ví chung bạn làm chủ, hộp thư email
         chuyển tiếp và danh sách thiết bị sau <strong>30 ngày</strong> (trong 30 ngày đó tài khoản chỉ đọc và bạn hủy được).
         Dữ liệu trên thiết bị của bạn không bị xóa.</li>
@@ -50,38 +48,29 @@ import { REPO_URL } from '../lib/site';
       <li>Không đăng nhập được: gửi thư tới <a href="mailto:contact@tsudev.com">contact@tsudev.com</a> từ email của tài
         khoản, ghi "Xóa tài khoản Quly Thu Chi".</li>
     </ol>
-    <h3 id="xoa-du-lieu">Xóa một phần dữ liệu mà không xóa tài khoản</h3>
+    <h3 id="xoa-du-lieu">Xóa một phần dữ liệu</h3>
     <ul class="danh-sach-kiem">
-      <li>Giao dịch, ví, ảnh hóa đơn bạn xóa trong app được xóa khỏi máy chủ ở lần đồng bộ kế tiếp (bản ghi được thay bằng
-        dấu xóa đã mã hóa, tệp ảnh bị xóa hẳn).</li>
-      <li>Thiết bị: <em>Thêm › Tài khoản &amp; đồng bộ › Thu hồi</em> từng thiết bị. Hộp thư email chuyển tiếp: tắt trong màn Tự nhập.</li>
-      <li>Đăng xuất đồng bộ trên một máy chỉ dừng đồng bộ, không xóa dữ liệu máy chủ.</li>
+      <li>Giao dịch, ví, ảnh hóa đơn bạn xóa trong app bị xóa khỏi cơ sở dữ liệu trên máy.</li>
+      <li>Bản cũ còn đăng nhập: dữ liệu đã xóa trong app được thay bằng dấu xóa đã mã hóa trên máy chủ ở lần đồng bộ kế
+        tiếp; thiết bị thu hồi ở <em>Thêm › Tài khoản &amp; đồng bộ › Thu hồi</em>.</li>
     </ul>
 
-    <h2>Ngoại lệ: email chuyển tiếp</h2>
-    <p>Đây là chỗ <strong>duy nhất</strong> nội dung tài chính đi qua máy chủ ở dạng đọc được. Tính năng tắt mặc định. Khi bạn bật,
-      app tạo một địa chỉ riêng ngẫu nhiên dạng <code>…@in.qulythuchi.tsudev.com</code>. Thư gửi tới địa chỉ đó (ví dụ
-      thư báo giao dịch bạn tự chuyển tiếp từ ngân hàng) phải đi qua máy chủ thư của Cloudflare ở dạng thường, như mọi
-      email. Máy chủ của chúng tôi niêm phong thư bằng khóa công khai của bạn <strong>ngay khi nhận</strong>, không ghi
-      bản rõ ra đĩa hay nhật ký; chỉ app của bạn mở được. Bạn đổi hoặc tắt địa chỉ bất cứ lúc nào.</p>
-
-    <h2>Quyền app xin và dịch vụ bên thứ ba</h2>
+    <h2>Quyền app xin</h2>
     <ul class="danh-sach-kiem">
       <li><strong>Truy cập thông báo (Android, tùy chọn):</strong> chỉ để đọc thông báo biến động số dư của các app ngân
         hàng bạn tự chọn. Thông báo của app khác bị bỏ ngay. Nội dung được mã hóa bằng khóa phần cứng của máy trong
         lúc chờ và không rời thiết bị.</li>
+      <li><strong>Không có quyền Internet (Android):</strong> bản phát hành gỡ hẳn quyền này, kể cả quyền do thư viện tự
+        thêm, nên app không gửi được gì ra mạng.</li>
       <li><strong>Máy ảnh và ảnh (tùy chọn):</strong> để quét hóa đơn. Chữ được nhận dạng trên máy bằng Google ML Kit;
-        ảnh bị xóa ngay sau khi đọc. SDK ML Kit có thể gửi cho Google số liệu sử dụng ẩn danh (không gồm ảnh hay chữ
-        trên hóa đơn).</li>
+        ảnh bị xóa ngay sau khi đọc. Thư viện ML Kit không gửi được số liệu sử dụng vì app không có quyền Internet.</li>
       <li><strong>Micro (tùy chọn):</strong> để ghi nhanh bằng giọng nói, nhận dạng trên máy. Nếu máy không có gói nhận
         dạng ngoại tuyến, app hỏi bạn trước khi dùng dịch vụ của Google hoặc Apple, mỗi lần.</li>
       <li><strong>Máy ảnh để quét mã QR thanh toán (tùy chọn):</strong> mã được đọc trên máy (Google ML Kit trên Android),
         không lưu ảnh. App kiểm mã có bị sửa không trước khi hiện số tài khoản và số tiền.</li>
-      <li><strong>VietQR.io (chỉ khi bạn đồng ý):</strong> nút "Mở app ngân hàng (điền sẵn)" gửi số tài khoản người nhận,
-        số tiền và nội dung chuyển khoản tới dl.vietqr.io để chuyển sang app ngân hàng bạn chọn. Không gửi dữ liệu sổ thu
-        chi. Không đồng ý thì vẫn sao chép từng trường hoặc quét lại bằng app ngân hàng.</li>
       <li><strong>Thông báo nhắc hóa đơn và hạn thuế:</strong> nội dung nhắc không chứa số tiền.</li>
-      <li>Không quảng cáo, không công cụ phân tích hành vi, không báo cáo lỗi tự động gửi dữ liệu tài chính.</li>
+      <li>Không quảng cáo, không công cụ phân tích hành vi, không báo lỗi tự động. Báo lỗi là tệp bạn tự xuất ở
+        <em>Cài đặt › Xuất báo lỗi ra tệp</em> rồi tự gửi.</li>
     </ul>
 
     <h2>Tệp bạn xuất</h2>

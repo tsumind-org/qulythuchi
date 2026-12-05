@@ -336,16 +336,4 @@ abstract final class VietQr {
     final body = b.toString();
     return body + emvCrc16(body);
   }
-
-  /// Liên kết mở app ngân hàng [appId] với lệnh chuyển điền sẵn (dịch vụ dl.vietqr.io của bên thứ ba - CHỈ gọi khi
-  /// người dùng đồng ý, xem ADR-0014). Trả null nếu thiếu BIN/tài khoản.
-  static Uri? bankAppLink(PaymentQr qr, String appId) {
-    if (qr.scheme != PaymentQrScheme.vietQr || qr.bankBin == null || qr.accountNumber == null) return null;
-    return Uri.https('dl.vietqr.io', '/pay', {
-      'app': appId,
-      'ba': '${qr.accountNumber}@${qr.bankBin}',
-      if (qr.amount != null && qr.amount!.currency.code == 'VND') 'am': '${qr.amount!.minor}',
-      if (qr.message != null && qr.message!.isNotEmpty) 'tn': qr.message!,
-    });
-  }
 }

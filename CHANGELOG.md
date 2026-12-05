@@ -32,6 +32,12 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
 
 ## [Chưa phát hành]
 
+### Thêm
+- **Xuất báo lỗi ra tệp** (Cài đặt › Giới thiệu, và màn lỗi khởi động): tệp chẩn đoán trên máy chỉ gồm phiên bản, hệ điều
+  hành, loại lỗi và vết ngăn xếp (che thư mục người dùng), không thông điệp lỗi hay dữ liệu thu chi. Bạn xem, lưu hoặc sao
+  chép rồi tự gửi; app không gửi gì.
+- Website: trang [Chính sách quyền riêng tư](https://qulythuchi.tsumind.com/privacy/) riêng của app (ADR-0008 bộ quy ước).
+
 ### Đổi
 - **Không còn tài khoản và máy chủ** (ADR-0025): gỡ đăng nhập, đồng bộ qua máy chủ, email chuyển tiếp, lời mời và quản lý
   thành viên ví chung. Mọi dữ liệu đã có trên máy giữ nguyên; ví chung cũ trở thành ví của máy này (giữ khoá, ghi được).
@@ -43,6 +49,10 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
 
 ### Gỡ
 - Thẻ "Đồng bộ qua máy chủ sắp ngừng" (bản 26.12.0502-beta.1), "Quét để đăng nhập", thông báo xoá bản sao đám mây.
+- Bản Android phát hành **không còn quyền Internet** (gỡ cả quyền do thư viện gộp vào): ML Kit không gửi được số liệu sử
+  dụng cho Google; mọi tính năng chạy khi tắt mạng.
+- Nút "Mở app ngân hàng (điền sẵn)" ở QR thanh toán: nút này gửi số tài khoản, số tiền, nội dung tới `dl.vietqr.io`
+  (ADR-0025 cấm mở URL kèm dữ liệu người dùng). Thay bằng sao chép từng trường hoặc quét lại mã bằng app ngân hàng.
 
 ## [26.12.0502-beta.1] - 05/12/2026
 

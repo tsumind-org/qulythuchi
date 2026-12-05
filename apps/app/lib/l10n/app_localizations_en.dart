@@ -2192,34 +2192,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qrIsCard => 'Identifier is a card number.';
 
   @override
-  String get qrOpenBank => 'Open bank app (prefilled)';
-
-  @override
   String get qrOpenBankNote =>
-      'Or open your bank app\'s QR scanner and scan this code again; always check the payee name before confirming.';
+      'Open your bank app\'s QR scanner and scan this code again (or copy the account and message above); always check the payee name before confirming.';
 
   @override
   String get qrForeignNote =>
       'Foreign code: pay with a wallet or bank app that supports it, then record the expense here.';
-
-  @override
-  String get qrConsentTitle => 'Open bank app via VietQR.io';
-
-  @override
-  String get qrConsentBody =>
-      'To prefill the transfer, the app sends the PAYEE\'s account, amount and message to dl.vietqr.io (a third-party service) to hand over to the bank app you choose. None of your ledger data is sent. Continue?';
-
-  @override
-  String get qrConsentOk => 'Agree and open';
-
-  @override
-  String get qrChooseBankApp => 'Choose your bank app';
-
-  @override
-  String get qrLastUsed => 'Used last time';
-
-  @override
-  String get qrOpenFailed => 'Couldn\'t open the bank app on this device.';
 
   @override
   String get qrRecordExpense => 'Record this expense';
@@ -2498,4 +2476,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get importPdfNoText =>
       'This PDF has no text layer (scanned image). Download the electronic PDF, CSV or Excel statement from your bank, or capture pages under Auto import > Receipt.';
+
+  @override
+  String get diagExport => 'Export error report to file';
+
+  @override
+  String get diagExportSub =>
+      'Local diagnostic file: error types and stack traces, no ledger data. The app never sends it.';
+
+  @override
+  String get diagTitle => 'Error report';
+
+  @override
+  String get diagIntro =>
+      'Review the content below. To report a bug, save the file and send it yourself by email or GitHub. The app sends nothing over the network.';
+
+  @override
+  String get diagSave => 'Save file';
+
+  @override
+  String get diagSaved => 'Error report saved';
+
+  @override
+  String get diagClear => 'Clear log';
+
+  @override
+  String get diagCleared => 'Error log cleared';
 }

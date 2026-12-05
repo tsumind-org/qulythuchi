@@ -27,6 +27,12 @@
   👤 khoá công khai `.tsulic` THẬT ⇒ điền `apps/app/lib/pro/license_keys.dart` (tới lúc đó bản ngoài
   cửa hàng ẩn nút mua Pro web). Kế: NB1b-3 (mục 3-4 Phase NB1b: xuất báo lỗi ra tệp, `/privacy` + `bao-mat` theo ADR-0008, bỏ
   `INTERNET` nếu được, test chế độ máy bay). Lưu ý cho NB1b-3: `qr_pay_page` gửi tới `dl.vietqr.io` (có hộp đồng ý) - đối chiếu E1-E5.
+- [x] **NB1b-3** (05/12/2026, nhánh `feat/nb1b-3-bao-loi-privacy`): "Xuất báo lỗi ra tệp" (`lib/diagnostics/error_log.dart`, Cài đặt +
+  màn lỗi khởi động, không thông điệp lỗi/dữ liệu); trang `/privacy/` + `bao-mat` viết lại + trang chủ/tính năng hết nói đồng bộ;
+  Android release gỡ `INTERNET` (`tools:node="remove"`, chặn cả số liệu ML Kit); gỡ nút `dl.vietqr.io` (URL kèm số tài khoản - ADR-0008
+  2.2); test máy bay mở rộng. Rà soát: `docs/security-reviews/20261205-nb1b-go-dong-bo-may-chu.md` mục 8. 👤 khi phát hành bản NB1b:
+  khai lại An toàn dữ liệu Play = không thu thập + đổi URL chính sách sang `/privacy/` (`docs/store/google-play.md`); đo proxy trên
+  máy thật. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
 - [x] **HD-0025** (ADR-0022): PR #121 đồng bộ v13.38.0 đã gộp. `duyet-moi-truong.py` có ở thư mục hook của máy.
 - [ ] `[OWNER]` Environment `release` (khoá ký APK) và `production` chỉ có `branch_policy`, KHÔNG có required reviewer ⇒ job ký chạy không
   chờ duyệt, công cụ ADR-0022 không có tác dụng (rà độc lập opus 05/12). `production` bỏ người duyệt có chủ đích (ADR-0024); `release`:

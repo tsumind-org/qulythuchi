@@ -14,7 +14,7 @@
 | Danh mục | Ứng dụng › **Tài chính** (Finance) | bản chất app: sổ thu chi cá nhân |
 | Website | `https://qulythuchi.tsudev.com` | ADR-0013 |
 | Email liên hệ | `contact@tsudev.com` | chân trang site, `SECURITY.md` |
-| Chính sách quyền riêng tư | `https://qulythuchi.tsudev.com/bao-mat` (phần riêng của app, dẫn tới `https://tsudev.com/privacy`) | `apps/site/src/pages/bao-mat.astro` |
+| Chính sách quyền riêng tư | `https://qulythuchi.tsumind.com/privacy/` (NB1b-3, ADR-0025: chính sách riêng của app, không thu thập dữ liệu; 👤 đổi URL trong Play Console khi phát hành bản NB1b) | `apps/site/src/pages/privacy.astro` |
 | Xoá tài khoản / dữ liệu | Trang `https://qulythuchi.tsudev.com/bao-mat#xoa-tai-khoan` và `#xoa-du-lieu`: trong app Thêm › Tài khoản & đồng bộ › Xóa tài khoản đồng bộ (30 ngày đổi ý); tài khoản TsuMIND ở `https://tsudev.com/settings/security` | phiếu GP1 mục 4.2; ADR-0010 |
 | Giấy phép | AGPL-3.0-only, mã nguồn `https://github.com/tsumind-org/qulythuchi` | ADR-0005 |
 | Ngôn ngữ app | Tiếng Việt (mặc định), English | `apps/app/lib/l10n/*.arb` |

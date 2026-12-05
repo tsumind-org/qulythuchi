@@ -19,7 +19,7 @@ abstract final class LegacyServerCleanup {
   /// Kho bí mật của hệ điều hành: refresh token đồng bộ, khoá DPoP (nếu từng tạo).
   static const secureKeys = ['qt.sync.refresh', 'tsu.dpop.key'];
 
-  /// SharedPreferences: JWS/JWKS quyền lợi, mã cài đặt, lối đăng nhập dùng gần nhất, email chuyển tiếp.
+  /// SharedPreferences: JWS/JWKS quyền lợi, mã cài đặt, lối đăng nhập dùng gần nhất, email chuyển tiếp, liên kết VietQR.io.
   static const prefsKeys = [
     'tsu.entitlements.jws',
     'tsu.entitlements.jwks',
@@ -27,6 +27,9 @@ abstract final class LegacyServerCleanup {
     'lastLoginProvider',
     'autoImport.email',
     'autoImport.emailWallet',
+    // NB1b-3: đồng ý + app ngân hàng của liên kết dl.vietqr.io đã gỡ.
+    'vietqrLinkConsent',
+    'vietqrBankApp',
   ];
 
   /// Bảng `meta` của CSDL: con trỏ kéo, tài khoản đã gắn, ghim danh tính, hồ sơ người dùng.

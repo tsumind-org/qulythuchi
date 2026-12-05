@@ -248,7 +248,6 @@ void main() {
       expect(q.amount, Money(150000, Currency.vnd));
       expect(q.message, 'Tien dien thang 11');
       expect(q.payeeLabel, 'Vietcombank 0011001234567');
-      expect(VietQr.bankAppLink(q, 'vcb').toString(), contains('ba=0011001234567%40970436'));
     });
     test('mã tĩnh không có số tiền', () {
       final q = PaymentQr.parse(VietQr.build(bin: '970422', account: '123456789'));

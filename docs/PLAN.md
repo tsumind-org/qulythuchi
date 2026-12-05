@@ -116,8 +116,13 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       `test/nb1b_shutdown_pull_test.dart`. 👤 phát hành một bản beta từ NB1b-1 trước NB1b-2. Giới hạn: `.qtbak` chưa gồm ảnh ⇒
       tới NB1c (`.tsubak`) ảnh chỉ còn trong CSDL của máy đã kéo về (đổi máy là mất ảnh); màn Tổng quan chưa có ví không hiện thẻ
       (trang Tài khoản luôn hiện). Rà độc lập opus 05/12: ĐẠT, 3 điểm nên sửa đã sửa cùng PR.
-- [ ] "Xuất báo lỗi ra tệp"; `/privacy` + trang `bao-mat` website theo ADR-0008; bỏ quyền `INTERNET` nếu E1/E2 chưa cần.
-- [ ] Test chế độ máy bay (mọi tính năng trừ kiểm cập nhật).
+- [x] "Xuất báo lỗi ra tệp"; `/privacy` + trang `bao-mat` website theo ADR-0008; bỏ quyền `INTERNET` nếu E1/E2 chưa cần.
+      NB1b-3 (05/12/2026): `lib/diagnostics/error_log.dart` (chỉ loại lỗi + vết ngăn xếp đã che thư mục người dùng, ≤ 30 mục,
+      không thông điệp lỗi) + hộp thoại xem/lưu/sao chép ở Cài đặt và màn lỗi khởi động; `apps/site/src/pages/privacy.astro`,
+      `bao-mat` viết lại (bản cũ/máy chủ đang đóng), trang chủ/tính năng hết nói đồng bộ; Android release `INTERNET`
+      `tools:node="remove"` (chặn cả số liệu ML Kit); gỡ liên kết `dl.vietqr.io` (URL kèm số tài khoản/số tiền - ADR-0008 2.2).
+- [x] Test chế độ máy bay (mọi tính năng trừ kiểm cập nhật). NB1b-3: `test/airplane_mode_test.dart` thêm dữ liệu thật, QR,
+      hộp thoại báo lỗi (2 kênh direct/play, 0 HttpClient, 0 Socket). Đo proxy trên máy thật trước phát hành: 👤/bước phát hành.
 Nghiệm thu: test app/lõi xanh; `grep` không còn host máy chủ trong `apps/app/lib`; cổng egress đạt.
 
 ## Phase NB1c - Đồng bộ mạng nội bộ + sao lưu `.tsubak` (LOCAL_SYNC.md)

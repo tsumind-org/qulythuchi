@@ -13,6 +13,7 @@ import '../widgets/auth_widgets.dart';
 import '../widgets/brand.dart';
 import '../widgets/common.dart';
 import '../widgets/form_fields.dart';
+import 'error_report_dialog.dart';
 
 /// Phiên bản sản phẩm theo khuôn `YY.M.DDNN` (phiếu 20261117-V1); khớp `version` trong pubspec.yaml.
 const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '26.11.1701');
@@ -322,6 +323,13 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 applicationVersion: appVersion,
                 applicationIcon: const BrandLogo(size: 48),
               ),
+            ),
+            ListTile(
+              key: const Key('settings.diag'),
+              leading: const Icon(Icons.bug_report_outlined),
+              title: Text(l.diagExport),
+              subtitle: Text(l.diagExportSub),
+              onTap: () => showErrorReportDialog(context),
             ),
             const MakerTile(),
             const SizedBox(height: QtSpace.s4),

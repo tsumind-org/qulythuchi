@@ -94,7 +94,8 @@ void main() {
       await settle(tester);
       await scrollTo(tester, find.text('0011001234567'));
       expect(find.text('0011001234567'), findsOneWidget);
-      expect(find.byKey(const Key('qr.openBank')), findsOneWidget);
+      // NB1b-3 (ADR-0025): không còn nút mở dl.vietqr.io kèm số tài khoản/số tiền.
+      expect(find.byKey(const Key('qr.openBank')), findsNothing);
       await centerOn(tester, find.byKey(const Key('qr.record')));
       await tester.tap(find.byKey(const Key('qr.record')));
       await settle(tester);
@@ -126,14 +127,4 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
-}
-
-/// Cuộn để [finder] nằm giữa vùng cuộn - tránh bị thanh điều hướng dưới che khi bấm.
-Future<void> centerOn(WidgetTester tester, Finder finder) async {
-  for (final m in tester.stateList<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))) {
-    m.removeCurrentSnackBar();
-  }
-  await scrollTo(tester, finder);
-  await Scrollable.ensureVisible(tester.element(finder.first), alignment: 0.5);
-  await tester.pumpAndSettle();
 }
