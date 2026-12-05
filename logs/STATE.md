@@ -33,6 +33,11 @@
   2.2); test máy bay mở rộng. Rà soát: `docs/security-reviews/20261205-nb1b-go-dong-bo-may-chu.md` mục 8. 👤 khi phát hành bản NB1b:
   khai lại An toàn dữ liệu Play = không thu thập + đổi URL chính sách sang `/privacy/` (`docs/store/google-play.md`); đo proxy trên
   máy thật. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
+- [ ] **NB1r lịch phát hành** (chủ dự án ủy quyền 05/12/2026, PLAN Phase NB1r): beta GitHub từ `main` sau khi gộp #126/#127, không sớm
+  hơn 12/12/2026 ⇒ báo số phiên bản cho HD-0027; **Play Console sau 25/12/2026** theo quy trình báo trước + chủ dự án đăng nhập
+  trình duyệt + agent tự điền (phiếu toàn hệ **DP-0008** gửi bộ quy ước 05/12, chờ phiên điều phối). `[OWNER]` gộp PR #126 (STATE) và
+  #127 (NB1b-3): CI xanh, `duyet-pr.py --thu` ĐẠT cả hai; lệnh `--gop` bị bộ phân loại quyền của phiên chặn 05/12 ⇒ chủ dự án gộp hoặc
+  cho phép; #127 cần rà độc lập opus trước khi gộp theo làn C.
 - [x] **HD-0025** (ADR-0022): PR #121 đồng bộ v13.38.0 đã gộp. `duyet-moi-truong.py` có ở thư mục hook của máy.
 - [ ] `[OWNER]` Environment `release` (khoá ký APK) và `production` chỉ có `branch_policy`, KHÔNG có required reviewer ⇒ job ký chạy không
   chờ duyệt, công cụ ADR-0022 không có tác dụng (rà độc lập opus 05/12). `production` bỏ người duyệt có chủ đích (ADR-0024); `release`:

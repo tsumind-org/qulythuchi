@@ -125,6 +125,18 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       hộp thoại báo lỗi (2 kênh direct/play, 0 HttpClient, 0 Socket). Đo proxy trên máy thật trước phát hành: 👤/bước phát hành.
 Nghiệm thu: test app/lõi xanh; `grep` không còn host máy chủ trong `apps/app/lib`; cổng egress đạt.
 
+## Phase NB1r - ⏰ Phát hành bản NB1b (chủ dự án ủy quyền chọn thời điểm 05/12/2026)
+
+- [ ] GitHub Releases (kênh trực tiếp, beta): cắt thẻ beta từ `main` sau khi gộp PR #127, **không sớm hơn 12/12/2026** (7 ngày sau
+      `v26.12.0502-beta.1` để người dùng đồng bộ kịp "Kéo về và sao lưu"); ghi số phiên bản vào phiếu con HD-0027.qulythuchi mục 7
+      + nhắn phiên tsumind (điều kiện 1 của 301 `/oidc`, `/api`).
+- [ ] ⏰ **Google Play Console: sau 25/12/2026** (chủ dự án chốt 05/12/2026, phiếu toàn hệ DP-0008). Quy trình: báo trước chủ dự
+      án ⇒ agent mở trình duyệt (Playwright), chủ dự án tự đăng nhập ⇒ agent tự điền theo `docs/store/google-play.md` +
+      `docs/store/IDENTITY.md`: An toàn dữ liệu = không thu thập/không chia sẻ, URL chính sách `/privacy/`, bỏ URL xoá tài khoản/
+      tài khoản cho người duyệt (app không còn đăng nhập), ghi chú phát hành tiếng Việt; dừng chờ chủ dự án đồng ý trước khi bấm Gửi.
+- [ ] Trước khi gửi Play: đo proxy trên máy Android thật (0 yêu cầu ngoài E1-E5), cài bản release kiểm không quyền Internet.
+Nghiệm thu: thẻ GitHub phát hành đủ job (ký, VirusTotal); Play nhận bản, hồ sơ khớp hành vi thật; HD-0027 mục 7 đã điền.
+
 ## Phase NB1c - Đồng bộ mạng nội bộ + sao lưu `.tsubak` (LOCAL_SYNC.md)
 
 - [ ] `.tsubak` qua `tsulink` v0.7.0 Dart (phiếu TL2), vector đối chiếu chéo; nhập/xuất ở Cài đặt.
