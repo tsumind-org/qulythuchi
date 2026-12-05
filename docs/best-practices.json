@@ -1,7 +1,7 @@
 {
  "fields": {
   "name": "Quly Thu Chi",
-  "homepage_url": "https://qulythuchi.tsudev.com"
+  "homepage_url": "https://qulythuchi.tsumind.com"
  },
  "criteria": {
   "description_good": [
@@ -42,7 +42,7 @@
   ],
   "sites_https": [
    "Met",
-   "The project website https://qulythuchi.tsudev.com (including the web app and the sync API) and the repository are HTTPS only, with HSTS max-age=63072000; includeSubDomains; preload."
+   "The project website https://qulythuchi.tsumind.com (including the web app and the legacy sync API) and the repository are HTTPS only, with HSTS max-age=63072000; includeSubDomains; preload."
   ],
   "discussion": [
    "Met",
@@ -214,7 +214,7 @@
   ],
   "crypto_password_storage": [
    "N/A",
-   "The project does not store passwords for authenticating users: sign-in is delegated to tsudev.com via OIDC. The local encryption password is never stored; it only derives keys with Argon2id and a per-account random salt."
+   "The project does not store passwords for authenticating users: the app has no user accounts or sign-in (all data stays on the device, ADR-0025). The local encryption password is never stored; it only derives keys with Argon2id and a per-account random salt."
   ],
   "crypto_random": [
    "Met",

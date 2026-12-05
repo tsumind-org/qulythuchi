@@ -7,7 +7,7 @@ Chuẩn: `.standards/docs/BRAND_ASSETS.md` mục 12 và **15** (logo sản phẩ
 | Tệp | Vai trò | Kích thước | SHA-256 |
 | --- | --- | --- | --- |
 | `source/logo-qulythuchi.png` | Logo sản phẩm, chủ dự án duyệt 20/11/2026 | 1024x1024, nền trắng | `164b08a7e31c41542babaec7fbdba4573b8a6b85a76e08fc09dcf282f819f0d2` |
-| `source/logo-tsudev.png` | Logo tsudev chính thức - CHỈ cho khối nhà làm (mục 15.5) | | `2ad933bd...77ba` (bản gốc ở repo tsudev) |
+| `source/logo-tsumind.png` | Logo TsuMIND chính thức - CHỈ cho khối nhà làm (mục 15.5) | | bản gốc ở repo tsumind |
 
 ## Sinh lại
 
@@ -31,4 +31,4 @@ nền đặc `solidBg` bo góc cho mọi bản "icon", vì navy `#122545` của 
 | `apps/app/assets/brand/` | `logo-qulythuchi-256.png` (giao diện, PDF xuất, icon cửa sổ Linux), `logo-tsumind-128.png` (khối nhà làm) |
 | `assets/brand/app/` | Bộ đóng gói desktop: `qulythuchi.ico`, `qulythuchi.icns`, `linux/qulythuchi-<cỡ>.png` |
 
-URL logo công khai cho danh bạ tsudev.com/apps (mục 15.6): `https://qulythuchi.tsumind.com/brand/logo-qulythuchi.png`.
+URL logo công khai cho danh bạ tsumind.com/apps (mục 15.6): `https://qulythuchi.tsumind.com/brand/logo-qulythuchi.png`.

@@ -35,7 +35,7 @@ void main() {
       final again = InviteCode.parse(code.encode())!;
       expect(again.inviteId, code.inviteId);
       expect(again.secret, code.secret);
-      final link = code.link('https://qulythuchi.tsudev.com');
+      final link = code.link('https://qulythuchi.tsumind.com');
       expect(link.split('#').first, isNot(contains(code.encode().split('.').last)));
       expect(InviteCode.parse('Mời bạn vào ví: $link nhé')!.secret, code.secret);
     });

@@ -6,7 +6,7 @@
   'use strict';
   var KHOA = 'tsudev-theme'; // TMNC-EXCEPTION: khoá chung của hệ (ECOSYSTEM_IDENTITY.md mục 4.1), đổi ở trung tâm
   var LUA_CHON = ['light', 'dark', 'system'];
-  var MAC_DINH = 'system'; // PRODUCT_POLICY mục 1.2 (tsudev-standards v3.8.0): lần đầu theo hệ điều hành
+  var MAC_DINH = 'system'; // PRODUCT_POLICY mục 1.2 (tsumind-standards v3.8.0): lần đầu theo hệ điều hành
   var NEN = { light: '#eef1f5', dark: '#0a0a0a' };   // --bg-base của lớp nền chung (.standards/tokens/tokens.css)
   var goc = document.documentElement;
   var heThong = null;

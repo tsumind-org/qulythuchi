@@ -13,7 +13,7 @@ function kiemLienKet(url: string, noi: string): void {
   const u = new URL(url);
   if (u.protocol !== 'https:') throw new Error(`trust.json: ${noi} phải là liên kết https: ${url}`);
   // Trang kết quả phải do bên thứ ba lưu trữ, không trỏ về chính website này.
-  if (u.hostname === 'qulythuchi.tsumind.com' || u.hostname === 'qulythuchi.tsudev.com') throw new Error(`trust.json: ${noi} không được trỏ về chính website: ${url}`);
+  if (u.hostname === 'qulythuchi.tsumind.com' || u.hostname === 'qulythuchi.tsudev.com') throw new Error(`trust.json: ${noi} không được trỏ về chính website: ${url}`); // TMNC-EXCEPTION: chặn cả host cũ (301)
 }
 
 const duLieu = duLieuGoc as { cap_nhat: string; bang_chung: BangChung[]; chua_co: ChuaCo[] };

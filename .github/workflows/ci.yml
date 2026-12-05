@@ -22,6 +22,9 @@ jobs:
         with: { persist-credentials: false }
       - run: ./scripts/check-standards.sh
       - run: ./scripts/sync-standards.sh --check
+      # TM7b B7: cổng tên cũ ở mức đầy đủ + nghiêm (dòng giữ có chủ ý khai ở allowlist-legacy.txt hoặc TMNC-EXCEPTION).
+      - name: Tên thương hiệu cũ (NAMING_LEGACY=full, NAMING_STRICT=1)
+        run: NAMING_LEGACY=full NAMING_STRICT=1 bash .standards/scripts/check-naming.sh
       # PROJECT_STRUCTURE.md mục 3.1: import/biến thừa trong script Python (ruff ghim kèm băm).
       - name: Mã thừa Python (ruff F401, F841)
         run: |

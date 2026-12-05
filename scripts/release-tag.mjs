@@ -4,7 +4,7 @@
 // Phần web/máy chủ của qulythuchi triển khai liên tục, không có bản phát hành dạng tệp (app cài đặt có thẻ `vYY.M.DDNN`
 // riêng khi phát hành - P10). "Bản đang chạy trên production" vẫn phải có một tên duy nhất trong git để đối chiếu được
 // (VERSIONING.md mục 2.6; OpenSSF Best Practices: version_unique, version_tags, release_notes). Chép cách làm của
-// tsudev `scripts/release-tag.js`.
+// tsumind `scripts/release-tag.js`.
 //
 // Khuôn: `deploy-YYYY.MM.DD.N` (N đếm từ 1 trong ngày, giờ Việt Nam). Thẻ ANNOTATED, nội dung là ghi chú phát hành:
 // danh sách commit (squash của từng PR) trên main kể từ thẻ trước. GitHub hiện ở

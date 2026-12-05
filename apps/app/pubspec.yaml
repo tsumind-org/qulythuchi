@@ -107,7 +107,7 @@ flutter:
           weight: 600
         - asset: assets/fonts/Inter-Bold.ttf
           weight: 700
-    # Font tiêu đề của bản sắc qulythuchi (tsudev-standards v5.0.0, products/qulythuchi.json): tối đa 2 độ đậm.
+    # Font tiêu đề của bản sắc qulythuchi (tsumind-standards v5.0.0, products/qulythuchi.json): tối đa 2 độ đậm.
     - family: Be Vietnam Pro
       fonts:
         - asset: assets/fonts/BeVietnamPro-SemiBold.ttf

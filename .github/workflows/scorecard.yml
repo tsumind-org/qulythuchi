@@ -7,7 +7,7 @@ name: OpenSSF Scorecard
 #
 # Chỉ tải SARIF lên bằng codeql-action/upload-sarif (category `scorecard`), KHÔNG
 # chạy phân tích CodeQL ở đây - repo này không có mã nguồn chạy được.
-# Phiếu 20261115-01 (hồ sơ xác minh toàn hệ) mục 2.4 của repo tsudev.
+# Phiếu 20261115-01 (hồ sơ xác minh toàn hệ) mục 2.4 của repo tsumind.
 
 on:
   push:

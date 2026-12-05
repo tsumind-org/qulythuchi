@@ -9,7 +9,7 @@ import 'package:qulythuchi/theme/tokens.g.dart';
 
 import '../tool/gen_tokens.dart' show productRadius;
 
-/// Bản sắc qulythuchi (tsudev-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2): màu nhấn và bo góc lấy từ
+/// Bản sắc qulythuchi (tsumind-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2): màu nhấn và bo góc lấy từ
 /// `.standards/tokens/products/`, không khai lại tại repo.
 Color _hex(String v) => Color(int.parse('FF${v.substring(1)}', radix: 16));
 

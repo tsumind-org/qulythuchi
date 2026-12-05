@@ -43,7 +43,7 @@ const require = createRequire(path.join(WEB, 'package.json'));
 const sharp = require('sharp');
 
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/brand/brand.json'), 'utf8'));
-// Bản sắc sản phẩm (tsudev-standards v5.0.0): og-image dùng màu chế độ Tối của products/<id>.json + hoạ tiết chữ ký.
+// Bản sắc sản phẩm (tsumind-standards v5.0.0): og-image dùng màu chế độ Tối của products/<id>.json + hoạ tiết chữ ký.
 const BAN_SAC = JSON.parse(fs.readFileSync(path.join(ROOT, `.standards/tokens/products/${CFG.id}.json`), 'utf8'));
 const CHECK = process.argv.includes('--check');
 const outputs = new Map(); // đường dẫn tuyệt đối -> Buffer

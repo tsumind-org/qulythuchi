@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 
-/// Hoạ tiết chữ ký `cot-tang-truong` (tsudev-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2.4): cột tăng dần, TĨNH, tô
+/// Hoạ tiết chữ ký `cot-tang-truong` (tsumind-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2.4): cột tăng dần, TĨNH, tô
 /// `accent` với độ phủ ≤ 15%. Cùng công thức với apps/site/src/lib/cot-tang-truong.mjs (hero website + og-image).
 const cotSoCot = 9;
 const cotDoPhu = 0.12;
