@@ -20,9 +20,11 @@
   `.qtbak`. Test `test/nb1b_shutdown_pull_test.dart` (6 ca). Bản beta **`v26.12.0502-beta.1`** (lượt release 47483817936; chủ dự án
   ủy quyền 05/12). Thẻ `v26.12.0501-beta.1` trượt job Windows (FileVersion ngày 01-09, sửa PR #123, AKB `ISS-20261205-1207-f0c1`,
   phiếu KN-0026 gửi bộ quy ước) - giữ thẻ, không Release. Kế: NB1b-2 (phiếu BG-0003 mục 2.3).
-- [ ] **NB1b-2** (05/12/2026, nhánh `feat/nb1b-2-go-dong-bo`): gỡ đăng nhập/đồng bộ máy chủ/email chuyển tiếp/ví chung qua máy chủ;
+- [x] **NB1b-2** (05/12/2026, PR #125 đã gộp qua `duyet-pr.py --gop` - 41f358a): gỡ đăng nhập/đồng bộ máy chủ/email chuyển tiếp/ví chung qua máy chủ;
   Pro `.tsulic` + Play trên thiết bị (`tsumind_ui` v0.14.0); bước dọn lần chạy đầu `qt.nb1b.cleaned`; `ecosystemDomain` = `tsumind.com`.
-  Còn: PR + rà độc lập opus + CI. 👤 khoá công khai `.tsulic` THẬT ⇒ điền `apps/app/lib/pro/license_keys.dart` (tới lúc đó bản ngoài
+  Rà độc lập opus ĐẠT (điều kiện đã sửa), CI xanh. Web app `/app/` tự deploy sau CI main (ADR-0024) ⇒ web cũng hết đồng bộ.
+  Chưa cắt thẻ beta (chờ chủ dự án chọn thời điểm: người dùng vừa nhận NB1b-1 cần thời gian Kéo về). Đã báo phiên tsudev (HD-0027).
+  👤 khoá công khai `.tsulic` THẬT ⇒ điền `apps/app/lib/pro/license_keys.dart` (tới lúc đó bản ngoài
   cửa hàng ẩn nút mua Pro web). Kế: NB1b-3 (mục 3-4 Phase NB1b: xuất báo lỗi ra tệp, `/privacy` + `bao-mat` theo ADR-0008, bỏ
   `INTERNET` nếu được, test chế độ máy bay). Lưu ý cho NB1b-3: `qr_pay_page` gửi tới `dl.vietqr.io` (có hộp đồng ý) - đối chiếu E1-E5.
 - [x] **HD-0025** (ADR-0022): PR #121 đồng bộ v13.38.0 đã gộp. `duyet-moi-truong.py` có ở thư mục hook của máy.
