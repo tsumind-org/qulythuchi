@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
 
+import '../../backup/tsubak_backend.dart';
+import '../../backup/tsubak_backup.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/auto_import.dart';
 import '../../services/export.dart';
@@ -591,8 +593,10 @@ class _BackupCard extends ConsumerStatefulWidget {
 
 class _BackupCardState extends ConsumerState<_BackupCard> {
   bool _busy = false;
+  double? _progress;
 
-  Future<void> _backup() async {
+  /// Web (không có `tsulink`): sao lưu `.qtbak` như trước (ADR-0026).
+  Future<void> _backupQtbak() async {
     final l = context.l10n;
     setState(() => _busy = true);
     try {
@@ -607,20 +611,296 @@ class _BackupCardState extends ConsumerState<_BackupCard> {
     }
   }
 
+  void _onProgress(double f) {
+    if (mounted) setState(() => _progress = f);
+  }
+
+  Future<void> _exportTsubak() async {
+    final l = context.l10n;
+    final service = ref.read(tsubakServiceProvider);
+    final min = await service.minPasswordLength().catchError((Object _) => 12);
+    if (!mounted) return;
+    final password = await showDialog<String>(
+      context: context,
+      builder: (_) => _TsubakPasswordDialog(minLength: min),
+    );
+    if (password == null || !mounted) return;
+    setState(() {
+      _busy = true;
+      _progress = null;
+    });
+    try {
+      final notifier = ref.read(ledgerProvider.notifier);
+      final data = ref.read(ledgerProvider);
+      final txns = data.txns.toList()..sort((a, b) => a.date.compareTo(b.date));
+      final csv = toCsv(
+        transactionsTable(data, txns, [
+          l.txnDate,
+          l.txnWallet,
+          '${l.txnIncome}/${l.txnExpense}',
+          l.txnCategory,
+          l.exportColSubcategory,
+          l.txnAmount,
+          l.exportColCurrency,
+          l.txnNote,
+          l.txnPayee,
+        ], (k) => txnKindName(l, k)),
+      );
+      final records = notifier.exportRecords();
+      final (:images, :missing) = notifier.exportImages();
+      final bytes = await service.export(
+        records: records,
+        images: images,
+        csv: csv,
+        password: password,
+        onProgress: _onProgress,
+      );
+      final saved = await saveBytes('qulythuchi-${fileStamp()}', 'tsubak', bytes, MimeType.other);
+      if (!mounted) return;
+      if (!saved) {
+        context.toast(l.exportCancelled);
+      } else {
+        context.toast(l.tsubakExportDone(records.length, images.length));
+        if (missing > 0) context.toast(l.tsubakExportMissing(missing));
+      }
+    } on TsubakBackendException catch (e) {
+      if (mounted) context.toast(tsubakFailureText(l, e.failure));
+    } on Object {
+      if (mounted) context.toast(l.errGeneric);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _progress = null;
+        });
+      }
+    }
+  }
+
+  Future<void> _importTsubak() async {
+    final l = context.l10n;
+    final service = ref.read(tsubakServiceProvider);
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(label: 'Quly Thu Chi', extensions: ['tsubak'], uniformTypeIdentifiers: ['public.data']),
+      ],
+    );
+    if (file == null || !mounted) return;
+    try {
+      await service.check(file.path);
+    } on TsubakBackendException catch (e) {
+      if (mounted) context.toast(tsubakFailureText(l, e.failure));
+      return;
+    } on Object {
+      if (mounted) context.toast(l.tsubakErrNotBackup);
+      return;
+    }
+    if (!mounted) return;
+    final opened = await showDialog<TsubakImport>(
+      context: context,
+      builder: (_) => _TsubakOpenDialog(path: file.path),
+    );
+    if (opened == null || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      final r = ref.read(ledgerProvider.notifier).importRecords(opened.records, opened.images);
+      if (!mounted) return;
+      context.toast(
+        r.added + r.updated + r.images == 0 ? l.tsubakImportNothing : l.tsubakImportDone(r.added, r.updated, r.images),
+      );
+    } on Object {
+      if (mounted) context.toast(l.errGeneric);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    if (!ref.watch(tsubakServiceProvider).supported) {
+      return _Section(
+        title: l.backupTitle,
+        children: [
+          Text(l.backupBody),
+          Text(l.backupPrivacyNote, style: TextStyle(color: context.palette.textSecondary)),
+          FilledButton.icon(
+            onPressed: _busy ? null : _backupQtbak,
+            icon: const Icon(Icons.lock_outline),
+            label: Text(l.backupCreate),
+          ),
+        ],
+      );
+    }
     return _Section(
       title: l.backupTitle,
       children: [
-        Text(l.backupBody),
-        Text(l.backupPrivacyNote, style: TextStyle(color: context.palette.textSecondary)),
+        Text(l.tsubakBody),
+        Text(l.tsubakImportNote, style: TextStyle(color: context.palette.textSecondary)),
+        if (_busy) LinearProgressIndicator(value: _progress, semanticsLabel: l.tsubakWorking),
         FilledButton.icon(
-          onPressed: _busy ? null : _backup,
+          onPressed: _busy ? null : _exportTsubak,
           icon: const Icon(Icons.lock_outline),
-          label: Text(l.backupCreate),
+          label: Text(l.tsubakCreate),
+        ),
+        OutlinedButton.icon(
+          onPressed: _busy ? null : _importTsubak,
+          icon: const Icon(Icons.file_open_outlined),
+          label: Text(l.tsubakImport),
         ),
       ],
+    );
+  }
+}
+
+/// Câu báo lỗi `.tsubak` theo loại (không hiện thông điệp thô của thư viện).
+String tsubakFailureText(AppLocalizations l, TsubakFailure f) => switch (f) {
+  TsubakFailure.wrongPassword => l.tsubakErrWrongPassword,
+  TsubakFailure.wrongApp => l.tsubakErrWrongApp,
+  TsubakFailure.newerVersion => l.tsubakErrNewer,
+  TsubakFailure.corrupt => l.tsubakErrCorrupt,
+  TsubakFailure.notBackup => l.tsubakErrNotBackup,
+  TsubakFailure.io => l.tsubakErrIo,
+  TsubakFailure.cancelled => l.exportCancelled,
+  TsubakFailure.passwordTooShort || TsubakFailure.unsupported || TsubakFailure.other => l.errGeneric,
+};
+
+/// Đặt mật khẩu sao lưu (nhập hai lần). Trả về mật khẩu hoặc null khi hủy.
+class _TsubakPasswordDialog extends StatefulWidget {
+  const _TsubakPasswordDialog({required this.minLength});
+  final int minLength;
+
+  @override
+  State<_TsubakPasswordDialog> createState() => _TsubakPasswordDialogState();
+}
+
+class _TsubakPasswordDialogState extends State<_TsubakPasswordDialog> {
+  String? _error;
+
+  void _submit(String a, String b) {
+    final l = context.l10n;
+    if (a.runes.length < widget.minLength) {
+      setState(() => _error = l.tsubakPasswordShort(widget.minLength));
+    } else if (a != b) {
+      setState(() => _error = l.tsubakPasswordMismatch);
+    } else {
+      Navigator.pop(context, a);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return ControllerScope(
+      count: 2,
+      builder: (context, c) => AlertDialog(
+        title: Text(l.tsubakPasswordTitle),
+        content: SizedBox(
+          width: 420,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.tsubakPasswordHint(widget.minLength)),
+              const SizedBox(height: QtSpace.s3),
+              TextField(
+                controller: c[0],
+                obscureText: true,
+                autofocus: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                decoration: InputDecoration(labelText: l.passwordLabel),
+              ),
+              const SizedBox(height: QtSpace.s2),
+              TextField(
+                controller: c[1],
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                decoration: InputDecoration(labelText: l.tsubakPasswordConfirm, errorText: _error),
+                onSubmitted: (_) => _submit(c[0].text, c[1].text),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l.actionCancel)),
+          FilledButton(onPressed: () => _submit(c[0].text, c[1].text), child: Text(l.actionContinue)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Hỏi mật khẩu rồi mở tệp; sai mật khẩu thì cho nhập lại ngay trong hộp thoại. Trả về nội dung đã kiểm.
+class _TsubakOpenDialog extends ConsumerStatefulWidget {
+  const _TsubakOpenDialog({required this.path});
+  final String path;
+
+  @override
+  ConsumerState<_TsubakOpenDialog> createState() => _TsubakOpenDialogState();
+}
+
+class _TsubakOpenDialogState extends ConsumerState<_TsubakOpenDialog> {
+  bool _busy = false;
+  String? _error;
+
+  Future<void> _submit(String password) async {
+    final l = context.l10n;
+    if (password.isEmpty) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final opened = await ref.read(tsubakServiceProvider).open(path: widget.path, password: password);
+      if (mounted) Navigator.pop(context, opened);
+    } on TsubakBackendException catch (e) {
+      if (mounted) setState(() => _error = tsubakFailureText(l, e.failure));
+    } on Object {
+      if (mounted) setState(() => _error = l.errGeneric);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return ControllerScope(
+      count: 1,
+      builder: (context, c) => AlertDialog(
+        title: Text(l.tsubakOpenTitle),
+        content: SizedBox(
+          width: 420,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.tsubakOpenBody),
+              const SizedBox(height: QtSpace.s3),
+              TextField(
+                controller: c[0],
+                obscureText: true,
+                autofocus: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                enabled: !_busy,
+                decoration: InputDecoration(labelText: l.passwordLabel, errorText: _error),
+                onSubmitted: _busy ? null : _submit,
+              ),
+              if (_busy) ...[
+                const SizedBox(height: QtSpace.s3),
+                LinearProgressIndicator(semanticsLabel: l.tsubakWorking),
+              ],
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(l.actionCancel)),
+          FilledButton(onPressed: _busy ? null : () => _submit(c[0].text), child: Text(l.actionContinue)),
+        ],
+      ),
     );
   }
 }
@@ -630,12 +910,22 @@ class _BackupCardState extends ConsumerState<_BackupCard> {
 /// Khôi phục từ tệp sao lưu trên thiết bị chưa có tài khoản. Không có dữ liệu nào rời thiết bị.
 Future<void> restoreFromBackupFlow(BuildContext context, WidgetRef ref) async {
   final l = context.l10n;
+  final tsubak = ref.read(tsubakServiceProvider).supported;
   final file = await openFile(
-    acceptedTypeGroups: const [
-      XTypeGroup(label: 'Quly Thu Chi', extensions: ['qtbak'], uniformTypeIdentifiers: ['public.data']),
+    acceptedTypeGroups: [
+      XTypeGroup(
+        label: 'Quly Thu Chi',
+        extensions: ['qtbak', if (tsubak) 'tsubak'],
+        uniformTypeIdentifiers: const ['public.data'],
+      ),
     ],
   );
   if (file == null || !context.mounted) return;
+  // `.tsubak` nhập bằng cách gộp vào kho đã mở (ADR-0026) ⇒ tạo kho trước rồi nhập ở màn Dữ liệu.
+  if (file.name.toLowerCase().endsWith('.tsubak')) {
+    context.toast(l.tsubakOnboardingHint);
+    return;
+  }
   final Uint8List bytes;
   try {
     bytes = await file.readAsBytes();

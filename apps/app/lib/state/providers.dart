@@ -220,6 +220,12 @@ final class LedgerNotifier extends Notifier<LedgerData> {
   void deleteAttachment(String id) => _mutate((r) => r.deleteAttachment(id));
   BlobState? attachmentState(String id) => _repo.attachmentState(id);
 
+  // Sao lưu .tsubak (NB1c-1).
+  List<SyncRecord> exportRecords() => _repo.exportRecords();
+  ({Map<String, Uint8List> images, int missing}) exportImages() => _repo.exportImages();
+  BackupImportResult importRecords(List<SyncRecord> records, Map<String, Uint8List> images) =>
+      _mutate((r) => r.importRecords(records, images));
+
   /// Dọn đệm ảnh đã bị xóa ở thiết bị khác (sau một lượt đồng bộ).
   void pruneAttachmentCache() {
     if (ref.read(sessionProvider) != SessionStatus.unlocked) return;

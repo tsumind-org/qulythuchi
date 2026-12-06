@@ -54,6 +54,7 @@ Ranh giới: **thiết bị đã mở khóa** là vùng tin cậy duy nhất. M�
 | T32 | Sao kê PDF độc khai thác lỗi bộ nhớ của PDFium / tệp phình to / lộ mật khẩu PDF | T, D, I, E | PDFium (`pdfrx` 3.0.0 ghim, bản không V8) chỉ lấy chữ; giới hạn 15 MiB/200 trang/2 triệu ký tự; mật khẩu chỉ trong bộ nhớ; sandbox nền tảng; SHA-256 ghim bản PDFium | ✅ Sao kê PDF (ADR-0020) |
 | T33 | Ảnh hóa đơn độc khai thác bộ giải mã ảnh / chiếm tệp chạy Tesseract / ảnh lớn làm treo (OCR desktop) | T, D, I, E | OCR của hệ điều hành (Windows.Media.Ocr, Vision) + Tesseract hệ thống qua đường dẫn tuyệt đối, không shell, ảnh qua stdin; ≤ 25 MiB; timeout 60 giây giết tiến trình; không mạng/tệp tạm | ✅ OCR desktop (ADR-0021) |
 | T34 | QR đăng nhập giả tên miền / login CSRF (quét QR của kẻ gian) / lộ bí mật QR (QR3) | S, I | `TsuXdLink.parse` so khớp tuyệt đối `https://tsudev.com/x/<id>?f=d#<bí mật>`, sai ⇒ không mở; trang IdP hiện email che + mã khớp; QR chỉ cấp phiên tài khoản, khoá E2EE vẫn qua mật khẩu/24 từ; bí mật sau `#`, không ghi log | ✅ QR3 (ADR-0023) |
+| T35 | Tệp `.tsubak` bị lộ/đoán mật khẩu, bị sửa/tráo, tệp độc làm treo hay ghi đè dữ liệu khi nhập | I, T, D | Mã hoá BẮT BUỘC qua `tsulink` (Argon2id ≥ 64 MiB, secretstream, SHA-256 từng tệp, trần 2 GiB/100 000 tệp); mật khẩu ≥ ngưỡng `tsulink`, nhập hai lần, chỉ trong bộ nhớ; nhập = hợp nhất LWW theo trường (không xoá dữ liệu trên máy trừ bia mộ có HLC mới hơn), cùng id khác danh tính, ảnh đã có đổi khoá, bản ghi/ví chưa mở được ⇒ bỏ qua; dòng hỏng/trùng id/HLC vượt giờ máy > 24 giờ ⇒ từ chối cả tệp; giải mã ngoài luồng giao diện, trần 500 000 bản ghi; ảnh chỉ nhận khi đúng khuôn `anh/<uuid>.jpg`, có SOI/EOI JPEG + khớp kích thước bản ghi; giao tác lùi ⇒ bỏ khoá ví vừa tạo khỏi bộ nhớ; tệp tạm (đã mã hoá) xoá ngay | ✅ NB1c-1 (ADR-0026) |
 
 ## 3. Phụ thuộc mật mã (SECURITY_BASELINE mục 5)
 
@@ -62,6 +63,7 @@ Ranh giới: **thiết bị đã mở khóa** là vùng tin cậy duy nhất. M�
 | `sodium` (libsodium 1.0.22 đóng gói) | 4.1.2+1 | Toàn bộ mật mã | libsodium được kiểm định rộng; binding mã nguồn mở |
 | `crypto` (dart-lang) | 3.x | SHA-256 cho tổng kiểm BIP39 | Gói chính thức của nhóm Dart |
 | `unorm_dart` | 0.3.x | Chuẩn hóa NFKC mật khẩu | Thuần Dart, không mạng, chỉ ảnh hưởng chuẩn hóa chuỗi |
+| `tsulink` (Rust, ràng buộc Dart) | v0.12.0 ghim commit `808c630` | Vỏ `.tsubak`: Argon2id + `crypto_secretstream_xchacha20poly1305`, SHA-256 từng tệp (NB1c-1) | Thư viện chung của hệ (LOCAL_SYNC L7), vector chéo 4 ngôn ngữ, fuzz + Miri trong CI của repo đó; Apache-2.0 |
 
 ## 4. Rủi ro còn lại (chấp nhận có điều kiện)
 
