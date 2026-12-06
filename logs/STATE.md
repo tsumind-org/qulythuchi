@@ -35,7 +35,9 @@
   máy thật. Phiếu **WEB-0007** (website chính: không tài khoản + `/privacy/`) ĐÓNG 05/12 - tagline thẻ `/apps` đã đổi, PR tsumind#506. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
 - [x] **NB1c-1** (06/12/2026, nhánh `feat/nb1c-1-tsubak`, ADR-0026): sao lưu/nhập `.tsubak` qua `tsulink` v0.12.0 (`808c630`) - bản ghi
   rõ chuẩn tắc + CSV + ảnh, mã hoá bắt buộc, nhập = hợp nhất LWW một giao tác; web giữ `.qtbak`; khôi phục `.qtbak` cũ giữ. Test 7 ca (kể cả
-  `tsulink` thật với `TSULINK_LIB`), rà soát `docs/security-reviews/20261206-nb1c-1-tsubak.md`, THREAT_MODEL T35, TL2 ĐÓNG. Test 06/12 tối (sau rà soát): lõi 114/114, app 161 đạt + 1 bỏ qua (`tsulink` thật), analyze sạch, cổng bộ quy ước đạt. Kế: NB1c-2
+  `tsulink` thật với `TSULINK_LIB`), rà soát `docs/security-reviews/20261206-nb1c-1-tsubak.md`, THREAT_MODEL T35, TL2 ĐÓNG. Test 06/12 tối (sau rà soát): lõi 114/114, app 161 đạt + 1 bỏ qua (`tsulink` thật), analyze sạch, cổng bộ quy ước đạt. PR **#143**: CI xanh trừ **Android** - cargokit của `tsulink` vỡ với `compileSdk = 37` (AGP 9.1 ⇒ chuỗi
+  `android-37.0`, `substring(8) as int`) ⇒ CHỜ phiếu **LO-0021** ở tsulink (bản vá + thẻ) rồi đổi ghim, chạy lại CI, gộp. GitGuardian đỏ = báo nhầm
+  mật khẩu giả trong test (không bắt buộc). Kế: NB1c-2
   (đồng bộ LAN, `LinkNode` + ghép đôi QR). Đo cỡ APK thêm thư viện Rust ở thẻ phát hành kế ⇒ cập nhật AGENTS B.4.
 - [ ] **NB1r lịch phát hành** (chủ dự án ủy quyền 05/12/2026, PLAN Phase NB1r): beta GitHub từ `main` sau khi gộp #126/#127, không sớm
   hơn 12/12/2026 ⇒ báo số phiên bản cho HD-0027; **Play Console sau 25/12/2026** theo quy trình báo trước + chủ dự án đăng nhập
