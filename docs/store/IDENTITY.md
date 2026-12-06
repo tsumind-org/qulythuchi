@@ -15,22 +15,22 @@
 | Website | `https://qulythuchi.tsumind.com` | ADR-0013 |
 | Email liên hệ | `contact@tsumind.com` | chân trang site, `SECURITY.md` |
 | Chính sách quyền riêng tư | `https://qulythuchi.tsumind.com/privacy/` (NB1b-3, ADR-0025: chính sách riêng của app, không thu thập dữ liệu; 👤 đổi URL trong Play Console khi phát hành bản NB1b) | `apps/site/src/pages/privacy.astro` |
-| Xoá tài khoản / dữ liệu | Trang `https://qulythuchi.tsumind.com/bao-mat#xoa-tai-khoan` và `#xoa-du-lieu`: trong app Thêm › Tài khoản & đồng bộ › Xóa tài khoản đồng bộ (30 ngày đổi ý); tài khoản TsuMIND ở `https://tsumind.com/settings/security` | phiếu GP1 mục 4.2; ADR-0010 |
+| Xoá tài khoản / dữ liệu | Bản NB1b trở đi: **không có tài khoản** ⇒ không có URL xoá tài khoản; dữ liệu chỉ ở thiết bị, xoá bằng Cài đặt › "Xóa toàn bộ dữ liệu trên thiết bị" hoặc gỡ app. Tài khoản đồng bộ của bản cũ (trước NB1b-2): hướng dẫn `https://qulythuchi.tsumind.com/bao-mat#xoa-tai-khoan` giữ tới khi đóng máy chủ (NB1d) | ADR-0025; `app_vi.arb` `settingsReset`; `bao-mat.astro` |
 | Giấy phép | AGPL-3.0-only, mã nguồn `https://github.com/tsumind-org/qulythuchi` | ADR-0005 |
-| Ngôn ngữ app | Tiếng Việt (mặc định), English | `apps/app/lib/l10n/*.arb` |
+| Ngôn ngữ app | Tiếng Việt (mặc định); English còn trong app tới lần gỡ EN (ADR-0021 bộ quy ước). Trang cửa hàng: CHỈ tiếng Việt | `apps/app/lib/l10n/*.arb`; ADR-0021 |
 | Icon | `assets/store/play-icon-512.png` (sinh từ `assets/brand/source/logo-qulythuchi.png`) | `BRAND_ASSETS.md` mục 15 |
 
 ## 2. Câu chữ
 
 **Mô tả ngắn** (≤ 80 ký tự):
 
-- vi: `Sổ thu chi mã hóa đầu-cuối: ghi nhanh, ngân sách, báo cáo. Không quảng cáo.`
-- en: `End-to-end encrypted money tracker: quick entry, budgets, reports. No ads.`
+- vi: `Sổ thu chi mã hóa, dữ liệu chỉ ở trên máy: ghi nhanh, ngân sách, báo cáo.` (73/80, từ đợt Play 26/12/2026)
+- en (CŨ, gỡ ở đợt Play 26/12/2026 - ADR-0021): `End-to-end encrypted money tracker: quick entry, budgets, reports. No ads.`
 
 **Mô tả đầy đủ** (≤ 4000 ký tự) - vi:
 
 ```text
-Quly Thu Chi ghi lại từng khoản tiền vào ra, lập ngân sách và cho bạn thấy tiền đi đâu. Mọi dữ liệu được mã hóa ngay trên thiết bị: kể cả máy chủ đồng bộ của chúng tôi cũng không đọc được.
+Quly Thu Chi ghi lại từng khoản tiền vào ra, lập ngân sách và cho bạn thấy tiền đi đâu. Mọi dữ liệu được mã hóa và chỉ nằm trên thiết bị của bạn: không tài khoản, không máy chủ, ứng dụng không có quyền truy cập Internet.
 
 GHI MỘT CÂU LÀ XONG
 • Gõ hoặc nói "ăn trưa 50 nghìn", "hôm qua đổ xăng 80k": app tự tách số tiền, ngày, thu hay chi và gợi ý danh mục.
@@ -38,7 +38,7 @@ GHI MỘT CÂU LÀ XONG
 
 TỰ NHẬP TỪ NGÂN HÀNG
 • Nhập sao kê CSV/XLSX, quét hóa đơn bằng nhận dạng chữ ngay trên máy.
-• Với Pro: đọc thông báo biến động số dư của các app ngân hàng bạn tự chọn (cần bạn cấp quyền truy cập thông báo) và email chuyển tiếp.
+• Đọc thông báo biến động số dư của các app ngân hàng bạn tự chọn (cần bạn cấp quyền truy cập thông báo).
 • Mọi khoản tự nhập vào hàng chờ để bạn xác nhận trước khi ghi.
 
 NGÂN SÁCH VÀ MỤC TIÊU
@@ -49,23 +49,23 @@ NGÂN SÁCH VÀ MỤC TIÊU
 
 BÁO CÁO DỄ ĐỌC
 • Thu chi theo kỳ so với kỳ trước, cơ cấu danh mục, lịch chi tiêu, "an toàn để tiêu".
-• Biểu đồ nào cũng có bảng số. Xuất CSV miễn phí; sao lưu tệp .qtbak đã mã hóa.
+• Biểu đồ nào cũng có bảng số. Xuất CSV, PDF, XLSX; sao lưu tệp .qtbak đã mã hóa do bạn tự giữ.
 
 TIỀN LÀ CHUYỆN RIÊNG
 • Dùng ngay không cần tài khoản, dữ liệu nằm trong cơ sở dữ liệu mã hóa trên máy.
 • Khóa ứng dụng bằng mật khẩu, mã PIN hoặc sinh trắc; tự khóa khi rời app; che nội dung trong trình chuyển app.
-• Không quảng cáo, không công cụ phân tích hành vi, không bán dữ liệu.
+• Không quảng cáo, không công cụ phân tích hành vi, không thu thập dữ liệu.
 • Mã nguồn mở AGPL-3.0: ai cũng kiểm được cách mã hóa.
 
 TSUMIND PRO (TÙY CHỌN)
-Đồng bộ nhiều thiết bị và sao lưu đám mây mã hóa đầu-cuối, tạo ví chung cho gia đình, xuất PDF/XLSX, báo cáo nâng cao (nhiều kỳ, tài sản ròng), tự nhập từ thông báo ngân hàng và email chuyển tiếp là tính năng TsuMIND Pro: gói 1 năm, KHÔNG tự gia hạn. Hết hạn, app trở về bản miễn phí; dữ liệu trên thiết bị giữ nguyên. Cần đăng nhập tài khoản TsuMIND.
+Mọi tính năng đều miễn phí. TsuMIND Pro là cách ủng hộ tác giả duy trì ứng dụng mã nguồn mở, kèm huy hiệu Pro trên thiết bị (ẩn/hiện được): gói 1 năm, KHÔNG tự gia hạn, không cần tài khoản. Hết hạn vẫn giữ mọi tính năng và dữ liệu.
 
 Bạn cũng có thể ủng hộ nhà phát triển bằng một khoản tùy chọn trong app.
 
-Bảo mật và quyền riêng tư: https://qulythuchi.tsumind.com/bao-mat
+Chính sách quyền riêng tư: https://qulythuchi.tsumind.com/privacy/
 ```
 
-**Mô tả đầy đủ** - en:
+**Mô tả đầy đủ** - en (CŨ, bản tới 26.12.0502-beta.1; đợt Play 26/12/2026 gỡ trang en-US theo ADR-0021, không dịch lại):
 
 ```text
 Quly Thu Chi records every bit of money in and out, sets budgets and shows you where your money goes. Everything is encrypted on your device: even our sync server cannot read it.
