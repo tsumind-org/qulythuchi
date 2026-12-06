@@ -8,24 +8,17 @@
 ^docs/adr/
 ^docs/security-reviews/
 ^services/sync-api/migrations/
-# PDF xuất trước TM7 có chân trang cũ: bộ đọc phải tiếp tục nhận diện
-^packages/core/test/pdf_table_test.dart:
-
-# --- Khoá ký: khoá đã tạo không đổi; dname chỉ dùng khi tạo khoá mới (TSUMIND_MIGRATION mục 0.5)
-^scripts/android-keys.sh:
+# (pdf_table_test.dart, scripts/android-keys.sh: TMNC-EXCEPTION tại dòng - NAMING_CONVENTION mục 13, KN-0029)
 
 # --- Bộ quy ước (đổi ở trung tâm): bản sao script trung tâm
 ^scripts/sync-standards.sh:
 ^scripts/check-standards.sh:
 
-# --- Màn chào TsuSignInScreen: id lối vào 'tsudev' đã lưu ở máy người dùng (kLastLoginProvider) ⇒ khoá
-# 'tsu-sign-in-tsudev'; gỡ khi phiếu 20261126-LG4 thay màn chọn lối vào (gói đã là tsumind_ui v0.12.0, UIF2)
-^apps/app/test/.*tsu-sign-in-tsudev
-
 # --- B8 (TM7b): macOS GIỮ bundle ID com.tsudev.qulythuchi - container sandbox + keychain giữ khoá + CSDL D3, app mới không
 # đọc được container cũ (TSUMIND_MIGRATION 0.5.1, docs/security-reviews/20261205-b8-dinh-danh-tsumind.md). Linux: TMNC-EXCEPTION tại chỗ.
 ^apps/app/macos/Runner/Configs/AppInfo.xcconfig:11:
-^apps/app/macos/Runner.xcodeproj/project.pbxproj:[0-9]*:.*com\.tsudev\.qulythuchi\.RunnerTests
+# pbxproj: theo số dòng (Xcode xoá chú thích khi lưu nên không dùng TMNC-EXCEPTION; không dùng mẫu theo định danh - mục 13)
+^apps/app/macos/Runner.xcodeproj/project.pbxproj:\(398\|412\|426\):
 # Linux: wmClass phải bằng APPLICATION_ID đang giữ (JSON không có comment)
 ^packaging/package.json:51:
 

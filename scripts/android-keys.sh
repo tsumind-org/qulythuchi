@@ -16,7 +16,7 @@ dir=${1:-$HOME/khoa-ky/qulythuchi}
 passdir=${ANDROID_PASS_DIR:-$HOME/.config/tsumind}
 repo=tsumind-org/qulythuchi
 command -v keytool >/dev/null || { echo "Cần keytool (JDK 17+)" >&2; exit 1; }
-[ "$(gh api user -q .login)" = tsudev-tsudev ] || { echo "gh phải đăng nhập tsudev-tsudev" >&2; exit 1; }
+[ "$(gh api user -q .login)" = tsudev-tsudev ] || { echo "gh phải đăng nhập tsudev-tsudev" >&2; exit 1; }  # TMNC-EXCEPTION: tên tài khoản GitHub thật
 mkdir -p "$dir" "$passdir" && chmod 700 "$dir" "$passdir"
 
 for kind in upload apk; do
@@ -33,7 +33,7 @@ for kind in upload apk; do
     set -a; . "$envf"; set +a
     keytool -genkeypair -keystore "$ks" -storetype PKCS12 -storepass:env "$var" -keypass:env "$var" \
       -alias "qulythuchi-$kind" -keyalg RSA -keysize 4096 -validity 10000 \
-      -dname "CN=TsuDEV, O=TsuDEV, C=VN" >/dev/null
+      -dname "CN=TsuDEV, O=TsuDEV, C=VN" >/dev/null  # TMNC-EXCEPTION: dname khoá ký đã tạo, không đổi (TSUMIND_MIGRATION 0.5)
     chmod 600 "$ks"
   fi
   [ -e "$envf" ] || { echo "Thiếu $envf (KEY=VALUE, biến $var)" >&2; exit 1; }

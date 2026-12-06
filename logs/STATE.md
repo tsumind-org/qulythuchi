@@ -55,6 +55,10 @@
 - [x] (06/12/2026, HD-0042) `duyet-pr.py` bản ADR-0024: đã kiểm lại - mọi tệp trong thư mục hook của máy (kể cả `kiem-tai-khoan-may.sh`)
   trùng khớp bộ quy ước `v13.48.1` (cài 07:15 06/12), `test-duyet-pr.py` 91/91 đạt, có nhánh Dependabot (thoát 3 ⇒ `--da-ra`, MAJOR thêm
   `--ra-doc-lap`). Không cần cài lại. PR Dependabot kế: gộp thẳng bằng `duyet-pr.py` (không gom vào PR của máy nữa).
+- [x] (06/12/2026) Đồng bộ bộ quy ước `v13.49.0` (KN-0029 đã đóng ở bộ quy ước): repo không có bản `check-naming.sh` chép riêng (CI gọi
+  `.standards/`). Theo NAMING_CONVENTION mục 13 mới: `pdf_table_test.dart` + `scripts/android-keys.sh` chuyển sang `TMNC-EXCEPTION` tại dòng,
+  `pbxproj` đổi mẫu theo định danh sang theo số dòng, bỏ mẫu chết `tsu-sign-in-tsudev`. Còn miễn theo tệp TẠM: `services/sync-api/` (gỡ ở NB1d),
+  `docs/store/google-play.md` (đợt Play sau 25/12), `docs/security/trust.json` (đo lại trên host mới, HD-0007), `docs/PLAN.md`.
 - [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
   `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
   tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.
