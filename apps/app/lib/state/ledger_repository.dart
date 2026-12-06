@@ -143,6 +143,23 @@ final class LedgerException implements Exception {
   String toString() => 'LedgerException($code)';
 }
 
+/// Kết quả nhập tệp sao lưu `.tsubak`.
+final class BackupImportResult {
+  const BackupImportResult({
+    required this.added,
+    required this.updated,
+    required this.unchanged,
+    required this.conflicts,
+    required this.images,
+  });
+
+  /// Bản ghi mới / bản ghi có trường được tệp cập nhật / giống hệt trên máy / cùng id khác danh tính (bỏ qua).
+  final int added, updated, unchanged, conflicts;
+
+  /// Ảnh đã ghi thêm vào máy.
+  final int images;
+}
+
 /// Đọc/ghi bản ghi: mọi thứ ra khỏi lớp này xuống SQLite đều đã niêm phong bằng khóa ví/khóa tài khoản.
 final class LedgerRepository {
   LedgerRepository(this._store, this._vault) : _clock = HlcClock(_vault.nodeId);
@@ -780,6 +797,100 @@ final class LedgerRepository {
     });
     return n;
   }
+
+  // ------------------------------------------------------------------ Sao lưu .tsubak (NB1c-1, ADR-0026)
+
+  /// Mọi bản ghi đã giải mã, KỂ CẢ bia mộ (nhập ở máy khác cần bia mộ để xoá đúng). Bản ghi của ví chưa có khoá
+  /// trên máy (không mở được) không nằm ở đây.
+  List<SyncRecord> exportRecords() => _records.values.toList();
+
+  /// Ảnh còn sống đọc được từ bản mã trên máy (id đính kèm → JPEG gốc). Ảnh máy chưa có/hỏng bị bỏ qua và đếm vào
+  /// [missing] để màn sao lưu báo.
+  ({Map<String, Uint8List> images, int missing}) exportImages() {
+    final images = <String, Uint8List>{};
+    var missing = 0;
+    for (final r in _records.values) {
+      if (r.isDeleted || r.type != RecordTypes.attachment) continue;
+      final a = Attachment.fromRecord(r);
+      try {
+        final plain = a == null ? null : openAttachment(a);
+        if (plain == null) {
+          missing++;
+        } else {
+          images[r.id] = plain;
+        }
+      } on EnvelopeException {
+        missing++;
+      }
+    }
+    return (images: images, missing: missing);
+  }
+
+  /// Hợp nhất bản ghi từ tệp sao lưu: theo từng trường, HLC lớn hơn thắng (cùng quy tắc đồng bộ, ADR-0004) ⇒ nhập lại
+  /// cùng tệp không đổi gì, bản sửa mới hơn trên máy không bị tệp cũ đè. Ví chưa có khoá thì tạo khoá mới trên máy
+  /// này. Ảnh: chỉ ghi khi máy chưa có bản mã và kích thước khớp bản ghi; niêm phong lại bằng khoá tệp trong bản ghi.
+  /// Mọi thay đổi trong MỘT giao tác - lỗi giữa chừng không để lại dữ liệu dở.
+  BackupImportResult importRecords(List<SyncRecord> incoming, Map<String, Uint8List> images) {
+    final changed = <SyncRecord>[];
+    var added = 0;
+    var updated = 0;
+    var unchanged = 0;
+    var conflicts = 0;
+    final newWallets = <String>{};
+    for (final r in incoming) {
+      final mine = _records[r.id];
+      if (mine != null && (mine.type != r.type || mine.walletId != r.walletId)) {
+        conflicts++; // cùng id khác danh tính: dữ liệu bị sửa ngoài luồng - giữ bản trên máy
+        continue;
+      }
+      final merged = mine == null ? r : mine.merge(r);
+      if (mine != null && _same(_fieldsOf(mine), _fieldsOf(merged))) {
+        unchanged++;
+        continue;
+      }
+      if (merged.walletId != null && !_vault.hasWalletKey(merged.walletId!)) newWallets.add(merged.walletId!);
+      mine == null ? added++ : updated++;
+      changed.add(merged);
+    }
+    final byId = {for (final r in changed) r.id: r};
+    final blobs = <BlobRow>[];
+    images.forEach((id, plain) {
+      final r = byId[id] ?? _records[id];
+      if (r == null || r.isDeleted || _store.blobState(id) != null) return;
+      final a = Attachment.fromRecord(r);
+      if (a == null || a.size != plain.length) return;
+      blobs.add(
+        BlobRow(id: id, walletId: a.walletId, sealed: _vault.attachments.seal(plain, a), state: BlobState.pending),
+      );
+    });
+    _store.transaction(() {
+      newWallets.forEach(_vault.createWalletKey);
+      for (final b in blobs) {
+        _store.putBlob(b);
+      }
+      _persist(changed);
+    });
+    for (final r in changed) {
+      final h = r.maxHlc;
+      if (h == null) continue;
+      try {
+        _clock.receive(h);
+      } on ClockDriftException {
+        // Tệp từ máy chạy giờ nhanh: vẫn nhập, HLC tự tăng bộ đếm.
+      }
+    }
+    return BackupImportResult(
+      added: added,
+      updated: updated,
+      unchanged: unchanged,
+      conflicts: conflicts,
+      images: blobs.length,
+    );
+  }
+
+  static Map<String, Object?> _fieldsOf(SyncRecord r) => {
+    for (final e in r.fields.entries) e.key: [e.value.value, e.value.hlc.toString()],
+  };
 
   // ------------------------------------------------------------------ Bản ghi cấp tài khoản dùng chung
 
