@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
-import 'tsubak_backend_stub.dart' if (dart.library.ffi) 'tsubak_backend_io.dart' as impl;
+// Web (dart2js lẫn dart2wasm - wasm cũng báo `dart.library.ffi`) ⇒ bản không hỗ trợ; còn lại ⇒ `tsulink`.
+import 'tsubak_backend_io.dart' if (dart.library.js_interop) 'tsubak_backend_stub.dart' as impl;
 
 /// Vì sao mở/ghi `.tsubak` thất bại - giao diện dịch theo loại, không hiện thông điệp thô.
 enum TsubakFailure {

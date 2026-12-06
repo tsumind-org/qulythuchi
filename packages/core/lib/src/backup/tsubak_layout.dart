@@ -21,8 +21,12 @@ abstract final class TsubakLayout {
   static const csvPath = 'giao-dich.csv';
   static const imageDir = 'anh/';
 
-  /// Trần số bản ghi một tệp (chống tệp dị dạng làm cạn bộ nhớ; `tsulink` đã giới hạn 2 GiB / 100 000 tệp).
-  static const maxRecords = 2000000;
+  /// Trần số bản ghi một tệp (chống tệp dị dạng làm cạn bộ nhớ/treo máy; `tsulink` đã giới hạn 2 GiB / 100 000 tệp).
+  static const maxRecords = 500000;
+
+  /// HLC được phép vượt giờ máy tối đa. Xa hơn ⇒ từ chối cả tệp: trường mang HLC ở tương lai xa sẽ "bất tử" (mọi bản
+  /// sửa thật về sau đều thua khi hợp nhất, bia mộ không gỡ được).
+  static const maxClockAheadMillis = 24 * 60 * 60 * 1000;
 
   static final _uuid = RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$');
   static final _imagePath = RegExp(r'^anh/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.jpg$');
@@ -48,8 +52,10 @@ abstract final class TsubakLayout {
     return out.takeBytes();
   }
 
-  /// Đọc [recordsPath]. Dòng hỏng, trùng id hay quá [maxRecords] ⇒ [FormatException] cho cả tệp (không nhập dở).
-  static List<SyncRecord> decodeRecords(Uint8List bytes) {
+  /// Đọc [recordsPath]. Dòng hỏng, trùng id, quá [maxRecords] hay HLC vượt [nowMillis] + [maxClockAheadMillis] ⇒
+  /// [FormatException] cho cả tệp (không nhập dở).
+  static List<SyncRecord> decodeRecords(Uint8List bytes, {required int nowMillis}) {
+    final limit = nowMillis + maxClockAheadMillis;
     final out = <SyncRecord>[];
     final seen = <String>{};
     var start = 0;
@@ -60,10 +66,14 @@ abstract final class TsubakLayout {
         if (out.length >= maxRecords) throw const FormatException('Quá nhiều bản ghi');
         final r = SyncRecord.fromBytes(Uint8List.sublistView(bytes, start, end));
         if (!seen.add(r.id)) throw FormatException('Trùng bản ghi', r.id);
+        if ((r.maxHlc?.millis ?? 0) > limit) throw FormatException('HLC ở tương lai', r.id);
         out.add(r);
       }
       start = end + 1;
     }
     return out;
   }
+
+  /// Bản dùng được với `compute`/`Isolate.run` (một đối số): giải mã ngoài luồng giao diện.
+  static List<SyncRecord> decodeRecordsAt((Uint8List, int) args) => decodeRecords(args.$1, nowMillis: args.$2);
 }

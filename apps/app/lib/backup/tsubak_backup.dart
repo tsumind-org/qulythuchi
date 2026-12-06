@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
 
@@ -64,7 +65,7 @@ final class TsubakBackupService {
     if (raw == null) throw const TsubakBackendException(TsubakFailure.corrupt);
     final List<SyncRecord> records;
     try {
-      records = TsubakLayout.decodeRecords(raw);
+      records = await compute(TsubakLayout.decodeRecordsAt, (raw, DateTime.now().millisecondsSinceEpoch));
     } on FormatException {
       throw const TsubakBackendException(TsubakFailure.corrupt);
     }

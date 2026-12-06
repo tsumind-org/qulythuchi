@@ -837,10 +837,18 @@ final class LedgerRepository {
     var unchanged = 0;
     var conflicts = 0;
     final newWallets = <String>{};
+    // Ví có khoá bọc trong CSDL mà chưa mở được (bản cũ/ví chung chưa nhận khoá): không đụng - tạo khoá mới sẽ đè bản bọc.
+    final storedWallets = _store.walletKeys().keys.toSet();
     for (final r in incoming) {
       final mine = _records[r.id];
       if (mine != null && (mine.type != r.type || mine.walletId != r.walletId)) {
         conflicts++; // cùng id khác danh tính: dữ liệu bị sửa ngoài luồng - giữ bản trên máy
+        continue;
+      }
+      final w = r.walletId;
+      final lockedWallet = w != null && !_vault.hasWalletKey(w) && storedWallets.contains(w);
+      if (mine == null && (lockedWallet || _store.record(r.id) != null)) {
+        conflicts++; // bản ghi/ví có trên máy nhưng không mở được ⇒ không ghi đè hàng niêm phong cũ
         continue;
       }
       final merged = mine == null ? r : mine.merge(r);
@@ -848,7 +856,11 @@ final class LedgerRepository {
         unchanged++;
         continue;
       }
-      if (merged.walletId != null && !_vault.hasWalletKey(merged.walletId!)) newWallets.add(merged.walletId!);
+      if (mine != null && mine.type == RecordTypes.attachment && !_sameAttachment(mine, merged)) {
+        conflicts++; // khoá/giao dịch/cỡ của ảnh đã có là bất biến - đổi sẽ làm bản mã trên máy không mở được
+        continue;
+      }
+      if (w != null && !_vault.hasWalletKey(w)) newWallets.add(w);
       mine == null ? added++ : updated++;
       changed.add(merged);
     }
@@ -856,20 +868,28 @@ final class LedgerRepository {
     final blobs = <BlobRow>[];
     images.forEach((id, plain) {
       final r = byId[id] ?? _records[id];
-      if (r == null || r.isDeleted || _store.blobState(id) != null) return;
+      if (r == null || r.isDeleted || _store.blobState(id) != null || !_looksLikeJpeg(plain)) return;
       final a = Attachment.fromRecord(r);
       if (a == null || a.size != plain.length) return;
       blobs.add(
         BlobRow(id: id, walletId: a.walletId, sealed: _vault.attachments.seal(plain, a), state: BlobState.pending),
       );
     });
-    _store.transaction(() {
-      newWallets.forEach(_vault.createWalletKey);
-      for (final b in blobs) {
-        _store.putBlob(b);
-      }
-      _persist(changed);
-    });
+    final before = {for (final r in changed) r.id: _records[r.id]};
+    try {
+      _store.transaction(() {
+        newWallets.forEach(_vault.createWalletKey);
+        for (final b in blobs) {
+          _store.putBlob(b);
+        }
+        _persist(changed);
+      });
+    } on Object {
+      // Giao tác lùi: khoá ví vừa tạo không còn bản bọc trong CSDL ⇒ bỏ khỏi bộ nhớ, bản ghi trong bộ nhớ về như cũ.
+      newWallets.forEach(_vault.discardWalletKey);
+      before.forEach((id, r) => r == null ? _records.remove(id) : _records[id] = r);
+      rethrow;
+    }
     for (final r in changed) {
       final h = r.maxHlc;
       if (h == null) continue;
@@ -887,6 +907,13 @@ final class LedgerRepository {
       images: blobs.length,
     );
   }
+
+  static bool _sameAttachment(SyncRecord a, SyncRecord b) =>
+      ['key', 'txnId', 'size', 'fmt'].every((f) => _same(a[f], b[f]));
+
+  /// JPEG đã làm sạch luôn mở bằng SOI `FF D8` và kết thúc bằng EOI `FF D9` (ImageSanitizer mã hoá lại mọi ảnh).
+  static bool _looksLikeJpeg(Uint8List b) =>
+      b.length >= 4 && b[0] == 0xff && b[1] == 0xd8 && b[b.length - 2] == 0xff && b[b.length - 1] == 0xd9;
 
   static Map<String, Object?> _fieldsOf(SyncRecord r) => {
     for (final e in r.fields.entries) e.key: [e.value.value, e.value.hlc.toString()],

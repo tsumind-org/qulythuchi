@@ -4,6 +4,9 @@ import 'dart:typed_data';
 import 'package:qulythuchi_core/qulythuchi_core.dart';
 import 'package:test/test.dart';
 
+List<SyncRecord> dec(Uint8List b) =>
+    TsubakLayout.decodeRecords(b, nowMillis: DateTime.utc(2026, 12, 6).millisecondsSinceEpoch);
+
 void main() {
   const w = '11111111-1111-4111-8111-111111111111';
   const a = '22222222-2222-4222-8222-222222222222';
@@ -22,7 +25,7 @@ void main() {
       final lines = utf8.decode(bytes).split('\n');
       expect(lines.last, isEmpty);
       expect(lines.first, contains(a)); // a < b
-      final back = TsubakLayout.decodeRecords(bytes);
+      final back = dec(bytes);
       expect(back.map((r) => r.id), [a, b]);
       expect(back[0].isDeleted, isTrue);
       expect(back[1].fields['note']!.hlc, r1.fields['note']!.hlc);
@@ -30,11 +33,11 @@ void main() {
     });
 
     test('tệp rỗng ⇒ không bản ghi; dòng trống bỏ qua', () {
-      expect(TsubakLayout.decodeRecords(Uint8List(0)), isEmpty);
+      expect(dec(Uint8List(0)), isEmpty);
       final one = TsubakLayout.encodeRecords([
         rec(a, {'x': 1}),
       ]);
-      expect(TsubakLayout.decodeRecords(Uint8List.fromList([0x0a, ...one, 0x0a])), hasLength(1));
+      expect(dec(Uint8List.fromList([0x0a, ...one, 0x0a])), hasLength(1));
     });
 
     test('dòng hỏng, sai phiên bản bản ghi, trùng id ⇒ FormatException cho cả tệp', () {
@@ -42,18 +45,31 @@ void main() {
         rec(a, {'x': 1}),
       ]);
       expect(
-        () => TsubakLayout.decodeRecords(Uint8List.fromList([...good, ...utf8.encode('{"v":1')])),
+        () => dec(Uint8List.fromList([...good, ...utf8.encode('{"v":1')])),
         throwsFormatException,
       );
       expect(
         () =>
-            TsubakLayout.decodeRecords(Uint8List.fromList(utf8.encode('{"v":9,"id":"$a","t":"txn","w":null,"f":{}}'))),
+            dec(Uint8List.fromList(utf8.encode('{"v":9,"id":"$a","t":"txn","w":null,"f":{}}'))),
         throwsFormatException,
       );
-      expect(() => TsubakLayout.decodeRecords(Uint8List.fromList([...good, ...good])), throwsFormatException);
+      expect(() => dec(Uint8List.fromList([...good, ...good])), throwsFormatException);
       // Số thực bị từ chối (tiền là số nguyên).
       final float = '{"v":1,"id":"$a","t":"txn","w":null,"f":{"amount":[1.5,"${clock.tick()}"]}}';
-      expect(() => TsubakLayout.decodeRecords(Uint8List.fromList(utf8.encode(float))), throwsFormatException);
+      expect(() => dec(Uint8List.fromList(utf8.encode(float))), throwsFormatException);
+    });
+
+    test('HLC vượt giờ máy quá 24 giờ ⇒ từ chối cả tệp', () {
+      final far = SyncRecord(
+        id: a,
+        type: 'txn',
+        walletId: w,
+      ).setAll({'amount': 1}, HlcClock('nodea', now: () => DateTime.utc(9999).millisecondsSinceEpoch));
+      expect(() => dec(TsubakLayout.encodeRecords([far])), throwsFormatException);
+      final soon = SyncRecord(id: a, type: 'txn', walletId: w).setAll({
+        'amount': 1,
+      }, HlcClock('nodea', now: () => DateTime.utc(2026, 12, 6, 23).millisecondsSinceEpoch));
+      expect(dec(TsubakLayout.encodeRecords([soon])), hasLength(1));
     });
 
     test('đường dẫn ảnh: chỉ uuid chữ thường, không thoát thư mục', () {

@@ -268,6 +268,9 @@ final class Vault {
     _walletKeys[walletId] = key;
   }
 
+  /// Bỏ khoá ví khỏi bộ nhớ (giao tác vừa tạo khoá bị lùi - bản bọc không còn trong CSDL, không được dùng khoá này).
+  void discardWalletKey(String walletId) => _walletKeys.remove(walletId)?.dispose();
+
   bool hasWalletKey(String walletId) => _currentKey(walletId) != null;
 
   SecureKey? _currentKey(String walletId) {

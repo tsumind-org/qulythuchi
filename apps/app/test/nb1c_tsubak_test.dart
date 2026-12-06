@@ -196,6 +196,44 @@ void main() {
     expect(b.data.txn(t.id)?.date, CivilDate(2026, 12, 2));
   });
 
+  test('ảnh đã có: tệp đổi khoá/giao dịch ⇒ bỏ qua; ảnh không phải JPEG ⇒ không ghi', () async {
+    final a = await device();
+    final w = a.ledger.saveWallet(Wallet(id: a.ledger.newId(), name: 'Ví', type: WalletType.cash, currency: Currency.vnd));
+    final t = a.ledger.saveTxn(
+      Txn(id: a.ledger.newId(), walletId: w.id, kind: TxnKind.expense, amount: 1, date: CivilDate(2026, 12, 6)),
+    );
+    final att = a.ledger.addAttachment(t.id, photo('goc'));
+    final mine = a.ledger.exportRecords().firstWhere((r) => r.id == att.id);
+    final forged = mine.set('key', base64.encode(List.filled(32, 7)), HlcClock('zz', now: () => DateTime.utc(2027).millisecondsSinceEpoch));
+    final r = a.ledger.importRecords([forged], const {});
+    expect(r.conflicts, 1);
+    final still = a.ledger.attachmentsOf(t.id).single;
+    expect(a.c.read(repositoryProvider).openAttachment(still), photo('goc').bytes);
+
+    final opened = await reopen(await backupOf(a, service));
+    final b = await device();
+    final notJpeg = Uint8List.fromList(List.filled(photo('goc').bytes.length, 1));
+    expect(b.ledger.importRecords(opened.records, {att.id: notJpeg}).images, 0);
+  });
+
+  test('HLC ở tương lai xa trong tệp ⇒ từ chối cả tệp (corrupt)', () async {
+    final far = SyncRecord(
+      id: '44444444-4444-4444-8444-444444444444',
+      type: RecordTypes.goal,
+      walletId: null,
+    ).setAll({'name': 'x'}, HlcClock('zz', now: () => DateTime.utc(9999).millisecondsSinceEpoch));
+    final file = await backend.write(
+      app: TsubakLayout.app,
+      schemaVersion: 1,
+      files: {TsubakLayout.recordsPath: TsubakLayout.encodeRecords([far])},
+      password: pw,
+    );
+    await expectLater(
+      reopen(file),
+      throwsA(isA<TsubakBackendException>().having((e) => e.failure, 'failure', TsubakFailure.corrupt)),
+    );
+  });
+
   test('cùng id khác danh tính bị bỏ qua (không ghi đè bản trên máy)', () async {
     final a = await device();
     final w = a.ledger.saveWallet(

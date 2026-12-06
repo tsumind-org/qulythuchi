@@ -181,8 +181,10 @@ Nghiệm thu: Play nhận bản ở kênh thử nghiệm kín, hồ sơ trên Pl
       `.qtbak`; nhập `.qtbak` cũ (bản NB1b-1 "Kéo về và sao lưu") vẫn giữ. Vector chéo do `tsulink` lo (L7, không tự viết mật mã).
       Xong 06/12/2026 (nhánh `feat/nb1c-1-tsubak`, ADR-0026, rà soát `docs/security-reviews/20261206-nb1c-1-tsubak.md`, THREAT_MODEL
       T35): `TsubakLayout` (lõi), `lib/backup/` (cầu `tsulink` + bản web), thẻ Sao lưu ở Dữ liệu, `importRecords` hợp nhất trong một
-      giao tác. Test `test/nb1c_tsubak_test.dart` (7 ca, ca `tsulink` thật chạy khi đặt `TSULINK_LIB`). Còn: đo cỡ APK trên thẻ.
-- [ ] **NB1c-2** Màn "Đồng bộ thiết bị" của `tsumind_ui` + `tsulink` (ghép đôi QR, mTLS, chỉ mạng nội bộ); ví chung qua ghép đôi; dùng lại
+      giao tác. Test `test/nb1c_tsubak_test.dart` (ca `tsulink` thật chạy khi đặt `TSULINK_LIB`). Rà độc lập opus: ĐẠT CÓ ĐIỀU KIỆN,
+      đã sửa cùng PR. Còn: đo cỡ APK trên thẻ; nút Xuất ở modal khoá/không chính thức (APP_INTEGRITY I6) làm cùng HD9R.
+- [ ] **NB1c-2** CI dựng `libtsulink_dart` từ commit ghim (có cache) để chạy test khứ hồi thật (LOCAL_SYNC 10) - hiện chỉ chạy tay.
+      Màn "Đồng bộ thiết bị" của `tsumind_ui` + `tsulink` (ghép đôi QR, mTLS, chỉ mạng nội bộ); ví chung qua ghép đôi; dùng lại
       CRDT/HLC + khoá theo ví của lõi.
 Nghiệm thu: hai thiết bị cùng LAN đồng bộ được; địa chỉ công cộng bị từ chối (test); `LOCAL_SYNC.md` mục 10 đạt.
 
