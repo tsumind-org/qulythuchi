@@ -44,13 +44,9 @@ void main() {
       final good = TsubakLayout.encodeRecords([
         rec(a, {'x': 1}),
       ]);
+      expect(() => dec(Uint8List.fromList([...good, ...utf8.encode('{"v":1')])), throwsFormatException);
       expect(
-        () => dec(Uint8List.fromList([...good, ...utf8.encode('{"v":1')])),
-        throwsFormatException,
-      );
-      expect(
-        () =>
-            dec(Uint8List.fromList(utf8.encode('{"v":9,"id":"$a","t":"txn","w":null,"f":{}}'))),
+        () => dec(Uint8List.fromList(utf8.encode('{"v":9,"id":"$a","t":"txn","w":null,"f":{}}'))),
         throwsFormatException,
       );
       expect(() => dec(Uint8List.fromList([...good, ...good])), throwsFormatException);
@@ -66,9 +62,11 @@ void main() {
         walletId: w,
       ).setAll({'amount': 1}, HlcClock('nodea', now: () => DateTime.utc(9999).millisecondsSinceEpoch));
       expect(() => dec(TsubakLayout.encodeRecords([far])), throwsFormatException);
-      final soon = SyncRecord(id: a, type: 'txn', walletId: w).setAll({
-        'amount': 1,
-      }, HlcClock('nodea', now: () => DateTime.utc(2026, 12, 6, 23).millisecondsSinceEpoch));
+      final soon = SyncRecord(
+        id: a,
+        type: 'txn',
+        walletId: w,
+      ).setAll({'amount': 1}, HlcClock('nodea', now: () => DateTime.utc(2026, 12, 6, 23).millisecondsSinceEpoch));
       expect(dec(TsubakLayout.encodeRecords([soon])), hasLength(1));
     });
 

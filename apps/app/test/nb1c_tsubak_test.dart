@@ -198,13 +198,19 @@ void main() {
 
   test('ảnh đã có: tệp đổi khoá/giao dịch ⇒ bỏ qua; ảnh không phải JPEG ⇒ không ghi', () async {
     final a = await device();
-    final w = a.ledger.saveWallet(Wallet(id: a.ledger.newId(), name: 'Ví', type: WalletType.cash, currency: Currency.vnd));
+    final w = a.ledger.saveWallet(
+      Wallet(id: a.ledger.newId(), name: 'Ví', type: WalletType.cash, currency: Currency.vnd),
+    );
     final t = a.ledger.saveTxn(
       Txn(id: a.ledger.newId(), walletId: w.id, kind: TxnKind.expense, amount: 1, date: CivilDate(2026, 12, 6)),
     );
     final att = a.ledger.addAttachment(t.id, photo('goc'));
     final mine = a.ledger.exportRecords().firstWhere((r) => r.id == att.id);
-    final forged = mine.set('key', base64.encode(List.filled(32, 7)), HlcClock('zz', now: () => DateTime.utc(2027).millisecondsSinceEpoch));
+    final forged = mine.set(
+      'key',
+      base64.encode(List.filled(32, 7)),
+      HlcClock('zz', now: () => DateTime.utc(2027).millisecondsSinceEpoch),
+    );
     final r = a.ledger.importRecords([forged], const {});
     expect(r.conflicts, 1);
     final still = a.ledger.attachmentsOf(t.id).single;
@@ -225,7 +231,9 @@ void main() {
     final file = await backend.write(
       app: TsubakLayout.app,
       schemaVersion: 1,
-      files: {TsubakLayout.recordsPath: TsubakLayout.encodeRecords([far])},
+      files: {
+        TsubakLayout.recordsPath: TsubakLayout.encodeRecords([far]),
+      },
       password: pw,
     );
     await expectLater(
