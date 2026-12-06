@@ -59,6 +59,9 @@
   `.standards/`). Theo NAMING_CONVENTION mục 13 mới: `pdf_table_test.dart` + `scripts/android-keys.sh` chuyển sang `TMNC-EXCEPTION` tại dòng,
   `pbxproj` đổi mẫu theo định danh sang theo số dòng, bỏ mẫu chết `tsu-sign-in-tsudev`. Còn miễn theo tệp TẠM: `services/sync-api/` (gỡ ở NB1d),
   `docs/store/google-play.md` (đợt Play sau 25/12), `docs/security/trust.json` (đo lại trên host mới, HD-0007), `docs/PLAN.md`.
+- [x] (06/12/2026) **DP-0010** ĐÓNG: bộ quy ước `v13.50.0`; Phase **PC1 - ⏰ Play Console (sau 25/12/2026)** trong PLAN (gom Play của
+  NB1r + TM7b); `docs/store/google-play.md` bảng điền đợt 26/12 cho app mới `com.tsumind.qulythuchi`; `IDENTITY.md` mô tả hết nói đồng
+  bộ/Pro cần tài khoản. KHÔNG thao tác Play Console trước 26/12/2026.
 - [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
   `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
   tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.

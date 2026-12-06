@@ -11,6 +11,62 @@
 > Điền 20-21/11/2026 (phiên `qulythuchi-dd7b`) bằng `~/projects/logs/tools/browser/tsb.sh` hồ sơ `play`; mỗi trang
 > đã đọc lại bằng `fields` và đối chiếu. Chưa có nút gửi/phát hành nào được bấm.
 
+## Đợt Play Console 26/12/2026 - ứng dụng mới `com.tsumind.qulythuchi` (bản NB1b)
+
+> Soạn 06/12/2026 (phiếu DP-0010.qulythuchi, `.standards/docs/STORE_SUBMISSION.md` mục 4.1.1). **KHÔNG thao tác Play Console
+> trước 26/12/2026.** Nguồn sự thật: [`IDENTITY.md`](IDENTITY.md) mục 1-3, `network-egress.json`, manifest gộp của bản release.
+> Cột "Ngày đối chiếu chính sách" để trống tới phiên gửi: phiên đó đọc trang trợ giúp chính thức của Google cho từng mục rồi điền
+> ngày (bước 2 mục 4.1.1). Trước khi điền: `./gradlew :app:processReleaseMainManifest` rồi đối chiếu danh sách quyền với IDENTITY 3
+> (phải KHÔNG có `android.permission.INTERNET`; có `com.android.vending.BILLING` từ thư viện Play Billing).
+
+Trình tự 6 bước (mục 4.1.1): (1) báo trước 👤 một tin: phiên bản/thẻ, danh sách thay đổi dưới đây, thời lượng; chờ 👤 sẵn sàng →
+(2) cập nhật bảng này từ mã của đúng bản gửi + đọc trợ giúp Google → (3) mở trình duyệt, 👤 tự đăng nhập → (4) điền, mỗi màn lưu
+xong đọc lại và đối chiếu → (5) trước "Gửi để xem xét"/"Phát hành"/đổi giá-sản phẩm/tuyên bố pháp lý: tóm tắt, chờ 👤 đồng ý bằng
+một câu rõ ràng → (6) ghi `logs/store/google-play.md` + `logs/STATE.md`.
+
+Gom trong đợt này: tạo ứng dụng mới (B8); khai An toàn dữ liệu "không thu thập, không chia sẻ"; chính sách `/privacy/`; bỏ thông
+tin đăng nhập cho người duyệt; IARC lại (hết chia sẻ nội dung người dùng); trang cửa hàng chỉ tiếng Việt (ADR-0021); sản phẩm
+`tsudev_pro` tên "TsuMIND Pro" + lợi ích mới; email Liên hệ/IARC `contact@tsumind.com` (TM7b). Ứng dụng cũ
+`com.tsudev.qulythuchi` GIỮ nguyên, không gỡ (TSUMIND_MIGRATION 0.5, gỡ sau TM11). <!-- TMNC-EXCEPTION: tên gói Play cũ -->
+
+| Trang / modal | Tên trường (đúng chữ trên trang) | Giá trị | Nguồn (IDENTITY.md / tệp mã / URL) | Giới hạn | Ngày đối chiếu chính sách |
+| --- | --- | --- | --- | --- | --- |
+| Tạo ứng dụng | Tên ứng dụng | Quly Thu Chi | IDENTITY 1 | 30 | |
+| Tạo ứng dụng | Ngôn ngữ mặc định | Tiếng Việt – vi | ADR-0021 | | |
+| Tạo ứng dụng | Ứng dụng hay trò chơi / Miễn phí hay có phí | Ứng dụng / Miễn phí | IDENTITY 1 | | |
+| Tạo ứng dụng | Cam kết (chính sách nhà phát triển, luật xuất khẩu Hoa Kỳ) | ✓ - tuyên bố pháp lý ⇒ bước 5 | | | |
+| Bản phát hành đầu | Tên gói (từ AAB) | `com.tsumind.qulythuchi` | `apps/app/android/app/build.gradle.kts` | không đổi được | |
+| Nội dung ứng dụng | Chính sách quyền riêng tư | `https://qulythuchi.tsumind.com/privacy/` | `apps/site/src/pages/privacy.astro` | | |
+| Nội dung ứng dụng | Quảng cáo | Không | IDENTITY 3 | | |
+| Nội dung ứng dụng | Quyền truy cập vào ứng dụng | Mọi chức năng đều dùng được mà không cần quyền truy cập đặc biệt (không đăng nhập) | IDENTITY 3 "Tài khoản"; ADR-0025 | | |
+| Nội dung ứng dụng | Mức phân loại nội dung - email | `contact@tsumind.com` | IDENTITY 1 | | |
+| Nội dung ứng dụng | IARC - danh mục | Mọi loại ứng dụng khác | | | |
+| Nội dung ứng dụng | IARC - người dùng tương tác / chia sẻ nội dung do người dùng tạo | **Không** (bản NB1b không còn ví chung qua máy chủ; NB1c ghép đôi trong mạng nội bộ ⇒ khai lại khi phát hành NB1c) | ADR-0025 | | |
+| Nội dung ứng dụng | IARC - vị trí chính xác / nội dung trực tuyến / trình duyệt | Không / Không / Không | IDENTITY 3 | | |
+| Nội dung ứng dụng | IARC - mua hàng kỹ thuật số | Có, không ngẫu nhiên | `apps/app/lib/pro/purchases.dart` | | |
+| Nội dung ứng dụng | Đối tượng mục tiêu | 18 tuổi trở lên | IDENTITY 3 | | |
+| Nội dung ứng dụng | An toàn dữ liệu - thu thập hoặc chia sẻ loại dữ liệu bắt buộc nào không | **Không** (mọi loại, kể cả Thông tin chẩn đoán, Nhật ký mua hàng): không máy chủ, bản release không có quyền Internet, mua hàng xác minh trên thiết bị | IDENTITY 3; `network-egress.json`; manifest gộp | | |
+| Nội dung ứng dụng | An toàn dữ liệu - tạo tài khoản / URL xoá tài khoản | Ứng dụng không cho tạo tài khoản ⇒ không URL | IDENTITY 1 "Xoá tài khoản / dữ liệu" | | |
+| Nội dung ứng dụng | Mã nhận dạng quảng cáo | Không | manifest không có `AD_ID` | | |
+| Nội dung ứng dụng | Ứng dụng chính phủ / Sức khoẻ | Không / Không | | | |
+| Nội dung ứng dụng | Tính năng tài chính | Khác: "Sổ ghi chép thu chi và lập ngân sách cá nhân do người dùng tự nhập; ứng dụng không xử lý tiền thật. Không cho vay, không thanh toán, không chuyển tiền, không đầu tư, không ví điện tử." | IDENTITY 3; phiếu GP1 mục 3 | | |
+| Nội dung ứng dụng | Tư cách người bán / Điều khoản dịch vụ | Có (bán TsuMIND Pro) / `https://tsumind.com/terms` | | | |
+| Cài đặt cửa hàng | Danh mục | Ứng dụng › Tài chính | IDENTITY 1 | | |
+| Cài đặt cửa hàng | Email / Trang web / Điện thoại | `contact@tsumind.com` / `https://qulythuchi.tsumind.com` / để trống | IDENTITY 1 | | |
+| Trang thông tin chính | Tên / Mô tả ngắn / Mô tả đầy đủ (chỉ vi; không thêm en-US) | Quly Thu Chi / IDENTITY 2 (73/80) / IDENTITY 2 vi (1962/4000) | IDENTITY 2; ADR-0021 | 30 / 80 / 4000 | |
+| Trang thông tin chính | Biểu tượng / Ảnh đầu trang / Ảnh điện thoại | `assets/store/play-icon-512.png` / `play-feature-1024x500.png` / `play-phone-vi-*.png` - kiểm ảnh không có màn đăng nhập/đồng bộ; nên thay ảnh chụp máy Android thật bản NB1b | `assets/store/` | 512 / 1024x500 / 1080x1920 | |
+| Trang thông tin chính | Khai thành phần do AI tạo | Không gắn nhãn | STORE_SUBMISSION 0.1 | | |
+| Kiếm tiền › Gói thuê bao | `tsudev_pro` tên / gói cơ sở | "TsuMIND Pro" / `nam` P1Y **trả trước**, 490.000 ₫ (giữ mã sản phẩm - ADR-0008 bộ quy ước) <!-- TMNC-EXCEPTION: ID sản phẩm Play --> | `apps/app/lib/pro/purchases.dart` | | |
+| Kiếm tiền › Gói thuê bao | Lợi ích | "Huy hiệu Pro trên thiết bị (ẩn/hiện được)", "Ủng hộ tác giả duy trì ứng dụng mã nguồn mở", "Mọi tính năng và dữ liệu vẫn miễn phí, không cần tài khoản" | `app_vi.arb` `proFeat*` | 40 / lợi ích | |
+| Kiếm tiền › Sản phẩm một lần | `ung_ho_20k/50k/100k/200k` | "Ủng hộ TsuMIND 20.000 ₫"...; mô tả = `donateBody` | `purchases.dart`; `app_vi.arb` | | |
+| Kiểm thử › Thử nghiệm kín | Người thử nghiệm | Danh sách sẵn có của tài khoản; ≥ 12 người × 14 ngày trước khi xin quyền phát hành chính thức (tài khoản cá nhân) | chính sách Play cho tài khoản cá nhân | | |
+| Bản phát hành | Ghi chú phát hành `<vi>` | Từ CHANGELOG bản gửi, tiếng Việt, nhắc "cài như ứng dụng mới, chuyển dữ liệu bằng Xuất/Nhập .qtbak" | `CHANGELOG.md`; `logs/STATE.md` B8 | 500 | |
+
+Không còn cần: tài khoản người duyệt + mật khẩu, URL xoá tài khoản/dữ liệu, tài khoản dịch vụ `play-billing-b2` (không còn máy chủ
+kiểm giao dịch - ADR-0025; 👤 thu hồi khoá tài khoản dịch vụ đó khi đóng máy chủ ở NB1d).
+
+## Hồ sơ cũ `com.tsudev.qulythuchi` (20-24/11/2026 - lịch sử, KHÔNG dùng cho đợt 26/12) <!-- TMNC-EXCEPTION: tên gói Play cũ -->
+
 ## Khởi động (phiên sau)
 
 `tsb.sh status` → `tsb.sh run play <bước>.cjs --as qulythuchi-<phiên>` → `fields` → đối chiếu tệp này → lưu nháp →
@@ -166,7 +222,7 @@ tiền sau 3 ngày vì giao dịch không được xác nhận); (3) điều kho
 
 ## Việc 👤 trước khi gửi duyệt
 
-- [ ] Tài khoản tsudev MEMBER riêng cho người duyệt Google, cấp Pro, điền tên đăng nhập/mật khẩu ở "Thông tin đăng nhập".
+- [x] ~~Tài khoản tsudev MEMBER riêng cho người duyệt Google~~ - không còn cần (app không đăng nhập từ NB1b-2, ADR-0025).
 - [x] Hồ sơ thanh toán Google Payments (đã có ở cấp tài khoản, 23/11/2026).
 - [x] Khoá ký Android ⇒ AAB đầu tiên (P10, 23/11/2026).
 - [x] Danh sách người thử nghiệm nội bộ + xuất bản (23/11/2026).

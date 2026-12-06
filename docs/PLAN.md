@@ -107,7 +107,7 @@ Nghiệm thu phần 1: test app/lõi/máy chủ xanh; `NAMING_LEGACY=full` giả
       IDENTITY + FEATURES theo ADR-0025 (không tài khoản), `PrivacyInfo.xcprivacy` hết khai dữ liệu thu thập, NOTICE nhãn TsuMIND.
       Allowlist VĨNH VIỄN: SKU `tsudev_pro`, danh tính ký bản cũ, ID Linux/macOS, lịch sử (PLAN, antivirus, THREAT_MODEL T25/T31/T34);
       TẠM: `services/sync-api/` (gỡ ở NB1d), `docs/store/google-play.md` (đợt Play DP-0008), `docs/security/trust.json` (đo lại).
-- [ ] **Play Console** (👤 hoặc agent có quyền): tên sản phẩm "TsuDEV Pro" → "TsuMIND Pro" (ID `tsudev_pro` giữ).
+- [x] **Play Console**: tên sản phẩm "TsuDEV Pro" → "TsuMIND Pro" (ID `tsudev_pro` giữ) - CHUYỂN sang Phase PC1 (06/12/2026, DP-0010); chưa làm trên Play.
 
 ## Phase NB1a - Dữ liệu ở thiết bị: quyết định + khai báo (ADR-0025, phiếu NB1R)
 
@@ -151,12 +151,26 @@ Nghiệm thu: test app/lõi xanh; `grep` không còn host máy chủ trong `apps
 - [ ] GitHub Releases (kênh trực tiếp, beta): cắt thẻ beta từ `main` sau khi gộp PR #127, **không sớm hơn 12/12/2026** (7 ngày sau
       `v26.12.0502-beta.1` để người dùng đồng bộ kịp "Kéo về và sao lưu"); ghi số phiên bản vào phiếu con HD-0027.qulythuchi mục 7
       + nhắn phiên tsumind (điều kiện 1 của 301 `/oidc`, `/api`).
-- [ ] ⏰ **Google Play Console: sau 25/12/2026** (chủ dự án chốt 05/12/2026, phiếu toàn hệ DP-0008). Quy trình: báo trước chủ dự
-      án ⇒ agent mở trình duyệt (Playwright), chủ dự án tự đăng nhập ⇒ agent tự điền theo `docs/store/google-play.md` +
-      `docs/store/IDENTITY.md`: An toàn dữ liệu = không thu thập/không chia sẻ, URL chính sách `/privacy/`, bỏ URL xoá tài khoản/
-      tài khoản cho người duyệt (app không còn đăng nhập), ghi chú phát hành tiếng Việt; dừng chờ chủ dự án đồng ý trước khi bấm Gửi.
-- [ ] Trước khi gửi Play: đo proxy trên máy Android thật (0 yêu cầu ngoài E1-E5), cài bản release kiểm không quyền Internet.
-Nghiệm thu: thẻ GitHub phát hành đủ job (ký, VirusTotal); Play nhận bản, hồ sơ khớp hành vi thật; HD-0027 mục 7 đã điền.
+- [ ] Phần Google Play: chuyển sang Phase `PC1 - ⏰ Play Console (sau 25/12/2026)` ngay dưới.
+Nghiệm thu: thẻ GitHub phát hành đủ job (ký, VirusTotal); HD-0027 mục 7 đã điền.
+
+## Phase PC1 - ⏰ Play Console (sau 25/12/2026)
+
+Chủ dự án chốt 05/12/2026 (DP-0008), chuẩn `.standards/docs/STORE_SUBMISSION.md` mục 4.1.1 (bộ quy ước v13.50.0, phiếu DP-0010).
+`MUST NOT` gửi bản/sửa hồ sơ/đổi bất kỳ trường nào trên Play Console **trước 26/12/2026**; bản Android sẵn sàng sớm ⇒ GitHub Releases.
+Bảng điền: `docs/store/google-play.md` mục "Đợt Play Console 26/12/2026".
+
+- [x] Hồ sơ `docs/store/google-play.md` + `IDENTITY.md` khớp hành vi bản NB1b (06/12/2026, DP-0010): không tài khoản, An toàn dữ liệu
+      không thu thập/không chia sẻ, `/privacy/`, bỏ người duyệt/URL xoá tài khoản, IARC hết chia sẻ nội dung, trang cửa hàng chỉ vi.
+- [ ] Trước khi gửi: thẻ phát hành NB1b có AAB ký; `processReleaseMainManifest` không có `INTERNET`; đo proxy trên máy Android thật
+      (0 yêu cầu ngoài E1-E5); cập nhật lại bảng từ mã của đúng thẻ đó + đọc trang trợ giúp Google, điền "Ngày đối chiếu chính sách".
+- [ ] Bước 1: báo trước 👤 (thẻ, danh sách thay đổi, thời lượng), chờ 👤 sẵn sàng.
+- [ ] Bước 3-4: mở trình duyệt hồ sơ riêng, 👤 tự đăng nhập; tạo ứng dụng mới `com.tsumind.qulythuchi` (B8, giữ app cũ tới TM11), điền
+      theo bảng, đọc lại từng màn. Gồm TM7b: sản phẩm `tsudev_pro` tên "TsuMIND Pro" + email Liên hệ/IARC `contact@tsumind.com`.
+- [ ] Bước 5: trước "Gửi để xem xét"/"Phát hành"/giá-sản phẩm/tuyên bố pháp lý ⇒ tóm tắt, chờ 👤 đồng ý bằng một câu rõ ràng.
+- [ ] Bước 6: `logs/store/google-play.md` (ngày, giá trị đã khai, mã bản, trạng thái duyệt) + STATE; bị từ chối ⇒ chép nguyên văn,
+      sửa, AKB `issue` tag `store-submission` + phiếu `KN` cho bộ quy ước.
+Nghiệm thu: Play nhận bản ở kênh thử nghiệm kín, hồ sơ trên Play khớp từng dòng bảng; nhật ký `logs/store/google-play.md` đủ.
 
 ## Phase NB1c - Đồng bộ mạng nội bộ + sao lưu `.tsubak` (LOCAL_SYNC.md)
 
