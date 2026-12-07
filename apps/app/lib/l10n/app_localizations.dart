@@ -2751,6 +2751,144 @@ abstract class AppLocalizations {
   /// **'Tệp sao lưu chứa toàn bộ dữ liệu đã mã hóa và gói khóa; mất mật khẩu và 24 từ thì không ai mở được.'**
   String get backupPrivacyNote;
 
+  /// No description provided for @tsubakBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp .tsubak chứa toàn bộ sổ thu chi, ảnh hóa đơn và bảng giao dịch CSV, mã hóa bằng mật khẩu sao lưu bạn tự đặt. Dùng để chuyển sang máy mới hoặc cất giữ.'**
+  String get tsubakBody;
+
+  /// No description provided for @tsubakCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo bản sao lưu (.tsubak)'**
+  String get tsubakCreate;
+
+  /// No description provided for @tsubakImport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập bản sao lưu (.tsubak)'**
+  String get tsubakImport;
+
+  /// No description provided for @tsubakImportNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập là gộp: bản sửa mới hơn được giữ, dữ liệu đang có trên máy không bị xóa.'**
+  String get tsubakImportNote;
+
+  /// No description provided for @tsubakPasswordTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu sao lưu'**
+  String get tsubakPasswordTitle;
+
+  /// No description provided for @tsubakPasswordHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ít nhất {n} ký tự. Quên mật khẩu này thì không ai mở được tệp.'**
+  String tsubakPasswordHint(int n);
+
+  /// No description provided for @tsubakPasswordConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập lại mật khẩu'**
+  String get tsubakPasswordConfirm;
+
+  /// No description provided for @tsubakPasswordMismatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hai mật khẩu không khớp'**
+  String get tsubakPasswordMismatch;
+
+  /// No description provided for @tsubakPasswordShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu cần ít nhất {n} ký tự'**
+  String tsubakPasswordShort(int n);
+
+  /// No description provided for @tsubakOpenTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở bản sao lưu'**
+  String get tsubakOpenTitle;
+
+  /// No description provided for @tsubakOpenBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mật khẩu đã đặt khi tạo bản sao lưu.'**
+  String get tsubakOpenBody;
+
+  /// No description provided for @tsubakWorking.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xử lý…'**
+  String get tsubakWorking;
+
+  /// No description provided for @tsubakExportDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao lưu {records} bản ghi, {images} ảnh'**
+  String tsubakExportDone(int records, int images);
+
+  /// No description provided for @tsubakExportMissing.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ảnh không có trên máy nên không nằm trong bản sao lưu'**
+  String tsubakExportMissing(int n);
+
+  /// No description provided for @tsubakImportDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhập {added} bản ghi mới, {updated} bản ghi cập nhật, {images} ảnh'**
+  String tsubakImportDone(int added, int updated, int images);
+
+  /// No description provided for @tsubakImportNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản sao lưu không có gì mới so với dữ liệu trên máy'**
+  String get tsubakImportNothing;
+
+  /// No description provided for @tsubakErrWrongPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sai mật khẩu sao lưu'**
+  String get tsubakErrWrongPassword;
+
+  /// No description provided for @tsubakErrWrongApp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây là bản sao lưu của ứng dụng khác'**
+  String get tsubakErrWrongApp;
+
+  /// No description provided for @tsubakErrNewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản sao lưu được tạo bởi phiên bản mới hơn - hãy cập nhật ứng dụng'**
+  String get tsubakErrNewer;
+
+  /// No description provided for @tsubakErrCorrupt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp sao lưu bị hỏng hoặc đã bị sửa'**
+  String get tsubakErrCorrupt;
+
+  /// No description provided for @tsubakErrNotBackup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp không phải bản sao lưu .tsubak của Quly Thu Chi'**
+  String get tsubakErrNotBackup;
+
+  /// No description provided for @tsubakErrIo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc/ghi được tệp - kiểm tra chỗ trống và quyền truy cập'**
+  String get tsubakErrIo;
+
+  /// No description provided for @tsubakOnboardingHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp .tsubak: tạo kho mới trước, rồi vào Dữ liệu › Nhập bản sao lưu.'**
+  String get tsubakOnboardingHint;
+
   /// No description provided for @reportVsPrevious.
   ///
   /// In vi, this message translates to:

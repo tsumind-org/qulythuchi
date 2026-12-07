@@ -143,6 +143,23 @@ final class LedgerException implements Exception {
   String toString() => 'LedgerException($code)';
 }
 
+/// Kết quả nhập tệp sao lưu `.tsubak`.
+final class BackupImportResult {
+  const BackupImportResult({
+    required this.added,
+    required this.updated,
+    required this.unchanged,
+    required this.conflicts,
+    required this.images,
+  });
+
+  /// Bản ghi mới / bản ghi có trường được tệp cập nhật / giống hệt trên máy / cùng id khác danh tính (bỏ qua).
+  final int added, updated, unchanged, conflicts;
+
+  /// Ảnh đã ghi thêm vào máy.
+  final int images;
+}
+
 /// Đọc/ghi bản ghi: mọi thứ ra khỏi lớp này xuống SQLite đều đã niêm phong bằng khóa ví/khóa tài khoản.
 final class LedgerRepository {
   LedgerRepository(this._store, this._vault) : _clock = HlcClock(_vault.nodeId);
@@ -174,13 +191,8 @@ final class LedgerRepository {
         );
         _records[r.id] = r;
         final h = r.maxHlc;
-        if (h != null) {
-          try {
-            _clock.receive(h);
-          } on ClockDriftException {
-            // Giờ máy đang lùi so với dữ liệu: vẫn đọc được, HLC tự tăng bộ đếm.
-          }
-        }
+        // Dữ liệu đã nằm trong CSDL: đồng hồ phải tiến tới nó kể cả khi giờ máy đang lùi, để bản sửa sau thắng LWW.
+        if (h != null) _clock.absorb(h);
       } on EnvelopeException {
         skipped++;
       }
@@ -780,6 +792,123 @@ final class LedgerRepository {
     });
     return n;
   }
+
+  // ------------------------------------------------------------------ Sao lưu .tsubak (NB1c-1, ADR-0026)
+
+  /// Mọi bản ghi đã giải mã, KỂ CẢ bia mộ (nhập ở máy khác cần bia mộ để xoá đúng). Bản ghi của ví chưa có khoá
+  /// trên máy (không mở được) không nằm ở đây.
+  List<SyncRecord> exportRecords() => _records.values.toList();
+
+  /// Ảnh còn sống đọc được từ bản mã trên máy (id đính kèm → JPEG gốc). Ảnh máy chưa có/hỏng bị bỏ qua và đếm vào
+  /// [missing] để màn sao lưu báo.
+  ({Map<String, Uint8List> images, int missing}) exportImages() {
+    final images = <String, Uint8List>{};
+    var missing = 0;
+    for (final r in _records.values) {
+      if (r.isDeleted || r.type != RecordTypes.attachment) continue;
+      final a = Attachment.fromRecord(r);
+      try {
+        final plain = a == null ? null : openAttachment(a);
+        if (plain == null) {
+          missing++;
+        } else {
+          images[r.id] = plain;
+        }
+      } on EnvelopeException {
+        missing++;
+      }
+    }
+    return (images: images, missing: missing);
+  }
+
+  /// Hợp nhất bản ghi từ tệp sao lưu: theo từng trường, HLC lớn hơn thắng (cùng quy tắc đồng bộ, ADR-0004) ⇒ nhập lại
+  /// cùng tệp không đổi gì, bản sửa mới hơn trên máy không bị tệp cũ đè. Ví chưa có khoá thì tạo khoá mới trên máy
+  /// này. Ảnh: chỉ ghi khi máy chưa có bản mã và kích thước khớp bản ghi; niêm phong lại bằng khoá tệp trong bản ghi.
+  /// Mọi thay đổi trong MỘT giao tác - lỗi giữa chừng không để lại dữ liệu dở.
+  BackupImportResult importRecords(List<SyncRecord> incoming, Map<String, Uint8List> images) {
+    final changed = <SyncRecord>[];
+    var added = 0;
+    var updated = 0;
+    var unchanged = 0;
+    var conflicts = 0;
+    final newWallets = <String>{};
+    // Ví có khoá bọc trong CSDL mà chưa mở được (bản cũ/ví chung chưa nhận khoá): không đụng - tạo khoá mới sẽ đè bản bọc.
+    final storedWallets = _store.walletKeys().keys.toSet();
+    for (final r in incoming) {
+      final mine = _records[r.id];
+      if (mine != null && (mine.type != r.type || mine.walletId != r.walletId)) {
+        conflicts++; // cùng id khác danh tính: dữ liệu bị sửa ngoài luồng - giữ bản trên máy
+        continue;
+      }
+      final w = r.walletId;
+      final lockedWallet = w != null && !_vault.hasWalletKey(w) && storedWallets.contains(w);
+      if (mine == null && (lockedWallet || _store.record(r.id) != null)) {
+        conflicts++; // bản ghi/ví có trên máy nhưng không mở được ⇒ không ghi đè hàng niêm phong cũ
+        continue;
+      }
+      final merged = mine == null ? r : mine.merge(r);
+      if (mine != null && _same(_fieldsOf(mine), _fieldsOf(merged))) {
+        unchanged++;
+        continue;
+      }
+      if (mine != null && mine.type == RecordTypes.attachment && !_sameAttachment(mine, merged)) {
+        conflicts++; // khoá/giao dịch/cỡ của ảnh đã có là bất biến - đổi sẽ làm bản mã trên máy không mở được
+        continue;
+      }
+      if (w != null && !_vault.hasWalletKey(w)) newWallets.add(w);
+      mine == null ? added++ : updated++;
+      changed.add(merged);
+    }
+    final byId = {for (final r in changed) r.id: r};
+    final blobs = <BlobRow>[];
+    images.forEach((id, plain) {
+      final r = byId[id] ?? _records[id];
+      if (r == null || r.isDeleted || _store.blobState(id) != null || !_looksLikeJpeg(plain)) return;
+      final a = Attachment.fromRecord(r);
+      if (a == null || a.size != plain.length) return;
+      blobs.add(
+        BlobRow(id: id, walletId: a.walletId, sealed: _vault.attachments.seal(plain, a), state: BlobState.pending),
+      );
+    });
+    final before = {for (final r in changed) r.id: _records[r.id]};
+    try {
+      _store.transaction(() {
+        newWallets.forEach(_vault.createWalletKey);
+        for (final b in blobs) {
+          _store.putBlob(b);
+        }
+        _persist(changed);
+      });
+    } on Object {
+      // Giao tác lùi: khoá ví vừa tạo không còn bản bọc trong CSDL ⇒ bỏ khỏi bộ nhớ, bản ghi trong bộ nhớ về như cũ.
+      newWallets.forEach(_vault.discardWalletKey);
+      before.forEach((id, r) => r == null ? _records.remove(id) : _records[id] = r);
+      rethrow;
+    }
+    for (final r in changed) {
+      final h = r.maxHlc;
+      // Tệp từ máy chạy giờ nhanh (đã qua trần 24 giờ của TsubakLayout): đồng hồ tiến tới HLC đã nhập để bản sửa sau thắng.
+      if (h != null) _clock.absorb(h);
+    }
+    return BackupImportResult(
+      added: added,
+      updated: updated,
+      unchanged: unchanged,
+      conflicts: conflicts,
+      images: blobs.length,
+    );
+  }
+
+  static bool _sameAttachment(SyncRecord a, SyncRecord b) =>
+      ['key', 'txnId', 'size', 'fmt'].every((f) => _same(a[f], b[f]));
+
+  /// JPEG đã làm sạch luôn mở bằng SOI `FF D8` và kết thúc bằng EOI `FF D9` (ImageSanitizer mã hoá lại mọi ảnh).
+  static bool _looksLikeJpeg(Uint8List b) =>
+      b.length >= 4 && b[0] == 0xff && b[1] == 0xd8 && b[b.length - 2] == 0xff && b[b.length - 1] == 0xd9;
+
+  static Map<String, Object?> _fieldsOf(SyncRecord r) => {
+    for (final e in r.fields.entries) e.key: [e.value.value, e.value.hlc.toString()],
+  };
 
   // ------------------------------------------------------------------ Bản ghi cấp tài khoản dùng chung
 

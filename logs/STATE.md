@@ -12,7 +12,7 @@
 - [ ] **NB1 (ƯU TIÊN, ADR-0025, chủ dự án chốt 04/12/2026 "bỏ máy chủ hoàn toàn")**: Phase NB1a (kiểm kê + `network-egress.json`) →
   NB1b (gỡ đăng nhập/đồng bộ máy chủ, Pro `.tsulic`/Play, `tsumind_ui` v0.14.0 - phiếu HD-0010/HD-0012) → NB1c (LAN `tsulink` + `.tsubak`)
   → NB1d (đóng máy chủ có nhật ký xoá). 👤 cấp khoá công khai `.tsulic` thật (HD-0012).
-- [ ] Phiếu còn MỞ 03-04/12 chưa xử lý: HD-0007 (đổi tên miền site sang tsumind.com - làm được ngay, B9 không còn chờ TM5), HD9R/DP-0003
+- [ ] Phiếu còn MỞ 03-04/12 chưa xử lý (HD-0007 ĐÓNG 07/12: cổng `NAMING_STRICT` đạt + đã trong CI): HD9R/DP-0003
   (bản kê phiên bản + huy hiệu bản cũ + cập nhật một chạm), DP-0001 (sổ định danh), DP-0004 (kho bí mật tầng 2), DP-0005 (tuyên bố liên tục
   khoá ký), RQ1 (rà quét bảo mật repo), KN5R, KN9R, HD3, TL2 (thông tin), NN1, TK1. HH1 còn mục 2-3.
 - [x] **NB1b-1** (05/12/2026, PR #120 đã gộp qua `duyet-pr.py --gop`): thẻ "Đồng bộ qua máy chủ sắp ngừng" (Tài khoản + Tổng quan,
@@ -33,6 +33,14 @@
   2.2); test máy bay mở rộng. Rà soát: `docs/security-reviews/20261205-nb1b-go-dong-bo-may-chu.md` mục 8. 👤 khi phát hành bản NB1b:
   khai lại An toàn dữ liệu Play = không thu thập + đổi URL chính sách sang `/privacy/` (`docs/store/google-play.md`); đo proxy trên
   máy thật. Phiếu **WEB-0007** (website chính: không tài khoản + `/privacy/`) ĐÓNG 05/12 - tagline thẻ `/apps` đã đổi, PR tsumind#506. Kế: Phase NB1c (`.tsubak` + đồng bộ LAN) - cần `tsulink` (phiếu TL2).
+- [x] **NB1c-1** (06/12/2026, nhánh `feat/nb1c-1-tsubak`, ADR-0026): sao lưu/nhập `.tsubak` qua `tsulink` v0.12.0 (`808c630`) - bản ghi
+  rõ chuẩn tắc + CSV + ảnh, mã hoá bắt buộc, nhập = hợp nhất LWW một giao tác; web giữ `.qtbak`; khôi phục `.qtbak` cũ giữ. Test 7 ca (kể cả
+  `tsulink` thật với `TSULINK_LIB`), rà soát `docs/security-reviews/20261206-nb1c-1-tsubak.md`, THREAT_MODEL T35, TL2 ĐÓNG. Test 06/12 tối (sau rà soát): lõi 114/114, app 161 đạt + 1 bỏ qua (`tsulink` thật), analyze sạch, cổng bộ quy ước đạt. PR **#143**: CI xanh trừ **Android** - cargokit của `tsulink` vỡ với `compileSdk = 37` (AGP 9.1 ⇒ chuỗi
+  `android-37.0`, `substring(8) as int`) ⇒ CHỜ phiếu **LO-0021** ở tsulink (bản vá + thẻ). 08/12: LO-0021 ĐÓNG, ghim thẻ **`v0.13.1` = `5e44d6b`** (kèm vá serde_json RUSTSEC-2026-0649/0650);
+  test 08/12: lõi 114/114, app 162/162 (kể cả `tsulink` thật dựng từ thẻ), analyze sạch. rà độc lập vòng 2 (opus) ĐẠT CÓ ĐIỀU KIỆN ⇒ đã sửa: `HlcClock.absorb` (HLC tệp vượt giờ máy làm mất bản sửa),
+  test lùi giao tác + ví bị khoá, thông báo mật khẩu ngắn; `absorb` kẹp giờ máy + 24 giờ. Test: lõi 116, app 164 + 1 bỏ qua. Còn: CI + gộp rồi đổi ghim, chạy lại CI, gộp. GitGuardian đỏ = báo nhầm
+  mật khẩu giả trong test (không bắt buộc). Kế: NB1c-2
+  (đồng bộ LAN, `LinkNode` + ghép đôi QR). Đo cỡ APK thêm thư viện Rust ở thẻ phát hành kế ⇒ cập nhật AGENTS B.4.
 - [ ] **NB1r lịch phát hành** (chủ dự án ủy quyền 05/12/2026, PLAN Phase NB1r): beta GitHub từ `main` sau khi gộp #126/#127, không sớm
   hơn 12/12/2026 ⇒ báo số phiên bản cho HD-0027; **Play Console sau 25/12/2026** theo quy trình báo trước + chủ dự án đăng nhập
   trình duyệt + agent tự điền (phiếu toàn hệ **DP-0008** gửi bộ quy ước 05/12, chờ phiên điều phối). #126/#127 đã gộp.
@@ -65,6 +73,10 @@
 - [ ] **HD-0027** (phiên tsumind TM11, 05/12/2026): `services/sync-api` đổi issuer OIDC + `/api/rp/entitlements*` sang
   `https://tsumind.com` (issuer phải đổi cùng deploy). PR máy chủ riêng; app không cần bản mới vì NB1b-2 gỡ hẳn đăng nhập ⇒ báo phiên
   tsumind "phiên bản app tối thiểu = bản NB1b-2". Máy chủ đóng ở NB1d.
+- [ ] (07/12/2026) Chủ dự án ủy quyền làm tiếp tới hết task/Phase + muốn nới quyền máy; agent không tự sửa quyền (KN9R/ADR-0014) ⇒
+  phiếu **XD-0022** - bộ quy ước XONG `v13.52.0` (bỏ 4 `ask` D1 production; xoay khoá KHÔNG nới, ADR-0003 giữ) ⇒ 👤 chạy
+  `ap-mau-quyen.py --ghi` để máy áp mẫu mới; sync repo lên v13.52.0 ở phiên kế.
+- [x] **XK-0002** ĐÓNG hẳn (07/12/2026): XD-0004 đã NULL `rpPublicJwk`, tệp khoá đã xoá, CI không dùng; bảng XK3 bộ quy ước đã sửa (PR #323).
 - [x] XD-0004 xong (phiên tsudev 05/12/2026): `rpPublicJwk` client `qulythuchi` ở Neon = NULL, client OIDC còn giữ; không khách mua Pro
   theo tài khoản (chỉ dòng OWNER) ⇒ không cần cấp `.tsulic` bù. Việc 👤 còn: khoá công khai `.tsulic` THẬT cho app (HD-0012).
 

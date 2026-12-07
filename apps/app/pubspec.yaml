@@ -67,6 +67,15 @@ dependencies:
   in_app_purchase: ^3.2.3
   in_app_purchase_android: ^0.5.5
   pdfrx: 3.2.0
+  # Sao lưu .tsubak (LOCAL_SYNC 9, quy tắc L7: không tự viết mật mã sao lưu) + đồng bộ LAN (NB1c-2). Ghim commit của
+  # thẻ v0.13.1 (phiếu TL2, LO-0021). Không có trên web (FFI) - chỉ import qua lib/backup/tsubak_backend_io.dart.
+  tsulink:
+    git:
+      url: https://github.com/tsumind-org/tsulink.git
+      ref: 5e44d6bf178852e39fc8309c62a9f2aad2b29aae # v0.13.1 (vá cargokit compileSdk 37, LO-0021)
+      path: bindings/dart
+  # PHẢI trùng bản tsulink ghim (bindings/dart/pubspec.yaml).
+  flutter_rust_bridge: 2.13.0
 
 dev_dependencies:
   flutter_test:

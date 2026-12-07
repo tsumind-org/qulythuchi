@@ -43,6 +43,24 @@ void main() {
       clock.receive(Hlc(100, 0, 'b'));
       expect(clock.last.millis, 9000);
     });
+
+    test('absorb tiến tới dữ liệu đã chấp nhận kể cả khi vượt trần lệch giờ', () {
+      const now = 1000;
+      final clock = HlcClock('a', now: () => now);
+      final ahead = Hlc(now + 60 * 60 * 1000, 7, 'b');
+      expect(() => clock.receive(ahead), throwsA(isA<ClockDriftException>()));
+      expect(clock.last.millis, 0, reason: 'receive ném lỗi trước khi cập nhật');
+      clock.absorb(ahead);
+      expect(clock.tick() > ahead, isTrue, reason: 'ghi sau khi hấp thụ thắng LWW');
+    });
+
+    test('absorb kẹp HLC quá xa về giờ máy + 24 giờ (không nhảy xa, không tràn)', () {
+      const now = 1000;
+      final clock = HlcClock('a', now: () => now);
+      clock.absorb(Hlc(999999999999999, 0xFFFF, 'b'));
+      expect(clock.last.millis, now + HlcClock.maxAbsorbAheadMillis);
+      expect(clock.tick().millis, now + HlcClock.maxAbsorbAheadMillis);
+    });
   });
 
   group('SyncRecord', () {

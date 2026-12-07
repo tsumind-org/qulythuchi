@@ -825,6 +825,73 @@
   "importNeedWallet": "Hãy tạo ví trước khi nhập",
   "restoreWordsLabel": "24 từ khôi phục",
   "backupPrivacyNote": "Tệp sao lưu chứa toàn bộ dữ liệu đã mã hóa và gói khóa; mất mật khẩu và 24 từ thì không ai mở được.",
+  "tsubakBody": "Tệp .tsubak chứa toàn bộ sổ thu chi, ảnh hóa đơn và bảng giao dịch CSV, mã hóa bằng mật khẩu sao lưu bạn tự đặt. Dùng để chuyển sang máy mới hoặc cất giữ.",
+  "tsubakCreate": "Tạo bản sao lưu (.tsubak)",
+  "tsubakImport": "Nhập bản sao lưu (.tsubak)",
+  "tsubakImportNote": "Nhập là gộp: bản sửa mới hơn được giữ, dữ liệu đang có trên máy không bị xóa.",
+  "tsubakPasswordTitle": "Mật khẩu sao lưu",
+  "tsubakPasswordHint": "Ít nhất {n} ký tự. Quên mật khẩu này thì không ai mở được tệp.",
+  "@tsubakPasswordHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tsubakPasswordConfirm": "Nhập lại mật khẩu",
+  "tsubakPasswordMismatch": "Hai mật khẩu không khớp",
+  "tsubakPasswordShort": "Mật khẩu cần ít nhất {n} ký tự",
+  "@tsubakPasswordShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tsubakOpenTitle": "Mở bản sao lưu",
+  "tsubakOpenBody": "Nhập mật khẩu đã đặt khi tạo bản sao lưu.",
+  "tsubakWorking": "Đang xử lý…",
+  "tsubakExportDone": "Đã sao lưu {records} bản ghi, {images} ảnh",
+  "@tsubakExportDone": {
+    "placeholders": {
+      "records": {
+        "type": "int"
+      },
+      "images": {
+        "type": "int"
+      }
+    }
+  },
+  "tsubakExportMissing": "{n} ảnh không có trên máy nên không nằm trong bản sao lưu",
+  "@tsubakExportMissing": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tsubakImportDone": "Đã nhập {added} bản ghi mới, {updated} bản ghi cập nhật, {images} ảnh",
+  "@tsubakImportDone": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      },
+      "images": {
+        "type": "int"
+      }
+    }
+  },
+  "tsubakImportNothing": "Bản sao lưu không có gì mới so với dữ liệu trên máy",
+  "tsubakErrWrongPassword": "Sai mật khẩu sao lưu",
+  "tsubakErrWrongApp": "Đây là bản sao lưu của ứng dụng khác",
+  "tsubakErrNewer": "Bản sao lưu được tạo bởi phiên bản mới hơn - hãy cập nhật ứng dụng",
+  "tsubakErrCorrupt": "Tệp sao lưu bị hỏng hoặc đã bị sửa",
+  "tsubakErrNotBackup": "Tệp không phải bản sao lưu .tsubak của Quly Thu Chi",
+  "tsubakErrIo": "Không đọc/ghi được tệp - kiểm tra chỗ trống và quyền truy cập",
+  "tsubakOnboardingHint": "Tệp .tsubak: tạo kho mới trước, rồi vào Dữ liệu › Nhập bản sao lưu.",
   "reportVsPrevious": "{pct} so với kỳ trước",
   "@reportVsPrevious": {
     "placeholders": {

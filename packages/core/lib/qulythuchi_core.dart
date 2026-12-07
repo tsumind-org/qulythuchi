@@ -10,6 +10,7 @@ export 'src/autoimport/receipt.dart';
 export 'src/autoimport/smart.dart';
 export 'src/autoimport/spoken_amount.dart';
 export 'src/autoimport/vn_text.dart';
+export 'src/backup/tsubak_layout.dart';
 export 'src/crypto/envelope.dart' show Envelope, EnvelopeContext, EnvelopeException;
 export 'src/crypto/key_hierarchy.dart';
 export 'src/crypto/record_cipher.dart';

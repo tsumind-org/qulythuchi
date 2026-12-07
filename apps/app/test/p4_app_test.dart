@@ -59,8 +59,10 @@ void main() {
       expect(find.byType(AlertDialog), findsOneWidget);
       await tester.tap(find.text('Hủy'));
       await settle(tester);
-      await scrollTo(tester, find.text('Tạo tệp sao lưu'));
-      expect(find.text('Tạo tệp sao lưu'), findsOneWidget);
+      // Đích có FFI: sao lưu .tsubak (NB1c-1, ADR-0026); web giữ "Tạo tệp sao lưu" (.qtbak).
+      await scrollTo(tester, find.text('Tạo bản sao lưu (.tsubak)'));
+      expect(find.text('Tạo bản sao lưu (.tsubak)'), findsOneWidget);
+      expect(find.text('Nhập bản sao lưu (.tsubak)'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
