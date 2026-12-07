@@ -1449,6 +1449,86 @@ class AppLocalizationsEn extends AppLocalizations {
       'The backup holds all your encrypted data and key bundle; without your password or 24 words nobody can open it.';
 
   @override
+  String get tsubakBody =>
+      'A .tsubak file holds your whole ledger, receipt photos and a CSV of transactions, encrypted with a backup password you choose. Use it to move to a new device or keep a copy.';
+
+  @override
+  String get tsubakCreate => 'Create backup (.tsubak)';
+
+  @override
+  String get tsubakImport => 'Import backup (.tsubak)';
+
+  @override
+  String get tsubakImportNote => 'Importing merges: newer edits win, nothing on this device is deleted.';
+
+  @override
+  String get tsubakPasswordTitle => 'Backup password';
+
+  @override
+  String tsubakPasswordHint(int n) {
+    return 'At least $n characters. If you forget it, nobody can open the file.';
+  }
+
+  @override
+  String get tsubakPasswordConfirm => 'Repeat password';
+
+  @override
+  String get tsubakPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String tsubakPasswordShort(int n) {
+    return 'Password needs at least $n characters';
+  }
+
+  @override
+  String get tsubakOpenTitle => 'Open backup';
+
+  @override
+  String get tsubakOpenBody => 'Enter the password set when the backup was created.';
+
+  @override
+  String get tsubakWorking => 'Working…';
+
+  @override
+  String tsubakExportDone(int records, int images) {
+    return 'Backed up $records records, $images photos';
+  }
+
+  @override
+  String tsubakExportMissing(int n) {
+    return '$n photos are not on this device and were left out';
+  }
+
+  @override
+  String tsubakImportDone(int added, int updated, int images) {
+    return 'Imported $added new records, $updated updated, $images photos';
+  }
+
+  @override
+  String get tsubakImportNothing => 'The backup has nothing newer than this device';
+
+  @override
+  String get tsubakErrWrongPassword => 'Wrong backup password';
+
+  @override
+  String get tsubakErrWrongApp => 'This backup belongs to another app';
+
+  @override
+  String get tsubakErrNewer => 'This backup was made by a newer version - please update the app';
+
+  @override
+  String get tsubakErrCorrupt => 'The backup file is damaged or was modified';
+
+  @override
+  String get tsubakErrNotBackup => 'Not a Quly Thu Chi .tsubak backup';
+
+  @override
+  String get tsubakErrIo => 'Could not read or write the file - check free space and permissions';
+
+  @override
+  String get tsubakOnboardingHint => 'For a .tsubak file: set up a new vault first, then go to Data › Import backup.';
+
+  @override
   String reportVsPrevious(String pct) {
     return '$pct vs previous period';
   }

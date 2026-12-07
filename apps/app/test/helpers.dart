@@ -23,8 +23,9 @@ const testVaultConfig = VaultConfig(kdfOps: 1, kdfMem: 8192, pinOps: 1, pinMem: 
 SodiumSumo? _sodium;
 Future<SodiumSumo> testSodium() async => _sodium ??= await SodiumSumoInit.init();
 
-AppServices makeServices(SodiumSumo sodium, {bool keyStorageSupported = true}) {
-  final store = RecordStore(sqlite3.openInMemory());
+/// [db]: test cần tiêm lỗi/hàng giả trực tiếp vào CSDL (trigger, hàng niêm phong không mở được) thì tự mở rồi truyền vào.
+AppServices makeServices(SodiumSumo sodium, {bool keyStorageSupported = true, Database? db}) {
+  final store = RecordStore(db ?? sqlite3.openInMemory());
   final keys = MemoryKeyStorage(supported: keyStorageSupported);
   return AppServices(
     sodium: sodium,

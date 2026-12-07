@@ -84,6 +84,24 @@ final class HlcClock {
     if (remote.millis - physical > maxDriftMillis) {
       throw ClockDriftException(remote.millis - physical);
     }
+    _merge(remote, physical);
+  }
+
+  /// Trần của [absorb]: đồng hồ không bao giờ vượt giờ máy quá mức này (cùng trần `TsubakLayout.maxClockAheadMillis`).
+  static const maxAbsorbAheadMillis = 24 * 60 * 60 * 1000;
+
+  /// Hợp nhất [remote] với trần nới [maxAbsorbAheadMillis] thay cho [maxDriftMillis] - chỉ cho dữ liệu đã được chấp nhận
+  /// vào CSDL (đọc lại CSDL lúc mở, nhập sao lưu đã qua trần `TsubakLayout`). Đồng hồ tiến tới [remote] nên thao tác ghi
+  /// sau đó thắng LWW; bỏ qua (như [receive] ném lỗi) làm mọi bản sửa trên dữ liệu đó thua và mất im lặng tới khi giờ máy
+  /// đuổi kịp. HLC vượt trần (dữ liệu cũ, ví chung của máy giờ sai) bị kẹp về giờ máy + trần: đồng hồ không nhảy xa, không
+  /// lan HLC xấu sang thiết bị khác, không tràn trần `millis` của [Hlc]. Đường đồng bộ với thiết bị khác vẫn dùng [receive].
+  void absorb(Hlc remote) {
+    final physical = _now();
+    final cap = physical + maxAbsorbAheadMillis;
+    _merge(remote.millis > cap ? Hlc(cap, 0, remote.node) : remote, physical);
+  }
+
+  void _merge(Hlc remote, int physical) {
     final maxMillis = [physical, _last.millis, remote.millis].reduce((a, b) => a > b ? a : b);
     if (maxMillis == _last.millis && maxMillis == remote.millis) {
       _last = _bump(maxMillis, _last.counter > remote.counter ? _last.counter : remote.counter);

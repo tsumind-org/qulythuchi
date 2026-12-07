@@ -174,8 +174,23 @@ Nghiệm thu: Play nhận bản ở kênh thử nghiệm kín, hồ sơ trên Pl
 
 ## Phase NB1c - Đồng bộ mạng nội bộ + sao lưu `.tsubak` (LOCAL_SYNC.md)
 
-- [ ] `.tsubak` qua `tsulink` v0.7.0 Dart (phiếu TL2), vector đối chiếu chéo; nhập/xuất ở Cài đặt.
-- [ ] Màn "Đồng bộ thiết bị" của `tsumind_ui` + `tsulink` (ghép đôi QR, mTLS, chỉ mạng nội bộ); ví chung qua ghép đôi; dùng lại
+- [x] **NB1c-1** `.tsubak` qua `tsulink` Dart (phiếu TL2; ghim v0.13.1 = `5e44d6b`, vá cargokit LO-0021), nhập/xuất ở Cài đặt.
+      Nội dung (lược đồ 1): `records.jsonl` (mỗi dòng một `SyncRecord` bản rõ chuẩn tắc, kèm bia mộ + HLC ⇒ nhập = hợp nhất
+      LWW theo trường, nhập lại lũy đẳng, nhập vào máy đã có dữ liệu được), `giao-dich.csv` (định dạng mở), `anh/<id>.jpg` (ảnh
+      gốc đã làm sạch; nhập thì niêm phong lại bằng khoá tệp trong bản ghi). Mã hoá BẮT BUỘC (D3). Web không có `tsulink` ⇒ giữ
+      `.qtbak`; nhập `.qtbak` cũ (bản NB1b-1 "Kéo về và sao lưu") vẫn giữ. Vector chéo do `tsulink` lo (L7, không tự viết mật mã).
+      Xong 06/12/2026 (nhánh `feat/nb1c-1-tsubak`, ADR-0026, rà soát `docs/security-reviews/20261206-nb1c-1-tsubak.md`, THREAT_MODEL
+      T35): `TsubakLayout` (lõi), `lib/backup/` (cầu `tsulink` + bản web), thẻ Sao lưu ở Dữ liệu, `importRecords` hợp nhất trong một
+      giao tác. Test `test/nb1c_tsubak_test.dart` (ca `tsulink` thật chạy khi đặt `TSULINK_LIB`). Rà độc lập opus: ĐẠT CÓ ĐIỀU KIỆN,
+      đã sửa cùng PR. Còn: đo cỡ APK trên thẻ; nút Xuất ở modal khoá/không chính thức (APP_INTEGRITY I6) làm cùng HD9R.
+- [ ] NB1c-2 (từ rà độc lập vòng 2 NB1c-1): trần cỡ tệp `.tsubak` trước khi đọc + niêm phong theo lô ngoài luồng giao diện;
+  từ chối bản ghi có trường tiền sai kiểu (`double`/vượt int64) khi nhập thay vì thành 0.
+  Đường nhận LAN PHẢI dùng `HlcClock.receive` (trần 5 phút), không `absorb`; dữ liệu đã nhập `.tsubak` có thể mang HLC tới +24 giờ
+  ⇒ thiết kế xử lý `ClockDriftException` khi đồng bộ (vd. báo giờ máy sai thay vì từ chối im lặng).
+  Giới hạn LWW còn lại: trường có sẵn trong CSDL mang HLC > giờ máy + 24 giờ (dữ liệu cũ) thì bản sửa trên máy vẫn thua tới khi
+  giờ máy đuổi kịp (`absorb` kẹp đồng hồ) - cân nhắc công cụ "đặt lại HLC" có xác nhận khi làm đồng bộ LAN.
+- [ ] **NB1c-2** CI dựng `libtsulink_dart` từ commit ghim (có cache) để chạy test khứ hồi thật (LOCAL_SYNC 10) - hiện chỉ chạy tay.
+      Màn "Đồng bộ thiết bị" của `tsumind_ui` + `tsulink` (ghép đôi QR, mTLS, chỉ mạng nội bộ); ví chung qua ghép đôi; dùng lại
       CRDT/HLC + khoá theo ví của lõi.
 Nghiệm thu: hai thiết bị cùng LAN đồng bộ được; địa chỉ công cộng bị từ chối (test); `LOCAL_SYNC.md` mục 10 đạt.
 

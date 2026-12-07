@@ -1447,6 +1447,86 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tệp sao lưu chứa toàn bộ dữ liệu đã mã hóa và gói khóa; mất mật khẩu và 24 từ thì không ai mở được.';
 
   @override
+  String get tsubakBody =>
+      'Tệp .tsubak chứa toàn bộ sổ thu chi, ảnh hóa đơn và bảng giao dịch CSV, mã hóa bằng mật khẩu sao lưu bạn tự đặt. Dùng để chuyển sang máy mới hoặc cất giữ.';
+
+  @override
+  String get tsubakCreate => 'Tạo bản sao lưu (.tsubak)';
+
+  @override
+  String get tsubakImport => 'Nhập bản sao lưu (.tsubak)';
+
+  @override
+  String get tsubakImportNote => 'Nhập là gộp: bản sửa mới hơn được giữ, dữ liệu đang có trên máy không bị xóa.';
+
+  @override
+  String get tsubakPasswordTitle => 'Mật khẩu sao lưu';
+
+  @override
+  String tsubakPasswordHint(int n) {
+    return 'Ít nhất $n ký tự. Quên mật khẩu này thì không ai mở được tệp.';
+  }
+
+  @override
+  String get tsubakPasswordConfirm => 'Nhập lại mật khẩu';
+
+  @override
+  String get tsubakPasswordMismatch => 'Hai mật khẩu không khớp';
+
+  @override
+  String tsubakPasswordShort(int n) {
+    return 'Mật khẩu cần ít nhất $n ký tự';
+  }
+
+  @override
+  String get tsubakOpenTitle => 'Mở bản sao lưu';
+
+  @override
+  String get tsubakOpenBody => 'Nhập mật khẩu đã đặt khi tạo bản sao lưu.';
+
+  @override
+  String get tsubakWorking => 'Đang xử lý…';
+
+  @override
+  String tsubakExportDone(int records, int images) {
+    return 'Đã sao lưu $records bản ghi, $images ảnh';
+  }
+
+  @override
+  String tsubakExportMissing(int n) {
+    return '$n ảnh không có trên máy nên không nằm trong bản sao lưu';
+  }
+
+  @override
+  String tsubakImportDone(int added, int updated, int images) {
+    return 'Đã nhập $added bản ghi mới, $updated bản ghi cập nhật, $images ảnh';
+  }
+
+  @override
+  String get tsubakImportNothing => 'Bản sao lưu không có gì mới so với dữ liệu trên máy';
+
+  @override
+  String get tsubakErrWrongPassword => 'Sai mật khẩu sao lưu';
+
+  @override
+  String get tsubakErrWrongApp => 'Đây là bản sao lưu của ứng dụng khác';
+
+  @override
+  String get tsubakErrNewer => 'Bản sao lưu được tạo bởi phiên bản mới hơn - hãy cập nhật ứng dụng';
+
+  @override
+  String get tsubakErrCorrupt => 'Tệp sao lưu bị hỏng hoặc đã bị sửa';
+
+  @override
+  String get tsubakErrNotBackup => 'Tệp không phải bản sao lưu .tsubak của Quly Thu Chi';
+
+  @override
+  String get tsubakErrIo => 'Không đọc/ghi được tệp - kiểm tra chỗ trống và quyền truy cập';
+
+  @override
+  String get tsubakOnboardingHint => 'Tệp .tsubak: tạo kho mới trước, rồi vào Dữ liệu › Nhập bản sao lưu.';
+
+  @override
   String reportVsPrevious(String pct) {
     return '$pct so với kỳ trước';
   }
