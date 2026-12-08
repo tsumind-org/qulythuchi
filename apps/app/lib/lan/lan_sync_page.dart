@@ -70,8 +70,14 @@ class _LanSyncPageState extends ConsumerState<LanSyncPage> {
   @override
   void dispose() {
     final s = _session;
+    final c = _controller;
     _session = null;
-    if (s != null) unawaited(s.dispose());
+    _controller = null;
+    // Đóng cầu nối trước (chờ lượt kéo dở xong) rồi mới giải phóng kho `tsulink`.
+    if (s != null) unawaited(() async {
+      await c?.close().catchError((Object _) {});
+      await s.dispose();
+    }());
     if (_android) unawaited(_multicast.invokeMethod<bool>('release').catchError((Object _) => false));
     super.dispose();
   }
@@ -100,14 +106,14 @@ class _LanSyncPageState extends ConsumerState<LanSyncPage> {
 /// Bọc controller của `tsumind_ui_link`: đẩy sổ vào kho trước khi mở cổng/đồng bộ, kéo về sau mỗi phiên (cả phiên máy
 /// kia chủ động nối tới - qua [TsuLinkController.changes]). Các lượt đẩy/kéo chạy tuần tự.
 class BridgedLinkController implements TsuLinkController, TsuLinkAccessControl {
-  BridgedLinkController(this._inner, this._bridge, {this.onPulled}) {
-    _sub = _inner.changes.listen((_) => unawaited(_pull().then<void>((_) {}, onError: (Object _) {})));
-  }
+  BridgedLinkController(this._inner, this._bridge, {this.onPulled});
 
   final TsuLinkController _inner;
   final LanBridge _bridge;
   final void Function(LanPullResult)? onPulled;
-  late final StreamSubscription<void> _sub;
+
+  /// Nghe phiên máy kia nối tới - chỉ trong lúc cổng mở (màn đóng/mở lại theo vòng đời app ⇒ đăng ký lại ở [open]).
+  StreamSubscription<void>? _sub;
   Future<void> _tail = Future.value();
 
   Future<T> _serial<T>(Future<T> Function() body) {
@@ -127,12 +133,18 @@ class BridgedLinkController implements TsuLinkController, TsuLinkAccessControl {
   @override
   Future<TsuLinkSelf> open() async {
     await _push();
-    return _inner.open();
+    final self = await _inner.open();
+    _sub ??= _inner.changes.listen((_) => unawaited(_pull().then<void>((_) {}, onError: (Object _) {})));
+    return self;
   }
 
+  /// Ngừng nghe, CHỜ lượt đẩy/kéo đang chạy xong (không dùng kho sau khi đóng), rồi đóng cổng. Gọi lại được.
   @override
   Future<void> close() async {
-    await _sub.cancel();
+    final s = _sub;
+    _sub = null;
+    await s?.cancel();
+    await _tail;
     await _inner.close();
   }
 

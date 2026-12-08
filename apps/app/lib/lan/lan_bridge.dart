@@ -107,11 +107,16 @@ final class LanBridge {
         if (c.seq > state.cursor) state.cursor = c.seq;
         final v = c.valueJson;
         if (c.table != table || v == null) continue;
+        // Số ký tự <= số byte UTF-8 ⇒ kiểm rẻ trước, kiểm đúng byte sau khi mã hoá.
         if (v.length > maxValueBytes) {
           rejected++;
           continue;
         }
         final bytes = utf8.encode(v);
+        if (bytes.length > maxValueBytes) {
+          rejected++;
+          continue;
+        }
         if (state.digests[c.key] == _digest(bytes)) continue; // chính giá trị máy này đã soi gương
         final SyncRecord r;
         try {
@@ -137,6 +142,8 @@ final class LanBridge {
         rejected += res.merge.conflicts;
         clockAhead += res.clockAhead;
         for (final id in incoming.keys) {
+          // Bị bỏ vì lệch giờ: giữ nguyên giá trị máy kia trong kho (không đè bằng bản của máy này) để nhận lại khi giờ đúng.
+          if (res.clockAheadIds.contains(id)) continue;
           final mine = _ledger.currentRecord(id);
           if (mine == null) continue;
           final bytes = mine.toBytes();

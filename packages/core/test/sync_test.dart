@@ -54,6 +54,17 @@ void main() {
       expect(clock.tick() > ahead, isTrue, reason: 'ghi sau khi hấp thụ thắng LWW');
     });
 
+    test('accepts khớp đúng ranh giới receive (trần lệch giờ)', () {
+      const now = 1000;
+      final clock = HlcClock('a', now: () => now);
+      final edge = Hlc(now + clock.maxDriftMillis, 0, 'b');
+      final over = Hlc(now + clock.maxDriftMillis + 1, 0, 'b');
+      expect(clock.accepts(edge), isTrue);
+      expect(clock.accepts(over), isFalse);
+      clock.receive(edge);
+      expect(() => clock.receive(over), throwsA(isA<ClockDriftException>()));
+    });
+
     test('absorb kẹp HLC quá xa về giờ máy + 24 giờ (không nhảy xa, không tràn)', () {
       const now = 1000;
       final clock = HlcClock('a', now: () => now);

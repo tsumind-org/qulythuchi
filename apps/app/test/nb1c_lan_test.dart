@@ -176,6 +176,44 @@ void main() {
     expect(b.d.data.txn(good.id), isNull);
   });
 
+  test('bản máy kia bị bỏ vì lệch giờ ⇒ không bị ghi ngược đè trong kho; giá trị > trần tính theo BYTE ⇒ bỏ', () async {
+    final t = spend(a, 5);
+    await round(a, b);
+    final rec = a.d.ledger.currentRecord(t.id)!;
+    final ahead = SyncRecord(
+      id: rec.id,
+      type: rec.type,
+      walletId: rec.walletId,
+      fields: {
+        for (final e in rec.fields.entries)
+          e.key: FieldEntry(e.value.value, Hlc(DateTime.now().millisecondsSinceEpoch + 3600 * 1000, 0, 'x')),
+      },
+    );
+    final aheadJson = utf8.decode(ahead.toBytes());
+    await b.node.write(LanBridge.table, t.id, aheadJson);
+    // 100 000 ký tự 3 byte = 300 000 byte > 256 KiB dù số ký tự < trần.
+    await b.node.write(LanBridge.table, 'lon', '"${'đ' * 100000}"');
+    final r = await b.bridge.pull();
+    expect(r.clockAhead, 1);
+    expect(r.rejected, 1);
+    expect(r.wroteBack, 0);
+    expect(b.node.rows['${LanBridge.table}/${t.id}']?.value, aheadJson);
+  });
+
+  test('BridgedLinkController: đóng rồi mở lại (app vào nền) vẫn kéo sau phiên máy kia nối tới', () async {
+    final inner = _FakeController();
+    final c = BridgedLinkController(inner, b.bridge);
+    await c.open();
+    await c.close();
+    await c.open();
+    final t = spend(a, 77);
+    await a.bridge.push();
+    a.node.syncWith(b.node);
+    inner.emitChange();
+    await c.close(); // chờ lượt kéo đang chạy xong
+    expect(b.d.data.txn(t.id)?.amount, 77);
+  });
+
   test('trạng thái cầu nối hỏng ⇒ soi gương lại từ đầu, kết quả như cũ (lũy đẳng)', () async {
     final t = spend(a, 9);
     await round(a, b);

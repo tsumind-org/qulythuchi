@@ -162,12 +162,15 @@ final class BackupImportResult {
 
 /// Kết quả hợp nhất một lượt bản ghi nhận qua đồng bộ LAN.
 final class LanMergeResult {
-  const LanMergeResult(this.merge, this.clockAhead);
+  const LanMergeResult(this.merge, this.clockAheadIds);
 
   final BackupImportResult merge;
 
-  /// Bản ghi bị bỏ vì HLC vượt giờ máy này quá trần (giờ một trong hai máy sai).
-  final int clockAhead;
+  /// `id` các bản ghi bị bỏ vì HLC vượt giờ máy này quá trần (giờ một trong hai máy sai) - cầu nối KHÔNG ghi ngược bản
+  /// của máy này đè lên chúng trong kho, để khi giờ đúng lại máy này vẫn nhận được.
+  final Set<String> clockAheadIds;
+
+  int get clockAhead => clockAheadIds.length;
 }
 
 /// Đọc/ghi bản ghi: mọi thứ ra khỏi lớp này xuống SQLite đều đã niêm phong bằng khóa ví/khóa tài khoản.
@@ -844,11 +847,11 @@ final class LedgerRepository {
   /// diện báo "giờ máy kia sai" thay vì từ chối im lặng. Ảnh đi đường tệp riêng.
   LanMergeResult mergeFromPeer(List<SyncRecord> incoming) {
     final accepted = <SyncRecord>[];
-    var clockAhead = 0;
+    final clockAhead = <String>{};
     for (final r in incoming) {
       final h = r.maxHlc;
       if (h != null && !_clock.accepts(h)) {
-        clockAhead++;
+        clockAhead.add(r.id);
       } else {
         accepted.add(r);
       }
