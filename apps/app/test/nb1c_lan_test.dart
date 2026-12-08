@@ -291,29 +291,32 @@ void main() {
     }
   });
 
-  test('BridgedLinkController.sync: máy đầu nghe ghi ngược ⇒ vòng hai mang về, hai máy hội tụ trong một lần bấm', () async {
-    final t = spend(a, 100);
-    await round(a, b);
-    a.d.ledger.saveTxn(a.d.data.txn(t.id)!.copyWith(amount: 250));
-    await Future<void>.delayed(const Duration(milliseconds: 2));
-    b.d.ledger.saveTxn(b.d.data.txn(t.id)!.copyWith(note: 'cà phê'));
-    await b.bridge.push();
-    final inner = _FakeController(
-      onSync: () async {
-        a.node.syncWith(b.node);
-        await b.bridge.pull(); // máy B (đầu nghe) kéo sau phiên
-      },
-    );
-    final c = BridgedLinkController(inner, a.bridge);
-    await c.open();
-    await c.sync('F').drain<void>();
-    await c.close();
-    expect(inner.syncs, 2);
-    for (final p in [a, b]) {
-      expect(p.d.data.txn(t.id)?.amount, 250);
-      expect(p.d.data.txn(t.id)?.note, 'cà phê');
-    }
-  });
+  test(
+    'BridgedLinkController.sync: máy đầu nghe ghi ngược ⇒ vòng hai mang về, hai máy hội tụ trong một lần bấm',
+    () async {
+      final t = spend(a, 100);
+      await round(a, b);
+      a.d.ledger.saveTxn(a.d.data.txn(t.id)!.copyWith(amount: 250));
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+      b.d.ledger.saveTxn(b.d.data.txn(t.id)!.copyWith(note: 'cà phê'));
+      await b.bridge.push();
+      final inner = _FakeController(
+        onSync: () async {
+          a.node.syncWith(b.node);
+          await b.bridge.pull(); // máy B (đầu nghe) kéo sau phiên
+        },
+      );
+      final c = BridgedLinkController(inner, a.bridge);
+      await c.open();
+      await c.sync('F').drain<void>();
+      await c.close();
+      expect(inner.syncs, 2);
+      for (final p in [a, b]) {
+        expect(p.d.data.txn(t.id)?.amount, 250);
+        expect(p.d.data.txn(t.id)?.note, 'cà phê');
+      }
+    },
+  );
 
   test('trạng thái cầu nối hỏng ⇒ soi gương lại từ đầu, kết quả như cũ (lũy đẳng)', () async {
     final t = spend(a, 9);
