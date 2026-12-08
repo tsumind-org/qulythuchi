@@ -9,6 +9,7 @@ import '../data/record_store.dart';
 import '../domain/default_categories.dart';
 import '../domain/extra_models.dart';
 import '../domain/txn_filter.dart';
+import '../lan/lan_backend.dart';
 import '../security/vault.dart';
 import '../services/reminders.dart';
 import 'ledger_repository.dart';
@@ -92,8 +93,16 @@ final class SessionNotifier extends Notifier<SessionStatus> {
   }
 
   Future<void> wipe() async {
-    await _vault.wipe();
-    state = SessionStatus.needsSetup;
+    // Kho đồng bộ LAN giữ bản rõ của sổ (mã hoá bằng khoá riêng) + danh tính thiết bị ⇒ xoá TRƯỚC sổ (ADR-0027).
+    // Lỗi (vd. Windows còn giữ khoá tệp) không chặn xoá sổ: sổ mới chưa soi gương ⇒ lần mở màn đồng bộ kế xoá kho cũ.
+    try {
+      await LanBackend.wipe(ref.read(servicesProvider).keyStorage);
+    } on Object {
+      // bỏ qua - xem trên
+    } finally {
+      await _vault.wipe();
+      state = SessionStatus.needsSetup;
+    }
   }
 }
 
@@ -225,6 +234,12 @@ final class LedgerNotifier extends Notifier<LedgerData> {
   ({Map<String, Uint8List> images, int missing}) exportImages() => _repo.exportImages();
   BackupImportResult importRecords(List<SyncRecord> records, Map<String, Uint8List> images) =>
       _mutate((r) => r.importRecords(records, images));
+
+  // Đồng bộ mạng nội bộ (NB1c-2, ADR-0027).
+  LanMergeResult mergeFromPeer(List<SyncRecord> records) => _mutate((r) => r.mergeFromPeer(records));
+  SyncRecord? currentRecord(String id) => _repo.currentRecord(id);
+  Uint8List? lanState() => _repo.lanState();
+  void saveLanState(Uint8List state) => _repo.saveLanState(state);
 
   /// Dọn đệm ảnh đã bị xóa ở thiết bị khác (sau một lượt đồng bộ).
   void pruneAttachmentCache() {

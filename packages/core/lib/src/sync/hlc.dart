@@ -78,6 +78,9 @@ final class HlcClock {
     return _last;
   }
 
+  /// [receive] có nhận [remote] không (không vượt giờ máy quá [maxDriftMillis]) - để lọc TRƯỚC khi ghi bản ghi nhận được.
+  bool accepts(Hlc remote) => remote.millis - _now() <= maxDriftMillis;
+
   /// Cập nhật đồng hồ khi nhận dấu thời gian từ thiết bị khác.
   void receive(Hlc remote) {
     final physical = _now();

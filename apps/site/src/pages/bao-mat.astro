@@ -60,10 +60,10 @@ import { REPO_URL } from '../lib/site';
       <li><strong>Truy cập thông báo (Android, tùy chọn):</strong> chỉ để đọc thông báo biến động số dư của các app ngân
         hàng bạn tự chọn. Thông báo của app khác bị bỏ ngay. Nội dung được mã hóa bằng khóa phần cứng của máy trong
         lúc chờ và không rời thiết bị.</li>
-      <li><strong>Không có quyền Internet (Android):</strong> bản phát hành gỡ hẳn quyền này, kể cả quyền do thư viện tự
-        thêm, nên app không gửi được gì ra mạng.</li>
+      <li><strong>Mạng (Android):</strong> chỉ dùng để đồng bộ trực tiếp với máy của bạn trong cùng mạng Wi-Fi khi bạn mở
+        màn <em>Đồng bộ thiết bị</em>; app từ chối mọi địa chỉ Internet và không có máy chủ nào nhận dữ liệu.</li>
       <li><strong>Máy ảnh và ảnh (tùy chọn):</strong> để quét hóa đơn. Chữ được nhận dạng trên máy bằng Google ML Kit;
-        ảnh bị xóa ngay sau khi đọc. Thư viện ML Kit không gửi được số liệu sử dụng vì app không có quyền Internet.</li>
+        ảnh bị xóa ngay sau khi đọc. App gỡ hẳn thành phần gửi số liệu sử dụng của ML Kit.</li>
       <li><strong>Micro (tùy chọn):</strong> để ghi nhanh bằng giọng nói, nhận dạng trên máy. Nếu máy không có gói nhận
         dạng ngoại tuyến, app hỏi bạn trước khi dùng dịch vụ của Google hoặc Apple, mỗi lần.</li>
       <li><strong>Máy ảnh để quét mã QR thanh toán (tùy chọn):</strong> mã được đọc trên máy (Google ML Kit trên Android),

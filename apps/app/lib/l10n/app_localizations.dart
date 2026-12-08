@@ -4736,6 +4736,48 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã xoá nhật ký lỗi'**
   String get diagCleared;
+
+  /// No description provided for @lanTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ thiết bị'**
+  String get lanTitle;
+
+  /// No description provided for @lanCardBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ trực tiếp giữa các máy CỦA BẠN trong cùng mạng Wi-Fi, không qua internet. Máy đã ghép đôi nhận toàn bộ sổ - chỉ ghép đôi máy của chính bạn.'**
+  String get lanCardBody;
+
+  /// No description provided for @lanOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở đồng bộ thiết bị'**
+  String get lanOpen;
+
+  /// No description provided for @lanOpenFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được đồng bộ thiết bị trên máy này. Thử khởi động lại app.'**
+  String get lanOpenFailed;
+
+  /// No description provided for @lanScanTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét mã ghép đôi'**
+  String get lanScanTitle;
+
+  /// No description provided for @lanMerged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhận {count} bản ghi từ thiết bị khác'**
+  String lanMerged(int count);
+
+  /// No description provided for @lanClockAhead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ qua {count} bản ghi vì ngày giờ hai máy lệch nhau. Kiểm tra ngày giờ trên cả hai máy rồi đồng bộ lại.'**
+  String lanClockAhead(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

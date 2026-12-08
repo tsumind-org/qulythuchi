@@ -12,6 +12,8 @@ import 'package:qulythuchi_core/qulythuchi_core.dart';
 import '../../backup/tsubak_backend.dart';
 import '../../backup/tsubak_backup.dart';
 import '../../l10n/app_localizations.dart';
+import '../../lan/lan_backend.dart';
+import '../../lan/lan_sync_page.dart';
 import '../../services/auto_import.dart';
 import '../../services/export.dart';
 import '../../services/import_csv.dart';
@@ -61,12 +63,13 @@ class DataPage extends ConsumerWidget {
       body: PageBody(
         child: ListView(
           padding: const EdgeInsets.all(QtSpace.s4),
-          children: const [
-            _ExportCard(),
-            SizedBox(height: QtSpace.s4),
-            _ImportCard(),
-            SizedBox(height: QtSpace.s4),
-            _BackupCard(),
+          children: [
+            if (LanBackend.supported) ...const [_LanCard(), SizedBox(height: QtSpace.s4)],
+            const _ExportCard(),
+            const SizedBox(height: QtSpace.s4),
+            const _ImportCard(),
+            const SizedBox(height: QtSpace.s4),
+            const _BackupCard(),
           ],
         ),
       ),
@@ -93,6 +96,29 @@ class _Section extends StatelessWidget {
       ),
     ),
   );
+}
+
+// ------------------------------------------------------------------ Đồng bộ thiết bị (NB1c-2, ADR-0027)
+
+class _LanCard extends StatelessWidget {
+  const _LanCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return _Section(
+      title: l.lanTitle,
+      children: [
+        Text(l.lanCardBody),
+        FilledButton.icon(
+          key: const Key('lan.open'),
+          icon: const Icon(Icons.devices_outlined),
+          label: Text(l.lanOpen),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LanSyncPage())),
+        ),
+      ],
+    );
+  }
 }
 
 class _Warning extends StatelessWidget {

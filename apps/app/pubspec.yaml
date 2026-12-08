@@ -43,6 +43,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   sodium: ^4.1.5+1
+  # Băm trạng thái cầu nối LAN (NB1c-2) - đã là phụ thuộc của lõi.
+  crypto: ^3.0.8
   uuid: ^4.6.0
   shared_preferences: ^2.5.6
   flutter_local_notifications: ^23.0.2
@@ -62,7 +64,13 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: v0.14.0
+      ref: 024666b094362d22bee8eac497a740be3ce79b94 # v0.17.0 (màn "Đồng bộ thiết bị", quyền theo thiết bị)
+  # Bọc LinkNode của tsulink cho màn "Đồng bộ thiết bị" (NB1c-2, ADR-0027). Cùng thẻ với tsumind_ui.
+  tsumind_ui_link:
+    git:
+      url: https://github.com/tsumind-org/tsumind-ui-flutter.git
+      ref: 024666b094362d22bee8eac497a740be3ce79b94 # v0.17.0
+      path: packages/tsumind_ui_link
   # Google Play Billing (chỉ bản TSU_CHANNEL=play): tsudev_pro/nam + ung_ho_* - kiểm trên thiết bị (ADR-0008). TMNC-EXCEPTION: ID sản phẩm Play
   in_app_purchase: ^3.2.3
   in_app_purchase_android: ^0.5.5
@@ -167,3 +175,10 @@ hooks:
 dependency_overrides:
   sodium:
     path: ../../third_party/sodium
+  # TẠM (ADR-0027): tsumind_ui_link v0.17.0 ghim tsulink v0.12.0 (808c630), app cần v0.13.1 (vá cargokit compileSdk 37,
+  # LO-0021; API LinkNode không đổi giữa hai bản). Gỡ khi tsumind_ui_link ghim v0.13.1 (phiếu XD ở tsumind-ui-flutter).
+  tsulink:
+    git:
+      url: https://github.com/tsumind-org/tsulink.git
+      ref: 5e44d6bf178852e39fc8309c62a9f2aad2b29aae # v0.13.1
+      path: bindings/dart

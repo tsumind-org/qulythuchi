@@ -29,8 +29,9 @@ const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
 
     <h2>App dùng mạng khi nào</h2>
     <ul class="danh-sach-kiem">
-      <li><strong>Android:</strong> bản phát hành không có quyền truy cập Internet. Mọi tính năng chạy được khi tắt
-        mạng.</li>
+      <li><strong>Đồng bộ thiết bị (tùy chọn):</strong> khi bạn mở màn <em>Đồng bộ thiết bị</em>, app nối trực tiếp tới
+        máy của bạn đã ghép đôi trong cùng mạng Wi-Fi, mã hóa hai chiều. App từ chối mọi địa chỉ Internet; rời màn là đóng
+        cổng. Đây là lý do duy nhất bản Android có quyền mạng. Mọi tính năng khác chạy được khi tắt mạng.</li>
       <li><strong>Windows và bản web:</strong> app không mở kết nối nào tới máy chủ của chúng tôi hay của bên thứ ba.
         Bản web chỉ tải các tệp của chính nó từ <code>qulythuchi.tsumind.com</code> khi bạn mở trang.</li>
       <li><strong>Cập nhật:</strong> qua Google Play, winget, Scoop hoặc bạn tự tải bản mới. Nếu sau này app tự kiểm
@@ -55,7 +56,7 @@ const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
         dạng ngoại tuyến, dịch vụ nhận dạng của hệ điều hành (Google hoặc Apple) có thể xử lý âm thanh; app hỏi bạn trước
         mỗi lần. Đó là kết nối của hệ điều hành, app không nhận và không lưu âm thanh.</li>
       <li><strong>Quét hóa đơn và mã QR:</strong> chữ và mã được đọc trên máy (Google ML Kit đóng gói sẵn trên Android,
-        OCR của Windows trên máy tính). Bản Android không có quyền Internet nên thư viện không gửi được số liệu sử dụng.</li>
+        OCR của Windows trên máy tính). Trên Android, app gỡ hẳn thành phần gửi số liệu sử dụng của thư viện này.</li>
     </ul>
 
     <h2>Báo lỗi</h2>

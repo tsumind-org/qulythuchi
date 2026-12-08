@@ -1,30 +1,18 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart' show ExternalLibrary;
 import 'package:tsulink/tsulink.dart';
 
+import '../lan/tsulink_runtime_io.dart';
 import 'tsubak_backend.dart';
 
-/// Test trên máy dựng: đường dẫn `libtsulink_dart.*` dựng từ đúng bản ghim (app thật nạp thư viện đi kèm plugin).
-@visibleForTesting
-String? tsulinkLibraryOverride;
+export '../lan/tsulink_runtime_io.dart' show tsulinkLibraryOverride;
 
 /// Máy có FFI: `.tsubak` qua `tsulink` (LOCAL_SYNC.md mục 9, quy tắc L7 - không tự viết mật mã sao lưu).
 TsubakBackend create() => _Tsulink();
 
 final class _Tsulink implements TsubakBackend {
-  static Future<void>? _init;
-
-  /// Nạp thư viện Rust một lần, chỉ khi người dùng thật sự sao lưu/nhập (không làm chậm khởi động).
-  static Future<void> _ready() => _init ??=
-      RustLib.init(
-        externalLibrary: tsulinkLibraryOverride == null ? null : ExternalLibrary.open(tsulinkLibraryOverride!),
-      ).catchError((Object e) {
-        _init = null;
-        throw e;
-      });
+  static Future<void> _ready() => ensureTsulink();
 
   static Future<T> _guard<T>(Future<T> Function() body) async {
     try {

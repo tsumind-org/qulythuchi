@@ -192,6 +192,8 @@ jobs:
           flutter pub get
           flutter gen-l10n
           flutter build apk --release --dart-define=TSU_CHANNEL=direct
+      - name: Kiểm manifest gộp (không thành phần gửi mạng, quyền mạng đúng bộ - ADR-0027)
+        run: ./scripts/kiem-manifest-android.sh
 
   server:
     name: Máy chủ (services/sync-api)

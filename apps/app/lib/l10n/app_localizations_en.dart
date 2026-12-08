@@ -2582,4 +2582,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diagCleared => 'Error log cleared';
+
+  @override
+  String get lanTitle => 'Device sync';
+
+  @override
+  String get lanCardBody =>
+      'Sync directly between YOUR devices on the same Wi-Fi, without the internet. A paired device receives the whole ledger - only pair your own devices.';
+
+  @override
+  String get lanOpen => 'Open device sync';
+
+  @override
+  String get lanOpenFailed => 'Device sync could not start on this device. Try restarting the app.';
+
+  @override
+  String get lanScanTitle => 'Scan pairing code';
+
+  @override
+  String lanMerged(int count) {
+    return 'Received $count records from another device';
+  }
+
+  @override
+  String lanClockAhead(int count) {
+    return 'Skipped $count records because the two devices\' clocks differ. Check the date and time on both devices, then sync again.';
+  }
 }

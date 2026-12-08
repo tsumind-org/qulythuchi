@@ -162,7 +162,7 @@ Bảng điền: `docs/store/google-play.md` mục "Đợt Play Console 26/12/202
 
 - [x] Hồ sơ `docs/store/google-play.md` + `IDENTITY.md` khớp hành vi bản NB1b (06/12/2026, DP-0010): không tài khoản, An toàn dữ liệu
       không thu thập/không chia sẻ, `/privacy/`, bỏ người duyệt/URL xoá tài khoản, IARC hết chia sẻ nội dung, trang cửa hàng chỉ vi.
-- [ ] Trước khi gửi: thẻ phát hành NB1b có AAB ký; `processReleaseMainManifest` không có `INTERNET`; đo proxy trên máy Android thật
+- [ ] Trước khi gửi: thẻ phát hành NB1b có AAB ký; `processReleaseMainManifest` không có `datatransport` (INTERNET chỉ cho LAN, ADR-0027); đo proxy trên máy Android thật
       (0 yêu cầu ngoài E1-E5); cập nhật lại bảng từ mã của đúng thẻ đó + đọc trang trợ giúp Google, điền "Ngày đối chiếu chính sách".
 - [ ] Bước 1: báo trước 👤 (thẻ, danh sách thay đổi, thời lượng), chờ 👤 sẵn sàng.
 - [ ] Bước 3-4: mở trình duyệt hồ sơ riêng, 👤 tự đăng nhập; tạo ứng dụng mới `com.tsumind.qulythuchi` (B8, giữ app cũ tới TM11), điền
@@ -189,6 +189,12 @@ Nghiệm thu: Play nhận bản ở kênh thử nghiệm kín, hồ sơ trên Pl
   ⇒ thiết kế xử lý `ClockDriftException` khi đồng bộ (vd. báo giờ máy sai thay vì từ chối im lặng).
   Giới hạn LWW còn lại: trường có sẵn trong CSDL mang HLC > giờ máy + 24 giờ (dữ liệu cũ) thì bản sửa trên máy vẫn thua tới khi
   giờ máy đuổi kịp (`absorb` kẹp đồng hồ) - cân nhắc công cụ "đặt lại HLC" có xác nhận khi làm đồng bộ LAN.
+- [x] **NB1c-2a** đồng bộ LAN giữa các máy CỦA CÙNG MỘT NGƯỜI (08/12/2026, nhánh `feat/nb1c-2a-dong-bo-lan`, ADR-0027, rà soát
+      `docs/security-reviews/20261208-nb1c-2a-dong-bo-lan.md`, THREAT_MODEL T36): `LanBridge` sổ ↔ kho `LinkNode` (mỗi `SyncRecord` một
+      khoá, hợp nhất `mergeFromPeer` LWW theo trường, HLC > giờ máy + 5 phút ⇒ bỏ + báo), màn `TsuLinkSyncScreen` bọc
+      `BridgedLinkController`, thẻ ở trang Dữ liệu; Android bật lại `INTERNET` + gỡ `datatransport` của ML Kit. Test
+      `test/nb1c_lan_test.dart` (kho giả). Còn: 👤 thử hai máy thật cùng LAN; **NB1c-2b** ví chung với người khác (chờ `tsulink` lọc
+      phía gửi, phiếu `XD`); **NB1c-2c** ảnh qua kho tệp BLAKE3 (bản mã); gỡ `dependency_overrides` khi `tsumind_ui_link` ghim v0.13.1.
 - [ ] **NB1c-2** CI dựng `libtsulink_dart` từ commit ghim (có cache) để chạy test khứ hồi thật (LOCAL_SYNC 10) - hiện chỉ chạy tay.
       Màn "Đồng bộ thiết bị" của `tsumind_ui` + `tsulink` (ghép đôi QR, mTLS, chỉ mạng nội bộ); ví chung qua ghép đôi; dùng lại
       CRDT/HLC + khoá theo ví của lõi.
