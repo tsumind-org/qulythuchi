@@ -162,13 +162,18 @@ final class BackupImportResult {
 
 /// Kết quả hợp nhất một lượt bản ghi nhận qua đồng bộ LAN.
 final class LanMergeResult {
-  const LanMergeResult(this.merge, this.clockAheadIds);
+  const LanMergeResult(this.merge, {required this.clockAheadIds, required this.retryIds, required this.rejectedIds});
 
   final BackupImportResult merge;
 
-  /// `id` các bản ghi bị bỏ vì HLC vượt giờ máy này quá trần (giờ một trong hai máy sai) - cầu nối KHÔNG ghi ngược bản
-  /// của máy này đè lên chúng trong kho, để khi giờ đúng lại máy này vẫn nhận được.
+  /// Bỏ vì HLC vượt giờ máy này quá trần (giờ một trong hai máy sai) - nhận lại khi giờ đúng.
   final Set<String> clockAheadIds;
+
+  /// Bỏ vì bản ghi/ví có trên máy nhưng chưa mở được - nhận lại khi mở được.
+  final Set<String> retryIds;
+
+  /// Bỏ vĩnh viễn: cùng id khác danh tính, ảnh đổi khoá/cỡ - không nhận lại, không ghi ngược (tránh ghi qua ghi lại).
+  final Set<String> rejectedIds;
 
   int get clockAhead => clockAheadIds.length;
 }
@@ -856,7 +861,10 @@ final class LedgerRepository {
         accepted.add(r);
       }
     }
-    return LanMergeResult(_mergeIncoming(accepted, const {}, fromPeer: true), clockAhead);
+    final retry = <String>{};
+    final rejected = <String>{};
+    final merge = _mergeIncoming(accepted, const {}, fromPeer: true, retry: retry, rejected: rejected);
+    return LanMergeResult(merge, clockAheadIds: clockAhead, retryIds: retry, rejectedIds: rejected);
   }
 
   /// Bản ghi hiện có trên máy (đã mở), `null` nếu chưa có - để so với giá trị trong kho đồng bộ LAN.
@@ -872,6 +880,8 @@ final class LedgerRepository {
     List<SyncRecord> incoming,
     Map<String, Uint8List> images, {
     required bool fromPeer,
+    Set<String>? retry,
+    Set<String>? rejected,
   }) {
     final changed = <SyncRecord>[];
     var added = 0;
@@ -885,12 +895,14 @@ final class LedgerRepository {
       final mine = _records[r.id];
       if (mine != null && (mine.type != r.type || mine.walletId != r.walletId)) {
         conflicts++; // cùng id khác danh tính: dữ liệu bị sửa ngoài luồng - giữ bản trên máy
+        rejected?.add(r.id);
         continue;
       }
       final w = r.walletId;
       final lockedWallet = w != null && !_vault.hasWalletKey(w) && storedWallets.contains(w);
       if (mine == null && (lockedWallet || _store.record(r.id) != null)) {
         conflicts++; // bản ghi/ví có trên máy nhưng không mở được ⇒ không ghi đè hàng niêm phong cũ
+        retry?.add(r.id);
         continue;
       }
       final merged = mine == null ? r : mine.merge(r);
@@ -900,6 +912,7 @@ final class LedgerRepository {
       }
       if (mine != null && mine.type == RecordTypes.attachment && !_sameAttachment(mine, merged)) {
         conflicts++; // khoá/giao dịch/cỡ của ảnh đã có là bất biến - đổi sẽ làm bản mã trên máy không mở được
+        rejected?.add(r.id);
         continue;
       }
       if (w != null && !_vault.hasWalletKey(w)) newWallets.add(w);

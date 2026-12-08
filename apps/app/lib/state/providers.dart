@@ -93,10 +93,16 @@ final class SessionNotifier extends Notifier<SessionStatus> {
   }
 
   Future<void> wipe() async {
-    await _vault.wipe();
-    // Kho đồng bộ LAN giữ bản rõ của sổ (mã hoá bằng khoá riêng) + danh tính thiết bị ⇒ xoá cùng (ADR-0027).
-    await LanBackend.wipe(ref.read(servicesProvider).keyStorage);
-    state = SessionStatus.needsSetup;
+    // Kho đồng bộ LAN giữ bản rõ của sổ (mã hoá bằng khoá riêng) + danh tính thiết bị ⇒ xoá TRƯỚC sổ (ADR-0027).
+    // Lỗi (vd. Windows còn giữ khoá tệp) không chặn xoá sổ: sổ mới chưa soi gương ⇒ lần mở màn đồng bộ kế xoá kho cũ.
+    try {
+      await LanBackend.wipe(ref.read(servicesProvider).keyStorage);
+    } on Object {
+      // bỏ qua - xem trên
+    } finally {
+      await _vault.wipe();
+      state = SessionStatus.needsSetup;
+    }
   }
 }
 

@@ -42,12 +42,16 @@ class _LanSyncPageState extends ConsumerState<LanSyncPage> {
   Future<void> _open() async {
     try {
       if (_android) await _multicast.invokeMethod<bool>('acquire').catchError((Object _) => false);
-      final s = await LanBackend.open(ref.read(servicesProvider).keyStorage);
+      final notifier = ref.read(ledgerProvider.notifier);
+      final ledger = _NotifierLedger(notifier, () => ref.read(sessionProvider) == SessionStatus.unlocked);
+      final s = await LanBackend.open(ref.read(servicesProvider).keyStorage, ledgerHasState: ledger.lanState() != null);
       if (!mounted) {
         await s.dispose();
         return;
       }
-      final ledger = _NotifierLedger(ref.read(ledgerProvider.notifier));
+      // Kho mới (lần đầu hoặc tạo lại) ⇒ con trỏ/băm cũ không còn khớp. Lưu ngay trạng thái trống để lần mở sau biết sổ
+      // này đã có kho (không xoá nhầm kho kèm danh sách máy đã ghép đôi).
+      if (s.freshStore || ledger.lanState() == null) ledger.saveLanState(LanBridge.emptyState());
       setState(() {
         _session = s;
         _controller = BridgedLinkController(s.controller, LanBridge(s.store, ledger), onPulled: _onPulled);
@@ -74,16 +78,22 @@ class _LanSyncPageState extends ConsumerState<LanSyncPage> {
     _session = null;
     _controller = null;
     // Đóng cầu nối trước (chờ lượt kéo dở xong) rồi mới giải phóng kho `tsulink`.
-    if (s != null) unawaited(() async {
-      await c?.close().catchError((Object _) {});
-      await s.dispose();
-    }());
+    if (s != null) {
+      unawaited(() async {
+        await c?.close().catchError((Object _) {});
+        await s.dispose();
+      }());
+    }
     if (_android) unawaited(_multicast.invokeMethod<bool>('release').catchError((Object _) => false));
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    // Sổ bị khoá (app quay lại sau thời gian chờ) ⇒ đóng cổng ngay, không chờ router huỷ màn.
+    ref.listen(sessionProvider, (_, next) {
+      if (next != SessionStatus.unlocked) unawaited(_controller?.close().catchError((Object _) {}));
+    });
     final l = context.l10n;
     final c = _controller;
     if (c == null) {
@@ -91,7 +101,10 @@ class _LanSyncPageState extends ConsumerState<LanSyncPage> {
         appBar: AppBar(title: Text(l.lanTitle)),
         body: Center(
           child: _failed
-              ? Padding(padding: const EdgeInsets.all(24), child: Text(l.lanOpenFailed, textAlign: TextAlign.center))
+              ? Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(l.lanOpenFailed, textAlign: TextAlign.center),
+                )
               : const CircularProgressIndicator(),
         ),
       );
@@ -169,16 +182,17 @@ class BridgedLinkController implements TsuLinkController, TsuLinkAccessControl {
   @override
   Future<TsuLinkSas> joinSas(TsuLinkPeer peer, {TsuLinkCancel? cancel}) => _inner.joinSas(peer, cancel: cancel);
 
+  /// Hai vòng phiên LUÔN chạy: máy đầu nghe hợp nhất phần máy này gửi rồi GHI NGƯỢC vào kho của nó - máy này không thấy
+  /// được việc đó, nên vòng hai mang bản hợp nhất về (hội tụ trong một lần bấm). Vòng hai rẻ: chỉ trao phần nhật ký mới.
   @override
   Stream<TsuLinkProgress> sync(String fingerprint, {TsuLinkCancel? cancel}) async* {
     await _push();
     yield* _inner.sync(fingerprint, cancel: cancel);
-    final r = await _pull();
-    // Bản hợp nhất khác bản máy kia gửi ⇒ một vòng nữa để máy kia nhận phần của máy này ngay (hội tụ trong hai vòng).
-    if (r.wroteBack > 0) {
-      yield* _inner.sync(fingerprint, cancel: cancel);
-      await _pull();
-    }
+    await _pull();
+    if (cancel?.isCancelled ?? false) return;
+    await _push();
+    yield* _inner.sync(fingerprint, cancel: cancel);
+    await _pull();
   }
 
   @override
@@ -189,20 +203,28 @@ class BridgedLinkController implements TsuLinkController, TsuLinkAccessControl {
   }
 }
 
+/// Sổ qua [LedgerNotifier]; sổ bị khoá ⇒ mọi thao tác ném lỗi (lượt kéo dừng, KHÔNG lưu con trỏ - không hợp nhất vào kho
+/// rỗng của phiên đã khoá rồi bỏ qua mất thay đổi).
 final class _NotifierLedger implements LanLedger {
-  _NotifierLedger(this._n);
+  _NotifierLedger(this._n, this._unlocked);
   final LedgerNotifier _n;
+  final bool Function() _unlocked;
+
+  LedgerNotifier get _ok {
+    if (!_unlocked()) throw StateError('Sổ đang khoá');
+    return _n;
+  }
 
   @override
-  List<SyncRecord> exportRecords() => _n.exportRecords();
+  List<SyncRecord> exportRecords() => _ok.exportRecords();
   @override
-  SyncRecord? currentRecord(String id) => _n.currentRecord(id);
+  SyncRecord? currentRecord(String id) => _ok.currentRecord(id);
   @override
-  LanMergeResult mergeFromPeer(List<SyncRecord> records) => _n.mergeFromPeer(records);
+  LanMergeResult mergeFromPeer(List<SyncRecord> records) => _ok.mergeFromPeer(records);
   @override
-  Uint8List? lanState() => _n.lanState();
+  Uint8List? lanState() => _ok.lanState();
   @override
-  void saveLanState(Uint8List state) => _n.saveLanState(state);
+  void saveLanState(Uint8List state) => _ok.saveLanState(state);
 }
 
 class _LanScanPage extends StatefulWidget {
@@ -244,8 +266,9 @@ class _LanScanPageState extends State<_LanScanPage> {
       body: MobileScanner(
         controller: _controller,
         onDetect: _onDetect,
-        errorBuilder: (context, error) =>
-            Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(l.qrCameraError))),
+        errorBuilder: (context, error) => Center(
+          child: Padding(padding: const EdgeInsets.all(24), child: Text(l.qrCameraError)),
+        ),
       ),
     );
   }

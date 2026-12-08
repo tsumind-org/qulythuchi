@@ -44,8 +44,14 @@
 3. Xoá ở máy này + sửa ở máy kia ⇒ hai máy cùng kết quả.
 4. Giá trị hỏng / khoá khác `id` / HLC vượt giờ / bảng khác ⇒ bỏ, không ghi, không ném.
 5. HLC vượt giờ ⇒ không ghi ngược đè giá trị máy kia trong kho; giá trị > trần tính theo byte ⇒ bỏ.
-6. Trạng thái cầu nối hỏng ⇒ soi gương lại, kết quả như cũ (lũy đẳng).
-7. `BridgedLinkController`: đẩy trước khi mở cổng, kéo sau phiên máy kia nối tới; đóng rồi mở lại (app vào nền) vẫn kéo.
+6. Bản ghi bị hoãn được nhận lại khi giờ đúng dù con trỏ đã vượt qua; nhận xong thì ra khỏi hàng chờ.
+7. Cùng id khác danh tính ⇒ bỏ vĩnh viễn, không ghi ngược, các lượt sau không ghi qua ghi lại.
+8. Hơn 64 thay đổi (nhiều lô) ⇒ nhận đủ.
+9. Trạng thái cầu nối hỏng ⇒ soi gương lại, kết quả như cũ (lũy đẳng).
+10. `BridgedLinkController`: đẩy trước khi mở cổng, kéo sau phiên máy kia nối tới; đóng rồi mở lại (app vào nền) vẫn kéo;
+    `sync` khi máy đầu nghe ghi ngược ⇒ vòng hai mang về, hai máy hội tụ trong một lần bấm.
+11. Cổng CI `scripts/kiem-manifest-android.sh` trên manifest gộp release (đã thử trên bản dựng 05/12: bắt đủ `datatransport`,
+    `WebViewActivity`, `backend:`).
 
 Mật mã/ghép đôi/từ chối địa chỉ công cộng: test ở repo `tsulink` (LOCAL_SYNC mục 10). Hai máy thật cùng LAN: 👤 kiểm trước
 phát hành (PLAN Phase NB1c nghiệm thu).
@@ -60,4 +66,20 @@ phát hành (PLAN Phase NB1c nghiệm thu).
 
 ## 6. Kết luận rà độc lập
 
-(điền sau khi subagent opus rà)
+- 08/12/2026, subagent opus: **ĐẠT CÓ ĐIỀU KIỆN**. Đã sửa cùng PR:
+  1. (phải sửa) Bản ghi bị bỏ vì lệch giờ/chưa mở được không bao giờ được nhận lại (con trỏ đã vượt qua) ⇒ hàng chờ trong trạng
+     thái, mỗi lượt kéo đọc lại bằng `LinkNode.read`; không ghi ngược đè giá trị bị hoãn. Test ca 6.
+  2. (phải sửa) Vòng hai của `sync` gần như không chạy (lượt kéo do `changes` đã ăn phần ghi ngược) - test mới còn cho thấy máy
+     chủ động không thể biết máy đầu nghe ghi ngược ⇒ luôn chạy hai vòng. Test ca 10.
+  3. (phải sửa) Chú thích manifest nói "kiểm bằng test" mà không có ⇒ cổng CI kiểm manifest gộp (ca 11).
+  4. (nên sửa) Sổ bị khoá khi màn mở ⇒ cầu nối ném lỗi (không lưu con trỏ), màn đóng cổng ngay khi phiên khoá.
+  5. (nên sửa) Kho `tsulink` tạo lại mà trạng thái cũ còn ⇒ đặt lại trạng thái khi kho mới; sổ chưa từng soi gương mà kho còn ⇒
+     xoá kho cũ trước khi mở.
+  6. (nên sửa) Xung đột danh tính/ảnh ghi qua ghi lại ⇒ bỏ vĩnh viễn, không ghi ngược (ca 7).
+  7. (nên sửa) Lô 500 × ~1 MiB/hàng ⇒ lô 64.
+  8. (nên sửa) Xoá toàn bộ dữ liệu: xoá kho LAN TRƯỚC, lỗi không chặn xoá sổ.
+  9. (nên sửa) `MulticastLock` nhả khi app vào nền (`onPause`), giữ lại khi quay về nếu màn còn mở.
+  10. (ghi nhận) Bí danh mDNS dùng tên chung theo hệ điều hành thay vì tên máy; gỡ `WebViewActivity` của url_launcher.
+- Ghi nhận chưa làm: kiểm bản NÂNG CẤP từ bản cũ có hàng đợi `datatransport` trên máy thật (không crash) - cùng đợt đo proxy;
+  `targetSdk` 37 ⇒ quyền `ACCESS_LOCAL_NETWORK`; lượt kéo xếp sau `close()` có thể chạy sau `dispose` (FRB ném lỗi Dart, không hỏng
+  bộ nhớ); giao dịch tự nhập từ thông báo ngân hàng lúc màn mở chỉ được đẩy ở lần `open`/`sync` kế.

@@ -34,14 +34,22 @@ final class FakeNode implements LanStore {
   Future<void> write(String table, String key, String valueJson) async => _apply(table, key, valueJson, ++_clock);
 
   @override
-  Future<List<LanChange>> changesAfter(int after, int limit) async =>
-      [for (final e in log) if (e.change.seq > after) e.change].take(limit).toList();
+  Future<String?> read(String table, String key) async => rows['$table/$key']?.value;
+
+  @override
+  Future<List<LanChange>> changesAfter(int after, int limit) async => [
+    for (final e in log)
+      if (e.change.seq > after) e.change,
+  ].take(limit).toList();
 
   /// Một phiên `tsulink` hai chiều.
   void syncWith(FakeNode other) {
     void pull(FakeNode to, FakeNode from) {
       final c = to._cursor[from] ?? 0;
-      final entries = [for (final e in from.log) if (e.change.seq > c) e];
+      final entries = [
+        for (final e in from.log)
+          if (e.change.seq > c) e,
+      ];
       for (final e in entries) {
         to._apply(e.change.table, e.change.key, e.change.valueJson, e.hlc);
       }
@@ -68,6 +76,30 @@ final class _Ledger implements LanLedger {
   Uint8List? lanState() => n.lanState();
   @override
   void saveLanState(Uint8List state) => n.saveLanState(state);
+}
+
+/// Sổ hoãn các id trong [holdIds] như thể HLC của chúng vượt giờ máy (mô phỏng giờ máy đuổi kịp khi gỡ khỏi tập).
+final class _HoldingLedger extends _Ledger {
+  _HoldingLedger(super.d);
+  final Set<String> holdIds = {};
+
+  @override
+  LanMergeResult mergeFromPeer(List<SyncRecord> records) {
+    final held = {
+      for (final r in records)
+        if (holdIds.contains(r.id)) r.id,
+    };
+    final res = n.mergeFromPeer([
+      for (final r in records)
+        if (!held.contains(r.id)) r,
+    ]);
+    return LanMergeResult(
+      res.merge,
+      clockAheadIds: {...res.clockAheadIds, ...held},
+      retryIds: res.retryIds,
+      rejectedIds: res.rejectedIds,
+    );
+  }
 }
 
 final class Peer {
@@ -103,7 +135,9 @@ void main() {
   setUp(() async {
     a = Peer(await device());
     b = Peer(await device());
-    w = a.d.ledger.saveWallet(Wallet(id: a.d.ledger.newId(), name: 'Ví', type: WalletType.cash, currency: Currency.vnd));
+    w = a.d.ledger.saveWallet(
+      Wallet(id: a.d.ledger.newId(), name: 'Ví', type: WalletType.cash, currency: Currency.vnd),
+    );
   });
 
   Txn spend(Peer p, int amount) => p.d.ledger.saveTxn(
@@ -210,8 +244,75 @@ void main() {
     await a.bridge.push();
     a.node.syncWith(b.node);
     inner.emitChange();
+    await Future<void>.delayed(Duration.zero); // luồng broadcast giao sự kiện ở nhịp sau
     await c.close(); // chờ lượt kéo đang chạy xong
     expect(b.d.data.txn(t.id)?.amount, 77);
+  });
+
+  test('bản ghi bị hoãn (lệch giờ) được nhận lại khi giờ đúng dù con trỏ đã vượt qua', () async {
+    final t = spend(a, 5);
+    await round(a, b);
+    final held = _HoldingLedger(b.d);
+    final bridge = LanBridge(b.node, held);
+    a.d.ledger.saveTxn(a.d.data.txn(t.id)!.copyWith(amount: 6));
+    await a.bridge.push();
+    a.node.syncWith(b.node);
+    held.holdIds.add(t.id);
+    final r1 = await bridge.pull();
+    expect((r1.clockAhead, r1.wroteBack), (1, 0));
+    expect(b.d.data.txn(t.id)?.amount, 5);
+    held.holdIds.clear(); // giờ máy đã đúng
+    final r2 = await bridge.pull();
+    expect(r2.updated, 1);
+    expect(b.d.data.txn(t.id)?.amount, 6);
+    final r3 = await bridge.pull();
+    expect((r3.updated, r3.clockAhead), (0, 0), reason: 'đã gỡ khỏi hàng chờ');
+  });
+
+  test('cùng id khác danh tính ⇒ bỏ vĩnh viễn, không ghi ngược, lượt sau không ghi qua ghi lại', () async {
+    final t = spend(a, 5);
+    await round(a, b);
+    final rec = b.d.ledger.currentRecord(t.id)!;
+    final other = SyncRecord(id: rec.id, type: 'khac', walletId: rec.walletId, fields: rec.fields);
+    await b.node.write(LanBridge.table, t.id, utf8.decode(other.toBytes()));
+    final r1 = await b.bridge.pull();
+    expect((r1.rejected, r1.wroteBack, r1.updated), (1, 0, 0));
+    expect(await b.bridge.push(), 0);
+    final (ra, rb) = await round(a, b);
+    expect(ra.wroteBack + rb.wroteBack, 0);
+    expect(b.d.data.txn(t.id)?.amount, 5);
+  });
+
+  test('nhiều lô (> 64 thay đổi) ⇒ nhận đủ', () async {
+    final ids = [for (var i = 0; i < 150; i++) spend(a, i + 1).id];
+    await round(a, b);
+    for (final (i, id) in ids.indexed) {
+      expect(b.d.data.txn(id)?.amount, i + 1);
+    }
+  });
+
+  test('BridgedLinkController.sync: máy đầu nghe ghi ngược ⇒ vòng hai mang về, hai máy hội tụ trong một lần bấm', () async {
+    final t = spend(a, 100);
+    await round(a, b);
+    a.d.ledger.saveTxn(a.d.data.txn(t.id)!.copyWith(amount: 250));
+    await Future<void>.delayed(const Duration(milliseconds: 2));
+    b.d.ledger.saveTxn(b.d.data.txn(t.id)!.copyWith(note: 'cà phê'));
+    await b.bridge.push();
+    final inner = _FakeController(
+      onSync: () async {
+        a.node.syncWith(b.node);
+        await b.bridge.pull(); // máy B (đầu nghe) kéo sau phiên
+      },
+    );
+    final c = BridgedLinkController(inner, a.bridge);
+    await c.open();
+    await c.sync('F').drain<void>();
+    await c.close();
+    expect(inner.syncs, 2);
+    for (final p in [a, b]) {
+      expect(p.d.data.txn(t.id)?.amount, 250);
+      expect(p.d.data.txn(t.id)?.note, 'cà phê');
+    }
   });
 
   test('trạng thái cầu nối hỏng ⇒ soi gương lại từ đầu, kết quả như cũ (lũy đẳng)', () async {
@@ -239,7 +340,20 @@ void main() {
 }
 
 final class _FakeController implements TsuLinkController {
+  _FakeController({this.onSync});
+  final Future<void> Function()? onSync;
+  int syncs = 0;
   final _changes = StreamController<void>.broadcast();
+
+  /// Như `LinkNodeController.sync`: xong phiên thì phát `changes` TRƯỚC khi đóng luồng tiến độ.
+  @override
+  Stream<TsuLinkProgress> sync(String fingerprint, {TsuLinkCancel? cancel}) async* {
+    syncs++;
+    await onSync?.call();
+    _changes.add(null);
+    await Future<void>.delayed(Duration.zero);
+  }
+
   void emitChange() => _changes.add(null);
 
   @override

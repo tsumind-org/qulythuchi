@@ -25,21 +25,21 @@ Future<Directory> _dataDir() async {
   return Directory('${base.path}${Platform.pathSeparator}tsulink');
 }
 
+/// Bí danh quảng bá qua mDNS khi màn mở: tên chung theo hệ điều hành, KHÔNG dùng tên máy (thường chứa tên thật).
 String _alias() {
   if (Platform.isAndroid) return 'Điện thoại Android';
-  final h = Platform.localHostname.trim();
-  if (h.isEmpty || h == 'localhost') return 'Máy tính';
-  return h.length > 64 ? h.substring(0, 64) : h;
+  if (Platform.isIOS) return 'iPhone';
+  if (Platform.isWindows) return 'Máy tính Windows';
+  if (Platform.isMacOS) return 'Máy Mac';
+  if (Platform.isLinux) return 'Máy tính Linux';
+  return 'Máy tính';
 }
 
 Future<LinkIdentity> _identity(KeyStorage keys) async {
   final raw = await keys.read(_kIdentity);
   if (raw != null) {
     final j = jsonDecode(raw) as Map<String, Object?>;
-    return LinkIdentity(
-      certDer: base64.decode(j['c']! as String),
-      keyPkcs8Der: base64.decode(j['k']! as String),
-    );
+    return LinkIdentity(certDer: base64.decode(j['c']! as String), keyPkcs8Der: base64.decode(j['k']! as String));
   }
   final id = await generateIdentity();
   // Lưu TRƯỚC khi dùng: mất khoá = phải ghép đôi lại mọi máy.
@@ -55,10 +55,13 @@ Future<List<int>> _storageKey(KeyStorage keys) async {
   return k;
 }
 
-Future<LanSession> open(KeyStorage keys) async {
+Future<LanSession> open(KeyStorage keys, {required bool ledgerHasState}) async {
   if (!keys.supported) throw UnsupportedError('Máy không có kho khoá an toàn');
   await ensureTsulink();
   final dir = await _dataDir();
+  // Sổ chưa từng soi gương mà kho đã có ⇒ kho của một sổ trước (đã xoá/tạo lại, hoặc xoá kho lỗi giữa chừng) ⇒ bỏ.
+  if (!ledgerHasState && dir.existsSync()) await dir.delete(recursive: true);
+  final freshStore = !dir.existsSync();
   await dir.create(recursive: true);
   final alias = _alias();
   final node = await LinkNode.openEncrypted(
@@ -69,7 +72,11 @@ Future<LanSession> open(KeyStorage keys) async {
     identity: await _identity(keys),
     storageKey: await _storageKey(keys),
   );
-  return _Session(node, LinkNodeController(node: node, alias: alias));
+  return _Session(
+    node,
+    LinkNodeController(node: node, alias: alias),
+    freshStore: freshStore,
+  );
 }
 
 Future<void> wipe(KeyStorage keys) async {
@@ -80,7 +87,10 @@ Future<void> wipe(KeyStorage keys) async {
 }
 
 final class _Session implements LanSession {
-  _Session(this._node, this._controller) : store = _NodeStore(_node);
+  _Session(this._node, this._controller, {required this.freshStore}) : store = _NodeStore(_node);
+
+  @override
+  final bool freshStore;
 
   final LinkNode _node;
   final LinkNodeController _controller;
@@ -105,6 +115,9 @@ final class _NodeStore implements LanStore {
   @override
   Future<void> write(String table, String key, String valueJson) =>
       _node.write(table: table, key: key, valueJson: valueJson);
+
+  @override
+  Future<String?> read(String table, String key) => _node.read(table: table, key: key);
 
   @override
   Future<List<LanChange>> changesAfter(int after, int limit) async => [

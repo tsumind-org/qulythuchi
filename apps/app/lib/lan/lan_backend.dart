@@ -9,6 +9,9 @@ import 'lan_bridge.dart';
 abstract interface class LanSession {
   TsuLinkController get controller;
   LanStore get store;
+
+  /// Kho vừa được tạo (lần đầu, hoặc tạo lại vì thư mục mất) ⇒ trạng thái cầu nối cũ không còn khớp, phải đặt lại.
+  bool get freshStore;
   Future<void> dispose();
 }
 
@@ -17,7 +20,9 @@ abstract final class LanBackend {
   static bool get supported => impl.supported;
 
   /// Mở kho `tsulink` (mã hoá, ADR-0007 của tsulink) với danh tính thiết bị trong kho khoá của hệ điều hành.
-  static Future<LanSession> open(KeyStorage keys) => impl.open(keys);
+  /// [ledgerHasState] = sổ đã từng soi gương; `false` mà kho còn ⇒ kho của sổ trước, bị xoá trước khi mở.
+  static Future<LanSession> open(KeyStorage keys, {required bool ledgerHasState}) =>
+      impl.open(keys, ledgerHasState: ledgerHasState);
 
   /// Xoá kho `tsulink` + danh tính thiết bị (khi xoá toàn bộ dữ liệu trên máy).
   static Future<void> wipe(KeyStorage keys) => impl.wipe(keys);

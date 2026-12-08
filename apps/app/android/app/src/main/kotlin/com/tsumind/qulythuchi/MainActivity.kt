@@ -17,14 +17,41 @@ import io.flutter.plugin.common.MethodChannel
  * FLAG_SECURE: chặn chụp/ghi màn hình và ảnh xem trước trong màn đa nhiệm (dữ liệu tài chính D3).
  * Kênh `com.tsumind.qulythuchi/notifications`: cài đặt và lấy hàng đợi thông báo ngân hàng (ADR-0012).
  * Kênh `com.tsumind.qulythuchi/multicast`: Android lọc gói multicast trên Wi-Fi khi không giữ MulticastLock ⇒ khám phá
- * thiết bị (LOCAL_SYNC mục 2) không thấy máy nào. Giữ khoá CHỈ khi màn "Đồng bộ thiết bị" mở (L4), nhả khi rời màn.
+ * thiết bị (LOCAL_SYNC mục 2) không thấy máy nào. Giữ khoá CHỈ khi màn "Đồng bộ thiết bị" mở và app ở tiền cảnh (L4).
  */
 class MainActivity : FlutterFragmentActivity() {
     private var multicastLock: WifiManager.MulticastLock? = null
 
-    override fun onDestroy() {
+    /** Màn "Đồng bộ thiết bị" đang mở (đã gọi acquire, chưa release) - giữ khoá chỉ khi màn mở VÀ app ở tiền cảnh (L4). */
+    private var multicastWanted = false
+
+    private fun holdMulticast() {
+        if (multicastLock != null) return
+        val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        multicastLock = wifi.createMulticastLock("tsulink").apply {
+            setReferenceCounted(false)
+            acquire()
+        }
+    }
+
+    private fun dropMulticast() {
         multicastLock?.release()
         multicastLock = null
+    }
+
+    override fun onPause() {
+        dropMulticast()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (multicastWanted) holdMulticast()
+    }
+
+    override fun onDestroy() {
+        multicastWanted = false
+        dropMulticast()
         super.onDestroy()
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,18 +65,13 @@ class MainActivity : FlutterFragmentActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "acquire" -> {
-                        if (multicastLock == null) {
-                            val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-                            multicastLock = wifi.createMulticastLock("tsulink").apply {
-                                setReferenceCounted(false)
-                                acquire()
-                            }
-                        }
+                        multicastWanted = true
+                        holdMulticast()
                         result.success(true)
                     }
                     "release" -> {
-                        multicastLock?.release()
-                        multicastLock = null
+                        multicastWanted = false
+                        dropMulticast()
                         result.success(true)
                     }
                     else -> result.notImplemented()

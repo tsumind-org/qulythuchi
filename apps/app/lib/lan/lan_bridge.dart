@@ -22,6 +22,9 @@ final class LanChange {
 abstract interface class LanStore {
   Future<void> write(String table, String key, String valueJson);
 
+  /// Giá trị hiện tại của một khoá (`null` nếu không có) - để nhận lại bản ghi từng bị hoãn.
+  Future<String?> read(String table, String key);
+
   /// Nhật ký máy này sau [after] (tối đa [limit]), theo `seq` tăng dần.
   Future<List<LanChange>> changesAfter(int after, int limit);
 }
@@ -73,7 +76,9 @@ final class LanBridge {
   final LanLedger _ledger;
 
   static const table = 'r';
-  static const _batch = 500;
+
+  /// Lô nhỏ: mỗi thay đổi được nạp vào bộ nhớ TRƯỚC khi lọc trần cỡ (`tsulink` cho một hàng tới ~1 MiB).
+  static const _batch = 64;
 
   /// Trần độ dài một giá trị nhận về (bản ghi chuẩn tắc lớn nhất của sổ cỡ vài KB).
   static const maxValueBytes = 256 * 1024;
@@ -95,98 +100,132 @@ final class LanBridge {
   }
 
   /// Đọc nhật ký kho sau con trỏ, hợp nhất vào sổ, ghi lại bản hợp nhất nếu khác.
+  ///
+  /// Bản ghi bị HOÃN (HLC vượt giờ máy, hoặc bản ghi/ví trên máy chưa mở được) nằm trong hàng chờ của trạng thái; mỗi lượt
+  /// đọc lại giá trị hiện tại trong kho của chúng trước (con trỏ nhật ký đã vượt qua, không đọc lại hàng chờ thì mất).
   Future<LanPullResult> pull() async {
     final state = _State.load(_ledger.lanState());
-    var added = 0, updated = 0, rejected = 0, clockAhead = 0, wroteBack = 0;
+    final t = _Tally();
+    if (state.pending.isNotEmpty) {
+      final raw = <String, String?>{};
+      for (final id in state.pending.toList()) {
+        raw[id] = await _store.read(table, id);
+      }
+      state.pending.clear();
+      await _ingest(raw, state, t);
+      _ledger.saveLanState(state.save());
+    }
     while (true) {
       final changes = await _store.changesAfter(state.cursor, _batch);
       if (changes.isEmpty) break;
-      final incoming = <String, SyncRecord>{};
-      final raw = <String, String>{};
+      final raw = <String, String?>{};
       for (final c in changes) {
         if (c.seq > state.cursor) state.cursor = c.seq;
-        final v = c.valueJson;
-        if (c.table != table || v == null) continue;
-        // Số ký tự <= số byte UTF-8 ⇒ kiểm rẻ trước, kiểm đúng byte sau khi mã hoá.
-        if (v.length > maxValueBytes) {
-          rejected++;
-          continue;
-        }
-        final bytes = utf8.encode(v);
-        if (bytes.length > maxValueBytes) {
-          rejected++;
-          continue;
-        }
-        if (state.digests[c.key] == _digest(bytes)) continue; // chính giá trị máy này đã soi gương
-        final SyncRecord r;
-        try {
-          r = SyncRecord.fromBytes(bytes);
-        } on FormatException {
-          rejected++;
-          continue;
-        } on ArgumentError {
-          rejected++;
-          continue;
-        }
-        if (r.id != c.key) {
-          rejected++;
-          continue;
-        }
-        incoming[r.id] = r; // lô có nhiều phiên bản cùng khoá ⇒ bản sau trong nhật ký
-        raw[r.id] = v;
+        if (c.table != table) continue;
+        raw[c.key] = c.valueJson; // lô có nhiều phiên bản cùng khoá ⇒ bản sau trong nhật ký
       }
-      if (incoming.isNotEmpty) {
-        final res = _ledger.mergeFromPeer(incoming.values.toList());
-        added += res.merge.added;
-        updated += res.merge.updated;
-        rejected += res.merge.conflicts;
-        clockAhead += res.clockAhead;
-        for (final id in incoming.keys) {
-          // Bị bỏ vì lệch giờ: giữ nguyên giá trị máy kia trong kho (không đè bằng bản của máy này) để nhận lại khi giờ đúng.
-          if (res.clockAheadIds.contains(id)) continue;
-          final mine = _ledger.currentRecord(id);
-          if (mine == null) continue;
-          final bytes = mine.toBytes();
-          final s = utf8.decode(bytes);
-          if (s != raw[id]) {
-            await _store.write(table, id, s);
-            wroteBack++;
-          }
-          state.digests[id] = _digest(bytes);
-        }
-      }
+      await _ingest(raw, state, t);
+      // Lưu con trỏ CHỈ sau khi hợp nhất + ghi ngược xong: lỗi giữa chừng ⇒ lượt sau đọc lại lô (lũy đẳng).
       _ledger.saveLanState(state.save());
       if (changes.length < _batch) break;
     }
     return LanPullResult(
-      added: added,
-      updated: updated,
-      rejected: rejected,
-      clockAhead: clockAhead,
-      wroteBack: wroteBack,
+      added: t.added,
+      updated: t.updated,
+      rejected: t.rejected,
+      clockAhead: t.clockAhead,
+      wroteBack: t.wroteBack,
     );
   }
+
+  Future<void> _ingest(Map<String, String?> values, _State state, _Tally t) async {
+    final incoming = <String, SyncRecord>{};
+    final raw = <String, String>{};
+    values.forEach((key, v) {
+      if (v == null) return; // sổ không xoá bằng đường này (bia mộ là một trường của bản ghi)
+      // Số ký tự <= số byte UTF-8 ⇒ kiểm rẻ trước, kiểm đúng byte sau khi mã hoá.
+      if (v.length > maxValueBytes) {
+        t.rejected++;
+        return;
+      }
+      final bytes = utf8.encode(v);
+      if (bytes.length > maxValueBytes) {
+        t.rejected++;
+        return;
+      }
+      if (state.digests[key] == _digest(bytes)) return; // chính giá trị máy này đã soi gương
+      final SyncRecord r;
+      try {
+        r = SyncRecord.fromBytes(bytes);
+      } on FormatException {
+        t.rejected++;
+        return;
+      } on ArgumentError {
+        t.rejected++;
+        return;
+      }
+      if (r.id != key) {
+        t.rejected++;
+        return;
+      }
+      incoming[key] = r;
+      raw[key] = v;
+    });
+    if (incoming.isEmpty) return;
+    final res = _ledger.mergeFromPeer(incoming.values.toList());
+    t.added += res.merge.added;
+    t.updated += res.merge.updated;
+    t.rejected += res.rejectedIds.length;
+    t.clockAhead += res.clockAhead;
+    state.pending
+      ..addAll(res.clockAheadIds)
+      ..addAll(res.retryIds);
+    for (final id in incoming.keys) {
+      // Hoãn: giữ nguyên giá trị máy kia trong kho (không đè bằng bản của máy này) để đọc lại ở lượt sau.
+      // Bỏ vĩnh viễn: không ghi ngược (hai máy ghi qua ghi lại mãi), băm của máy này giữ nguyên nên `push` không ghi lại.
+      if (state.pending.contains(id) || res.rejectedIds.contains(id)) continue;
+      final mine = _ledger.currentRecord(id);
+      if (mine == null) continue;
+      final bytes = mine.toBytes();
+      final s = utf8.decode(bytes);
+      if (s != raw[id]) {
+        await _store.write(table, id, s);
+        t.wroteBack++;
+      }
+      state.digests[id] = _digest(bytes);
+    }
+  }
+
+  /// Trạng thái trống - khi kho `tsulink` vừa được tạo (mới hoặc tạo lại) thì soi gương lại từ đầu.
+  static Uint8List emptyState() => _State(0, {}, {}).save();
 
   static String _digest(List<int> bytes) => base64.encode(sha256.convert(bytes).bytes.sublist(0, 16));
 }
 
-/// Con trỏ nhật ký kho + băm 128 bit của giá trị đã soi gương cho từng bản ghi.
+/// Con trỏ nhật ký kho + băm 128 bit của giá trị đã soi gương cho từng bản ghi + hàng chờ nhận lại.
 final class _State {
-  _State(this.cursor, this.digests);
+  _State(this.cursor, this.digests, this.pending);
 
   int cursor;
   final Map<String, String> digests;
+  final Set<String> pending;
 
   static _State load(Uint8List? raw) {
-    if (raw == null) return _State(0, {});
+    if (raw == null) return _State(0, {}, {});
     try {
       final j = jsonDecode(utf8.decode(raw)) as Map<String, Object?>;
-      if (j['v'] != 1) return _State(0, {});
-      return _State(j['c']! as int, (j['d']! as Map<String, Object?>).cast<String, String>());
+      if (j['v'] != 1) return _State(0, {}, {});
+      return _State(j['c']! as int, (j['d']! as Map<String, Object?>).cast<String, String>(), {
+        ...((j['p'] as List<Object?>?) ?? const []).cast<String>(),
+      });
     } on Object {
-      return _State(0, {}); // trạng thái hỏng ⇒ soi gương lại từ đầu (lũy đẳng)
+      return _State(0, {}, {}); // trạng thái hỏng ⇒ soi gương lại từ đầu (lũy đẳng)
     }
   }
 
-  Uint8List save() => utf8.encode(jsonEncode({'v': 1, 'c': cursor, 'd': digests}));
+  Uint8List save() => utf8.encode(jsonEncode({'v': 1, 'c': cursor, 'd': digests, 'p': pending.toList()}));
+}
+
+final class _Tally {
+  int added = 0, updated = 0, rejected = 0, clockAhead = 0, wroteBack = 0;
 }

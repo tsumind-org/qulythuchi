@@ -3,8 +3,8 @@
     <!-- NB1c-2 (ADR-0027, thay NB1b-3): INTERNET + Wi-Fi multicast CHỈ cho đồng bộ mạng nội bộ qua `tsulink` (E4 của ADR-0008
          bộ quy ước; Android không cho mở socket, kể cả mạng nội bộ, khi thiếu INTERNET). `tsulink` từ chối địa chỉ công
          cộng (L1). Không thư viện nào khác được dùng mạng: ML Kit gửi số liệu sử dụng cho Google qua `datatransport` ⇒ gỡ
-         cả ba thành phần của nó ở khối <application> dưới (không còn backend nào để gửi). Kiểm bằng test manifest + đo
-         proxy trên máy thật trước khi phát hành. -->
+         cả ba thành phần của nó ở khối <application> dưới (không còn backend nào để gửi). Cổng CI
+         `scripts/kiem-manifest-android.sh` kiểm manifest GỘP của bản release; đo proxy trên máy thật trước khi phát hành. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
@@ -29,6 +29,10 @@
             tools:node="remove"/>
         <receiver
             android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            tools:node="remove"/>
+        <!-- url_launcher: app chỉ mở trình duyệt ngoài - gỡ WebView trong tiến trình (phòng thủ nhiều lớp, ADR-0027). -->
+        <activity
+            android:name="io.flutter.plugins.urllauncher.WebViewActivity"
             tools:node="remove"/>
         <activity
             android:name=".MainActivity"

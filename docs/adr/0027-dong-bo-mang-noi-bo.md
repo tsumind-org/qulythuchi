@@ -32,20 +32,32 @@ Hai ràng buộc phát hiện khi thiết kế:
    - `pull`: đọc `changesAfter(con trỏ)`, bỏ giá trị máy này đã soi gương, giá trị quá 256 KiB, hỏng, khoá ≠ `id`; hợp nhất
      bằng `LedgerRepository.mergeFromPeer` (cùng luật `importRecords`: LWW theo trường, một giao tác, không đè hàng niêm
      phong không mở được). Bản hợp nhất khác giá trị trong kho ⇒ ghi lại ⇒ lượt sau máy kia nhận phần của máy này. LWW
-     theo trường giao hoán/kết hợp/lũy đẳng nên hai máy hội tụ; màn chạy thêm một vòng khi có ghi lại.
-   - Trạng thái (con trỏ + băm) nằm trong bảng `meta` của CSDL mã hoá; hỏng ⇒ soi gương lại từ đầu (lũy đẳng).
+     theo trường giao hoán/kết hợp/lũy đẳng nên hai máy hội tụ. Mỗi lần bấm đồng bộ chạy HAI vòng phiên: máy đầu nghe ghi
+     ngược vào kho của nó mà máy chủ động không thấy được, vòng hai mang bản hợp nhất về.
+   - Bản ghi HOÃN (HLC vượt trần, hoặc bản ghi/ví trên máy chưa mở được) vào hàng chờ trong trạng thái; mỗi lượt kéo đọc lại
+     giá trị hiện tại của chúng trong kho (`LinkNode.read`) trước - con trỏ đã vượt qua nên không có hàng chờ là mất. Không ghi
+     ngược đè lên giá trị bị hoãn. Bỏ VĨNH VIỄN (cùng `id` khác danh tính, ảnh đổi khoá/cỡ): không ghi ngược (tránh hai máy
+     ghi qua ghi lại mãi). Lô đọc nhật ký 64 thay đổi (mỗi thay đổi nạp vào bộ nhớ trước khi lọc trần cỡ).
+   - Trạng thái (con trỏ + băm + hàng chờ) nằm trong bảng `meta` của CSDL mã hoá; hỏng ⇒ soi gương lại từ đầu (lũy đẳng).
+     Kho `tsulink` vừa tạo (lần đầu/thư mục mất) ⇒ đặt lại trạng thái; sổ chưa từng soi gương mà kho còn ⇒ kho của sổ trước,
+     xoá trước khi mở. Sổ bị khoá ⇒ mọi thao tác của cầu nối ném lỗi (không lưu con trỏ), màn đóng cổng ngay.
 4. **Đồng hồ**: đường nhận LAN dùng `HlcClock.receive` (trần 5 phút), KHÔNG `absorb`. Bản ghi vượt trần bị lọc TRƯỚC khi ghi
    (`HlcClock.accepts`) và đếm `clockAhead` ⇒ giao diện báo "ngày giờ hai máy lệch nhau" thay vì từ chối im lặng. `tsulink`
    còn tự từ chối phiên lệch đồng hồ > 1 giờ (mã 18).
 5. **Giao diện**: màn `TsuLinkSyncScreen` của `tsumind_ui` + `LinkNodeController` của `tsumind_ui_link`, bọc bởi
    `BridgedLinkController`: đẩy trước `open`/`sync`, kéo sau mỗi phiên (kể cả phiên máy kia chủ động nối tới, qua `changes`),
-   tuần tự. L4: kho và cổng chỉ mở khi màn hiện; Android giữ `MulticastLock` chỉ trong lúc đó. Lối vào: thẻ "Đồng bộ thiết
+   tuần tự; đóng cầu nối chờ lượt dở xong rồi mới giải phóng kho, mở lại (app quay về tiền cảnh) đăng ký nghe lại. L4: kho
+   và cổng chỉ mở khi màn hiện; Android giữ `MulticastLock` chỉ khi màn mở VÀ app ở tiền cảnh. Bí danh quảng bá mDNS là tên
+   chung theo hệ điều hành ("Máy tính Windows"...), không dùng tên máy (thường chứa tên thật). Lối vào: thẻ "Đồng bộ thiết
    bị" ở trang Dữ liệu (máy có FFI; web không có).
 6. **Android**: bật lại `INTERNET`, thêm `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`; gỡ ba thành phần
    `datatransport` (`TransportBackendDiscovery`, `JobInfoSchedulerService`, `AlarmManagerSchedulerBroadcastReceiver`) bằng
-   `tools:node="remove"` ⇒ ML Kit không còn backend/lịch gửi. Trước phát hành: kiểm manifest gộp + đo proxy trên máy thật
+   `tools:node="remove"` ⇒ ML Kit không còn backend/lịch gửi; gỡ cả `WebViewActivity` của url_launcher (app chỉ mở trình duyệt
+   ngoài). Cổng CI `scripts/kiem-manifest-android.sh` kiểm manifest GỘP của bản release (thành phần cấm + quyền mạng đúng bộ).
+   Trước phát hành: đo proxy trên máy thật
    (0 yêu cầu ngoài mạng nội bộ). `network-egress.json` đã khai `local_network: true` (E4).
-7. **Xoá toàn bộ dữ liệu** trên máy xoá cả kho `tsulink` và danh tính thiết bị.
+7. **Xoá toàn bộ dữ liệu** trên máy xoá kho `tsulink` và danh tính thiết bị TRƯỚC sổ; lỗi không chặn xoá sổ (lần mở màn kế
+   tự xoá kho cũ theo mục 3).
 8. **Ảnh đính kèm** chưa đi qua LAN ở NB1c-2a (bản ghi ảnh đi, tệp thì chưa ⇒ máy kia báo ảnh chưa có); làm ở NB1c-2c bằng
    kho tệp BLAKE3 của `tsulink` với BẢN MÃ đã niêm phong (khoá tệp nằm trong bản ghi), không ghi ảnh rõ ra đĩa.
 9. **Phụ thuộc tạm**: `tsumind_ui_link` v0.17.0 ghim `tsulink` v0.12.0, app cần v0.13.1 ⇒ `dependency_overrides` (API
@@ -60,7 +72,7 @@ Hai ràng buộc phát hiện khi thiết kế:
 - (-) Bản Android lại có quyền `INTERNET`: lời hứa "không có quyền mạng" đổi thành "mạng chỉ cho mạng nội bộ" (website
   `/privacy/`, `bao-mat`, `SECURITY.md`, hồ sơ Play đã sửa). Thư viện khác lén dùng mạng sẽ không bị hệ điều hành chặn nữa ⇒
   đo proxy mỗi bản phát hành và cổng `check-network-egress.sh` là rào chắn.
-- (-) Kho chỉ LWW theo khoá ⇒ sửa đồng thời hai trường khác nhau cần hai vòng để cả hai máy đủ (màn tự chạy vòng hai).
+- (-) Kho chỉ LWW theo khoá ⇒ sửa đồng thời hai trường khác nhau cần hai vòng phiên để cả hai máy đủ (mỗi lần bấm chạy hai vòng).
 - (-) Máy đã ghép đôi đọc được toàn bộ sổ ⇒ chưa có ví chung với người khác (mục 2.1).
 
 ## 4. Rà soát
