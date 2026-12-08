@@ -33,7 +33,8 @@ Hai ràng buộc phát hiện khi thiết kế:
      bằng `LedgerRepository.mergeFromPeer` (cùng luật `importRecords`: LWW theo trường, một giao tác, không đè hàng niêm
      phong không mở được). Bản hợp nhất khác giá trị trong kho ⇒ ghi lại ⇒ lượt sau máy kia nhận phần của máy này. LWW
      theo trường giao hoán/kết hợp/lũy đẳng nên hai máy hội tụ. Mỗi lần bấm đồng bộ chạy HAI vòng phiên: máy đầu nghe ghi
-     ngược vào kho của nó mà máy chủ động không thấy được, vòng hai mang bản hợp nhất về.
+     ngược vào kho của nó mà máy chủ động không thấy được, vòng hai mang bản hợp nhất về (cố gắng tốt nhất: máy kia ghi
+     ngược chậm hơn vòng hai thì lần bấm sau mới đủ, không mất dữ liệu). Hàng chờ có trần 10 000 id.
    - Bản ghi HOÃN (HLC vượt trần, hoặc bản ghi/ví trên máy chưa mở được) vào hàng chờ trong trạng thái; mỗi lượt kéo đọc lại
      giá trị hiện tại của chúng trong kho (`LinkNode.read`) trước - con trỏ đã vượt qua nên không có hàng chờ là mất. Không ghi
      ngược đè lên giá trị bị hoãn. Bỏ VĨNH VIỄN (cùng `id` khác danh tính, ảnh đổi khoá/cỡ): không ghi ngược (tránh hai máy

@@ -183,7 +183,7 @@ class BridgedLinkController implements TsuLinkController, TsuLinkAccessControl {
   Future<TsuLinkSas> joinSas(TsuLinkPeer peer, {TsuLinkCancel? cancel}) => _inner.joinSas(peer, cancel: cancel);
 
   /// Hai vòng phiên LUÔN chạy: máy đầu nghe hợp nhất phần máy này gửi rồi GHI NGƯỢC vào kho của nó - máy này không thấy
-  /// được việc đó, nên vòng hai mang bản hợp nhất về (hội tụ trong một lần bấm). Vòng hai rẻ: chỉ trao phần nhật ký mới.
+  /// được việc đó, nên vòng hai mang bản hợp nhất về (thường hội tụ trong một lần bấm; máy kia ghi ngược chậm thì lần bấm sau). Vòng hai rẻ: chỉ trao phần nhật ký mới.
   @override
   Stream<TsuLinkProgress> sync(String fingerprint, {TsuLinkCancel? cancel}) async* {
     await _push();

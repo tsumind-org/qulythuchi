@@ -83,3 +83,12 @@ phát hành (PLAN Phase NB1c nghiệm thu).
 - Ghi nhận chưa làm: kiểm bản NÂNG CẤP từ bản cũ có hàng đợi `datatransport` trên máy thật (không crash) - cùng đợt đo proxy;
   `targetSdk` 37 ⇒ quyền `ACCESS_LOCAL_NETWORK`; lượt kéo xếp sau `close()` có thể chạy sau `dispose` (FRB ném lỗi Dart, không hỏng
   bộ nhớ); giao dịch tự nhập từ thông báo ngân hàng lúc màn mở chỉ được đẩy ở lần `open`/`sync` kế.
+
+### Vòng 2 - 08/12/2026 (xác nhận commit `66dccd5`)
+
+Cùng subagent opus: **ĐẠT**. P1-P3 đã sửa đúng, không lỗi mới ở mức phải sửa. Đã làm thêm theo ghi nhận: trần hàng chờ 10 000 id
+(bỏ mục cũ nhất); câu "hội tụ trong một lần bấm" đổi thành cố gắng tốt nhất (máy kia ghi ngược chậm hơn vòng hai ⇒ lần bấm sau,
+không mất dữ liệu); cổng manifest cấm thêm `gms.ads`, `AD_ID`, `firebase.perf`, `c2dm.permission.RECEIVE`, `io.sentry`;
+`wipe` xoá khoá kho + danh tính trong `finally`. Còn ghi nhận (chưa làm): `freshStore` dựa vào "thư mục chưa có" - thư mục còn
+mà tệp kho mất, hoặc mất `qt.lan.storekey`, chưa tự phục hồi (chờ `tsulink` mở `log_id`); test sổ khoá khi kéo, xoá kho khi
+`ledgerHasState=false`, `wipe`, `retryIds` với ví khoá rồi mở lại.

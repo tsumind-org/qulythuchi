@@ -80,10 +80,13 @@ Future<LanSession> open(KeyStorage keys, {required bool ledgerHasState}) async {
 }
 
 Future<void> wipe(KeyStorage keys) async {
-  final dir = await _dataDir();
-  if (dir.existsSync()) await dir.delete(recursive: true);
-  await keys.delete(_kIdentity);
-  await keys.delete(_kStorageKey);
+  try {
+    final dir = await _dataDir();
+    if (dir.existsSync()) await dir.delete(recursive: true);
+  } finally {
+    await keys.delete(_kIdentity);
+    await keys.delete(_kStorageKey);
+  }
 }
 
 final class _Session implements LanSession {

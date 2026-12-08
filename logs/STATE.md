@@ -40,6 +40,12 @@
   dựng từ thẻ. CI xanh toàn bộ. GitGuardian bắt `password: '<giả>'` trong test ⇒ đưa vào hằng + gom nhánh (duyet-pr đòi mọi check xanh, AKB).
   Kế: **NB1c-2** (đồng bộ LAN `LinkNode` + ghép đôi QR, CI dựng `libtsulink_dart`, trần cỡ tệp, trường tiền sai kiểu - PLAN). Đo cỡ APK thêm
   thư viện Rust ở thẻ phát hành kế ⇒ cập nhật AGENTS B.4.
+- [ ] **NB1c-2a** (08/12/2026, nhánh `feat/nb1c-2a-dong-bo-lan`, ADR-0027): đồng bộ LAN giữa máy của cùng một người qua `tsulink`
+  (`LanBridge` + màn `TsuLinkSyncScreen`, Android bật lại `INTERNET` + gỡ `datatransport`/`WebViewActivity`, cổng CI manifest gộp).
+  Rà độc lập opus vòng 1 ĐẠT CÓ ĐIỀU KIỆN - đã sửa đủ 3 phải sửa + 6 nên sửa (phiếu `docs/security-reviews/20261208-nb1c-2a-dong-bo-lan.md`).
+  Test: lõi 117, LAN 12/12. Kế: xác nhận vòng 2 → PR → `duyet-pr.py --gop` (làn C). Phiếu gửi: **XD-0028** (tsulink: lọc dữ liệu GỬI
+  theo thiết bị - chặn NB1c-2b ví chung), **XD-0029** (tsumind-ui-flutter: `tsumind_ui_link` ghim tsulink v0.13.1 ⇒ gỡ
+  `dependency_overrides`). 👤 thử hai máy thật cùng LAN + đo proxy bản Android (kèm bản nâng cấp từ bản cũ).
 - [ ] **NB1r lịch phát hành** (chủ dự án ủy quyền 05/12/2026, PLAN Phase NB1r): beta GitHub từ `main` sau khi gộp #126/#127, không sớm
   hơn 12/12/2026 ⇒ báo số phiên bản cho HD-0027; **Play Console sau 25/12/2026** theo quy trình báo trước + chủ dự án đăng nhập
   trình duyệt + agent tự điền (phiếu toàn hệ **DP-0008** gửi bộ quy ước 05/12, chờ phiên điều phối). #126/#127 đã gộp.

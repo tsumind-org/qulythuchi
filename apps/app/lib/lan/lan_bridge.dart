@@ -83,6 +83,9 @@ final class LanBridge {
   /// Trần độ dài một giá trị nhận về (bản ghi chuẩn tắc lớn nhất của sổ cỡ vài KB).
   static const maxValueBytes = 256 * 1024;
 
+  /// Trần hàng chờ nhận lại (bản ghi hoãn vì lệch giờ/chưa mở được).
+  static const maxPending = 10000;
+
   /// Ghi vào kho mọi bản ghi đã đổi kể từ lần soi gương trước. Trả số bản ghi đã ghi.
   Future<int> push() async {
     final state = _State.load(_ledger.lanState());
@@ -180,6 +183,11 @@ final class LanBridge {
     state.pending
       ..addAll(res.clockAheadIds)
       ..addAll(res.retryIds);
+    // Trần hàng chờ: máy đã ghép đôi gửi vô số id vào ví đang khoá không làm mỗi lượt kéo chậm mãi. Bỏ mục cũ nhất
+    // (Set giữ thứ tự thêm) - mục bị bỏ chỉ nhận lại khi máy kia ghi lại khoá đó.
+    while (state.pending.length > maxPending) {
+      state.pending.remove(state.pending.first);
+    }
     for (final id in incoming.keys) {
       // Hoãn: giữ nguyên giá trị máy kia trong kho (không đè bằng bản của máy này) để đọc lại ở lượt sau.
       // Bỏ vĩnh viễn: không ghi ngược (hai máy ghi qua ghi lại mãi), băm của máy này giữ nguyên nên `push` không ghi lại.

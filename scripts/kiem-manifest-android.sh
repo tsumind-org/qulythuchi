@@ -15,7 +15,9 @@ for f in "${files[@]}"; do
   # báo lỗi, đẩy tin. (`com.google.firebase.components` - đăng ký thành phần ML Kit trên máy - được phép.)
   for bad in 'com.google.android.datatransport' 'io.flutter.plugins.urllauncher.WebViewActivity' 'backend:com.google' \
     'com.google.firebase.analytics' 'com.google.firebase.crashlytics' 'com.google.firebase.messaging' \
-    'com.google.firebase.provider.FirebaseInitProvider' 'com.google.android.gms.measurement'; do
+    'com.google.firebase.provider.FirebaseInitProvider' 'com.google.firebase.perf' 'com.google.android.gms.measurement' \
+    'com.google.android.gms.ads' 'com.google.android.gms.permission.AD_ID' 'com.google.android.c2dm.permission.RECEIVE' \
+    'io.sentry'; do
     if grep -q "$bad" "$f"; then
       echo "LỖI: manifest gộp còn '$bad' - thêm tools:node=\"remove\" hoặc gỡ phụ thuộc" >&2
       fail=1
