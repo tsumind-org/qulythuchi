@@ -17,7 +17,7 @@
 > trước 26/12/2026.** Nguồn sự thật: [`IDENTITY.md`](IDENTITY.md) mục 1-3, `network-egress.json`, manifest gộp của bản release.
 > Cột "Ngày đối chiếu chính sách" để trống tới phiên gửi: phiên đó đọc trang trợ giúp chính thức của Google cho từng mục rồi điền
 > ngày (bước 2 mục 4.1.1). Trước khi điền: `./gradlew :app:processReleaseMainManifest` rồi đối chiếu danh sách quyền với IDENTITY 3
-> (phải KHÔNG có `android.permission.INTERNET`; có `com.android.vending.BILLING` từ thư viện Play Billing).
+> (`android.permission.INTERNET` chỉ cho đồng bộ mạng nội bộ - ADR-0027; KHÔNG có dịch vụ `com.google.android.datatransport.*`; có `com.android.vending.BILLING` từ thư viện Play Billing).
 
 Trình tự 6 bước (mục 4.1.1): (1) báo trước 👤 một tin: phiên bản/thẻ, danh sách thay đổi dưới đây, thời lượng; chờ 👤 sẵn sàng →
 (2) cập nhật bảng này từ mã của đúng bản gửi + đọc trợ giúp Google → (3) mở trình duyệt, 👤 tự đăng nhập → (4) điền, mỗi màn lưu
@@ -45,7 +45,7 @@ tin đăng nhập cho người duyệt; IARC lại (hết chia sẻ nội dung n
 | Nội dung ứng dụng | IARC - vị trí chính xác / nội dung trực tuyến / trình duyệt | Không / Không / Không | IDENTITY 3 | | |
 | Nội dung ứng dụng | IARC - mua hàng kỹ thuật số | Có, không ngẫu nhiên | `apps/app/lib/pro/purchases.dart` | | |
 | Nội dung ứng dụng | Đối tượng mục tiêu | 18 tuổi trở lên | IDENTITY 3 | | |
-| Nội dung ứng dụng | An toàn dữ liệu - thu thập hoặc chia sẻ loại dữ liệu bắt buộc nào không | **Không** (mọi loại, kể cả Thông tin chẩn đoán, Nhật ký mua hàng): không máy chủ, bản release không có quyền Internet, mua hàng xác minh trên thiết bị | IDENTITY 3; `network-egress.json`; manifest gộp | | |
+| Nội dung ứng dụng | An toàn dữ liệu - thu thập hoặc chia sẻ loại dữ liệu bắt buộc nào không | **Không** (mọi loại, kể cả Thông tin chẩn đoán, Nhật ký mua hàng): không máy chủ; quyền Internet chỉ cho đồng bộ trực tiếp giữa máy của người dùng trong mạng nội bộ (dữ liệu không tới nhà phát triển hay bên thứ ba - Google định nghĩa "thu thập" là truyền khỏi thiết bị tới nhà phát triển/bên thứ ba), `datatransport` ML Kit bị gỡ; mua hàng xác minh trên thiết bị | IDENTITY 3; `network-egress.json`; manifest gộp | | |
 | Nội dung ứng dụng | An toàn dữ liệu - tạo tài khoản / URL xoá tài khoản | Ứng dụng không cho tạo tài khoản ⇒ không URL | IDENTITY 1 "Xoá tài khoản / dữ liệu" | | |
 | Nội dung ứng dụng | Mã nhận dạng quảng cáo | Không | manifest không có `AD_ID` | | |
 | Nội dung ứng dụng | Ứng dụng chính phủ / Sức khoẻ | Không / Không | | | |
@@ -113,9 +113,9 @@ All on-device features work without an account: on the welcome screen tap "Use n
 
 ### An toàn dữ liệu
 
-> **Từ bản NB1b (ADR-0025, NB1b-3 05/12/2026) - 👤 khai lại khi gửi bản đó:** app không tài khoản, không máy chủ, bản
-> Android không có quyền Internet ⇒ **Thu thập: Không, Chia sẻ: Không** cho mọi loại (kể cả "Thông tin chẩn đoán", vì ML
-> Kit không còn gửi được). Không có tạo tài khoản ⇒ bỏ URL xoá tài khoản khỏi app (dữ liệu máy chủ cũ xoá ở NB1d, hướng dẫn
+> **Từ bản NB1b (ADR-0025, NB1b-3 05/12/2026) - 👤 khai lại khi gửi bản đó:** app không tài khoản, không máy chủ, mạng
+> chỉ cho đồng bộ mạng nội bộ giữa máy của người dùng (NB1c-2, ADR-0027) ⇒ **Thu thập: Không, Chia sẻ: Không** cho mọi loại
+> (kể cả "Thông tin chẩn đoán": `datatransport` của ML Kit bị gỡ khỏi manifest - đo proxy trên máy thật trước khi khai). Không có tạo tài khoản ⇒ bỏ URL xoá tài khoản khỏi app (dữ liệu máy chủ cũ xoá ở NB1d, hướng dẫn
 > vẫn ở `https://qulythuchi.tsumind.com/bao-mat/#xoa-tai-khoan`). Chính sách quyền riêng tư:
 > `https://qulythuchi.tsumind.com/privacy/`. Bảng dưới đây là khai báo CŨ (bản tới 26.12.0502-beta.1), giữ để đối chiếu.
 

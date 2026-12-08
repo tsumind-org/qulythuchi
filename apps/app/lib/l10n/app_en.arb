@@ -787,5 +787,26 @@
   "diagSave": "Save file",
   "diagSaved": "Error report saved",
   "diagClear": "Clear log",
-  "diagCleared": "Error log cleared"
+  "diagCleared": "Error log cleared",
+  "lanTitle": "Device sync",
+  "lanCardBody": "Sync directly between YOUR devices on the same Wi-Fi, without the internet. A paired device receives the whole ledger - only pair your own devices.",
+  "lanOpen": "Open device sync",
+  "lanOpenFailed": "Device sync could not start on this device. Try restarting the app.",
+  "lanScanTitle": "Scan pairing code",
+  "lanMerged": "Received {count} records from another device",
+  "@lanMerged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lanClockAhead": "Skipped {count} records because the two devices' clocks differ. Check the date and time on both devices, then sync again.",
+  "@lanClockAhead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

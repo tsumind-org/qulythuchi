@@ -162,7 +162,7 @@ Bảng điền: `docs/store/google-play.md` mục "Đợt Play Console 26/12/202
 
 - [x] Hồ sơ `docs/store/google-play.md` + `IDENTITY.md` khớp hành vi bản NB1b (06/12/2026, DP-0010): không tài khoản, An toàn dữ liệu
       không thu thập/không chia sẻ, `/privacy/`, bỏ người duyệt/URL xoá tài khoản, IARC hết chia sẻ nội dung, trang cửa hàng chỉ vi.
-- [ ] Trước khi gửi: thẻ phát hành NB1b có AAB ký; `processReleaseMainManifest` không có `INTERNET`; đo proxy trên máy Android thật
+- [ ] Trước khi gửi: thẻ phát hành NB1b có AAB ký; `processReleaseMainManifest` không có `datatransport` (INTERNET chỉ cho LAN, ADR-0027); đo proxy trên máy Android thật
       (0 yêu cầu ngoài E1-E5); cập nhật lại bảng từ mã của đúng thẻ đó + đọc trang trợ giúp Google, điền "Ngày đối chiếu chính sách".
 - [ ] Bước 1: báo trước 👤 (thẻ, danh sách thay đổi, thời lượng), chờ 👤 sẵn sàng.
 - [ ] Bước 3-4: mở trình duyệt hồ sơ riêng, 👤 tự đăng nhập; tạo ứng dụng mới `com.tsumind.qulythuchi` (B8, giữ app cũ tới TM11), điền

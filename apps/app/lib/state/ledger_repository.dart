@@ -160,6 +160,16 @@ final class BackupImportResult {
   final int images;
 }
 
+/// Kết quả hợp nhất một lượt bản ghi nhận qua đồng bộ LAN.
+final class LanMergeResult {
+  const LanMergeResult(this.merge, this.clockAhead);
+
+  final BackupImportResult merge;
+
+  /// Bản ghi bị bỏ vì HLC vượt giờ máy này quá trần (giờ một trong hai máy sai).
+  final int clockAhead;
+}
+
 /// Đọc/ghi bản ghi: mọi thứ ra khỏi lớp này xuống SQLite đều đã niêm phong bằng khóa ví/khóa tài khoản.
 final class LedgerRepository {
   LedgerRepository(this._store, this._vault) : _clock = HlcClock(_vault.nodeId);
@@ -825,7 +835,41 @@ final class LedgerRepository {
   /// cùng tệp không đổi gì, bản sửa mới hơn trên máy không bị tệp cũ đè. Ví chưa có khoá thì tạo khoá mới trên máy
   /// này. Ảnh: chỉ ghi khi máy chưa có bản mã và kích thước khớp bản ghi; niêm phong lại bằng khoá tệp trong bản ghi.
   /// Mọi thay đổi trong MỘT giao tác - lỗi giữa chừng không để lại dữ liệu dở.
-  BackupImportResult importRecords(List<SyncRecord> incoming, Map<String, Uint8List> images) {
+  BackupImportResult importRecords(List<SyncRecord> incoming, Map<String, Uint8List> images) =>
+      _mergeIncoming(incoming, images, fromPeer: false);
+
+  /// Hợp nhất bản ghi nhận qua đồng bộ mạng nội bộ (NB1c-2, ADR-0027): cùng luật với [importRecords] (LWW theo trường,
+  /// một giao tác, không đè hàng niêm phong không mở được) nhưng đồng hồ dùng [HlcClock.receive] (trần 5 phút) thay vì
+  /// `absorb`: bản ghi mang HLC vượt giờ máy quá trần bị BỎ TRƯỚC khi ghi và đếm vào [LanMergeResult.clockAhead] để giao
+  /// diện báo "giờ máy kia sai" thay vì từ chối im lặng. Ảnh đi đường tệp riêng.
+  LanMergeResult mergeFromPeer(List<SyncRecord> incoming) {
+    final accepted = <SyncRecord>[];
+    var clockAhead = 0;
+    for (final r in incoming) {
+      final h = r.maxHlc;
+      if (h != null && !_clock.accepts(h)) {
+        clockAhead++;
+      } else {
+        accepted.add(r);
+      }
+    }
+    return LanMergeResult(_mergeIncoming(accepted, const {}, fromPeer: true), clockAhead);
+  }
+
+  /// Bản ghi hiện có trên máy (đã mở), `null` nếu chưa có - để so với giá trị trong kho đồng bộ LAN.
+  SyncRecord? currentRecord(String id) => _records[id];
+
+  static const _mLan = 'lan.mirror';
+
+  /// Trạng thái cầu nối LAN (con trỏ + băm), nằm trong CSDL mã hoá cùng sổ.
+  Uint8List? lanState() => _store.getMeta(_mLan);
+  void saveLanState(Uint8List state) => _store.putMeta(_mLan, state);
+
+  BackupImportResult _mergeIncoming(
+    List<SyncRecord> incoming,
+    Map<String, Uint8List> images, {
+    required bool fromPeer,
+  }) {
     final changed = <SyncRecord>[];
     var added = 0;
     var updated = 0;
@@ -887,8 +931,13 @@ final class LedgerRepository {
     }
     for (final r in changed) {
       final h = r.maxHlc;
-      // Tệp từ máy chạy giờ nhanh (đã qua trần 24 giờ của TsubakLayout): đồng hồ tiến tới HLC đã nhập để bản sửa sau thắng.
-      if (h != null) _clock.absorb(h);
+      if (h == null) continue;
+      if (fromPeer) {
+        _clock.receive(h); // đã lọc ở mergeFromPeer ⇒ không ném
+      } else {
+        // Tệp từ máy chạy giờ nhanh (đã qua trần 24 giờ của TsubakLayout): đồng hồ tiến tới HLC đã nhập để bản sửa sau thắng.
+        _clock.absorb(h);
+      }
     }
     return BackupImportResult(
       added: added,

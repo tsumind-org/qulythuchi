@@ -1,10 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- NB1b-3 (ADR-0025, ADR-0008 bộ quy ước): bản phát hành KHÔNG có quyền mạng. Mọi tính năng chạy trên máy; Play
-         Billing/cập nhật Play là dịch vụ của cửa hàng (E3, kết nối do ứng dụng Play Store làm). `remove` gỡ cả quyền
-         INTERNET do thư viện gộp vào (ML Kit gửi số liệu sử dụng cho Google qua datatransport). Bản debug/profile vẫn
-         có INTERNET ở manifest riêng của chúng cho công cụ phát triển Flutter. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+    <!-- NB1c-2 (ADR-0027, thay NB1b-3): INTERNET + Wi-Fi multicast CHỈ cho đồng bộ mạng nội bộ qua `tsulink` (E4 của ADR-0008
+         bộ quy ước; Android không cho mở socket, kể cả mạng nội bộ, khi thiếu INTERNET). `tsulink` từ chối địa chỉ công
+         cộng (L1). Không thư viện nào khác được dùng mạng: ML Kit gửi số liệu sử dụng cho Google qua `datatransport` ⇒ gỡ
+         cả ba thành phần của nó ở khối <application> dưới (không còn backend nào để gửi). Kiểm bằng test manifest + đo
+         proxy trên máy thật trước khi phát hành. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <!-- Ghi nhanh bằng giọng nói (nhận dạng trên máy khi có, ADR-0006). Chỉ xin khi người dùng bấm "Nói". -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
@@ -17,6 +20,16 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- ADR-0027: chặn `datatransport` (số liệu ML Kit gửi Google) - không backend, không lịch gửi. -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove"/>
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            tools:node="remove"/>
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            tools:node="remove"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"

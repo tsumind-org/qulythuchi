@@ -1590,5 +1590,26 @@
   "diagSave": "Lưu tệp",
   "diagSaved": "Đã lưu tệp báo lỗi",
   "diagClear": "Xoá nhật ký",
-  "diagCleared": "Đã xoá nhật ký lỗi"
+  "diagCleared": "Đã xoá nhật ký lỗi",
+  "lanTitle": "Đồng bộ thiết bị",
+  "lanCardBody": "Đồng bộ trực tiếp giữa các máy CỦA BẠN trong cùng mạng Wi-Fi, không qua internet. Máy đã ghép đôi nhận toàn bộ sổ - chỉ ghép đôi máy của chính bạn.",
+  "lanOpen": "Mở đồng bộ thiết bị",
+  "lanOpenFailed": "Không mở được đồng bộ thiết bị trên máy này. Thử khởi động lại app.",
+  "lanScanTitle": "Quét mã ghép đôi",
+  "lanMerged": "Đã nhận {count} bản ghi từ thiết bị khác",
+  "@lanMerged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lanClockAhead": "Bỏ qua {count} bản ghi vì ngày giờ hai máy lệch nhau. Kiểm tra ngày giờ trên cả hai máy rồi đồng bộ lại.",
+  "@lanClockAhead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -2578,4 +2578,30 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get diagCleared => 'Đã xoá nhật ký lỗi';
+
+  @override
+  String get lanTitle => 'Đồng bộ thiết bị';
+
+  @override
+  String get lanCardBody =>
+      'Đồng bộ trực tiếp giữa các máy CỦA BẠN trong cùng mạng Wi-Fi, không qua internet. Máy đã ghép đôi nhận toàn bộ sổ - chỉ ghép đôi máy của chính bạn.';
+
+  @override
+  String get lanOpen => 'Mở đồng bộ thiết bị';
+
+  @override
+  String get lanOpenFailed => 'Không mở được đồng bộ thiết bị trên máy này. Thử khởi động lại app.';
+
+  @override
+  String get lanScanTitle => 'Quét mã ghép đôi';
+
+  @override
+  String lanMerged(int count) {
+    return 'Đã nhận $count bản ghi từ thiết bị khác';
+  }
+
+  @override
+  String lanClockAhead(int count) {
+    return 'Bỏ qua $count bản ghi vì ngày giờ hai máy lệch nhau. Kiểm tra ngày giờ trên cả hai máy rồi đồng bộ lại.';
+  }
 }

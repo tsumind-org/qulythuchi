@@ -1,8 +1,10 @@
 package com.tsumind.qulythuchi
 
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.net.wifi.WifiManager
 import android.provider.Settings
 import android.view.WindowManager
 import androidx.core.app.NotificationManagerCompat
@@ -14,8 +16,17 @@ import io.flutter.plugin.common.MethodChannel
  * FlutterFragmentActivity: local_auth cần FragmentActivity để hiện hộp thoại sinh trắc.
  * FLAG_SECURE: chặn chụp/ghi màn hình và ảnh xem trước trong màn đa nhiệm (dữ liệu tài chính D3).
  * Kênh `com.tsumind.qulythuchi/notifications`: cài đặt và lấy hàng đợi thông báo ngân hàng (ADR-0012).
+ * Kênh `com.tsumind.qulythuchi/multicast`: Android lọc gói multicast trên Wi-Fi khi không giữ MulticastLock ⇒ khám phá
+ * thiết bị (LOCAL_SYNC mục 2) không thấy máy nào. Giữ khoá CHỈ khi màn "Đồng bộ thiết bị" mở (L4), nhả khi rời màn.
  */
 class MainActivity : FlutterFragmentActivity() {
+    private var multicastLock: WifiManager.MulticastLock? = null
+
+    override fun onDestroy() {
+        multicastLock?.release()
+        multicastLock = null
+        super.onDestroy()
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         super.onCreate(savedInstanceState)
@@ -23,6 +34,27 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.tsumind.qulythuchi/multicast")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "acquire" -> {
+                        if (multicastLock == null) {
+                            val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+                            multicastLock = wifi.createMulticastLock("tsulink").apply {
+                                setReferenceCounted(false)
+                                acquire()
+                            }
+                        }
+                        result.success(true)
+                    }
+                    "release" -> {
+                        multicastLock?.release()
+                        multicastLock = null
+                        result.success(true)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.tsumind.qulythuchi/notifications")
             .setMethodCallHandler { call, result ->
                 try {
