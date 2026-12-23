@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",
-    "hono": "4.13.23",
+    "hono": "4.13.26",
     "jose": "6.2.19",
     "postal-mime": "4.2.1",
     "tweetnacl": "1.0.3",
