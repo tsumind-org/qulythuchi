@@ -9,8 +9,8 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 env:
-  FLUTTER_VERSION: '3.50.1'
-  FLUTTER_COMMIT: 'ae9b586f34a8443573f82ef57c3bf914a908cbf7'
+  FLUTTER_VERSION: '3.50.3'
+  FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
 
 jobs:
   standards:
@@ -204,7 +204,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: { node-version: '22' }
+        with: { node-version: '26.15.1' }
       - name: Cài phụ thuộc đúng lockfile (npm ghim phiên bản)
         run: npx -y npm@11.21.2 ci --no-fund --no-audit
       - name: Kiểm lỗ hổng phụ thuộc
@@ -232,7 +232,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with: { node-version: '22' }
+        with: { node-version: '26.15.1' }
       - name: Cài phụ thuộc đúng lockfile (npm ghim phiên bản)
         run: npx -y npm@11.21.2 ci --no-fund --no-audit
       - name: Tài sản nhận diện bắt buộc (BRAND_ASSETS.md mục 12.2)

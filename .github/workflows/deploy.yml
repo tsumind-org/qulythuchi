@@ -13,8 +13,8 @@ concurrency:
   group: deploy-production
   cancel-in-progress: false
 env:
-  FLUTTER_VERSION: '3.50.1'
-  FLUTTER_COMMIT: 'ae9b586f34a8443573f82ef57c3bf914a908cbf7'
+  FLUTTER_VERSION: '3.50.3'
+  FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
 
 jobs:
   deploy:
@@ -46,7 +46,7 @@ jobs:
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: steps.dinh.outputs.ok == '1'
-        with: { node-version: '22' }
+        with: { node-version: '26.15.1' }
       - name: Cài phụ thuộc đúng lockfile (npm ghim phiên bản)
         if: steps.dinh.outputs.ok == '1'
         run: |
