@@ -1,5 +1,7 @@
 # ADR-0019: App T7 - quyền lợi TsuDEV Pro trong app, mua theo kênh, 402 theo lý do, nhắc gia hạn 7.6
 
+> **Bị thay bởi ADR-0028 (24/12/2026)**: gỡ gói Pro và mọi lối ủng hộ.
+
 - **Trạng thái**: ĐÃ CHẤP NHẬN (20/11/2026)
 - **Ngày**: 20/11/2026
 - **Người quyết định**: agent-qulythuchi (cách làm trong phạm vi ADR-0016/0018 + PRODUCT_POLICY v1.2.0)
