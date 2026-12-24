@@ -21,8 +21,8 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 env:
-  FLUTTER_VERSION: '3.50.1'
-  FLUTTER_COMMIT: 'ae9b586f34a8443573f82ef57c3bf914a908cbf7'
+  FLUTTER_VERSION: '3.50.3'
+  FLUTTER_COMMIT: '493b58a7f990b9f69491a0116208c713946ece77'
   # Vân tay chứng chỉ khoá APK (docs/RELEASE.md mục 4). APK ký khoá khác ⇒ job đỏ, không phát hành.
   ANDROID_APK_CERT_SHA256: '344164517b223bdb8a3de3267dbe1c870b733458bff9dab319eedba762fc4e98'
 
@@ -130,6 +130,8 @@ jobs:
           trap 'rm -f android/key.properties "$RUNNER_TEMP/apk.jks"' EXIT
           echo "$KS" | base64 -d > "$RUNNER_TEMP/apk.jks"
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/apk.jks" "$KS_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/key.properties
+          # AGP 9.3 lint gọi API Java 21 (List.removeLast): JDK 17 làm bản release dựng lỗi.
+          export JAVA_HOME="$JAVA_HOME_21_X64"
           flutter pub get && flutter gen-l10n
           flutter build apk --release --build-name="$BASE" --build-number="$CODE" \
             --dart-define=APP_VERSION="$V" --dart-define=TSU_CHANNEL=direct
@@ -155,6 +157,8 @@ jobs:
           trap 'rm -f android/key.properties "$RUNNER_TEMP/upload.jks"' EXIT
           echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/upload.jks" "$KS_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/key.properties
+          # AGP 9.3 lint gọi API Java 21 (List.removeLast): JDK 17 làm bản release dựng lỗi.
+          export JAVA_HOME="$JAVA_HOME_21_X64"
           flutter pub get && flutter gen-l10n
           flutter build appbundle --release --build-name="$BASE" --build-number="$CODE" \
             --dart-define=APP_VERSION="$V" --dart-define=TSU_CHANNEL=play
