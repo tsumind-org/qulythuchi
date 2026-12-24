@@ -37,6 +37,19 @@ minisign -V -P <khoá-công-khai-đã-có-từ-bản-cũ> -m <ma>.json -x <ma>.j
 Chữ ký `.sig` và chuỗi `pubkey` kiểu Tauri là base64 của tệp minisign: giải `base64 -d` trước khi đưa cho `minisign -V`
 (`-P` nhận dòng thứ hai của tệp khoá công khai).
 
+## Thuật toán `alg` (cổng `kiem-lien-tuc-khoa.py`)
+
+| `alg` | `public_key` | Chữ ký `.sig` | Vân tay |
+| --- | --- | --- | --- |
+| `minisign` | dòng base64 của khoá công khai minisign (hoặc cả tệp mã hoá base64 như cấu hình Tauri) | tệp minisign (hoặc base64 của nó) | `minisign:<id khoá>` |
+| `ed25519` | base64 32 byte thô | base64 64 byte | `sha256:` + SHA-256 khoá thô |
+| `ecdsa-p256` | base64 SubjectPublicKeyInfo DER P-256 không nén (91 byte) - đúng chuỗi app .NET ghim | base64 64 byte `r\|\|s` (IEEE P1363) trên SHA-256 của tệp | `sha256:` + SHA-256 của SPKI DER (khớp `sha256sum` của DER do `openssl` xuất) |
+| `openpgp` | khoá OpenPGP bọc ASCII | chữ ký tách bọc ASCII | `openpgp:<40 hex>` |
+
+`ecdsa-p256` (XD-0045): ký bằng đúng công cụ ký tệp kiểm tổng của sản phẩm (vd. `tools/sign-checksums-vn.sh` của TsuFiles), chủ dự án ký
+ngoại tuyến; cổng chỉ KIỂM (khoá công khai), viết thuần Python, không gói ngoài. Khoá đã ghim trong bản cài KHÔNG được đổi thuật toán để
+qua cổng - đổi là xoay khoá.
+
 ## Cấm
 
 - Đưa khoá riêng, mật khẩu, tệp `*.key` vào tuyên bố hay repo (script từ chối tệp có dấu hiệu khoá riêng).
@@ -44,9 +57,8 @@ Chữ ký `.sig` và chuỗi `pubkey` kiểu Tauri là base64 của tệp minisi
   thì ghi lại bằng khuôn `v: 2` ở mục dưới, không giữ câu "mọi khoá giữ nguyên" (cổng bắt câu đó khi có khoá đổi).
 - Ký tuyên bố bằng khoá **nghi lộ** (`reason: compromised_suspected|compromised`): chữ ký đó không chứng minh gì - cổng trượt nếu có `.sig`.
 - Agent chạm khoá riêng hay ký bằng khoá ngoại tuyến (minisign trên máy chủ dự án) - việc của chủ dự án.
-- Từ ADR-0022 (bộ quy ước `13.38.0`) agent ĐƯỢC tự kích hoạt lượt ký trong CI và tự duyệt Environment của bước 3 CHỈ qua
-  `duyet-moi-truong.py` (`AGENT_PROTOCOL.md` 6.3.1 điểm 4f): `--input-da-chot` ghi SHA-256 tuyên bố đã chốt, `--ra-doc-lap` của subagent
-  opus. Không duyệt tay bằng lệnh `gh api` trần.
+- Từ ADR-0022 (bộ quy ước `13.38.0`) agent ĐƯỢC tự kích hoạt lượt ký trong CI. Từ 24/12/2026 (ADR-0022 mục 2.2.1) chỉ chủ dự án duyệt Environment của
+  bước 3, bằng `nguyentrangtinhsu`; agent báo SHA-256 tuyên bố đã chốt kèm liên kết lượt chạy, không duyệt hộ.
 
 ## Khuôn `v: 2` - đổi tên kèm xoay khoá (từ bộ quy ước `13.42.0`, phiếu XD-0007)
 
@@ -78,3 +90,6 @@ cosign verify-blob --bundle <ma>.json.sigstore.json \
   --certificate-identity https://github.com/tsumind-org/<repo>/.github/workflows/<tệp>@refs/heads/main \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com <ma>.json
 ```
+
+**Đừng để công cụ định dạng chạm tệp đã ký** (KN-0023): đưa thư mục chứa tuyên bố và chữ ký vào `.prettierignore`. `lint-staged` chạy `prettier --write *.json` lúc commit
+sẽ đổi byte và làm hỏng chữ ký.
