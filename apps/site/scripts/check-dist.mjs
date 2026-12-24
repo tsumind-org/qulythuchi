@@ -58,7 +58,7 @@ function kiemTra(tep, html) {
     chu = chu.replace(/<(pre|script|style)\b[\s\S]*?<\/\1[^>]*>/gi, ' ').replace(/<[^>]*>/g, ' ');
   }
   if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
-  if (/(?:href|content)="[^"]*\/\/github\.com/i.test(html)) loi.push(`${ten}: còn liên kết tới github.com (HD-0248)`);
+  if (/github\.com\/tsumind-org|(?:href|content)="[^"]*\/\/github\.com/i.test(html)) loi.push(`${ten}: còn địa chỉ github.com (HD-0248)`);
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) lienKet.push([ten, m[1]]);
 }
 duyet(dist);
