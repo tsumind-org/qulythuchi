@@ -102,7 +102,7 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
-        <!-- url_launcher mở trang Pro/Ủng hộ/chính sách bằng trình duyệt hệ thống (không WebView). -->
+        <!-- url_launcher mở trang chủ, chính sách bằng trình duyệt hệ thống (không WebView). -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>

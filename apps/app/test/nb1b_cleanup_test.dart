@@ -121,7 +121,7 @@ void main() {
     expect(await services.keyStorage.read('qt.sync.refresh'), isNull);
     expect(await services.keyStorage.read('tsu.dpop.key'), isNull);
     expect(await services.keyStorage.read('qt.db.key'), 'khoa-csdl');
-    for (final k in LegacyServerCleanup.prefsKeys) {
+    for (final k in [...LegacyServerCleanup.prefsKeys, ...LegacyServerCleanup.proPrefsKeys]) {
       expect(prefs.containsKey(k), isFalse, reason: k);
     }
     expect(prefs.containsKey('tsu.pro_notice.last_shown'), isFalse);
@@ -138,6 +138,19 @@ void main() {
     await services.keyStorage.write('qt.sync.refresh', 'moi');
     expect(await LegacyServerCleanup.run(prefs: prefs, keys: services.keyStorage, store: services.store), isTrue);
     expect(await services.keyStorage.read('qt.sync.refresh'), 'moi');
+  });
+
+  test('ADR-0028: máy đã có cờ NB1b vẫn được xoá khoá Pro cũ, giữ giấy phép', () async {
+    final services = makeServices(await testSodium());
+    final prefs = await prefsWith({...legacyPrefs, LegacyServerCleanup.doneFlag: true});
+    expect(await LegacyServerCleanup.run(prefs: prefs, keys: services.keyStorage, store: services.store), isTrue);
+    for (final k in LegacyServerCleanup.proPrefsKeys) {
+      expect(prefs.containsKey(k), isFalse, reason: k);
+    }
+    expect(prefs.getString('tsu.licenses'), '[]');
+    expect(prefs.getBool(LegacyServerCleanup.proDoneFlag), isTrue);
+    // Phần NB1b không chạy lại.
+    expect(prefs.containsKey('tsu.installation_id'), isTrue);
   });
 
   test('ca 3: kho bí mật ném lỗi ⇒ không ném ra ngoài, chưa đặt cờ, phần khác vẫn dọn; lần mở sau dọn nốt', () async {
@@ -185,6 +198,7 @@ void main() {
     final all = [
       ...LegacyServerCleanup.secureKeys,
       ...LegacyServerCleanup.prefsKeys,
+      ...LegacyServerCleanup.proPrefsKeys,
       ...LegacyServerCleanup.metaKeys,
     ].join(' ');
     for (final bad in ['wallet_key', 'shared_', 'qt.db', 'bundle', 'master', 'acct', 'tsu.licenses']) {
