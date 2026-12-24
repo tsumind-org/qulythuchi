@@ -1521,64 +1521,6 @@
   "attRejectUnsupported": "Không đọc được ảnh này. Hãy chọn ảnh JPEG hoặc PNG.",
   "errTooManyAttachments": "Đã đủ số ảnh tối đa cho giao dịch này.",
   "errAttachmentsNotLocal": "Ảnh đính kèm của giao dịch này chưa tải về máy. Hãy mở xem các ảnh (để tải về) rồi đổi ví.",
-  "proMenu": "TsuMIND Pro và Ủng hộ",
-  "proMenuSub": "Huy hiệu Pro, ủng hộ tác giả",
-  "proStatusActive": "Pro còn hạn tới ngày {date}",
-  "@proStatusActive": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "proStatusExpired": "Pro đã hết hạn ngày {date}",
-  "@proStatusExpired": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "proStatusFree": "Bạn đang dùng bản miễn phí: đủ mọi tính năng, dữ liệu chỉ lưu trên thiết bị.",
-  "proStatusActiveStore": "Pro đang có hiệu lực (gói Google Play)",
-  "proFeatBadge": "Huy hiệu Pro trên thiết bị (ẩn/hiện được)",
-  "proFeatSupport": "Ủng hộ tác giả duy trì ứng dụng mã nguồn mở",
-  "proFeatFree": "Mọi tính năng và dữ liệu vẫn miễn phí, không cần tài khoản",
-  "proBadgeShow": "Hiện huy hiệu",
-  "proBadgeShowSub": "Ẩn huy hiệu không ảnh hưởng gói Pro.",
-  "proLicenseTitle": "Giấy phép TsuMIND Pro (.tsulic)",
-  "proLicenseBody": "Mua trên web TsuMIND sẽ nhận một giấy phép .tsulic. Nhập giấy phép để bật Pro trên máy này - không cần tài khoản, không cần mạng.",
-  "proLicenseUnavailable": "Bản này chưa nhận giấy phép .tsulic. Hãy cập nhật ứng dụng khi có bản mới.",
-  "proLicenseFile": "Chọn tệp",
-  "proLicensePaste": "Dán mã",
-  "proLicensePasteHint": "Dán nội dung giấy phép",
-  "proLicenseScan": "Quét mã QR",
-  "proLicenseScanHint": "Đưa mã QR của giấy phép vào khung hình.",
-  "proLicenseImport": "Nhập",
-  "proLicenseOk": "Đã nhập giấy phép. Cảm ơn bạn!",
-  "proLicenseBad": "Giấy phép không hợp lệ cho Quly Thu Chi.",
-  "proLicenseRevoked": "Giấy phép này đã bị thu hồi.",
-  "proFeaturesTitle": "TsuMIND Pro gồm",
-  "proPlanYear": "TsuMIND Pro - 1 năm",
-  "proTerms": "TsuMIND Pro {price} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.",
-  "@proTerms": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
-  "proBuyStore": "Mua 1 năm",
-  "proRenewStore": "Gia hạn thêm 1 năm",
-  "proBuyWeb": "Mua trên web TsuMIND",
-  "proAppStoreSoon": "Mua trong ứng dụng trên iPhone/iPad sẽ có khi ứng dụng phát hành trên App Store.",
-  "proStoreUnavailable": "Cửa hàng chưa sẵn sàng. Hãy thử lại sau.",
-  "proOutcomeVerified": "Cảm ơn bạn! Giao dịch đã hoàn tất.",
-  "proOutcomePending": "Giao dịch đang chờ thanh toán. Ứng dụng sẽ tự kiểm tra lại.",
-  "proOutcomeError": "Không mở được giao dịch. Hãy thử lại.",
-  "donateTitle": "Ủng hộ TsuMIND",
-  "donateBody": "Tự nguyện, không mở khóa tính năng nào. Lần ủng hộ đầu tiên hoàn tất sẽ có huy hiệu Ủng hộ.",
-  "donateWeb": "Ủng hộ trên web TsuMIND",
   "importPdfPasswordTitle": "Sao kê PDF có mật khẩu",
   "importPdfPasswordBody": "Nhập mật khẩu ngân hàng đặt cho tệp (thường là ngày sinh hoặc số giấy tờ). Mật khẩu chỉ dùng để mở tệp trên máy này, không được lưu.",
   "importPdfPasswordWrong": "Mật khẩu PDF không đúng",

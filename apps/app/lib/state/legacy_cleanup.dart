@@ -3,7 +3,7 @@ import 'package:tsumind_ui/tsumind_ui.dart' show removeLegacyLocalKeys;
 
 import '../data/key_storage.dart';
 import '../data/record_store.dart';
-import '../pro/prefs_store.dart';
+import 'prefs_store.dart';
 
 /// NB1b-2 (ADR-0025): xoá dấu vết đăng nhập/đồng bộ máy chủ ở lần chạy đầu của bản đã gỡ đồng bộ.
 ///
@@ -30,6 +30,11 @@ abstract final class LegacyServerCleanup {
     // NB1b-3: đồng ý + app ngân hàng của liên kết dl.vietqr.io đã gỡ.
     'vietqrLinkConsent',
     'vietqrBankApp',
+    // ADR-0028: gói Pro và ủng hộ đã gỡ. `tsu.licenses` để yên: giấy phép người dùng nhập, không app nào tự xoá.
+    'tsu.pro_expired.notified_until',
+    'tsu.pro_renewal.seen_pro_until',
+    'qt.pro.badge_display',
+    'qt.pro.store_donor',
   ];
 
   /// Bảng `meta` của CSDL: con trỏ kéo, tài khoản đã gắn, ghim danh tính, hồ sơ người dùng.

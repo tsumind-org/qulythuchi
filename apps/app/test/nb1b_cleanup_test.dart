@@ -41,6 +41,8 @@ const legacyPrefs = <String, Object>{
   'autoImport.email': true,
   'autoImport.emailWallet': 'w1',
   'tsu.pro_notice.last_shown': '1',
+  'qt.pro.badge_display': 'both',
+  'qt.pro.store_donor': true,
   // Không thuộc danh sách dọn - phải còn.
   'locale': 'vi',
   'tsu.licenses': '[]',

@@ -57,10 +57,8 @@ TIỀN LÀ CHUYỆN RIÊNG
 • Không quảng cáo, không công cụ phân tích hành vi, không thu thập dữ liệu.
 • Mã nguồn mở AGPL-3.0: ai cũng kiểm được cách mã hóa.
 
-TSUMIND PRO (TÙY CHỌN)
-Mọi tính năng đều miễn phí. TsuMIND Pro là cách ủng hộ tác giả duy trì ứng dụng mã nguồn mở, kèm huy hiệu Pro trên thiết bị (ẩn/hiện được): gói 1 năm, KHÔNG tự gia hạn, không cần tài khoản. Hết hạn vẫn giữ mọi tính năng và dữ liệu.
-
-Bạn cũng có thể ủng hộ nhà phát triển bằng một khoản tùy chọn trong app.
+MIỄN PHÍ
+Mọi tính năng đều miễn phí, không có gói trả phí và không có giao dịch mua trong app.
 
 Chính sách quyền riêng tư: https://qulythuchi.tsumind.com/privacy/
 ```
@@ -113,7 +111,7 @@ Security and privacy: https://qulythuchi.tsumind.com/bao-mat
 | Dữ liệu tài chính | Chỉ nằm trên thiết bị, CSDL mã hóa (SQLCipher); sao lưu là tệp mã hóa người dùng tự giữ | ADR-0025, ADR-0002, `privacy.astro` |
 | Máy chủ giữ ở dạng đọc được | Không: bản mới không gửi dữ liệu nào. Máy chủ đồng bộ cũ chỉ phục vụ bản trước NB1b-2, đóng có nhật ký xoá ở NB1d | ADR-0025, `bao-mat.astro` |
 | Email chuyển tiếp | Đã gỡ ở NB1b-2 | ADR-0025 |
-| Mua hàng | Google Play Billing: `tsudev_pro` (gói trả trước `nam`), `ung_ho_20k/50k/100k/200k` <!-- TMNC-EXCEPTION: ID sản phẩm Play --> - xác minh trên thiết bị; ngoài cửa hàng: giấy phép `.tsulic` | `apps/app/lib/pro/purchases.dart`, ADR-0008 bộ quy ước |
+| Mua hàng | Không có (ADR-0028) | `apps/app/pubspec.yaml` không có `in_app_purchase` |
 | Quyền Android | `INTERNET` + `ACCESS_WIFI_STATE` + `CHANGE_WIFI_MULTICAST_STATE` CHỈ cho đồng bộ mạng nội bộ (NB1c-2, ADR-0027; `datatransport` của ML Kit bị gỡ); `USE_BIOMETRIC`, `RECORD_AUDIO` (ghi bằng giọng nói, chỉ xin khi bấm "Nói"), `RECEIVE_BOOT_COMPLETED` (nhắc hóa đơn), dịch vụ `BIND_NOTIFICATION_LISTENER_SERVICE` (người dùng tự bật, chỉ app ngân hàng đã chọn) | `AndroidManifest.xml` |
 | Máy ảnh | Không xin quyền CAMERA; quét hóa đơn/QR qua `image_picker` (app máy ảnh hệ thống) + Google ML Kit trên máy | `pubspec.yaml`, `bao-mat.astro` |
 | SDK bên thứ ba gửi dữ liệu | Không: Google ML Kit đóng gói sẵn, bản Android không có quyền Internet nên không gửi được số liệu (NB1b-3); nhận dạng giọng nói dùng dịch vụ của hệ điều hành khi máy không có gói ngoại tuyến, app hỏi trước mỗi lần và không nhận âm thanh; nút VietQR.io đã gỡ (NB1b-3) | `privacy.astro` |

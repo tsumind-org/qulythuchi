@@ -21,7 +21,6 @@ class MorePage extends StatelessWidget {
       (Icons.luggage_outlined, l.moreEvents, '/more/events'),
       (Icons.category_outlined, l.navCategories, '/more/categories'),
       (Icons.currency_exchange, l.moreRates, '/more/rates'),
-      (Icons.workspace_premium_outlined, l.proMenu, '/more/pro'),
       (Icons.auto_awesome_outlined, l.moreAutoImport, '/more/auto-import'),
       (Icons.import_export, l.dataTitle, '/more/data'),
       (Icons.settings_outlined, l.navSettings, '/more/settings'),

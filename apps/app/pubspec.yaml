@@ -60,7 +60,7 @@ dependencies:
   speech_to_text: ^7.5.0
   mobile_scanner: ^7.5.0
   qr: ^3.0.2
-  # Huy hiệu, giấy phép .tsulic, nhắc gia hạn dùng chung của hệ TsuMIND (PRODUCT_POLICY 4.2, 7.4, 7.6) - ghim tag.
+  # Thành phần giao diện dùng chung của hệ TsuMIND (thanh điều hướng, màn Đồng bộ thiết bị) - ghim tag.
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
@@ -71,9 +71,6 @@ dependencies:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
       ref: 024666b094362d22bee8eac497a740be3ce79b94 # v0.17.0
       path: packages/tsumind_ui_link
-  # Google Play Billing (chỉ bản TSU_CHANNEL=play): tsudev_pro/nam + ung_ho_* - kiểm trên thiết bị (ADR-0008). TMNC-EXCEPTION: ID sản phẩm Play
-  in_app_purchase: ^3.2.3
-  in_app_purchase_android: ^0.5.5
   pdfrx: 3.2.0
   # Sao lưu .tsubak (LOCAL_SYNC 9, quy tắc L7: không tự viết mật mã sao lưu) + đồng bộ LAN (NB1c-2). Ghim commit của
   # thẻ v0.13.1 (phiếu TL2, LO-0021). Không có trên web (FFI) - chỉ import qua lib/backup/tsubak_backend_io.dart.

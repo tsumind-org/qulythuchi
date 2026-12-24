@@ -1,5 +1,7 @@
 # ADR-0016: Pro + Ủng hộ - đồng bộ/sao lưu đám mây là Pro, quyền lợi kiểm ở máy chủ theo tsudev.com
 
+> **Bị thay bởi ADR-0028 (24/12/2026)**: gỡ gói Pro và mọi lối ủng hộ.
+
 - **Trạng thái**: ĐÃ CHẤP NHẬN (20/11/2026) - tsudev-standards v3.9.0/v3.9.1 (PRO-A) đã phát hành, tsudev PRO-B bước
   B1 đã gộp. Phần máy chủ đã làm (mục 4); phần app chờ gói Flutter dùng chung `tsudev_ui` (PRO-C2).
 - **Ngày**: 19/11/2026

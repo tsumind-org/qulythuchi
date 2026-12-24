@@ -32,6 +32,8 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
 
 ## [Chưa phát hành]
 
+- Gỡ gói Pro, Google Play Billing, giấy phép `.tsulic` và mọi lối ủng hộ. Mọi tính năng vẫn miễn phí (ADR-0028).
+
 ### Thêm
 - **Xuất báo lỗi ra tệp** (Cài đặt › Giới thiệu, và màn lỗi khởi động): tệp chẩn đoán trên máy chỉ gồm phiên bản, hệ điều
   hành, loại lỗi và vết ngăn xếp (che thư mục người dùng), không thông điệp lỗi hay dữ liệu thu chi. Bạn xem, lưu hoặc sao

@@ -1,5 +1,7 @@
 # ADR-0018: TsuDEV Pro kỳ 1 năm không tự gia hạn - xoá bản mã vì hết Pro CÓ XÁC MINH qua kênh trạng thái
 
+> **Bị thay bởi ADR-0028 (24/12/2026)**: gỡ gói Pro và mọi lối ủng hộ.
+
 - **Trạng thái**: ĐÃ CHẤP NHẬN (20/11/2026) - phần máy chủ. Phần app (nhắc gia hạn 7 ngày, báo hết kỳ, màn mua chỉ gói
   1 năm) làm cùng app T7 khi có `tsudev_ui` v0.2.0.
 - **Ngày**: 20/11/2026
