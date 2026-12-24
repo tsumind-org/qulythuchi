@@ -58,6 +58,7 @@ function kiemTra(tep, html) {
     chu = chu.replace(/<(pre|script|style)\b[\s\S]*?<\/\1[^>]*>/gi, ' ').replace(/<[^>]*>/g, ' ');
   }
   if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
+  if (/(?:href|content)="[^"]*\/\/github\.com/i.test(html)) loi.push(`${ten}: còn liên kết tới github.com (HD-0248)`);
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) lienKet.push([ten, m[1]]);
 }
 duyet(dist);
@@ -80,8 +81,12 @@ if (!/^Policy: https:\/\/qulythuchi\.tsumind\.com\/security\/$/m.test(stxt)) loi
 const trangSec = existsSync(join(dist, 'security/index.html')) ? readFileSync(join(dist, 'security/index.html'), 'utf8') : '';
 if (!trangSec.includes('Báo lỗ hổng') || !trangSec.includes('Kiểm chứng')) loi.push('security/index.html: thiếu mục Báo lỗ hổng hoặc bảng Kiểm chứng');
 const DONG = ['/auth/', '/api/', '/app/']; // /app/ gom riêng (gom-app.mjs), có thể vắng khi CI chỉ kiểm site
+// Tệp cài đi qua /tai/ (public/_redirects chuyển tiếp), không có tệp thật trong dist.
+const coTai = readFileSync(join(dist, '_redirects'), 'utf8').split('\n').some((d) => d.startsWith('/tai/:the/:tep '));
+if (!coTai) loi.push('_redirects: thiếu luật /tai/:the/:tep');
 for (const [ten, duong] of lienKet) {
   if (DONG.some((d) => duong.startsWith(d))) continue;
+  if (coTai && /^\/tai\/v[\d.]+(?:-[a-z]+\.\d+)?\/(?:qulythuchi_[\w.-]+|SHA256SUMS\.txt)$/.test(duong)) continue;
   const dich = join(dist, duong);
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết gãy ${duong}`);
 }

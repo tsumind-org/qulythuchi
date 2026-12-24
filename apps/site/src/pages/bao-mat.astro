@@ -1,6 +1,5 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { REPO_URL } from '../lib/site';
 ---
 <Trang tieuDe="Bảo mật và quyền riêng tư" moTa="Quly Thu Chi mã hóa dữ liệu tài chính ngay trên thiết bị, không tài khoản, không máy chủ: cách mã hóa, quyền app xin và cách xóa dữ liệu của bản cũ." duongDan="/bao-mat/">
   <div class="khung van-ban">
@@ -78,12 +77,9 @@ import { REPO_URL } from '../lib/site';
       bằng khóa của bạn.</p>
 
     <h2>Báo lỗ hổng bảo mật</h2>
-    <p>Vui lòng báo riêng qua <a href="mailto:security@tsumind.com">security@tsumind.com</a> hoặc
-      <a href={`${REPO_URL}/security/advisories/new`} target="_blank" rel="noopener noreferrer">GitHub
-      Security Advisories</a>, không mở issue công khai. Bằng chứng tin cậy tự kiểm được (điểm bảo mật, chữ ký bản tải
-      về): <a href="/security/">Bảo mật và tin cậy</a>. Chi tiết trong
-      <a href={`${REPO_URL}/blob/main/SECURITY.md`} target="_blank" rel="noopener noreferrer">SECURITY.md</a> và
-      <a href="/.well-known/security.txt">security.txt</a>. Mô hình mối đe dọa đầy đủ:
-      <a href={`${REPO_URL}/blob/main/docs/THREAT_MODEL.md`} target="_blank" rel="noopener noreferrer">THREAT_MODEL.md</a>.</p>
+    <p>Vui lòng báo riêng qua <a href="mailto:security@tsumind.com">security@tsumind.com</a>,
+      không đăng công khai. Bằng chứng tin cậy tự kiểm được (điểm bảo mật, chữ ký bản tải
+      về): <a href="/security/">Bảo mật và tin cậy</a>. Xem thêm
+      <a href="/.well-known/security.txt">security.txt</a>.</p>
   </div>
 </Trang>

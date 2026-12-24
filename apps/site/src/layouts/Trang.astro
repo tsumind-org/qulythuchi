@@ -6,7 +6,7 @@ import '../../../../.standards/tokens/tokens.css';
 import '../../../../.standards/tokens/products.css';
 import '../styles/site.css';
 import CotTangTruong from '../components/CotTangTruong.astro';
-import { ECOSYSTEM_HOME, REPO_URL, SAN_PHAM, SITE } from '../lib/site';
+import { ECOSYSTEM_HOME, EMAIL_LIEN_HE, SAN_PHAM, SITE } from '../lib/site';
 
 interface Props {
   tieuDe?: string;
@@ -92,7 +92,6 @@ const FONT_MAN_DAU = [
           </ul>
         </nav>
         <div class="dau-trang__nut">
-          <a class="nut nut--phu nut--nho" href={REPO_URL} target="_blank" rel="noopener noreferrer">Mã nguồn</a>
           <a class="nut nut--chinh nut--nho" href="/app/">Mở bản web</a>
         </div>
       </div>
@@ -110,7 +109,7 @@ const FONT_MAN_DAU = [
               <span>TsuMIND</span>
             </a>
             <p>Quly Thu Chi là app quản lý thu chi cá nhân của hệ sinh thái TsuMIND, dữ liệu mã hóa và chỉ ở trên máy, mã nguồn mở theo
-              <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">giấy phép AGPL-3.0</a>.</p>
+              giấy phép AGPL-3.0. Cần mã nguồn, viết thư tới <a href={`mailto:${EMAIL_LIEN_HE}`}>{EMAIL_LIEN_HE}</a>.</p>
           </div>
           <nav aria-label="Hệ sinh thái TsuMIND">
             <ul class="chan-trang__lien-ket">
@@ -125,7 +124,7 @@ const FONT_MAN_DAU = [
               <li><a href="/bao-mat/">Bảo mật và quyền riêng tư</a></li>
               <li><a href="/security/">Bảo mật và tin cậy</a></li>
               <li><a href="/app/">Mở bản web</a></li>
-              <li><a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">Báo lỗi, góp ý</a></li>
+              <li><a href={`mailto:${EMAIL_LIEN_HE}`}>Báo lỗi, góp ý</a></li>
             </ul>
           </nav>
         </div>
