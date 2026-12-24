@@ -1,7 +1,6 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { ECOSYSTEM_HOME, REPO_URL } from '../lib/site';
-const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
+import { EMAIL_LIEN_HE } from '../lib/site';
 ---
 <Trang tieuDe="Chính sách quyền riêng tư" moTa="Quly Thu Chi không thu thập dữ liệu: sổ thu chi chỉ nằm trên thiết bị của bạn, không tài khoản, không quảng cáo, không phân tích, không báo lỗi qua mạng." duongDan="/privacy/">
   <div class="khung van-ban">
@@ -55,7 +54,7 @@ const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
     <h2>Báo lỗi</h2>
     <p>App không tự gửi báo lỗi. Khi cần, mở <em>Cài đặt › Xuất báo lỗi ra tệp</em>: tệp chỉ gồm phiên bản app, hệ điều
       hành, loại lỗi và vết ngăn xếp, không có số tiền, ghi chú, tên ví, mật khẩu hay định danh máy. Bạn xem nội dung rồi
-      tự gửi qua email hoặc <a href={`${REPO_URL}/issues`} {...ngoai}>GitHub Issues</a> nếu muốn.</p>
+      tự gửi tới <a href={`mailto:${EMAIL_LIEN_HE}`}>{EMAIL_LIEN_HE}</a> nếu muốn.</p>
 
     <h2 id="dong-bo-cu">Đồng bộ qua máy chủ trước đây (đang đóng)</h2>
     <p>Các phiên bản tới <code>26.12.0502-beta.1</code> có đồng bộ tùy chọn qua máy chủ <code>qulythuchi.tsumind.com</code>
@@ -67,8 +66,6 @@ const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
     <h2>Quyền của bạn và liên hệ</h2>
     <p>Dữ liệu nằm trên thiết bị nên bạn tự xem, xuất (CSV, XLSX, PDF) và xóa được bất cứ lúc nào (Android: gỡ app là xóa
       dữ liệu app trên máy đó). Câu hỏi về quyền riêng tư: <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>. Bảo mật kỹ
-      thuật: <a href="/bao-mat/">Bảo mật và quyền riêng tư</a>. Chính sách này đổi thì ngày cập nhật ở đầu trang đổi theo
-      và lịch sử thay đổi nằm công khai trong
-      <a href={`${REPO_URL}/commits/main/apps/site/src/pages/privacy.astro`} {...ngoai}>kho mã nguồn</a>.</p>
+      thuật: <a href="/bao-mat/">Bảo mật và quyền riêng tư</a>. Chính sách này đổi thì ngày cập nhật ở đầu trang đổi theo.</p>
   </div>
 </Trang>

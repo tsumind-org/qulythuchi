@@ -36,14 +36,6 @@
     },
     {
       "ma": "E3",
-      "ten": "Bản phát hành 26.11.2403-beta.1: SHA-256 ký Sigstore, chứng thực build, SBOM",
-      "ket_qua": "Có SHA256SUMS.txt ký bằng Sigstore (cosign, không khóa riêng), chứng thực nguồn gốc build của GitHub Actions và SBOM SPDX",
-      "lien_ket": "https://github.com/tsumind-org/qulythuchi/releases/tag/v26.11.2403-beta.1",
-      "ngay_do": "2026-11-24",
-      "ghi_chu": "Cách tự kiểm ở mục \"Tự kiểm bản tải về\" bên dưới."
-    },
-    {
-      "ma": "E3",
       "ten": "VirusTotal - bản Windows 26.11.2403-beta.1",
       "ket_qua": "0/73 engine gắn cờ",
       "lien_ket": "https://www.virustotal.com/gui/file/b4d5eb1c724b9c0a30557b38c2214c6c84d284dc8ab27d9267d3a2300223dcb7",
@@ -70,20 +62,13 @@
       "ket_qua": "0/73 engine gắn cờ",
       "lien_ket": "https://www.virustotal.com/gui/file/e0923b0bc9793852e707dab734c9b98aa70169e35d53ee2e13e946e7f8cbeb34",
       "ngay_do": "2026-11-24"
-    },
-    {
-      "ma": "E10",
-      "ten": "Báo lỗ hổng riêng tư trên GitHub",
-      "ket_qua": "Đang bật; có chính sách SECURITY.md",
-      "lien_ket": "https://github.com/tsumind-org/qulythuchi/security",
-      "ngay_do": "2026-11-25"
     }
   ],
   "chua_co": [
     {
       "ma": "E8",
       "ten": "Chữ ký số Authenticode cho bản Windows (SignPath Foundation)",
-      "ly_do": "Chưa có: SignPath Foundation (ký mã miễn phí cho dự án mã nguồn mở) đã từ chối hệ TsuMIND ngày 12/11/2026 vì dự án chưa đủ tín hiệu cộng đồng công khai; chứng thư thương mại tốn phí, trái nguyên tắc chi phí 0 đồng. Bản Windows hiện là gói zip chưa ký Authenticode, nên Windows SmartScreen có thể cảnh báo. Thay vào đó: SHA-256 ký Sigstore, chứng thực build và kết quả VirusTotal ở trên."
+      "ly_do": "Chưa có: SignPath Foundation (ký mã miễn phí cho dự án mã nguồn mở) đã từ chối hệ TsuMIND ngày 12/11/2026 vì dự án chưa đủ tín hiệu cộng đồng công khai; chứng thư thương mại tốn phí, trái nguyên tắc chi phí 0 đồng. Bản Windows hiện là gói zip chưa ký Authenticode, nên Windows SmartScreen có thể cảnh báo. Thay vào đó: mã băm SHA-256 kèm mỗi bản và kết quả VirusTotal ở trên."
     },
     {
       "ma": "E7",

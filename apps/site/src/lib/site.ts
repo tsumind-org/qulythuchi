@@ -4,4 +4,8 @@ const ECOSYSTEM_DOMAIN = 'tsumind.com';
 export const ECOSYSTEM_HOME = `https://${ECOSYSTEM_DOMAIN}`;
 export const SITE = 'https://qulythuchi.tsumind.com';
 export const SAN_PHAM = 'Quly Thu Chi';
-export const REPO_URL = 'https://github.com/tsumind-org/qulythuchi';
+/** Thư nhận góp ý, báo lỗi, yêu cầu mã nguồn (AGPL). */
+export const EMAIL_LIEN_HE = 'contact@tsumind.com';
+/** Bản đang cho tải. Tệp cài đi qua /tai/ (public/_redirects); phát hành bản mới thì sửa một dòng này. */
+export const PHIEN_BAN = '26.12.0502-beta.1';
+export const tepTai = (ten: string) => `/tai/v${PHIEN_BAN}/${ten}`;
