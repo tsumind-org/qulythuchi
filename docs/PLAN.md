@@ -148,7 +148,7 @@ Nghiệm thu: test app/lõi xanh; `grep` không còn host máy chủ trong `apps
 
 ## Phase NB1r - ⏰ Phát hành bản NB1b (chủ dự án ủy quyền chọn thời điểm 05/12/2026)
 
-- [ ] GitHub Releases (kênh trực tiếp, beta): cắt thẻ beta từ `main` sau khi gộp PR #127, **không sớm hơn 12/12/2026** (7 ngày sau
+- [x] (24/12/2026, `v26.12.2401-beta.1`) GitHub Releases (kênh trực tiếp, beta): cắt thẻ beta từ `main` sau khi gộp PR #127, **không sớm hơn 12/12/2026** (7 ngày sau
       `v26.12.0502-beta.1` để người dùng đồng bộ kịp "Kéo về và sao lưu"); ghi số phiên bản vào phiếu con HD-0027.qulythuchi mục 7
       + nhắn phiên tsumind (điều kiện 1 của 301 `/oidc`, `/api`).
 - [ ] Phần Google Play: chuyển sang Phase `PC1 - ⏰ Play Console (sau 25/12/2026)` ngay dưới.
