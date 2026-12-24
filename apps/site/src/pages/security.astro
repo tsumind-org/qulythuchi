@@ -8,7 +8,7 @@ import { BANG_CHUNG, CAP_NHAT, CHUA_CO, ngayVn } from '../lib/tin-cay';
 const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
 const BAN = `qulythuchi_${PHIEN_BAN}_windows-x64-portable.zip`;
 ---
-<Trang tieuDe="Bảo mật và tin cậy" moTa="Bằng chứng tin cậy của Quly Thu Chi mà bạn tự kiểm được: Best Practices, Observatory, VirusTotal, mã băm bản tải về và cách báo lỗ hổng." duongDan="/security/">
+<Trang tieuDe="Bảo mật và tin cậy" moTa="Bằng chứng tin cậy của Quly Thu Chi mà bạn tự kiểm được: Best Practices, Scorecard, Observatory, VirusTotal, mã băm bản tải về và cách báo lỗ hổng." duongDan="/security/">
   <article class="khung van-ban">
     <h1>Bảo mật và tin cậy</h1>
     <p>Trang này chỉ liệt kê những gì bạn tự kiểm được: mỗi mục có liên kết tới trang kết quả do bên thứ ba lưu trữ
@@ -32,7 +32,7 @@ const BAN = `qulythuchi_${PHIEN_BAN}_windows-x64-portable.zip`;
               <th scope="row">{b.ten}{b.ghi_chu && <p class="bang__ghi-chu">{b.ghi_chu}</p>}</th>
               <td data-nhan="Kết quả">{b.ket_qua}</td>
               <td data-nhan="Ngày đo">{ngayVn(b.ngay_do)}</td>
-              <td><a href={b.lien_ket} {...ngoai} aria-label={`Kiểm chứng ${b.ten} (mở trang bên thứ ba)`}>Kiểm chứng ↗</a></td>
+              <td>{b.lien_ket ? <a href={b.lien_ket} {...ngoai} aria-label={`Kiểm chứng ${b.ten} (mở trang bên thứ ba)`}>Kiểm chứng ↗</a> : 'Không kèm liên kết'}</td>
             </tr>
           ))}
         </tbody>
