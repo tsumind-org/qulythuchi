@@ -37,4 +37,8 @@ for (const c of duLieu.chua_co) {
 
 /** "2026-11-25" -> "25/11/2026" (quy ước ngày DD/MM/YYYY của website). */
 export const ngayVn = (iso: string): string => iso.split('-').reverse().join('/');
-export const { cap_nhat: CAP_NHAT, bang_chung: BANG_CHUNG, chua_co: CHUA_CO } = duLieu;
+// Website không dẫn tới GitHub, kể cả địa chỉ nằm trong tham số (vd. scorecard.dev): PRODUCT_POLICY 3.10. Vẫn hiện đủ mục và điểm, chỉ bỏ liên kết.
+const quaGithub = (url?: string): boolean => /github(usercontent)?\.com/i.test(decodeURIComponent(url ?? ''));
+export const CAP_NHAT = duLieu.cap_nhat;
+export const BANG_CHUNG = duLieu.bang_chung.map((b) => ({ ...b, lien_ket: quaGithub(b.lien_ket) ? undefined : b.lien_ket }));
+export const CHUA_CO = duLieu.chua_co.map((c) => (quaGithub(c.lien_ket) ? { ...c, lien_ket: undefined } : c));
