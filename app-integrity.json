@@ -2,8 +2,7 @@
   "v": 1,
   "product": "qulythuchi",
   "channels": [
-    "github",
-    "play"
+    "github"
   ],
   "platforms": [
     "windows",
