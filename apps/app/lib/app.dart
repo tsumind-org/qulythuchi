@@ -10,7 +10,6 @@ import 'package:go_router/go_router.dart';
 
 import 'domain/txn_filter.dart';
 import 'l10n/app_localizations.dart';
-import 'pro/pro_controller.dart';
 import 'services/reminders.dart';
 import 'state/auto_import_controller.dart';
 import 'state/capture_providers.dart';
@@ -34,8 +33,6 @@ import 'ui/payment/qr_pay_page.dart';
 import 'ui/plan/budget_form_page.dart';
 import 'ui/plan/goal_form_page.dart';
 import 'ui/plan/plan_page.dart';
-import 'ui/pro/pro_page.dart';
-import 'ui/pro/pro_prompts.dart';
 import 'ui/rates/rates_page.dart';
 import 'ui/recurring/recurring_form_page.dart';
 import 'ui/recurring/recurring_page.dart';
@@ -80,7 +77,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/welcome', builder: (_, _) => const OnboardingFlow()),
       GoRoute(path: '/lock', builder: (_, _) => const LockPage()),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => ProPromptHost(child: AppShell(shell: shell)),
+        builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
           StatefulShellBranch(
             routes: [GoRoute(path: '/overview', builder: (_, _) => const OverviewPage())],
@@ -154,7 +151,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(path: 'categories', builder: (_, _) => const CategoriesPage()),
                   GoRoute(path: 'settings', builder: (_, _) => const SettingsPage()),
-                  GoRoute(path: 'pro', builder: (_, _) => const ProPage()),
                   GoRoute(path: 'rates', builder: (_, _) => const RatesPage()),
                   GoRoute(path: 'reports', builder: (_, _) => const ReportsPage()),
                   GoRoute(path: 'data', builder: (_, _) => const DataPage()),
@@ -241,8 +237,6 @@ class _QulyAppState extends ConsumerState<QulyApp> {
       onShow: _onShow,
       onResume: () {
         _onShow();
-        // Quay lại app: làm mới quyền lợi ⇒ màn chính hỏi nhắc gia hạn (7.6 tự lọc "lần mở mới" ≥ 30 phút).
-        unawaited(ref.read(proProvider.notifier).refresh());
         unawaited(ref.read(autoImportProvider.notifier).pull());
         setState(() => _obscured = false);
       },
@@ -296,9 +290,6 @@ class _QulyAppState extends ConsumerState<QulyApp> {
     final settings = ref.watch(settingsProvider);
     final router = ref.watch(routerProvider);
     ref.listen(ledgerProvider, (_, _) => _syncReminders());
-    // Quyền lợi Pro + bộ điều khiển nhắc gia hạn sống suốt tiến trình (một controller, nối vòng đời app).
-    ref.listen(proProvider, (_, _) {});
-    ref.listen(proRenewalControllerProvider, (_, _) {});
     // Bộ tự nhập (thông báo ngân hàng) tự lấy hàng chờ khi mở khóa.
     ref.listen(autoImportProvider, (_, _) {});
     ref.listen(settingsProvider.select((s) => s.billReminders), (_, _) => _syncReminders());

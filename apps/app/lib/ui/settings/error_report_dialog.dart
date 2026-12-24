@@ -6,9 +6,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../config/dist_channel.dart';
 import '../../diagnostics/error_log.dart';
 import '../../diagnostics/os_info.dart';
-import '../../pro/channel.dart';
 import '../data/data_page.dart' show fileStamp, saveBytes;
 import '../widgets/common.dart';
 import 'settings_page.dart' show appVersion;

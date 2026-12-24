@@ -166,7 +166,8 @@ Bảng điền: `docs/store/google-play.md` mục "Đợt Play Console 26/12/202
       (0 yêu cầu ngoài E1-E5); cập nhật lại bảng từ mã của đúng thẻ đó + đọc trang trợ giúp Google, điền "Ngày đối chiếu chính sách".
 - [ ] Bước 1: báo trước 👤 (thẻ, danh sách thay đổi, thời lượng), chờ 👤 sẵn sàng.
 - [ ] Bước 3-4: mở trình duyệt hồ sơ riêng, 👤 tự đăng nhập; tạo ứng dụng mới `com.tsumind.qulythuchi` (B8, giữ app cũ tới TM11), điền
-      theo bảng, đọc lại từng màn. Gồm TM7b: sản phẩm `tsudev_pro` tên "TsuMIND Pro" + email Liên hệ/IARC `contact@tsumind.com`.
+      theo bảng, đọc lại từng màn. Không tạo sản phẩm bán hàng (ADR-0028); email Liên hệ/IARC `contact@tsumind.com`. Ứng dụng cũ: ngừng bán
+      gói Pro và các sản phẩm ủng hộ.
 - [ ] Bước 5: trước "Gửi để xem xét"/"Phát hành"/giá-sản phẩm/tuyên bố pháp lý ⇒ tóm tắt, chờ 👤 đồng ý bằng một câu rõ ràng.
 - [ ] Bước 6: `logs/store/google-play.md` (ngày, giá trị đã khai, mã bản, trạng thái duyệt) + STATE; bị từ chối ⇒ chép nguyên văn,
       sửa, AKB `issue` tag `store-submission` + phiếu `KN` cho bộ quy ước.

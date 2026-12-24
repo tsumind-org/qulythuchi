@@ -3,7 +3,7 @@ import 'package:tsumind_ui/tsumind_ui.dart' show removeLegacyLocalKeys;
 
 import '../data/key_storage.dart';
 import '../data/record_store.dart';
-import '../pro/prefs_store.dart';
+import 'prefs_store.dart';
 
 /// NB1b-2 (ADR-0025): xoá dấu vết đăng nhập/đồng bộ máy chủ ở lần chạy đầu của bản đã gỡ đồng bộ.
 ///
@@ -32,6 +32,18 @@ abstract final class LegacyServerCleanup {
     'vietqrBankApp',
   ];
 
+  /// Cờ riêng cho đợt gỡ Pro (ADR-0028): máy đã chạy bản có NB1b mang sẵn [doneFlag] nên không dùng chung được.
+  static const proDoneFlag = 'qt.adr0028.cleaned';
+
+  /// Mốc nhắc gia hạn và lựa chọn huy hiệu của gói Pro đã gỡ. `tsu.licenses` để yên: giấy phép người dùng nhập, không
+  /// app nào tự xoá.
+  static const proPrefsKeys = [
+    'tsu.pro_expired.notified_until',
+    'tsu.pro_renewal.seen_pro_until',
+    'qt.pro.badge_display',
+    'qt.pro.store_donor',
+  ];
+
   /// Bảng `meta` của CSDL: con trỏ kéo, tài khoản đã gắn, ghim danh tính, hồ sơ người dùng.
   static const metaKeys = ['sync.cursor', 'sync.maxRev', 'sync.user', 'sync.idPin', 'sync.profile'];
 
@@ -41,7 +53,8 @@ abstract final class LegacyServerCleanup {
     required KeyStorage keys,
     required RecordStore store,
   }) async {
-    if (prefs.getBool(doneFlag) ?? false) return true;
+    final proOk = await _cleanPro(prefs);
+    if (prefs.getBool(doneFlag) ?? false) return proOk;
     var ok = true;
     Future<void> step(Future<void> Function() f) async {
       try {
@@ -71,6 +84,18 @@ abstract final class LegacyServerCleanup {
       }
     });
     if (ok) await step(() => prefs.setBool(doneFlag, true));
-    return ok && (prefs.getBool(doneFlag) ?? false);
+    return ok && proOk && (prefs.getBool(doneFlag) ?? false);
+  }
+
+  static Future<bool> _cleanPro(SharedPreferences prefs) async {
+    if (prefs.getBool(proDoneFlag) ?? false) return true;
+    try {
+      for (final k in proPrefsKeys) {
+        await prefs.remove(k);
+      }
+      return await prefs.setBool(proDoneFlag, true);
+    } on Object {
+      return false; // thử lại lần mở sau
+    }
   }
 }

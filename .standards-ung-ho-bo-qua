@@ -1,0 +1,9 @@
+packages/core/lib/src/crypto/bip39_english.dart :: 'donate',  # từ trong danh sách BIP-39 chuẩn, không phải lời kêu gọi
+apps/app/lib/domain/default_categories.dart :: 'Gifts & donations'  # danh mục chi tiêu của người dùng
+services/sync-api/scripts/thu-b2-play.mjs :: 'ung_ho_20k'  # mã sản phẩm Play cũ, máy chủ đóng ở Phase NB1d
+services/sync-api/src/pro/play.ts :: 'ung_ho_20k'  # mã sản phẩm Play cũ, máy chủ đóng ở Phase NB1d
+docs/store/IDENTITY.md :: optional tip in the app  # bản mô tả en cũ đang hiện trên Play, gỡ ở đợt 26/12/2026
+docs/store/google-play.md :: ung_ho_  # hồ sơ lịch sử của ứng dụng cũ trên Play
+docs/store/google-play.md :: Nhật ký mua hàng  # hồ sơ lịch sử của ứng dụng cũ trên Play
+docs/store/google-play.md :: Hộp thoại Play phải ghi  # hồ sơ lịch sử của ứng dụng cũ trên Play
+docs/store/google-play.md :: đơn thử. Lặp với  # hồ sơ lịch sử của ứng dụng cũ trên Play
