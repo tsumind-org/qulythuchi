@@ -45,9 +45,6 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
   thành viên ví chung. Mọi dữ liệu đã có trên máy giữ nguyên; ví chung cũ trở thành ví của máy này (giữ khoá, ghi được).
   Lần mở đầu tiên của bản này xoá mã đăng nhập, mã cài đặt và trạng thái đồng bộ cũ khỏi máy. Màn chào chỉ còn "Bắt đầu"
   và "Khôi phục từ tệp sao lưu".
-- **TsuMIND Pro trên thiết bị**: bản Google Play mua và kiểm gói Pro ngay bằng Google Play (không cần tài khoản); bản ngoài
-  cửa hàng nhập giấy phép `.tsulic` bằng chọn tệp, dán mã hoặc quét QR (bật khi có khoá kiểm giấy phép chính thức). Ẩn/hiện
-  huy hiệu ở màn Pro. Trang Pro/Ủng hộ chuyển sang `tsumind.com`.
 
 ### Gỡ
 - Thẻ "Đồng bộ qua máy chủ sắp ngừng" (bản 26.12.0502-beta.1), "Quét để đăng nhập", thông báo xoá bản sao đám mây.
