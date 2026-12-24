@@ -189,6 +189,8 @@ jobs:
         working-directory: apps/app
         run: |
           set -euo pipefail
+          # AGP 9.3 lint gọi API Java 21 (List.removeLast): JDK 17 làm bản release dựng lỗi.
+          export JAVA_HOME="$JAVA_HOME_21_X64"
           flutter pub get
           flutter gen-l10n
           flutter build apk --release --dart-define=TSU_CHANNEL=direct

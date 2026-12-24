@@ -130,6 +130,8 @@ jobs:
           trap 'rm -f android/key.properties "$RUNNER_TEMP/apk.jks"' EXIT
           echo "$KS" | base64 -d > "$RUNNER_TEMP/apk.jks"
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/apk.jks" "$KS_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/key.properties
+          # AGP 9.3 lint gọi API Java 21 (List.removeLast): JDK 17 làm bản release dựng lỗi.
+          export JAVA_HOME="$JAVA_HOME_21_X64"
           flutter pub get && flutter gen-l10n
           flutter build apk --release --build-name="$BASE" --build-number="$CODE" \
             --dart-define=APP_VERSION="$V" --dart-define=TSU_CHANNEL=direct
@@ -155,6 +157,8 @@ jobs:
           trap 'rm -f android/key.properties "$RUNNER_TEMP/upload.jks"' EXIT
           echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/upload.jks" "$KS_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/key.properties
+          # AGP 9.3 lint gọi API Java 21 (List.removeLast): JDK 17 làm bản release dựng lỗi.
+          export JAVA_HOME="$JAVA_HOME_21_X64"
           flutter pub get && flutter gen-l10n
           flutter build appbundle --release --build-name="$BASE" --build-number="$CODE" \
             --dart-define=APP_VERSION="$V" --dart-define=TSU_CHANNEL=play
