@@ -32,6 +32,8 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
 
 ## [Chưa phát hành]
 
+## [26.12.2401-beta.1] - 24/12/2026
+
 - Website: tệp cài tải thẳng từ `qulythuchi.tsumind.com/tai/`, không còn liên kết GitHub.
 - Gỡ gói Pro, Google Play Billing, giấy phép `.tsulic` và mọi lối ủng hộ. Mọi tính năng vẫn miễn phí (ADR-0028).
 
