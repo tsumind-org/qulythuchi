@@ -74,11 +74,13 @@ Token nằm trong secret `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` của 
 → production. **Đường dự phòng** (GitHub Actions sự cố) là script trên máy dưới đây.
 
 Chạy `./scripts/deploy.sh` ở gốc repo: dựng web, kiểm token đủ quyền (chỉ đọc), áp migration D1, `wrangler deploy`,
-gắn thẻ `deploy-YYYY.MM.DD.N`. `./scripts/deploy.sh --kiem` chỉ kiểm token. Script dùng **token của dự án**, không dùng
-phiên OAuth chung của wrangler trên máy; `account_id` ghim trong `services/sync-api/wrangler.jsonc` nên token/phiên của
+gắn thẻ `deploy-YYYY.MM.DD.N`. `./scripts/deploy.sh --kiem` chỉ kiểm token. Script lấy token từ bó `cloudflare-tsumind-workers`
+trong kho qua `tsu-kv` (ADR-0058 bộ quy ước), không đọc tệp trên máy, không dùng phiên OAuth chung của wrangler trên máy; `account_id` ghim trong `services/sync-api/wrangler.jsonc` nên token/phiên của
 tài khoản khác bị từ chối thay vì deploy nhầm.
 
-**Tạo token** (👤 chủ dự án, ~2 phút; agent không tự tạo token vì việc đó cần quyền "API Tokens Edit" - quyền cao nhất):
+Bó trong kho hết hạn: cập nhật kho, chạy `tsu-kv xac-minh cloudflare-tsumind-workers` thấy `sống`, rồi `./scripts/deploy.sh --kiem`.
+
+**Tạo token cho CI** (secret `CLOUDFLARE_API_TOKEN` của Environment `production`; không ghi ra tệp trên máy):
 
 1. <https://dash.cloudflare.com/profile/api-tokens> → **Create Token** → **Create Custom Token**.
 2. Tên: `qulythuchi-deploy-<YYYYMMDD>`. **Permissions** (chỉ chừng này):
@@ -90,19 +92,13 @@ tài khoản khác bị từ chối thay vì deploy nhầm.
 3. **Account Resources**: Include → chỉ tài khoản có `account_id` trong `wrangler.jsonc`. **Zone Resources**: Include →
    Specific zone → `tsumind.com` (+ zone tên miền cũ tới TM11 cho route host cũ).
 4. **TTL**: hạn 30-90 ngày (bảng hạn bí mật trong SECURITY_BASELINE). Tuỳ chọn: Client IP Address Filtering = IP mạng nhà.
-5. Ghi vào máy, KHÔNG dán vào chat/tệp trong repo - trong terminal WSL:
+5. Dán thẳng vào secret `CLOUDFLARE_API_TOKEN` của Environment `production`, KHÔNG dán vào chat hay tệp:
+   `gh secret set CLOUDFLARE_API_TOKEN --env production --repo tsumind-org/qulythuchi` (lệnh hỏi giá trị, không hiện ra màn hình).
 
-   ```bash
-   install -m 600 /dev/null ~/.config/tsumind/qulythuchi-cloudflare.env
-   read -rsp 'Token: ' T && printf 'CLOUDFLARE_API_TOKEN=%s\nCLOUDFLARE_ACCOUNT_ID=%s\n' "$T" '<account_id trong wrangler.jsonc>' \
-     > ~/.config/tsumind/qulythuchi-cloudflare.env; unset T
-   ./scripts/deploy.sh --kiem    # phải ĐẠT cả 3 dòng
-   ```
-
-6. Hết hạn/thu hồi: tạo token mới, ghi đè tệp như bước 5; xoá token cũ trên dashboard.
+6. Hết hạn/thu hồi: tạo token mới, đặt lại secret như bước 5, chạy lại workflow đạt rồi mới xoá token cũ trên dashboard.
 7. **Thêm zone cho token đang dùng** (vd. `tsumind.com`, phiếu TMD1): dashboard → API Tokens → token
    `qulythuchi-deploy-*` → **Edit** → Zone Resources: thêm `tsumind.com` → Continue → Update. Giá trị token KHÔNG đổi ⇒
-   không phải sửa tệp ở bước 5 hay secret `CLOUDFLARE_API_TOKEN` của CI. Kiểm (chỉ đọc):
+   không phải đặt lại secret của CI. Kiểm (chỉ đọc):
    `./scripts/deploy.sh --kiem` rồi GET `zones/<id tsumind.com>/workers/routes` phải `success: true`.
 
 **Tên miền (custom domain của Worker)**: khai trong `routes` của `services/sync-api/wrangler.jsonc`. `wrangler deploy`
