@@ -32,4 +32,4 @@ nền đặc `solidBg` bo góc cho icon của hệ điều hành (favicon, `.ico
 | `apps/app/assets/brand/` | `logo-qulythuchi-256.png` (giao diện Tối), `logo-qulythuchi-light-256.png` (giao diện Sáng, PDF xuất), `app-icon-256.png` (icon cửa sổ Linux), `logo-tsumind-128.png` (khối nhà làm) |
 | `assets/brand/app/` | Bộ đóng gói desktop: `qulythuchi.ico`, `qulythuchi.icns`, `linux/qulythuchi-<cỡ>.png` |
 
-URL logo công khai cho danh bạ tsumind.com/apps (mục 15.6): `https://qulythuchi.tsumind.com/brand/logo-qulythuchi.png`.
+URL logo công khai cho danh bạ tsumind.com/apps (mục 15.6): nền Tối `https://qulythuchi.tsumind.com/brand/logo-qulythuchi.png`, nền Sáng `https://qulythuchi.tsumind.com/brand/logo-qulythuchi-light.png`.
