@@ -8,13 +8,21 @@
     "windows",
     "android"
   ],
-  "update_gate": {},
+  "update_gate": {
+    "since": "26.12.2501",
+    "test": "apps/app/test/update_gate_test.dart",
+    "no_skip_test": {
+      "test": "apps/app/test/update_gate_test.dart",
+      "case": "có bản mới, chưa dưới mức tối thiểu: vẫn khoá, đúng hai nút, không có nút bỏ qua"
+    }
+  },
   "legacy_mechanism": null,
   "install_scope": "per-user",
   "silent_update": {
-    "na": "Chưa có cổng cập nhật trong app: Phase CN1 ở docs/PLAN.md phải xong trước bản phát hành kế tiếp (APP_INTEGRITY 8.1)"
+    "na": "Windows chỉ có gói zip chạy tại chỗ và Android cài ngoài cửa hàng: nút Cập nhật ngay mở trang tải trên website. Cập nhật một chạm là Phase CN3 ở docs/PLAN.md"
   },
   "version_raise": {
-    "na": "Chưa có cổng cập nhật trong app: Phase CN1 ở docs/PLAN.md phải xong trước bản phát hành kế tiếp (APP_INTEGRITY 8.1)"
+    "environment": "versions",
+    "workflow": ".github/workflows/kenh-phat-hanh.yml"
   }
 }

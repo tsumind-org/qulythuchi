@@ -641,67 +641,18 @@ class _BackupCardState extends ConsumerState<_BackupCard> {
     if (mounted) setState(() => _progress = f);
   }
 
-  Future<void> _exportTsubak() async {
-    final l = context.l10n;
-    final service = ref.read(tsubakServiceProvider);
-    final min = await service.minPasswordLength().catchError((Object _) => 12);
-    if (!mounted) return;
-    final password = await showDialog<String>(
-      context: context,
-      builder: (_) => _TsubakPasswordDialog(minLength: min),
-    );
-    if (password == null || !mounted) return;
-    setState(() {
-      _busy = true;
-      _progress = null;
-    });
-    try {
-      final notifier = ref.read(ledgerProvider.notifier);
-      final data = ref.read(ledgerProvider);
-      final txns = data.txns.toList()..sort((a, b) => a.date.compareTo(b.date));
-      final csv = toCsv(
-        transactionsTable(data, txns, [
-          l.txnDate,
-          l.txnWallet,
-          '${l.txnIncome}/${l.txnExpense}',
-          l.txnCategory,
-          l.exportColSubcategory,
-          l.txnAmount,
-          l.exportColCurrency,
-          l.txnNote,
-          l.txnPayee,
-        ], (k) => txnKindName(l, k)),
-      );
-      final records = notifier.exportRecords();
-      final (:images, :missing) = notifier.exportImages();
-      final bytes = await service.export(
-        records: records,
-        images: images,
-        csv: csv,
-        password: password,
-        onProgress: _onProgress,
-      );
-      final saved = await saveBytes('qulythuchi-${fileStamp()}', 'tsubak', bytes, MimeType.other);
+  Future<void> _exportTsubak() => exportTsubakFlow(
+    context,
+    ref,
+    onBusy: (busy) {
       if (!mounted) return;
-      if (!saved) {
-        context.toast(l.exportCancelled);
-      } else {
-        context.toast(l.tsubakExportDone(records.length, images.length));
-        if (missing > 0) context.toast(l.tsubakExportMissing(missing));
-      }
-    } on TsubakBackendException catch (e) {
-      if (mounted) context.toast(tsubakFailureText(l, e.failure, minLength: min));
-    } on Object {
-      if (mounted) context.toast(l.errGeneric);
-    } finally {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _progress = null;
-        });
-      }
-    }
-  }
+      setState(() {
+        _busy = busy;
+        _progress = null;
+      });
+    },
+    onProgress: _onProgress,
+  );
 
   Future<void> _importTsubak() async {
     final l = context.l10n;
@@ -776,6 +727,66 @@ class _BackupCardState extends ConsumerState<_BackupCard> {
         ),
       ],
     );
+  }
+}
+
+/// Xuất toàn bộ dữ liệu ra tệp `.tsubak`: màn Dữ liệu và hộp thoại bắt buộc cập nhật dùng chung. Chỉ gọi khi đã mở khoá.
+Future<void> exportTsubakFlow(
+  BuildContext context,
+  WidgetRef ref, {
+  ValueChanged<bool>? onBusy,
+  void Function(double)? onProgress,
+}) async {
+  final l = context.l10n;
+  final service = ref.read(tsubakServiceProvider);
+  final min = await service.minPasswordLength().catchError((Object _) => 12);
+  if (!context.mounted) return;
+  final password = await showDialog<String>(
+    context: context,
+    builder: (_) => _TsubakPasswordDialog(minLength: min),
+  );
+  if (password == null || !context.mounted) return;
+  onBusy?.call(true);
+  try {
+    final notifier = ref.read(ledgerProvider.notifier);
+    final data = ref.read(ledgerProvider);
+    final txns = data.txns.toList()..sort((a, b) => a.date.compareTo(b.date));
+    final csv = toCsv(
+      transactionsTable(data, txns, [
+        l.txnDate,
+        l.txnWallet,
+        '${l.txnIncome}/${l.txnExpense}',
+        l.txnCategory,
+        l.exportColSubcategory,
+        l.txnAmount,
+        l.exportColCurrency,
+        l.txnNote,
+        l.txnPayee,
+      ], (k) => txnKindName(l, k)),
+    );
+    final records = notifier.exportRecords();
+    final (:images, :missing) = notifier.exportImages();
+    final bytes = await service.export(
+      records: records,
+      images: images,
+      csv: csv,
+      password: password,
+      onProgress: onProgress ?? (_) {},
+    );
+    final saved = await saveBytes('qulythuchi-${fileStamp()}', 'tsubak', bytes, MimeType.other);
+    if (!context.mounted) return;
+    if (!saved) {
+      context.toast(l.exportCancelled);
+    } else {
+      context.toast(l.tsubakExportDone(records.length, images.length));
+      if (missing > 0) context.toast(l.tsubakExportMissing(missing));
+    }
+  } on TsubakBackendException catch (e) {
+    if (context.mounted) context.toast(tsubakFailureText(l, e.failure, minLength: min));
+  } on Object {
+    if (context.mounted) context.toast(l.errGeneric);
+  } finally {
+    onBusy?.call(false);
   }
 }
 

@@ -1,6 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:tsumind_ui/tsumind_ui.dart' show showTsuOpenExternal;
 
 import '../../config/ecosystem.dart';
 import '../../l10n/app_localizations.dart';
@@ -33,7 +33,7 @@ class MakerTile extends StatelessWidget {
       title: Text(l.settingsMadeBy),
       subtitle: const Text(ecosystemDomain),
       trailing: const Icon(Icons.open_in_new, size: 18),
-      onTap: () => launchUrl(tsuMindHome, mode: LaunchMode.externalApplication),
+      onTap: () => showTsuOpenExternal(context, '$tsuMindHome', ten: l.appTitle, dich: 'trang chủ TsuMIND'),
     );
   }
 }

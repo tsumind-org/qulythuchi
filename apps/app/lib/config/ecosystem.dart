@@ -6,5 +6,8 @@ library;
 /// Tên miền gốc của hệ sinh thái (trang chủ). Tên miền cũ của hệ chuyển 301 về đây.
 const ecosystemDomain = 'tsumind.com';
 
+/// Trang tải bản mới của sản phẩm.
+const downloadPage = 'https://qulythuchi.$ecosystemDomain/tai-ve/';
+
 /// Trang chủ hệ sinh thái.
 final ecosystemHome = Uri.https(ecosystemDomain, '/');

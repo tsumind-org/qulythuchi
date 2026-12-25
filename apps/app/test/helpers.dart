@@ -13,9 +13,11 @@ import 'package:qulythuchi/state/auto_import_controller.dart';
 import 'package:qulythuchi/state/capture_providers.dart';
 import 'package:qulythuchi/state/providers.dart';
 import 'package:qulythuchi/state/settings.dart';
+import 'package:qulythuchi/state/update_gate.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sodium/sodium_sumo.dart';
 import 'package:sqlite3/sqlite3.dart';
+import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 const testPassword = 'mat-khau-thu-nghiem';
 const testVaultConfig = VaultConfig(kdfOps: 1, kdfMem: 8192, pinOps: 1, pinMem: 8192);
@@ -46,6 +48,7 @@ Future<void> pumpApp(
   AppServices services, {
   Map<String, Object> prefs = const {'locale': 'vi'},
   List<Override> extra = const [],
+  TsuUpdateGate? updateGate,
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
@@ -58,6 +61,8 @@ Future<void> pumpApp(
         // flutter test giả lập Android nhưng không có plugin/kênh gốc: dùng bản không-làm-gì.
         notificationBridgeProvider.overrideWithValue(const NoopNotificationBridge()),
         quickLinksListenerProvider.overrideWithValue((_) => null),
+        // Test không gọi mạng; `update_gate_test.dart` tự truyền cổng giả.
+        updateGateProvider.overrideWithValue(updateGate),
         ...extra,
       ],
       child: const QulyApp(),

@@ -916,14 +916,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
-  pointycastle:
-    dependency: transitive
-    description:
-      name: pointycastle
-      sha256: "92aa3841d083cc4b0f4709b5c74fd6409a3e6ba833ffc7dc6a8fee096366acf5"
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.0.0"
   posix:
     dependency: transitive
     description:
@@ -1180,20 +1172,29 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "024666b094362d22bee8eac497a740be3ce79b94"
-      resolved-ref: "024666b094362d22bee8eac497a740be3ce79b94"
+      ref: "4b809ebc388c02b4f40b79f6fc2abb3f6584b727"
+      resolved-ref: "4b809ebc388c02b4f40b79f6fc2abb3f6584b727"
       url: "https://github.com/tsumind-org/tsumind-ui-flutter.git"
     source: git
-    version: "0.17.0"
+    version: "2.1.0"
   tsumind_ui_link:
     dependency: "direct main"
     description:
       path: "packages/tsumind_ui_link"
-      ref: "024666b094362d22bee8eac497a740be3ce79b94"
-      resolved-ref: "024666b094362d22bee8eac497a740be3ce79b94"
+      ref: "4b809ebc388c02b4f40b79f6fc2abb3f6584b727"
+      resolved-ref: "4b809ebc388c02b4f40b79f6fc2abb3f6584b727"
       url: "https://github.com/tsumind-org/tsumind-ui-flutter.git"
     source: git
-    version: "0.17.0"
+    version: "1.0.0"
+  tsumind_update_gate:
+    dependency: "direct main"
+    description:
+      path: "packages/tsumind_update_gate"
+      ref: "4b809ebc388c02b4f40b79f6fc2abb3f6584b727"
+      resolved-ref: "4b809ebc388c02b4f40b79f6fc2abb3f6584b727"
+      url: "https://github.com/tsumind-org/tsumind-ui-flutter.git"
+    source: git
+    version: "1.0.0"
   typed_data:
     dependency: transitive
     description:
@@ -1211,7 +1212,7 @@ packages:
     source: hosted
     version: "0.3.4"
   url_launcher:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: url_launcher
       sha256: e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda

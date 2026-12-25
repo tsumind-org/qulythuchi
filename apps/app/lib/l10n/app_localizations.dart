@@ -2754,6 +2754,12 @@ abstract class AppLocalizations {
   /// **'Tệp .tsubak chứa toàn bộ sổ thu chi, ảnh hóa đơn và bảng giao dịch CSV, mã hóa bằng mật khẩu sao lưu bạn tự đặt. Dùng để chuyển sang máy mới hoặc cất giữ.'**
   String get tsubakBody;
 
+  /// No description provided for @updateNothingToExport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có dữ liệu để xuất'**
+  String get updateNothingToExport;
+
   /// No description provided for @tsubakCreate.
   ///
   /// In vi, this message translates to:

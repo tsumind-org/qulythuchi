@@ -1,0 +1,146 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:cryptography/cryptography.dart';
+import 'package:cryptography/dart.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:qulythuchi/app.dart';
+import 'package:qulythuchi/config/dist_channel.dart';
+import 'package:qulythuchi/config/ecosystem.dart';
+import 'package:qulythuchi/state/providers.dart';
+import 'package:qulythuchi/state/update_gate.dart';
+import 'package:qulythuchi/ui/settings/settings_page.dart' show appVersion;
+
+import 'package:tsumind_ui/tsumind_ui.dart' show InMemoryKeyValueStore, TsuButton, TsuLinkPolicy;
+import 'package:tsumind_update_gate/tsumind_update_gate.dart';
+
+import 'helpers.dart';
+
+/// APP_INTEGRITY mục 6: bản cũ thấy yêu cầu cập nhật, không có lối bỏ qua (`update_gate` trong app-integrity.json).
+class _Nguon implements TsuManifestSource {
+  _Nguon(this.tra);
+  final Future<TsuSignedManifest> Function() tra;
+  @override
+  Future<TsuSignedManifest> fetch() => tra();
+}
+
+String _b64(List<int> b) => base64Url.encode(b).replaceAll('=', '');
+
+void main() {
+  late SimpleKeyPair cap;
+  late Map<String, String> khoa;
+  setUpAll(() async {
+    cap = await DartEd25519().newKeyPair();
+    khoa = {'thu': _b64((await cap.extractPublicKey()).bytes)};
+  });
+
+  Future<TsuSignedManifest> banKe(Map<String, Object?> kenh) async {
+    final t = DateTime.now().millisecondsSinceEpoch ~/ 1000 - 60;
+    final p = Uint8List.fromList(
+      utf8.encode(
+        jsonEncode({
+          'v': 1,
+          'issued_at': t,
+          'expires_at': t + 86400,
+          'products': {
+            'qulythuchi': {'channels': kenh},
+          },
+        }),
+      ),
+    );
+    final h = _b64(utf8.encode('{"alg":"EdDSA","kid":"thu"}'));
+    final s = await DartEd25519().sign(ascii.encode('$h.${_b64(p)}'), keyPair: cap);
+    return (payload: p, signature: '$h..${_b64(s.bytes)}');
+  }
+
+  TsuUpdateGate cong(Future<TsuSignedManifest> Function() tra) => TsuUpdateGate(
+    product: 'qulythuchi',
+    channel: manifestChannel(DistChannel.direct),
+    platform: 'windows',
+    version: appVersion,
+    store: InMemoryKeyValueStore(),
+    source: _Nguon(tra),
+    keys: khoa,
+  );
+
+  Map<String, Object?> kenhMoi([Map<String, Object?> them = const {}]) => {
+    'github': {'latest': '99.12.3199', ...them},
+  };
+
+  /// Mở app đã có tài khoản, đã mở khoá, chờ cổng kiểm xong.
+  Future<AppServices> moApp(WidgetTester t, TsuUpdateGate g) async {
+    final s = makeServices((await t.runAsync(testSodium))!);
+    s.vault.createAccount(testPassword);
+    await pumpApp(t, s, updateGate: g);
+    await t.runAsync(g.check);
+    await t.pumpAndSettle();
+    return s;
+  }
+
+  test('phiên bản của app đúng khuôn nên cổng có hiệu lực', () {
+    expect(cong(() async => throw const SocketException('x')).isActive, isTrue);
+  });
+
+  test('kênh dựng khớp tên kênh trong bản kê, trang tải qua danh sách trắng', () {
+    expect(DistChannel.values.map(manifestChannel), ['play', 'appstore', 'github']);
+    expect(const TsuLinkPolicy().check(downloadPage), isNotNull);
+  });
+
+  testWidgets('có bản mới, chưa dưới mức tối thiểu: vẫn khoá, đúng hai nút, không có nút bỏ qua', (t) async {
+    final m = (await t.runAsync(() => banKe(kenhMoi({'min': '26.1.0101'}))))!;
+    await moApp(t, cong(() async => m));
+    expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
+    expect(find.textContaining('Đã có phiên bản 99.12.3199'), findsOneWidget);
+    expect(
+      t.widgetList<TsuButton>(find.byType(TsuButton)).map((b) => (b.child as Text).data),
+      unorderedEquals(['Cập nhật ngay', 'Xuất dữ liệu']),
+    );
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
+  });
+
+  testWidgets('nút Cập nhật ngay hỏi xác nhận rồi mới mở trang tải', (t) async {
+    final m = (await t.runAsync(() => banKe(kenhMoi())))!;
+    await moApp(t, cong(() async => m));
+    await t.tap(find.text('Cập nhật ngay'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('qulythuchi.tsumind.com'), findsWidgets);
+  });
+
+  testWidgets('nút Xuất dữ liệu mở được hộp thoại mật khẩu trên lớp khoá', (t) async {
+    final m = (await t.runAsync(() => banKe(kenhMoi())))!;
+    await moApp(t, cong(() async => m));
+    await t.tap(find.text('Xuất dữ liệu'));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await t.pumpAndSettle();
+    expect(find.text('Mật khẩu sao lưu').hitTestable(), findsWidgets);
+    // Quay lại chỉ đóng hộp thoại mật khẩu, app vẫn khoá.
+    expect(await t.binding.handlePopRoute(), isTrue);
+    await t.pumpAndSettle();
+    expect(find.text('Mật khẩu sao lưu'), findsNothing);
+    expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
+  });
+
+  testWidgets('app đang khoá PIN: hiện màn khoá, không lộ nút Xuất dữ liệu; mở khoá xong thì phủ', (t) async {
+    final m = (await t.runAsync(() => banKe(kenhMoi())))!;
+    final s = await moApp(t, cong(() async => m));
+    ProviderScope.containerOf(t.element(find.byType(QulyApp))).read(sessionProvider.notifier).lock();
+    await t.pumpAndSettle();
+    expect(s.vault.isUnlocked, isFalse);
+    expect(find.text('Xuất dữ liệu'), findsNothing);
+    await s.vault.unlockWithPassword(testPassword);
+    ProviderScope.containerOf(t.element(find.byType(QulyApp))).invalidate(sessionProvider);
+    await t.pumpAndSettle();
+    expect(find.text('Xuất dữ liệu').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('mất mạng: dùng app bình thường', (t) async {
+    await moApp(t, cong(() async => throw const SocketException('x')));
+    expect(find.text('Cần cập nhật ứng dụng'), findsNothing);
+  });
+}

@@ -7,7 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:tsumind_ui/tsumind_ui.dart' show showTsuOpenExternal;
+import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
+import 'config/ecosystem.dart';
 import 'domain/txn_filter.dart';
 import 'l10n/app_localizations.dart';
 import 'services/reminders.dart';
@@ -15,6 +18,7 @@ import 'state/auto_import_controller.dart';
 import 'state/capture_providers.dart';
 import 'state/providers.dart';
 import 'state/settings.dart';
+import 'state/update_gate.dart';
 import 'theme/app_theme.dart';
 import 'ui/auto_import/auto_import_page.dart';
 import 'ui/categories/categories_page.dart';
@@ -45,6 +49,7 @@ import 'ui/transactions/txn_list_page.dart';
 import 'ui/wallets/wallet_form_page.dart';
 import 'ui/wallets/wallets_page.dart';
 import 'ui/widgets/brand.dart';
+import 'ui/widgets/common.dart';
 
 /// Thời gian ở nền tối đa trước khi tự khóa.
 const autoLockAfter = Duration(seconds: 60);
@@ -285,6 +290,26 @@ class _QulyAppState extends ConsumerState<QulyApp> {
     super.dispose();
   }
 
+  /// Có bản mới thì khoá toàn bộ chức năng (APP_INTEGRITY 2.2). Màn khoá PIN hiện trước, để nút Xuất dữ liệu không vượt PIN.
+  Widget _gated(Widget child) {
+    final gate = ref.watch(updateGateProvider);
+    if (gate == null) return child;
+    return TsuUpdateGateView(
+      gate: gate,
+      appLocked: ref.watch(sessionProvider) == SessionStatus.locked,
+      onUpdate: (c) =>
+          showTsuOpenExternal(c, downloadPage, ten: AppLocalizations.of(c).appTitle, dich: 'trang tải bản mới'),
+      onExport: (c) async {
+        if (ref.read(sessionProvider) == SessionStatus.unlocked) {
+          await exportTsubakFlow(c, ref);
+        } else {
+          c.toast(AppLocalizations.of(c).updateNothingToExport);
+        }
+      },
+      child: child,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
@@ -311,10 +336,13 @@ class _QulyAppState extends ConsumerState<QulyApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      routerConfig: router,
+      routerDelegate: router.routerDelegate,
+      routeInformationParser: router.routeInformationParser,
+      routeInformationProvider: router.routeInformationProvider,
+      backButtonDispatcher: ref.watch(gateBackButtonProvider) ?? router.backButtonDispatcher,
       builder: (context, child) => Stack(
         children: [
-          ?child,
+          if (child != null) _gated(child),
           // Che nội dung khi app mất tiêu điểm (ảnh chụp đa nhiệm). Android còn có FLAG_SECURE, iOS che ở AppDelegate.
           if (_obscured)
             Positioned.fill(
