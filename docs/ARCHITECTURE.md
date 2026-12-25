@@ -67,3 +67,5 @@ email chuyển tiếp; chi tiết Phase NB1 ở `docs/PLAN.md` và `docs/adr/002
 - `scan_exclude: services/sync-api/**`: đó là mã MÁY CHỦ đang chờ đóng (ADR-0025 mục 2.4, Phase NB1d), không phải mã chạy trên
   thiết bị người dùng; cổng egress đo đường mạng của sản phẩm. Mục loại trừ gỡ cùng lúc gỡ thư mục ở NB1d. Mã đồng bộ phía app
   (`apps/app/lib/sync`) KHÔNG được loại trừ - gỡ ở NB1b.
+
+Ngoại lệ ARM64: không có. Cách phát triển và chạy test: [`docs/vi/PHAT-TRIEN.md`](vi/PHAT-TRIEN.md).
