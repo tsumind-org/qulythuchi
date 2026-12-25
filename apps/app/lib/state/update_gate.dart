@@ -14,6 +14,12 @@ String manifestChannel(DistChannel c) => switch (c) {
   DistChannel.direct => 'github',
 };
 
+/// Mã app trên Android (`applicationId` ở `android/app/build.gradle.kts`).
+const androidAppId = 'com.tsumind.qulythuchi';
+
+/// Trang của app trên Google Play. APK trên website ký bằng khoá khác nên không cài đè được lên bản cài từ Play.
+const playPage = 'https://play.google.com/store/apps/details?id=$androidAppId';
+
 /// Cổng bắt buộc cập nhật; `null` trên web vì web luôn phục vụ bản mới nhất.
 final updateGateProvider = Provider<TsuUpdateGate?>((ref) {
   if (kIsWeb) return null;

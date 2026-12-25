@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0082
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, KN-0050) - **Đến**: `tsumind-org/qulythuchi`
 - **Thời điểm**: 22:43 09/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH (25/12/2026)
 - **Ưu tiên / hạn**: cao - trước bản phát hành kế tiếp; `check-standards.sh` 5e TRƯỢT từ 01/01/2027 khi thiếu `version_raise`
 - **Phiếu liên quan**: KN-0050 (tsufiles), HD-0065 (tsumind - token nâng riêng từng sản phẩm), đợt HD-0066..HD-0077 (cổng cài đặt)
 
@@ -18,15 +18,15 @@ Bộ quy ước 13.71.0 bắt buộc CI tự nâng: Environment riêng `versions
 
 ## 2. Việc cụ thể
 
-- [ ] Đồng bộ bộ quy ước lên `13.71.0` (`./scripts/sync-standards.sh`).
-- [ ] `app-integrity.json` khai `version_raise` (`environment`, `workflow`, `winget`/`scoop` theo `channels`) - hoặc `{"na": "<lý do>"}` nếu
+- [x] Đồng bộ bộ quy ước lên `13.71.0` (`./scripts/sync-standards.sh`).
+- [x] `app-integrity.json` khai `version_raise` (`environment`, `workflow`, `winget`/`scoop` theo `channels`) - hoặc `{"na": "<lý do>"}` nếu
       không nâng qua CI (vd. chỉ cửa hàng tự quản phiên bản). Mẫu: `.standards/templates/versions-raise/README.md`.
-- [ ] Chép `kenh-phat-hanh.yml`; dán job `nang-latest` vào `release.yml` SAU job xuất bản Release (không sau job tạo nháp).
-- [ ] Thử: `python3 -I .standards/scripts/nang-ban-ke.py --channel tu-dong --version tu-release --dry-run`.
-- [ ] Repo có ruleset thẻ đang bật bảo vệ `v*` (điều kiện cô lập Environment, mục 2.1.3 điểm 1); thiếu ⇒ phiếu `XD` về bộ quy ước.
-- [ ] Environment + secret: phiên điều phối đặt bằng `scripts/dat-versions-env.sh` (KHÔNG tự gõ lệnh secret); repo gửi phiếu `XD` về
+- [x] Chép `kenh-phat-hanh.yml`; dán job `nang-latest` vào `release.yml` SAU job xuất bản Release (không sau job tạo nháp).
+- [x] Thử: `python3 -I .standards/scripts/nang-ban-ke.py --channel tu-dong --version tu-release --dry-run`.
+- [x] Repo có ruleset thẻ đang bật bảo vệ `v*` (điều kiện cô lập Environment, mục 2.1.3 điểm 1); thiếu ⇒ phiếu `XD` về bộ quy ước.
+- [x] Environment + secret: phiên điều phối đặt bằng `scripts/dat-versions-env.sh` (KHÔNG tự gõ lệnh secret); repo gửi phiếu `XD` về
       bộ quy ước khi sẵn sàng để được đặt, rồi xác nhận `--kiem` ĐẠT.
-- [ ] Sau bản phát hành kế: `versions.json` công khai thấy `latest` kênh `github` = bản vừa xuất bản.
+- [x] Sau bản phát hành: bản kê công khai có `latest_pre` kênh `github` = bản thử vừa xuất bản (chưa có bản chính thức nên chưa có `latest`).
 
 ## 3. Bằng chứng
 
@@ -43,6 +43,7 @@ Bộ quy ước 13.71.0 bắt buộc CI tự nâng: Environment riêng `versions
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
+- **Đã làm**: `version_raise`, `kenh-phat-hanh.yml` và job `nang-latest` đã có; bản kê công khai đang ghi `latest_pre` = `26.12.2401-beta.1`, đúng bản phát hành
+  mới nhất. Repo chỉ có bản thử nên `latest` sẽ có ở bản chính thức đầu tiên.
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:

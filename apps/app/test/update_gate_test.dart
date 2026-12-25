@@ -209,6 +209,35 @@ void main() {
     expect(find.textContaining('qulythuchi.tsumind.com'), findsWidgets);
   });
 
+  testWidgets('bản cài từ Google Play: nút Cập nhật ngay mở Google Play, không mở trang tải APK', (t) async {
+    final m = (await t.runAsync(
+      () => banKe({
+        'play': {'latest': '99.12.3199'},
+      }),
+    ))!;
+    await moApp(
+      t,
+      TsuUpdateGate(
+        product: 'qulythuchi',
+        channel: manifestChannel(DistChannel.play),
+        platform: 'android',
+        version: appVersion,
+        store: InMemoryKeyValueStore(),
+        source: _Nguon(() async => m),
+        keys: khoa,
+      ),
+    );
+    await t.tap(find.text('Cập nhật ngay'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('play.google.com'), findsWidgets);
+    expect(find.textContaining('qulythuchi.tsumind.com'), findsNothing);
+  });
+
+  test('mã app mở trên Google Play khớp cấu hình Android', () {
+    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+    expect(gradle, contains('applicationId = "$androidAppId"'));
+  });
+
   testWidgets('nút Xuất dữ liệu mở được hộp thoại mật khẩu trên lớp khoá', (t) async {
     final m = (await t.runAsync(() => banKe(kenhMoi())))!;
     await moApp(t, cong(() async => m));
