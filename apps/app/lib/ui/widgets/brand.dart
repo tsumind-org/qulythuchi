@@ -17,7 +17,12 @@ class BrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: Image.asset(brandLogoAsset, width: size, height: size, filterQuality: FilterQuality.medium),
+    child: Image.asset(
+      Theme.of(context).brightness == Brightness.dark ? brandLogoDarkAsset : brandLogoLightAsset,
+      width: size,
+      height: size,
+      filterQuality: FilterQuality.medium,
+    ),
   );
 }
 

@@ -17,7 +17,8 @@ node apps/site/scripts/brand-assets.mjs --check   # CI: bắt tệp đã commit 
 ```
 
 Cấu hình: `brand.json`. `mode: "no-white"` xoá nền trắng NỐI LIỀN mép (flood fill); `iconTile: true` đặt logo trên ô
-nền đặc `solidBg` bo góc cho mọi bản "icon", vì navy `#122545` của logo chìm trên nền Tối.
+nền đặc `solidBg` bo góc cho icon của hệ điều hành (favicon, `.ico`, Linux). Logo trong website và app không có nền
+(`logoGiaoDien`): bản mặc định cho nền Tối, bản `-light` giữ màu gốc cho nền Sáng.
 
 `MUST NOT` sửa tay bất kỳ tệp sinh ra nào dưới đây - đổi logo = thay ảnh ở `source/` + chạy lại lệnh.
 
@@ -28,7 +29,7 @@ nền đặc `solidBg` bo góc cho mọi bản "icon", vì navy `#122545` của 
 | `apps/app/android/.../res/` | `mipmap-*/ic_launcher*.png` (cũ + adaptive + monochrome), `mipmap-anydpi-v26/ic_launcher.xml`, `values/ic_launcher_background.xml` |
 | `apps/app/ios/`, `apps/app/macos/` | `AppIcon.appiconset/*.png` (iOS nền đặc không alpha; macOS ô bo góc lưới Big Sur) |
 | `apps/app/windows/runner/resources/` | `app_icon.ico` |
-| `apps/app/assets/brand/` | `logo-qulythuchi-256.png` (giao diện, PDF xuất, icon cửa sổ Linux), `logo-tsumind-128.png` (khối nhà làm) |
+| `apps/app/assets/brand/` | `logo-qulythuchi-256.png` (giao diện Tối), `logo-qulythuchi-light-256.png` (giao diện Sáng, PDF xuất), `app-icon-256.png` (icon cửa sổ Linux), `logo-tsumind-128.png` (khối nhà làm) |
 | `assets/brand/app/` | Bộ đóng gói desktop: `qulythuchi.ico`, `qulythuchi.icns`, `linux/qulythuchi-<cỡ>.png` |
 
-URL logo công khai cho danh bạ tsumind.com/apps (mục 15.6): `https://qulythuchi.tsumind.com/brand/logo-qulythuchi.png`.
+URL logo công khai cho danh bạ tsumind.com/apps (mục 15.6): nền Tối `https://qulythuchi.tsumind.com/brand/logo-qulythuchi.png`, nền Sáng `https://qulythuchi.tsumind.com/brand/logo-qulythuchi-light.png`.

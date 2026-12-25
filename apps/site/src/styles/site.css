@@ -46,7 +46,9 @@ pre { background: var(--bg-surface); border: 1px solid var(--border); border-rad
 .dau-trang__nut { display: flex; gap: 0.5rem; margin-left: auto; }
 .thuong-hieu { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
 .thuong-hieu:hover { color: var(--text-primary); }
-.thuong-hieu img { width: 2.25rem; height: 2.25rem; border-radius: var(--radius-md); }
+.thuong-hieu img { display: block; width: 2.25rem; height: 2.25rem; object-fit: contain; }
+/* Logo không ô nền: bản Tối/Sáng theo data-theme (theme.js đặt trước khung hình đầu). */
+[data-theme='light'] .logo-toi, [data-theme='dark'] .logo-sang { display: none; }
 .thuong-hieu--nho img { width: 1.75rem; height: 1.75rem; }
 .menu { display: flex; gap: 0.15rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .menu a { display: block; padding: 0.4rem 0.7rem; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; font-size: 0.94rem; font-weight: 500; }

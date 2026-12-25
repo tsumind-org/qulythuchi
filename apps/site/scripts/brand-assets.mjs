@@ -135,6 +135,49 @@ async function noWhite(buf, { inner = 12, outer = 40 } = {}) {
   return { rounded: sq, square: sq };
 }
 
+/**
+ * Logo giao diện không nền (BRAND_ASSETS.md 15.1): ảnh gốc chỉ có hai màu trên nền trắng, nên độ trong suốt của mỗi điểm ảnh
+ * tính bằng vị trí của nó trên đoạn thẳng trắng -> màu gốc gần nhất. Tô lại bằng `mau` để có bản cho nền Tối.
+ */
+async function haiMau(buf, goc, mau) {
+  const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const so = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const truc = goc.map((h) => so(h).map((v) => v - 255));
+  const dich = mau.map(so);
+  for (let i = 0; i < data.length; i += 4) {
+    const d = [data[i] - 255, data[i + 1] - 255, data[i + 2] - 255];
+    let tot = { lech: Infinity, t: 0, k: 0 };
+    truc.forEach((v, k) => {
+      const t = (d[0] * v[0] + d[1] * v[1] + d[2] * v[2]) / (v[0] ** 2 + v[1] ** 2 + v[2] ** 2);
+      const lech = (d[0] - t * v[0]) ** 2 + (d[1] - t * v[1]) ** 2 + (d[2] - t * v[2]) ** 2;
+      if (lech < tot.lech) tot = { lech, t, k };
+    });
+    const a = tot.t < 0.06 ? 0 : tot.t > 0.94 ? 1 : tot.t;
+    [data[i], data[i + 1], data[i + 2]] = dich[tot.k];
+    data[i + 3] = Math.round(a * 255);
+  }
+  const png = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
+  const sat = await sharp(png).trim({ background: CLEAR, threshold: 1 }).png().toBuffer();
+  const m = await sharp(sat).metadata();
+  const canh = Math.round(Math.max(m.width, m.height) * 1.1); // lề 5% mỗi phía: nét ngoài cùng không chạm mép (15.2 điểm 1)
+  return sharp({ create: { width: canh, height: canh, channels: 4, background: CLEAR } })
+    .composite([{ input: sat, left: Math.round((canh - m.width) / 2), top: Math.round((canh - m.height) / 2) }])
+    .png()
+    .toBuffer();
+}
+
+/** Bán kính (theo tỉ lệ cạnh) của điểm có nội dung xa tâm nhất - để thu icon vừa vùng an toàn (BRAND_ASSETS.md 15.2 điểm 3). */
+async function banKinh(buf) {
+  const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let xa = 0;
+  for (let y = 0; y < info.height; y++) {
+    for (let x = 0; x < info.width; x++) {
+      if (data[(y * info.width + x) * 4 + 3] > 0) xa = Math.max(xa, Math.hypot(x + 0.5 - info.width / 2, y + 0.5 - info.height / 2));
+    }
+  }
+  return xa / info.width;
+}
+
 /** ICO thật nhiều lớp (PNG bên trong mỗi lớp). */
 function buildIco(entries) {
   const header = Buffer.alloc(6);
@@ -209,20 +252,33 @@ async function main() {
       .png({ compressionLevel: 9 })
       .toBuffer();
   };
-  // `iconTile`: logo nền trắng có mảng tối (navy chìm trên nền Tối) ⇒ mọi bản "icon" (favicon, logo header, .ico,
-  // PNG Linux, logo trong app) đặt trên ô nền đặc bo góc. Trên nền Sáng ô hòa vào nền; trên nền Tối logo vẫn rõ.
+  // `iconTile`: logo nền trắng có mảng tối (navy chìm trên nền Tối) ⇒ mọi bản "icon" của hệ điều hành (favicon, .ico,
+  // PNG Linux, icon cửa sổ) đặt trên ô nền đặc bo góc. Logo trong giao diện thì không có ô nền (`logoToi`, `logoSang`).
+  // Tỉ lệ thu để nội dung nằm trong vùng an toàn, chừa 3% cho sai số thu nhỏ: maskable bán kính 40%, adaptive 33dp trong 108dp.
+  const rVuong = await banKinh(square);
+  const TI_MASKABLE = (0.4 / rVuong) * 0.97;
+  const TI_ADAPTIVE = (33 / 108 / rVuong) * 0.97;
   if (CFG.iconTile) rounded = await roundTile(1024, 0.84);
 
-  // --- Logo cho giao diện website (<picture>).
-  for (const s of [48, 96, 144, 192]) {
-    const base = sharp(await at(s));
-    emit(pub(`brand/logo-${CFG.id}-${s}.avif`), await base.clone().avif({ quality: 70, effort: 9 }).toBuffer());
-    emit(pub(`brand/logo-${CFG.id}-${s}.webp`), await base.clone().webp({ quality: 90, effort: 6 }).toBuffer());
+  // --- Logo cho giao diện website (<picture>): bản mặc định dùng trên nền Tối, `-light` dùng trên nền Sáng.
+  const { goc, toi: mauToi } = CFG.logoGiaoDien;
+  const logoToi = await haiMau(raw, goc, mauToi);
+  const logoSang = await haiMau(raw, goc, goc);
+  for (const [duoi, src] of [['', logoToi], ['-light', logoSang]]) {
+    for (const s of [48, 96, 144, 192]) {
+      const base = sharp(await at(s, src));
+      emit(pub(`brand/logo-${CFG.id}${duoi}-${s}.avif`), await base.clone().avif({ quality: 70, effort: 9 }).toBuffer());
+      emit(pub(`brand/logo-${CFG.id}${duoi}-${s}.webp`), await base.clone().webp({ quality: 90, effort: 6 }).toBuffer());
+    }
+    emit(pub(`brand/logo-${CFG.id}${duoi}.png`), await png(512, src));
   }
-  emit(pub(`brand/logo-${CFG.id}.png`), await png(512));
 
   // --- Dấu hiệu TsuMIND ở chân trang (nối về nhà chung): LUÔN từ biểu tượng TsuMIND chính thức (BRAND_ASSETS 16.2), kể cả khi sản phẩm có logo riêng.
-  const tsuMind = (await tile(fs.readFileSync(path.join(ROOT, 'assets/brand/source/logo-tsumind.png')))).rounded;
+  const tsuMindGoc = fs.readFileSync(path.join(ROOT, 'assets/brand/source/logo-tsumind.png'));
+  const tsuMind = await sharp(await sharp(tsuMindGoc).resize(470, 470, { fit: 'contain', background: CLEAR, kernel: 'lanczos3' }).png().toBuffer())
+    .extend({ top: 21, bottom: 21, left: 21, right: 21, background: CLEAR })
+    .png()
+    .toBuffer();
   for (const s of [48, 96]) {
     const base = sharp(await at(s, tsuMind));
     emit(pub(`brand/logo-tsumind-${s}.avif`), await base.clone().avif({ quality: 70, effort: 9 }).toBuffer());
@@ -235,7 +291,7 @@ async function main() {
   for (const s of [16, 32, 96]) emit(pub(`favicon-${s}x${s}.png`), await png(s));
   for (const s of [192, 512]) {
     emit(pub(`android-chrome-${s}x${s}.png`), await png(s));
-    emit(pub(`android-chrome-maskable-${s}x${s}.png`), await onSolid(s, 0.8, square));
+    emit(pub(`android-chrome-maskable-${s}x${s}.png`), await onSolid(s, TI_MASKABLE, square));
   }
   // iOS tô đen chỗ trong suốt và tự bo góc: nền đặc, ô vuông đầy (tile) hoặc logo 86% (no-white).
   emit(pub('apple-touch-icon.png'), await onSolid(180, CFG.mode === 'tile' ? 1 : 0.86, square));
@@ -273,7 +329,7 @@ async function main() {
     <defs><radialGradient id="g" cx="0.25" cy="0.5" r="0.8"><stop offset="0%" stop-color="${CFG.ogGlow}"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient></defs>
     <rect width="${FW}" height="${FH}" fill="url(#g)"/>
     <text x="410" y="220" font-family="DejaVu Sans, Verdana, sans-serif" font-size="56" font-weight="700" fill="#ededed">${esc(CFG.name)}</text>
-    ${CFG.ogLines.map((l, i) => `<text x="410" y="${280 + i * 38}" font-family="DejaVu Sans, Verdana, sans-serif" font-size="24" fill="#b4b4b4">${esc(l)}</text>`).join('')}
+    ${(CFG.storeLines ?? CFG.ogLines).map((l, i) => `<text x="410" y="${280 + i * 38}" font-family="DejaVu Sans, Verdana, sans-serif" font-size="24" fill="#b4b4b4">${esc(l)}</text>`).join('')}
   </svg>`);
   emit(
     store('play-feature-1024x500.png'),
@@ -290,7 +346,7 @@ async function main() {
   emit(web('favicon.png'), await png(32));
   for (const s of [192, 512]) {
     emit(web(`icons/Icon-${s}.png`), await png(s));
-    emit(web(`icons/Icon-maskable-${s}.png`), await onSolid(s, 0.8, square));
+    emit(web(`icons/Icon-maskable-${s}.png`), await onSolid(s, TI_MASKABLE, square));
   }
 
   // --- web /app/: apple-touch nền đặc (iOS tô đen chỗ trong suốt).
@@ -304,12 +360,12 @@ async function main() {
     // Bản cũ (< Android 8): ô bo góc nền đặc, lề 1/12 như icon hệ thống.
     const legacy = Math.round(48 * k);
     emit(res(`mipmap-${d}/ic_launcher.png`), await padTo(legacy, Math.round(legacy * 0.84), await roundTile(Math.round(legacy * 0.84), 0.82)));
-    // Adaptive 108dp: logo trong vùng an toàn 66dp (61%).
+    // Adaptive 108dp: logo trong vòng an toàn 66dp.
     const fg = Math.round(108 * k);
-    const inner = Math.round(fg * 0.61);
+    const inner = Math.round(fg * TI_ADAPTIVE);
     emit(res(`mipmap-${d}/ic_launcher_foreground.png`), await padTo(fg, inner, await at(inner, square)));
     // Monochrome (icon theo chủ đề, Android 13+): giữ alpha, tô trắng.
-    const mono = await sharp(await at(inner, square)).ensureAlpha().linear(0, 255).png().toBuffer();
+    const mono = await sharp(await at(inner, logoSang)).ensureAlpha().linear([0, 0, 0, 1], [255, 255, 255, 0]).png().toBuffer();
     emit(res(`mipmap-${d}/ic_launcher_monochrome.png`), await padTo(fg, inner, mono));
   }
   emit(
@@ -348,8 +404,10 @@ async function main() {
   // Windows: .ico 7 lớp trong suốt.
   const winIco = await ico(rounded);
   emit(app('windows/runner/resources/app_icon.ico'), winIco);
-  // Giao diện app + tệp xuất (PDF) + icon cửa sổ Linux: logo sản phẩm; logo TsuMIND chỉ cho khối nhà làm.
-  emit(app('assets/brand/logo-qulythuchi-256.png'), await png(256));
+  // Giao diện app (nền Tối / nền Sáng) + tệp xuất PDF (bản nền Sáng); icon cửa sổ Linux giữ ô nền. Logo TsuMIND chỉ cho khối nhà làm.
+  emit(app('assets/brand/logo-qulythuchi-256.png'), await png(256, logoToi));
+  emit(app('assets/brand/logo-qulythuchi-light-256.png'), await png(256, logoSang));
+  emit(app('assets/brand/app-icon-256.png'), await png(256));
   emit(app('assets/brand/logo-tsumind-128.png'), await png(128, tsuMind));
 
   // --- Bộ đóng gói desktop (assets/brand/app/), dùng ở P10.

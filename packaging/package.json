@@ -42,7 +42,7 @@
   },
   "linux": {
     "command": "qulythuchi",
-    "icon": "data/flutter_assets/assets/brand/logo-qulythuchi-256.png",
+    "icon": "data/flutter_assets/assets/brand/app-icon-256.png",
     "desktop": {
       "name": "Quly Thu Chi",
       "genericName": { "vi": "Quản lý thu chi", "en": "Personal finance" },
