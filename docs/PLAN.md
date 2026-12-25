@@ -222,3 +222,13 @@ Nghiệm thu: hai thiết bị cùng LAN đồng bộ được; địa chỉ cô
 | C9 | Search Console + Bing (Domain `tsumind.com`) | website có sitemap/robots/canonical/JSON-LD | `apps/site/public/robots.txt` | khi đổi tên miền | phiên điều phối + agent |
 | C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
 | C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+
+## Phase CN1 - Cổng bắt buộc cập nhật (APP_INTEGRITY 2, 6, 8.1; HD-0261)
+
+> App chưa có cổng phiên bản, nên `app-integrity.json` khai trống `update_gate`. `MUST NOT` phát hành bản kế tiếp khi Phase này chưa xong.
+
+- [ ] Dùng `TsuVersionGate` của `tsumind_ui` như `tsuscan`; nút Xuất dữ liệu gọi bản sao lưu `.tsubak` có sẵn
+- [ ] Android: modal "Phiên bản không chính thức" (mục 2.3)
+- [ ] Test: bản cũ thấy yêu cầu cập nhật; có bản mới mà chưa dưới mức tối thiểu vẫn khoá, không có nút bỏ qua; mất mạng thì không khoá
+- [ ] Khai đủ `update_gate`, `silent_update`, `version_raise`; bước `nang-ban-ke.py --kiem-da-noi` trong workflow phát hành; mục sản phẩm trong bản kê chung
+- [ ] Bộ cài đúng `INSTALL_LOCATIONS.md`, thử trên Windows thật

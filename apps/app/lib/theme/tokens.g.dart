@@ -1,5 +1,5 @@
 // TỆP SINH TỰ ĐỘNG bởi tool/gen_tokens.dart - KHÔNG SỬA TAY.
-// Nguồn: .standards/tokens/design-tokens.json v4.0.0 + products/qulythuchi.json
+// Nguồn: .standards/tokens/design-tokens.json v4.1.0 + products/qulythuchi.json
 
 import 'dart:ui' show Color;
 
@@ -26,6 +26,10 @@ final class QtPalette {
     required this.glow,
     required this.iconInfo,
     required this.iconNav,
+    required this.primaryFrom,
+    required this.primaryTo,
+    required this.primaryShadow,
+    required this.highlight,
     required this.success,
     required this.warning,
     required this.danger,
@@ -53,6 +57,10 @@ final class QtPalette {
   final Color glow;
   final Color iconInfo;
   final Color iconNav;
+  final Color primaryFrom;
+  final Color primaryTo;
+  final Color primaryShadow;
+  final Color highlight;
   final Color success;
   final Color warning;
   final Color danger;
@@ -80,6 +88,10 @@ final class QtPalette {
     glow: Color(0x1A05794F),
     iconInfo: Color(0xFF05794F),
     iconNav: Color(0xFF056641),
+    primaryFrom: Color(0xFF05794F),
+    primaryTo: Color(0xFF005334),
+    primaryShadow: Color(0x4205794F),
+    highlight: Color(0xFF045738),
     success: Color(0xFF15803D),
     warning: Color(0xFFB45309),
     danger: Color(0xFFDC2626),
@@ -108,6 +120,10 @@ final class QtPalette {
     glow: Color(0x2439BA81),
     iconInfo: Color(0xFF39BA81),
     iconNav: Color(0xFF63C795),
+    primaryFrom: Color(0xFF67CA98),
+    primaryTo: Color(0xFF39BA81),
+    primaryShadow: Color(0x4239BA81),
+    highlight: Color(0xFF8DDBB1),
     success: Color(0xFF4ADE80),
     warning: Color(0xFFFBBF24),
     danger: Color(0xFFF87171),

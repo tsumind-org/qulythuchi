@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "product": "qulythuchi",
+  "channels": [
+    "github"
+  ],
+  "platforms": [
+    "windows",
+    "android"
+  ],
+  "update_gate": {},
+  "legacy_mechanism": null,
+  "install_scope": "per-user",
+  "silent_update": {
+    "na": "Chưa có cổng cập nhật trong app: Phase CN1 ở docs/PLAN.md phải xong trước bản phát hành kế tiếp (APP_INTEGRITY 8.1)"
+  },
+  "version_raise": {
+    "na": "Chưa có cổng cập nhật trong app: Phase CN1 ở docs/PLAN.md phải xong trước bản phát hành kế tiếp (APP_INTEGRITY 8.1)"
+  }
+}
