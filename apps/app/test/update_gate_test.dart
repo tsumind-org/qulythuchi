@@ -11,6 +11,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:qulythuchi/app.dart';
 import 'package:qulythuchi/config/dist_channel.dart';
 import 'package:qulythuchi/config/ecosystem.dart';
+import 'package:qulythuchi/services/auto_import.dart';
+import 'package:qulythuchi/services/notification_bridge.dart';
+import 'package:qulythuchi/services/quick_links.dart';
+import 'package:qulythuchi/state/auto_import_controller.dart';
+import 'package:qulythuchi/state/capture_providers.dart';
 import 'package:qulythuchi/state/providers.dart';
 import 'package:qulythuchi/state/update_gate.dart';
 import 'package:qulythuchi/ui/settings/settings_page.dart' show appVersion;
@@ -21,6 +26,21 @@ import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 import 'helpers.dart';
 
 /// APP_INTEGRITY mục 6: bản cũ thấy yêu cầu cập nhật, không có lối bỏ qua (`update_gate` trong app-integrity.json).
+/// Hàng chờ thông báo rỗng, chỉ đếm số lượt lấy.
+class _CauDem implements NotificationBridge {
+  var lan = 0;
+  @override
+  bool get supported => true;
+  @override
+  Future<List<RawNotification>> drain() async {
+    lan++;
+    return const [];
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
 class _Nguon implements TsuManifestSource {
   _Nguon(this.tra);
   final Future<TsuSignedManifest> Function() tra;
@@ -72,10 +92,16 @@ void main() {
   };
 
   /// Mở app đã có tài khoản, đã mở khoá, chờ cổng kiểm xong.
-  Future<AppServices> moApp(WidgetTester t, TsuUpdateGate g) async {
+  Future<AppServices> moApp(
+    WidgetTester t,
+    TsuUpdateGate g, {
+    NotificationBridge bridge = const NoopNotificationBridge(),
+    QuickLinksListener? quickLinks,
+    Map<String, Object> prefs = const {'locale': 'vi'},
+  }) async {
     final s = makeServices((await t.runAsync(testSodium))!);
     s.vault.createAccount(testPassword);
-    await pumpApp(t, s, updateGate: g);
+    await pumpApp(t, s, updateGate: g, bridge: bridge, quickLinks: quickLinks, prefs: prefs);
     await t.runAsync(g.check);
     await t.pumpAndSettle();
     return s;
@@ -137,6 +163,43 @@ void main() {
     ProviderScope.containerOf(t.element(find.byType(QulyApp))).invalidate(sessionProvider);
     await t.pumpAndSettle();
     expect(find.text('Xuất dữ liệu').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('đang khoá: liên kết ghi nhanh không mở gì, thông báo ngân hàng nằm yên trong hàng chờ', (t) async {
+    var tra = (await t.runAsync(() => banKe(kenhMoi())))!;
+    final g = cong(() async => tra);
+    final cau = _CauDem();
+    late void Function(String) ghiNhanh;
+    await moApp(
+      t,
+      g,
+      bridge: cau,
+      quickLinks: (f) {
+        ghiNhanh = f;
+        return null;
+      },
+      prefs: const {'locale': 'vi', 'autoImport.notifications': true},
+    );
+    expect(g.isLocked, isTrue);
+    final c = ProviderScope.containerOf(t.element(find.byType(QulyApp)));
+    final truoc = cau.lan;
+    ghiNhanh('scan');
+    await c.read(autoImportProvider.notifier).pull();
+    await t.pumpAndSettle();
+    expect(c.read(pendingQuickEntryProvider), isNull);
+    expect(cau.lan, truoc);
+    // Yêu cầu đã chờ sẵn từ trước khi khoá cũng không được mở.
+    c.read(pendingQuickEntryProvider.notifier).request('scan');
+    await t.pumpAndSettle();
+    expect(c.read(pendingQuickEntryProvider), 'scan');
+    c.read(pendingQuickEntryProvider.notifier).take();
+
+    // Máy chủ hạ bản: mở khoá thì tự lấy hàng chờ.
+    tra = (await t.runAsync(() => banKe(const {})))!;
+    await t.runAsync(g.check);
+    await t.pumpAndSettle();
+    expect(g.isLocked, isFalse);
+    expect(cau.lan, greaterThan(truoc));
   });
 
   testWidgets('mất mạng: dùng app bình thường', (t) async {

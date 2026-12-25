@@ -8,6 +8,7 @@ import 'package:qulythuchi/data/key_storage.dart';
 import 'package:qulythuchi/data/record_store.dart';
 import 'package:qulythuchi/security/vault.dart';
 import 'package:qulythuchi/services/notification_bridge.dart';
+import 'package:qulythuchi/services/quick_links.dart';
 import 'package:qulythuchi/services/reminders.dart';
 import 'package:qulythuchi/state/auto_import_controller.dart';
 import 'package:qulythuchi/state/capture_providers.dart';
@@ -49,6 +50,8 @@ Future<void> pumpApp(
   Map<String, Object> prefs = const {'locale': 'vi'},
   List<Override> extra = const [],
   TsuUpdateGate? updateGate,
+  NotificationBridge bridge = const NoopNotificationBridge(),
+  QuickLinksListener? quickLinks,
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
@@ -59,8 +62,8 @@ Future<void> pumpApp(
         sharedPreferencesProvider.overrideWithValue(sp),
         reminderSchedulerProvider.overrideWithValue(NoopReminderScheduler()),
         // flutter test giả lập Android nhưng không có plugin/kênh gốc: dùng bản không-làm-gì.
-        notificationBridgeProvider.overrideWithValue(const NoopNotificationBridge()),
-        quickLinksListenerProvider.overrideWithValue((_) => null),
+        notificationBridgeProvider.overrideWithValue(bridge),
+        quickLinksListenerProvider.overrideWithValue(quickLinks ?? (_) => null),
         // Test không gọi mạng; `update_gate_test.dart` tự truyền cổng giả.
         updateGateProvider.overrideWithValue(updateGate),
         ...extra,

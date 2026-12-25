@@ -12,6 +12,7 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 
 import '../state/ledger_repository.dart' show LanMergeResult;
 import '../state/providers.dart';
+import '../state/update_gate.dart';
 import '../ui/widgets/common.dart';
 import 'lan_backend.dart';
 import 'lan_bridge.dart';
@@ -93,6 +94,9 @@ class _LanSyncPageState extends ConsumerState<LanSyncPage> {
     // Sổ bị khoá (app quay lại sau thời gian chờ) ⇒ đóng cổng ngay, không chờ router huỷ màn.
     ref.listen(sessionProvider, (_, next) {
       if (next != SessionStatus.unlocked) unawaited(_controller?.close().catchError((Object _) {}));
+    });
+    ref.listen(updateLockedProvider, (_, khoa) {
+      if (khoa) unawaited(_controller?.close().catchError((Object _) {}));
     });
     final l = context.l10n;
     final c = _controller;

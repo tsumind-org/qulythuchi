@@ -8,6 +8,7 @@ import '../services/auto_import.dart';
 import '../services/notification_bridge.dart';
 import 'providers.dart';
 import 'settings.dart';
+import 'update_gate.dart';
 
 /// Cầu nối thông báo (ghi đè trong test).
 final notificationBridgeProvider = Provider<NotificationBridge>(
@@ -69,6 +70,9 @@ final class AutoImportController extends Notifier<AutoImportState> {
     ref.listen(sessionProvider, (_, s) {
       if (s == SessionStatus.unlocked) unawaited(pull());
     });
+    ref.listen(updateLockedProvider, (_, khoa) {
+      if (!khoa) unawaited(pull());
+    });
     final s = AutoImportSettings(
       notifications: p.getBool(_kNotif) ?? false,
       apps: apps,
@@ -110,7 +114,8 @@ final class AutoImportController extends Notifier<AutoImportState> {
   Future<void> pull() => _running ??= _pull().whenComplete(() => _running = null);
 
   Future<void> _pull() async {
-    if (ref.read(sessionProvider) != SessionStatus.unlocked) return;
+    // Khoá PIN hoặc khoá chờ cập nhật: để nguyên thông báo trong hàng chờ mã hoá.
+    if (ref.read(sessionProvider) != SessionStatus.unlocked || ref.read(updateLockedProvider)) return;
     final bridge = ref.read(notificationBridgeProvider);
     if (!bridge.supported) return;
     final settings = state.settings;

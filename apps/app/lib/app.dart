@@ -233,6 +233,7 @@ class _QulyAppState extends ConsumerState<QulyApp> {
   void initState() {
     super.initState();
     _quickLinks = ref.read(quickLinksListenerProvider)((mode) {
+      if (ref.read(updateLockedProvider)) return;
       ref.read(pendingQuickEntryProvider.notifier).request(mode);
       ref.read(routerProvider).go('/overview');
     });

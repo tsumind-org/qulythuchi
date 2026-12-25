@@ -28,6 +28,21 @@ final updateGateProvider = Provider<TsuUpdateGate?>((ref) {
   return gate;
 });
 
+/// App đang bị khoá chờ cập nhật: mọi việc chạy ngoài lớp phủ (ghi nhanh từ widget, tự nhập thông báo, cổng Tsu Link) phải dừng.
+final updateLockedProvider = NotifierProvider<UpdateLocked, bool>(UpdateLocked.new);
+
+final class UpdateLocked extends Notifier<bool> {
+  @override
+  bool build() {
+    final gate = ref.watch(updateGateProvider);
+    if (gate == null) return false;
+    void doi() => state = gate.isLocked;
+    gate.addListener(doi);
+    ref.onDispose(() => gate.removeListener(doi));
+    return gate.isLocked;
+  }
+}
+
 /// Nút Quay lại của Android đi vào lớp khoá khi app đang bị khoá.
 final gateBackButtonProvider = Provider<TsuGateBackButtonDispatcher?>((ref) {
   final gate = ref.watch(updateGateProvider);
