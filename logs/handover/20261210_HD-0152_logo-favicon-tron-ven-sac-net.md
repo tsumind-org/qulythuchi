@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0152
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, 10/12/2026) - **Đến**: repo sản phẩm này
 - **Thời điểm**: 21:30 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: MỞ (25/12/2026: còn ảnh chụp icon trên Windows và Android thật)
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp; làm ở lần phát hành kế hoặc trước khi đổi logo/website/icon
 - **AKB**: không
 
@@ -49,6 +49,7 @@ nét trên mọi hệ điều hành và thiết bị**. Bộ quy ước `13.78.0
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: dây chuyền tự đo và thu icon maskable, Android adaptive vừa vùng an toàn (trước đó cả 14 tệp đều vượt). Biểu tượng đơn sắc Android giữ được khe hở giữa ví và mũi tên. CSS không bo góc logo. Cổng logo chạy trong CI. Ảnh đầu trang 390 và 1280 px, Sáng và Tối: `docs/brand/anh-chup/dau-trang-20261225.png`.
+- **Còn lại**: chụp icon ứng dụng trên Windows và Android ở bản phát hành kế.
+- **Ngày**: 25/12/2026
 - **Ghi chú cho phiên gửi**:

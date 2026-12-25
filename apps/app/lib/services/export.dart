@@ -173,7 +173,7 @@ Uint8List toXlsx(ExportTable t, {String sheetName = 'Giao dich'}) {
 Future<Uint8List> toPdf(ExportTable t, {required String title, required String subtitle}) async {
   final regular = pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-Regular.ttf'));
   final bold = pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-SemiBold.ttf'));
-  final logo = pw.MemoryImage((await rootBundle.load(brandLogoAsset)).buffer.asUint8List());
+  final logo = pw.MemoryImage((await rootBundle.load(brandLogoLightAsset)).buffer.asUint8List());
   final tsuMind = pw.MemoryImage((await rootBundle.load(tsuMindLogoAsset)).buffer.asUint8List());
   String dmy(String iso) {
     final p = iso.split('-');

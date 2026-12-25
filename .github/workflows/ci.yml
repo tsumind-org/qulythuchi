@@ -28,6 +28,12 @@ jobs:
         run: python3 -I .standards/scripts/check-url-terms.py --trang apps/site/src/pages
       - name: Không hiện nền tảng đã dừng (PRODUCT_POLICY.md 5.1, HD-0151)
         run: python3 -I .standards/scripts/check-nen-tang-dung.py apps/site/src apps/app/lib README.md
+      # HD-0115, HD-0152: logo giao diện không nền, không chạm mép, icon có mặt nạ nằm trong vùng an toàn (BRAND_ASSETS 15.1-15.2).
+      - name: Cổng logo (check-logo-nen)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/logo-venv"
+          "$RUNNER_TEMP/logo-venv/bin/pip" install --quiet --require-hashes --only-binary=:all: -r tools/brand/requirements-ci.txt
+          "$RUNNER_TEMP/logo-venv/bin/python" -I .standards/scripts/check-logo-nen.py --min-px 48 apps/site/public/brand apps/site/public/android-chrome-maskable-*.png apps/app/assets/brand/*.png apps/app/web/icons/Icon-maskable-*.png apps/app/android/app/src/main/res/mipmap-* --css apps/site/src
       - run: ./scripts/sync-standards.sh --check
       # TM7b B7: cổng tên cũ ở mức đầy đủ + nghiêm (dòng giữ có chủ ý khai ở allowlist-legacy.txt hoặc TMNC-EXCEPTION).
       - name: Tên thương hiệu cũ (NAMING_LEGACY=full, NAMING_STRICT=1)
