@@ -166,6 +166,35 @@ void main() {
     expect(await dem(null, '99.12.3199'), 1);
   });
 
+  testWidgets('gói ký bằng khoá khác, không đọc được chữ ký: khoá; đúng khoá thì không', (t) async {
+    final khoaDung = 'ab' * 32;
+    final m = (await t.runAsync(() => banKe(const {})))!;
+    TsuUpdateGate goi(Future<List<String>> Function() doc) => TsuUpdateGate(
+      product: 'qulythuchi',
+      channel: 'github',
+      platform: 'android',
+      version: appVersion,
+      store: InMemoryKeyValueStore(),
+      source: _Nguon(() async => m),
+      keys: khoa,
+      officialCerts: khoaDung,
+      readSigners: doc,
+    );
+    final dung = goi(() async => [khoaDung]);
+    await t.runAsync(dung.check);
+    expect(dung.isLocked, isFalse);
+    final hong = goi(() async => throw Exception());
+    await t.runAsync(hong.check);
+    expect(hong.isUnofficial, isTrue);
+
+    await moApp(t, goi(() async => ['cd' * 32]));
+    expect(find.text('Phiên bản không chính thức'), findsOneWidget);
+    expect(
+      t.widgetList<TsuButton>(find.byType(TsuButton)).map((b) => (b.child as Text).data),
+      unorderedEquals(['Tải bản chính thức', 'Xuất dữ liệu']),
+    );
+  });
+
   testWidgets('hộp thoại khoá có logo kèm huy hiệu bản cũ', (t) async {
     final m = (await t.runAsync(() => banKe(kenhMoi())))!;
     await moApp(t, cong(() async => m));

@@ -18,7 +18,8 @@
     "badge": {
       "icons": "packages/tsumind_update_gate (gói chung tsumind-ui-flutter)",
       "test": "apps/app/test/update_gate_test.dart"
-    }
+    },
+    "unofficial_test": "apps/app/test/update_gate_test.dart"
   },
   "legacy_mechanism": null,
   "install_scope": "per-user",
