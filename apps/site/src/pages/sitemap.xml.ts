@@ -1,6 +1,6 @@
 import { SITE } from '../lib/site';
 
-const PAGES = ['/', '/features/', '/privacy/', '/security/', '/download/'];
+const PAGES = ['/', '/features/', '/privacy/', '/security/', '/download/', '/changelog/'];
 
 export function GET() {
   const body = `<?xml version="1.0" encoding="UTF-8"?>

@@ -82,6 +82,10 @@ if (!/^Policy: https:\/\/qulythuchi\.tsumind\.com\/security\/$/m.test(stxt)) loi
 // /security/ phải là trang thật (SPA trả 200 cho mọi đường dẫn - kiểm nội dung, phiếu SEC2 mục 2).
 const trangSec = existsSync(join(dist, 'security/index.html')) ? readFileSync(join(dist, 'security/index.html'), 'utf8') : '';
 if (!trangSec.includes('Báo lỗ hổng') || !trangSec.includes('Kiểm chứng')) loi.push('security/index.html: thiếu mục Báo lỗ hổng hoặc bảng Kiểm chứng');
+// Trang nhật ký phải có đúng bản đang cho tải (site.ts), để phát hành bản mới không quên ghi.
+const banTai = readFileSync(join(dist, '../src/lib/site.ts'), 'utf8').match(/PHIEN_BAN = '([^']+)'/)?.[1];
+const trangNhatKy = existsSync(join(dist, 'changelog/index.html')) ? readFileSync(join(dist, 'changelog/index.html'), 'utf8') : '';
+if (!banTai || !trangNhatKy.includes(`id="v${banTai}"`)) loi.push(`changelog/index.html: thiếu bản đang cho tải ${banTai}`);
 const DONG = ['/auth/', '/api/', '/app/']; // /app/ gom riêng (gom-app.mjs), có thể vắng khi CI chỉ kiểm site
 // Tệp cài đi qua /tai/ (public/_redirects chuyển tiếp), không có tệp thật trong dist.
 const coTai = readFileSync(join(dist, '_redirects'), 'utf8').split('\n').some((d) => d.startsWith('/tai/:the/:tep '));

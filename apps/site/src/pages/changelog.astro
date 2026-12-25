@@ -1,0 +1,17 @@
+---
+import Trang from '../layouts/Trang.astro';
+import { NHAT_KY } from '../lib/nhat-ky';
+---
+<Trang tieuDe="Nhật ký phiên bản" moTa="Nhật ký phiên bản của Quly Thu Chi: tính năng mới, thay đổi và phần đã gỡ ở từng bản phát hành cho Windows và Android, bản mới nhất nằm trên cùng." duongDan="/changelog/">
+  <div class="khung van-ban">
+    <h1>Nhật ký phiên bản</h1>
+    <p>Bản mới nhất nằm trên cùng. Tệp cài ở trang <a href="/download/">Tải về</a>.</p>
+    {NHAT_KY.map((b) => (
+      <section>
+        <h2 id={`v${b.phienBan}`}>{b.phienBan}</h2>
+        <p>Phát hành ngày {b.ngay}</p>
+        <ul class="danh-sach-kiem">{b.thayDoi.map((d) => <li>{d}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Trang>
