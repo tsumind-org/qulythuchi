@@ -186,9 +186,12 @@ jobs:
         with: { path: dist, pattern: 'build-*', merge-multiple: true }
       - name: Cổng cài đặt và bắt buộc cập nhật (APP_INTEGRITY 8.1)
         run: bash .standards/scripts/check-install-update.sh --root .
+<<<<<<< HEAD
       - name: Cổng đã nối - bản kê thật có mục sản phẩm (APP_INTEGRITY 8.1, HD-0211)
         env: { GH_TOKEN: '${{ github.token }}' }
         run: python3 -I .standards/scripts/nang-ban-ke.py --kiem-da-noi --version "$V"
+=======
+>>>>>>> origin/main
       - name: SBOM (SPDX) của mã nguồn
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
