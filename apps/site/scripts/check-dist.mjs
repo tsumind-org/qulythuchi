@@ -92,6 +92,16 @@ for (const [ten, duong] of lienKet) {
   const dich = join(dist, duong);
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết gãy ${duong}`);
 }
+// Đường dẫn cũ phải chuyển 301 thẳng tới trang có thật (HD-0245).
+{
+  const cu = {'bao-mat': 'security', 'tai-ve': 'download', 'tinh-nang': 'features'};
+  const rd = readFileSync(join(dist, '_redirects'), 'utf8').split('\n');
+  for (const [a, b] of Object.entries(cu)) {
+    for (const d of [`/${a}/ /${b}/ 301`, `/${a} /${b}/ 301`]) if (!rd.includes(d)) loi.push(`_redirects: thiếu dòng "${d}"`);
+    if (!existsSync(join(dist, b, 'index.html'))) loi.push(`301 trỏ tới trang không có: /${b}/`);
+    if (existsSync(join(dist, a, 'index.html'))) loi.push(`còn trang ở đường dẫn cũ: /${a}/`);
+  }
+}
 if (loi.length) {
   console.error(`check-dist: ${loi.length} lỗi\n  ${loi.join('\n  ')}`);
   process.exit(1);

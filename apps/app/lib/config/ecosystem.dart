@@ -7,7 +7,7 @@ library;
 const ecosystemDomain = 'tsumind.com';
 
 /// Trang tải bản mới của sản phẩm.
-const downloadPage = 'https://qulythuchi.$ecosystemDomain/tai-ve/';
+const downloadPage = 'https://qulythuchi.$ecosystemDomain/download/';
 
 /// Trang chủ hệ sinh thái.
 final ecosystemHome = Uri.https(ecosystemDomain, '/');
