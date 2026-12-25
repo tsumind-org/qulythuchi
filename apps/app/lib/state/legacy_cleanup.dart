@@ -1,9 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tsumind_ui/tsumind_ui.dart' show removeLegacyLocalKeys;
+import 'package:tsumind_ui/tsumind_ui.dart' show legacyProNoticeKey, legacySignInReminderKeys;
 
 import '../data/key_storage.dart';
 import '../data/record_store.dart';
-import 'prefs_store.dart';
 
 /// NB1b-2 (ADR-0025): xoá dấu vết đăng nhập/đồng bộ máy chủ ở lần chạy đầu của bản đã gỡ đồng bộ.
 ///
@@ -72,8 +71,10 @@ abstract final class LegacyServerCleanup {
     for (final k in prefsKeys) {
       await step(() => prefs.remove(k));
     }
-    // `tsu.pro_notice.*`, `tsu.signin_reminder.*` của `tsumind_ui`.
-    await step(() => removeLegacyLocalKeys(PrefsKeyValueStore(prefs)));
+    // Không gọi `removeLegacyLocalKeys` của `tsumind_ui`: từ 1.0.0 hàm đó xoá cả `tsu.licenses`.
+    for (final k in [legacyProNoticeKey, ...legacySignInReminderKeys]) {
+      await step(() => prefs.remove(k));
+    }
     for (final k in metaKeys) {
       await step(() async => store.deleteMeta(k));
     }

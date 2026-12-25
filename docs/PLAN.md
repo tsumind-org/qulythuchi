@@ -225,10 +225,18 @@ Nghiệm thu: hai thiết bị cùng LAN đồng bộ được; địa chỉ cô
 
 ## Phase CN1 - Cổng bắt buộc cập nhật (APP_INTEGRITY 2, 6, 8.1; HD-0261)
 
-> App chưa có cổng phiên bản, nên `app-integrity.json` khai trống `update_gate`. `MUST NOT` phát hành bản kế tiếp khi Phase này chưa xong.
+- [x] Dùng `TsuUpdateGateView` của `tsumind_update_gate` (gói con của `tsumind_ui` v2.1.0); nút Xuất dữ liệu gọi bản sao lưu `.tsubak` có sẵn, màn khoá PIN hiện trước
+- [x] Test: có bản mới mà chưa dưới mức tối thiểu vẫn khoá, không có nút bỏ qua; mất mạng thì không khoá; nút Quay lại không mở lại chức năng
+- [x] Khai `update_gate`, `version_raise`; `nang-ban-ke.py --kiem-da-noi` và job `nang-latest` trong `release.yml`; workflow `kenh-phat-hanh.yml`
+- [ ] Phiên website chính cấp bí mật riêng ở Environment `versions` và thêm mục `qulythuchi` vào bản kê, rồi bật biến repo `PHAT_HANH_SAN_SANG=true`. Chưa xong thì `--kiem-da-noi` chặn phát hành
 
-- [ ] Dùng `TsuVersionGate` của `tsumind_ui` như `tsuscan`; nút Xuất dữ liệu gọi bản sao lưu `.tsubak` có sẵn
-- [ ] Android: modal "Phiên bản không chính thức" (mục 2.3)
-- [ ] Test: bản cũ thấy yêu cầu cập nhật; có bản mới mà chưa dưới mức tối thiểu vẫn khoá, không có nút bỏ qua; mất mạng thì không khoá
-- [ ] Khai đủ `update_gate`, `silent_update`, `version_raise`; bước `nang-ban-ke.py --kiem-da-noi` trong workflow phát hành; mục sản phẩm trong bản kê chung
-- [ ] Bộ cài đúng `INSTALL_LOCATIONS.md`, thử trên Windows thật
+## Phase CN2 - Phiên bản không chính thức và huy hiệu bản cũ (APP_INTEGRITY 2.3, 2.6; HD-0235)
+
+- [ ] Android: kiểm chứng thư ký của gói đang chạy với vân tay ghim, hộp thoại "Phiên bản không chính thức"; khai `update_gate.unofficial_test`
+- [ ] Huy hiệu bản cũ bằng `TsuUpdateBadge`; khai `update_gate.badge`
+
+## Phase CN3 - Cập nhật một chạm (APP_INTEGRITY 2.7; DP-0003, HD-0070)
+
+- [ ] Windows: bộ cài theo người dùng đúng `INSTALL_LOCATIONS.md`, cập nhật trong app, tự mở lại; thử trên Windows thật
+- [ ] Android ngoài cửa hàng: tải gói đã ký, giao cho trình cài của hệ thống
+

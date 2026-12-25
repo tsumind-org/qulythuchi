@@ -13,6 +13,7 @@ import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../widgets/amount_field.dart';
 import '../widgets/common.dart';
+import '../widgets/release_when_locked.dart';
 
 /// Camera quét QR có trên Android, iOS, macOS. Web (CSP chặn thư viện ZXing từ CDN) và Windows/Linux: dán nội dung.
 bool get cameraScanSupported =>
@@ -135,14 +136,16 @@ class _QrPayPageState extends ConsumerState<QrPayPage> {
               aspectRatio: 1,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(QtRadius.lg),
-                child: MobileScanner(
-                  controller: _scanner,
-                  onDetect: (capture) {
-                    final raw = capture.barcodes.map((b) => b.rawValue).whereType<String>().firstOrNull;
-                    if (raw != null) _read(raw);
-                  },
-                  errorBuilder: (context, error) => Center(
-                    child: Padding(padding: const EdgeInsets.all(QtSpace.s4), child: Text(l.qrCameraError)),
+                child: ReleaseWhenLocked(
+                  builder: (context) => MobileScanner(
+                    controller: _scanner,
+                    onDetect: (capture) {
+                      final raw = capture.barcodes.map((b) => b.rawValue).whereType<String>().firstOrNull;
+                      if (raw != null) _read(raw);
+                    },
+                    errorBuilder: (context, error) => Center(
+                      child: Padding(padding: const EdgeInsets.all(QtSpace.s4), child: Text(l.qrCameraError)),
+                    ),
                   ),
                 ),
               ),

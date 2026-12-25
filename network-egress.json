@@ -12,8 +12,7 @@
   "local_network": true,
   "allow_open_in_browser": [
     "qulythuchi.tsumind.com",
-    "tsumind.com",
-    "github.com"
+    "tsumind.com"
   ],
   "exceptions": [],
   "os_components": [],

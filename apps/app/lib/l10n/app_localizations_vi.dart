@@ -1451,6 +1451,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tệp .tsubak chứa toàn bộ sổ thu chi, ảnh hóa đơn và bảng giao dịch CSV, mã hóa bằng mật khẩu sao lưu bạn tự đặt. Dùng để chuyển sang máy mới hoặc cất giữ.';
 
   @override
+  String get updateNothingToExport => 'Chưa có dữ liệu để xuất';
+
+  @override
   String get tsubakCreate => 'Tạo bản sao lưu (.tsubak)';
 
   @override

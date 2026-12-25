@@ -1453,6 +1453,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'A .tsubak file holds your whole ledger, receipt photos and a CSV of transactions, encrypted with a backup password you choose. Use it to move to a new device or keep a copy.';
 
   @override
+  String get updateNothingToExport => 'There is no data to export yet';
+
+  @override
   String get tsubakCreate => 'Create backup (.tsubak)';
 
   @override

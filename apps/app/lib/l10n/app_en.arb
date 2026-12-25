@@ -444,6 +444,7 @@
   "restoreWordsLabel": "24 recovery words",
   "backupPrivacyNote": "The backup holds all your encrypted data and key bundle; without your password or 24 words nobody can open it.",
   "tsubakBody": "A .tsubak file holds your whole ledger, receipt photos and a CSV of transactions, encrypted with a backup password you choose. Use it to move to a new device or keep a copy.",
+  "updateNothingToExport": "There is no data to export yet",
   "tsubakCreate": "Create backup (.tsubak)",
   "tsubakImport": "Import backup (.tsubak)",
   "tsubakImportNote": "Importing merges: newer edits win, nothing on this device is deleted.",

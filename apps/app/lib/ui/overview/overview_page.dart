@@ -8,6 +8,7 @@ import '../../domain/reports.dart';
 import '../../state/capture_providers.dart';
 import '../../state/providers.dart';
 import '../../state/settings.dart';
+import '../../state/update_gate.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.g.dart';
 import '../plan/plan_page.dart';
@@ -59,8 +60,9 @@ class OverviewPage extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     // Ghi nhanh yêu cầu từ widget màn hình chính.
-    if (ref.watch(pendingQuickEntryProvider) != null && wallets.isNotEmpty) {
+    if (ref.watch(pendingQuickEntryProvider) != null && wallets.isNotEmpty && !ref.watch(updateLockedProvider)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (ref.read(updateLockedProvider)) return;
         final m = ref.read(pendingQuickEntryProvider.notifier).take();
         if (m == null || !context.mounted) return;
         showQuickEntry(context, mode: QuickEntryMode.values.firstWhere((x) => x.name == m));

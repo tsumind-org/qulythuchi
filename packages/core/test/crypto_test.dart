@@ -74,7 +74,8 @@ void main() {
       expect(RecoveryPhrase.normalize('  ${words.join('   ').toUpperCase()}\n'), words);
       expect(() => RecoveryPhrase.toEntropy(words.sublist(1)), throwsA(isA<RecoveryPhraseException>()));
       expect(() => RecoveryPhrase.toEntropy([...words.sublist(1), 'xxxx']), throwsA(isA<RecoveryPhraseException>()));
-      final swapped = [...words]..[0] = words[0] == 'abandon' ? 'ability' : 'abandon';
+      // Cụm cố định: tổng kiểm chỉ 8 bit, đổi một từ của cụm ngẫu nhiên thì khoảng 1/256 lần vẫn đúng.
+      final swapped = RecoveryPhrase.fromEntropy(Uint8List(32)).toList()..[0] = 'ability';
       expect(() => RecoveryPhrase.toEntropy(swapped), throwsA(isA<RecoveryPhraseException>()));
     });
   });

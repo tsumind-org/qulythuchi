@@ -826,6 +826,7 @@
   "restoreWordsLabel": "24 từ khôi phục",
   "backupPrivacyNote": "Tệp sao lưu chứa toàn bộ dữ liệu đã mã hóa và gói khóa; mất mật khẩu và 24 từ thì không ai mở được.",
   "tsubakBody": "Tệp .tsubak chứa toàn bộ sổ thu chi, ảnh hóa đơn và bảng giao dịch CSV, mã hóa bằng mật khẩu sao lưu bạn tự đặt. Dùng để chuyển sang máy mới hoặc cất giữ.",
+  "updateNothingToExport": "Chưa có dữ liệu để xuất",
   "tsubakCreate": "Tạo bản sao lưu (.tsubak)",
   "tsubakImport": "Nhập bản sao lưu (.tsubak)",
   "tsubakImportNote": "Nhập là gộp: bản sửa mới hơn được giữ, dữ liệu đang có trên máy không bị xóa.",
