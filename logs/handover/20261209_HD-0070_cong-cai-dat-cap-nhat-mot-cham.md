@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0070
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, KN-0049) - **Đến**: `tsumind-org/qulythuchi`
 - **Thời điểm**: 22:30 09/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: chặn phát hành - trước bản phát hành kế tiếp; `check-standards.sh` 5e TRƯỢT từ 23/12/2026
 - **AKB**: LES-20261209-1912-9adf (lotus-share)
 
@@ -16,13 +16,13 @@ và tự cài đúng bản cho hệ điều hành/kiến trúc; cài/lưu/cập 
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Đồng bộ bộ quy ước lên `13.70.0` (`./scripts/sync-standards.sh`).
-- [ ] Sửa cho tới khi `.standards/scripts/check-install-update.sh` thoát 0. Kết quả quét bản sao trên máy 09/12/2026:
+- [x] Đồng bộ bộ quy ước lên `13.70.0` (`./scripts/sync-standards.sh`).
+- [x] Sửa cho tới khi `.standards/scripts/check-install-update.sh` thoát 0. Kết quả quét bản sao trên máy 09/12/2026:
   - thiếu app-integrity.json mà có workflow phát hành .github/workflows/release.yml (APP_INTEGRITY.md mục 8.1)
-- [ ] Workflow phát hành chạy `.standards/scripts/check-install-update.sh` TRƯỚC bước tạo Release/đẩy cửa hàng (`APP_INTEGRITY.md` 8.1).
-- [ ] `app-integrity.json` khai `update_gate.silent_test` trỏ test 6 ca cập nhật một chạm (`APP_INTEGRITY.md` 2.7), hoặc
+- [x] Workflow phát hành chạy `.standards/scripts/check-install-update.sh` TRƯỚC bước tạo Release/đẩy cửa hàng (`APP_INTEGRITY.md` 8.1).
+- [x] `app-integrity.json` khai `update_gate.silent_test` trỏ test 6 ca cập nhật một chạm (`APP_INTEGRITY.md` 2.7), hoặc
       `silent_update: {"na": "<lý do>"}` khi mọi kênh chỉ cho mở cửa hàng/in lệnh.
-- [ ] Rà phần cổng không đọc được (Velopack, MSIX, Flutter tự đóng gói, .NET): cài theo người dùng, dữ liệu `%APPDATA%\TsuMIND\<Sp>`,
+- [x] Rà phần cổng không đọc được (Velopack, MSIX, Flutter tự đóng gói, .NET): cài theo người dùng, dữ liệu `%APPDATA%\TsuMIND\<Sp>`,
       luồng cập nhật không mở trình duyệt/không trình cài có giao diện/chọn gói đúng kiến trúc; đổi chỗ đã phát hành ⇒ bước chép
       `INSTALL_LOCATIONS.md` mục 6 + test nâng cấp.
 
@@ -43,6 +43,6 @@ và tự cài đúng bản cho hệ điều hành/kiến trúc; cài/lưu/cập 
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: `check-install-update.sh` thoát 0 và chạy trong `release.yml` trước bước tạo Release; `silent_update` khai lý do, cập nhật một chạm là Phase CN3.
+- **Ngày**: 25/12/2026
 - **Ghi chú cho phiên gửi**:
