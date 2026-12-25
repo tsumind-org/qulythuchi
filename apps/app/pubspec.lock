@@ -1172,8 +1172,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "4ab8c1f6de732d3f2814b9500ed0a51774604c8e"
-      resolved-ref: "4ab8c1f6de732d3f2814b9500ed0a51774604c8e"
+      ref: "5bed3fcdd03b380028c41f304a4b9e101986422e"
+      resolved-ref: "5bed3fcdd03b380028c41f304a4b9e101986422e"
       url: "https://github.com/tsumind-org/tsumind-ui-flutter.git"
     source: git
     version: "2.3.0"
@@ -1181,8 +1181,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/tsumind_ui_link"
-      ref: "4ab8c1f6de732d3f2814b9500ed0a51774604c8e"
-      resolved-ref: "4ab8c1f6de732d3f2814b9500ed0a51774604c8e"
+      ref: "5bed3fcdd03b380028c41f304a4b9e101986422e"
+      resolved-ref: "5bed3fcdd03b380028c41f304a4b9e101986422e"
       url: "https://github.com/tsumind-org/tsumind-ui-flutter.git"
     source: git
     version: "1.0.0"
@@ -1190,8 +1190,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/tsumind_update_gate"
-      ref: "4ab8c1f6de732d3f2814b9500ed0a51774604c8e"
-      resolved-ref: "4ab8c1f6de732d3f2814b9500ed0a51774604c8e"
+      ref: "5bed3fcdd03b380028c41f304a4b9e101986422e"
+      resolved-ref: "5bed3fcdd03b380028c41f304a4b9e101986422e"
       url: "https://github.com/tsumind-org/tsumind-ui-flutter.git"
     source: git
     version: "1.2.0"
