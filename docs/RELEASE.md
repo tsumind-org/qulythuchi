@@ -78,7 +78,7 @@ gắn thẻ `deploy-YYYY.MM.DD.N`. `./scripts/deploy.sh --kiem` chỉ kiểm tok
 trong kho qua `tsu-kv` (ADR-0058 bộ quy ước), không đọc tệp trên máy, không dùng phiên OAuth chung của wrangler trên máy; `account_id` ghim trong `services/sync-api/wrangler.jsonc` nên token/phiên của
 tài khoản khác bị từ chối thay vì deploy nhầm.
 
-Bó trong kho hết hạn: cập nhật kho, chạy `tsu-kv xac-minh cloudflare-tsumind-workers` thấy `sống`, rồi `./scripts/deploy.sh --kiem`.
+Bó trong kho hết hạn: cập nhật kho, chạy `tsu-kv --tai-khoan may-agent-ghi xac-minh cloudflare-tsumind-workers` thấy `sống`, rồi `./scripts/deploy.sh --kiem`.
 
 **Tạo token cho CI** (secret `CLOUDFLARE_API_TOKEN` của Environment `production`; không ghi ra tệp trên máy):
 
