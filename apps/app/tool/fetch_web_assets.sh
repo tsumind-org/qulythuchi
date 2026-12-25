@@ -22,7 +22,7 @@ fi
 
 if ! echo "$SQLITE_WASM_SHA256  web/sqlite3.wasm" | sha256sum -c --status - 2>/dev/null; then
   tmp=$(mktemp)
-  curl -sSfL -o "$tmp" "https://github.com/simolus3/sqlite3.dart/releases/download/sqlite3-${SQLITE_VERSION}/sqlite3.wasm"
+  curl -sSfL --connect-timeout 10 --max-time 90 --retry 3 --retry-all-errors -o "$tmp" "https://github.com/simolus3/sqlite3.dart/releases/download/sqlite3-${SQLITE_VERSION}/sqlite3.wasm"
   echo "$SQLITE_WASM_SHA256  $tmp" | sha256sum -c -
   mv "$tmp" web/sqlite3.wasm
   chmod 644 web/sqlite3.wasm

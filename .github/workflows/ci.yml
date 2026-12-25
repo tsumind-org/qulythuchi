@@ -117,6 +117,7 @@ jobs:
           flutter analyze --fatal-infos
           flutter test
       - name: Build web (tài nguyên tự phục vụ, checksum ghim)
+        timeout-minutes: 12 # thường khoảng 3 phút; treo thì dừng sớm, không chờ hết 45 phút của job
         working-directory: apps/app
         run: |
           ./tool/fetch_web_assets.sh
