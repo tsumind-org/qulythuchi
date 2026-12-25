@@ -1,0 +1,2 @@
+# Miễn trừ của cổng check-ma-goi.py (NAMING_CONVENTION.md mục 21.4, HD-0217). Mỗi dòng một lý do; mục chờ có hạn.
+packaging/package.json :: com.tsudev.qulythuchi  # APPLICATION_ID quyết định thư mục dữ liệu và khoá trong libsecret, phải khớp apps/app/linux/CMakeLists.txt
