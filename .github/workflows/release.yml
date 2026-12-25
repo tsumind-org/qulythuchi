@@ -134,7 +134,7 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_21_X64"
           flutter pub get && flutter gen-l10n
           flutter build apk --release --build-name="$BASE" --build-number="$CODE" \
-            --dart-define=APP_VERSION="$V" --dart-define=TSU_CHANNEL=direct
+            --dart-define=APP_VERSION="$V" --dart-define=TSU_CHANNEL=direct --dart-define=TSU_APK_CERT_SHA256="$ANDROID_APK_CERT_SHA256"
           f="$GITHUB_WORKSPACE/out/qulythuchi_${V}_android-universal.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$f"
           bt=$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)
@@ -160,6 +160,7 @@ jobs:
           # AGP 9.3 lint gọi API Java 21 (List.removeLast): JDK 17 làm bản release dựng lỗi.
           export JAVA_HOME="$JAVA_HOME_21_X64"
           flutter pub get && flutter gen-l10n
+          # Không truyền TSU_APK_CERT_SHA256: Play ký lại bằng khoá của Google, ghim nhầm khoá upload là khoá mọi người dùng.
           flutter build appbundle --release --build-name="$BASE" --build-number="$CODE" \
             --dart-define=APP_VERSION="$V" --dart-define=TSU_CHANNEL=play
           cp build/app/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/play/qulythuchi_${V}_android-universal.aab"

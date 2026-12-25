@@ -63,18 +63,18 @@ dependencies:
   tsumind_ui:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: 4b809ebc388c02b4f40b79f6fc2abb3f6584b727 # v2.1.0
+      ref: 5bed3fcdd03b380028c41f304a4b9e101986422e # v2.3.0
   # Bọc LinkNode của tsulink cho màn "Đồng bộ thiết bị" (NB1c-2, ADR-0027). Cùng thẻ với tsumind_ui.
   tsumind_ui_link:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: 4b809ebc388c02b4f40b79f6fc2abb3f6584b727 # v2.1.0
+      ref: 5bed3fcdd03b380028c41f304a4b9e101986422e # v2.3.0
       path: packages/tsumind_ui_link
   # Cổng bắt buộc cập nhật (APP_INTEGRITY 2.2, Phase CN1). Cùng thẻ với tsumind_ui.
   tsumind_update_gate:
     git:
       url: https://github.com/tsumind-org/tsumind-ui-flutter.git
-      ref: 4b809ebc388c02b4f40b79f6fc2abb3f6584b727 # v2.1.0
+      ref: 5bed3fcdd03b380028c41f304a4b9e101986422e # v2.3.0
       path: packages/tsumind_update_gate
   pdfrx: 3.2.0
   # Sao lưu .tsubak (LOCAL_SYNC 9, quy tắc L7: không tự viết mật mã sao lưu) + đồng bộ LAN (NB1c-2). Ghim commit của
