@@ -28,7 +28,7 @@ final updateGateProvider = Provider<TsuUpdateGate?>((ref) {
   return gate;
 });
 
-/// App đang bị khoá chờ cập nhật: mọi việc chạy ngoài lớp phủ (ghi nhanh từ widget, tự nhập thông báo, cổng Tsu Link) phải dừng.
+/// App đang bị khoá chờ cập nhật: mọi việc chạy ngoài lớp phủ (ghi nhanh từ widget, tự nhập thông báo, cổng TsuLink) phải dừng.
 final updateLockedProvider = NotifierProvider<UpdateLocked, bool>(UpdateLocked.new);
 
 final class UpdateLocked extends Notifier<bool> {
