@@ -39,3 +39,6 @@
 ^docs/store/google-play.md:
 # Số đo bên thứ ba có ngày trên host cũ: đo lại trên qulythuchi.tsumind.com ở lần làm mới trust.json (tin-cay.ts chặn quá 120 ngày)
 ^docs/security/trust.json:
+
+# Tệp miễn trừ của cổng mã gói (HD-0217) phải nêu tên cũ.
+^\.standards-ma-goi-bo-qua:
