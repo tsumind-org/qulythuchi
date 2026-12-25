@@ -32,9 +32,9 @@ const ldJson = duongDan === '/' ? JSON.stringify({
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
 }).replace(/</g, '\\u003c') : null; // thoát < để không đóng được thẻ script
 const menu = [
-  { href: '/tinh-nang/', ten: 'Tính năng' },
-  { href: '/bao-mat/', ten: 'Bảo mật' },
-  { href: '/tai-ve/', ten: 'Tải về' },
+  { href: '/features/', ten: 'Tính năng' },
+  { href: '/security/', ten: 'Bảo mật' },
+  { href: '/download/', ten: 'Tải về' },
 ];
 const cheDo = [
   { ma: 'light', ten: 'Sáng', icon: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>' },
@@ -120,8 +120,7 @@ const FONT_MAN_DAU = [
           </nav>
           <nav aria-label="Dự án">
             <ul class="chan-trang__lien-ket">
-              <li><a href="/tai-ve/">Tải về</a></li>
-              <li><a href="/bao-mat/">Bảo mật và quyền riêng tư</a></li>
+              <li><a href="/download/">Tải về</a></li>
               <li><a href="/security/">Bảo mật và tin cậy</a></li>
               <li><a href="/app/">Mở bản web</a></li>
               <li><a href={`mailto:${EMAIL_LIEN_HE}`}>Báo lỗi, góp ý</a></li>

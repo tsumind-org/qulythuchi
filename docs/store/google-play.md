@@ -89,7 +89,7 @@ tải ảnh qua bảng "Tải lên" bên phải, tệp phải nằm trên ổ C:
 
 | Tờ khai | Giá trị | Cơ sở |
 | --- | --- | --- |
-| Chính sách quyền riêng tư | `https://qulythuchi.tsumind.com/bao-mat` | IDENTITY 1 |
+| Chính sách quyền riêng tư | `https://qulythuchi.tsumind.com/security` | IDENTITY 1 |
 | Quảng cáo | Không | không SDK quảng cáo |
 | Thông tin đăng nhập | Có hạn chế. Bộ "Google Play review account (TsuMIND Pro)": hướng dẫn tiếng Anh (441 ký tự, dưới đây); ô "truy cập đầy đủ" ✓; cho Google dùng để kiểm thử trước ra mắt: bật. **👤 điền tên đăng nhập + mật khẩu** của tài khoản tsudev MEMBER riêng cho Google, đã cấp Pro, TRƯỚC khi gửi duyệt | GP1 4.2 |
 | Mức phân loại nội dung (IARC) | Email `contact@tsumind.com`; "Mọi loại ứng dụng khác"; nội dung tải xuống: Không; chia sẻ nội dung người dùng: **Có** (ví chung: ghi chú/ảnh hóa đơn giữa người được mời) - không phải nguồn chính, không khỏa thân/bạo lực công khai, chặn được (chủ ví thu hồi thành viên), không báo cáo, không kiểm duyệt chat, giới hạn "bạn bè được mời"; nội dung trực tuyến: Không; hàng giới hạn tuổi: Không; vị trí chính xác: Không; mua hàng kỹ thuật số: **Có**, không ngẫu nhiên; phần thưởng tiền/NFT: Không; trình duyệt: Không; giáo dục/tin tức: Không. Kết quả: PEGI 3, ESRB Everyone, ClassInd 14+, "Người dùng tương tác", "Mua hàng trong ứng dụng" | mã app |
@@ -114,7 +114,7 @@ All on-device features work without an account: on the welcome screen tap "Use n
 > **Từ bản NB1b (ADR-0025, NB1b-3 05/12/2026) - 👤 khai lại khi gửi bản đó:** app không tài khoản, không máy chủ, mạng
 > chỉ cho đồng bộ mạng nội bộ giữa máy của người dùng (NB1c-2, ADR-0027) ⇒ **Thu thập: Không, Chia sẻ: Không** cho mọi loại
 > (kể cả "Thông tin chẩn đoán": `datatransport` của ML Kit bị gỡ khỏi manifest - đo proxy trên máy thật trước khi khai). Không có tạo tài khoản ⇒ bỏ URL xoá tài khoản khỏi app (dữ liệu máy chủ cũ xoá ở NB1d, hướng dẫn
-> vẫn ở `https://qulythuchi.tsumind.com/bao-mat/#xoa-tai-khoan`). Chính sách quyền riêng tư:
+> vẫn ở `https://qulythuchi.tsumind.com/security/#xoa-tai-khoan`). Chính sách quyền riêng tư:
 > `https://qulythuchi.tsumind.com/privacy/`. Bảng dưới đây là khai báo CŨ (bản tới 26.12.0502-beta.1), giữ để đối chiếu.
 
 Quy tắc Google (đọc 20/11/2026, support.google.com/googleplay/android-developer/answer/10787469): dữ liệu mã hóa
@@ -122,8 +122,8 @@ Quy tắc Google (đọc 20/11/2026, support.google.com/googleplay/android-devel
 Dữ liệu xử lý tạm thời vẫn phải khai (không hiện trên Play). Cloudflare là nhà cung cấp dịch vụ ⇒ không tính "chia sẻ".
 
 - Thu thập/chia sẻ: Có. Mã hóa khi truyền: Có. Tạo tài khoản: Tên người dùng và mật khẩu (tsudev email) + OAuth (Google, GitHub).
-- URL xoá tài khoản: `https://qulythuchi.tsumind.com/bao-mat#xoa-tai-khoan`; xoá một phần dữ liệu: Có,
-  `https://qulythuchi.tsumind.com/bao-mat#xoa-du-lieu` (mục mới trên trang bảo mật - phải lên production trước khi gửi duyệt).
+- URL xoá tài khoản: `https://qulythuchi.tsumind.com/security#xoa-tai-khoan`; xoá một phần dữ liệu: Có,
+  `https://qulythuchi.tsumind.com/security#xoa-du-lieu` (mục mới trên trang bảo mật - phải lên production trước khi gửi duyệt).
 - Không chia sẻ dữ liệu với bên thứ ba.
 
 | Loại | Thu thập | Tạm thời | Bắt buộc? | Mục đích | Nguồn trong mã |

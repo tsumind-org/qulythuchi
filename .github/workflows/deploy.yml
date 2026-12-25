@@ -75,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           sleep 10
-          for p in / /app/ /bao-mat/ /tai-ve/ /api/v1/health; do
+          for p in / /app/ /security/ /download/ /api/v1/health; do
             c=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "https://qulythuchi.tsumind.com$p")
             echo "$p $c"; [ "$c" = 200 ] || { echo "::error::$p trả $c"; exit 1; }
           done

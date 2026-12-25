@@ -15,7 +15,7 @@
 | Website | `https://qulythuchi.tsumind.com` | ADR-0013 |
 | Email liên hệ | `contact@tsumind.com` | chân trang site, `SECURITY.md` |
 | Chính sách quyền riêng tư | `https://qulythuchi.tsumind.com/privacy/` (NB1b-3, ADR-0025: chính sách riêng của app, không thu thập dữ liệu; 👤 đổi URL trong Play Console khi phát hành bản NB1b) | `apps/site/src/pages/privacy.astro` |
-| Xoá tài khoản / dữ liệu | Bản NB1b trở đi: **không có tài khoản** ⇒ không có URL xoá tài khoản; dữ liệu chỉ ở thiết bị, xoá bằng Cài đặt › "Xóa toàn bộ dữ liệu trên thiết bị" hoặc gỡ app. Tài khoản đồng bộ của bản cũ (trước NB1b-2): hướng dẫn `https://qulythuchi.tsumind.com/bao-mat#xoa-tai-khoan` giữ tới khi đóng máy chủ (NB1d) | ADR-0025; `app_vi.arb` `settingsReset`; `bao-mat.astro` |
+| Xoá tài khoản / dữ liệu | Bản NB1b trở đi: **không có tài khoản** ⇒ không có URL xoá tài khoản; dữ liệu chỉ ở thiết bị, xoá bằng Cài đặt › "Xóa toàn bộ dữ liệu trên thiết bị" hoặc gỡ app. Tài khoản đồng bộ của bản cũ (trước NB1b-2): hướng dẫn `https://qulythuchi.tsumind.com/security#xoa-tai-khoan` giữ tới khi đóng máy chủ (NB1d) | ADR-0025; `app_vi.arb` `settingsReset`; `bao-mat.astro` |
 | Giấy phép | AGPL-3.0-only, mã nguồn `https://github.com/tsumind-org/qulythuchi` | ADR-0005 |
 | Ngôn ngữ app | Tiếng Việt (mặc định); English còn trong app tới lần gỡ EN (ADR-0021 bộ quy ước). Trang cửa hàng: CHỈ tiếng Việt | `apps/app/lib/l10n/*.arb`; ADR-0021 |
 | Icon | `assets/store/play-icon-512.png` (sinh từ `assets/brand/source/logo-qulythuchi.png`) | `BRAND_ASSETS.md` mục 15 |
@@ -98,7 +98,7 @@ Multi-device sync and end-to-end encrypted cloud backup, shared family wallets, 
 
 You can also support the developer with an optional tip in the app.
 
-Security and privacy: https://qulythuchi.tsumind.com/bao-mat
+Security and privacy: https://qulythuchi.tsumind.com/security
 ```
 
 ## 3. Hành vi thật (cơ sở cho tờ khai)

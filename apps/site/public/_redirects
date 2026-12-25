@@ -1,2 +1,9 @@
+# Đường dẫn cũ, giữ vĩnh viễn (URL_AND_UI_TERMS.md, HD-0245)
+/bao-mat/ /security/ 301
+/bao-mat /security/ 301
+/tai-ve/ /download/ 301
+/tai-ve /download/ 301
+/tinh-nang/ /features/ 301
+/tinh-nang /features/ 301
 # Tệp cài tải qua miền TsuMIND (HD-0248): đích cố định, chỉ kho phát hành của Quly Thu Chi.
 /tai/:the/:tep https://github.com/tsumind-org/qulythuchi/releases/download/:the/:tep 302
