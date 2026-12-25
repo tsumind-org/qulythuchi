@@ -298,6 +298,7 @@ class _QulyAppState extends ConsumerState<QulyApp> {
     return TsuUpdateGateView(
       gate: gate,
       appLocked: ref.watch(sessionProvider) == SessionStatus.locked,
+      logo: const BrandLogo(size: 56),
       onUpdate: (c) =>
           showTsuOpenExternal(c, downloadPage, ten: AppLocalizations.of(c).appTitle, dich: 'trang tải bản mới'),
       onExport: (c) async {

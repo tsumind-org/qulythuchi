@@ -150,6 +150,28 @@ void main() {
     expect(find.text('Cần cập nhật ứng dụng'), findsOneWidget);
   });
 
+  test('huy hiệu bản cũ: 0 không có, 1 vàng, từ 2 đỏ, thiếu recent thì vàng', () async {
+    Future<int> dem(List<String>? recent, String latest) async {
+      final m = await banKe({
+        'github': {'latest': latest, 'recent': ?recent},
+      });
+      final g = cong(() async => m);
+      await g.check();
+      return g.soBanCham;
+    }
+
+    expect(await dem(['26.1.0101'], '26.1.0101'), 0);
+    expect(await dem(['99.12.3101', '26.1.0101'], '99.12.3101'), 1);
+    expect(await dem(['99.12.3199', '99.12.3101'], '99.12.3199'), 2);
+    expect(await dem(null, '99.12.3199'), 1);
+  });
+
+  testWidgets('hộp thoại khoá có logo kèm huy hiệu bản cũ', (t) async {
+    final m = (await t.runAsync(() => banKe(kenhMoi())))!;
+    await moApp(t, cong(() async => m));
+    expect(t.widget<TsuUpdateBadge>(find.byType(TsuUpdateBadge)).soBanCham, 1);
+  });
+
   testWidgets('nút Cập nhật ngay hỏi xác nhận rồi mới mở trang tải', (t) async {
     final m = (await t.runAsync(() => banKe(kenhMoi())))!;
     await moApp(t, cong(() async => m));

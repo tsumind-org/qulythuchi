@@ -233,7 +233,7 @@ Nghiệm thu: hai thiết bị cùng LAN đồng bộ được; địa chỉ cô
 ## Phase CN2 - Phiên bản không chính thức và huy hiệu bản cũ (APP_INTEGRITY 2.3, 2.6; HD-0235)
 
 - [ ] Android: kiểm chứng thư ký của gói đang chạy với vân tay ghim, hộp thoại "Phiên bản không chính thức"; khai `update_gate.unofficial_test`
-- [ ] Huy hiệu bản cũ bằng `TsuUpdateBadge`; khai `update_gate.badge`
+- [x] Huy hiệu bản cũ từ gói chung `tsumind_update_gate` v2.2.0; khai `update_gate.badge` (25/12/2026). Thử trên Windows thật cùng lượt phát hành kế
 
 ## Phase CN3 - Cập nhật một chạm (APP_INTEGRITY 2.7; DP-0003, HD-0070)
 

@@ -14,6 +14,10 @@
     "no_skip_test": {
       "test": "apps/app/test/update_gate_test.dart",
       "case": "có bản mới, chưa dưới mức tối thiểu: vẫn khoá, đúng hai nút, không có nút bỏ qua"
+    },
+    "badge": {
+      "icons": "packages/tsumind_update_gate (gói chung tsumind-ui-flutter)",
+      "test": "apps/app/test/update_gate_test.dart"
     }
   },
   "legacy_mechanism": null,
