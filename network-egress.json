@@ -12,7 +12,8 @@
   "local_network": true,
   "allow_open_in_browser": [
     "qulythuchi.tsumind.com",
-    "tsumind.com"
+    "tsumind.com",
+    "play.google.com"
   ],
   "exceptions": [],
   "os_components": [],

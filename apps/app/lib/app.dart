@@ -7,9 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tsumind_ui/tsumind_ui.dart' show showTsuOpenExternal;
+import 'package:tsumind_ui/tsumind_ui.dart' show TsuLinkPolicy, showTsuOpenExternal;
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
+import 'config/dist_channel.dart';
 import 'config/ecosystem.dart';
 import 'domain/txn_filter.dart';
 import 'l10n/app_localizations.dart';
@@ -299,8 +300,17 @@ class _QulyAppState extends ConsumerState<QulyApp> {
       gate: gate,
       appLocked: ref.watch(sessionProvider) == SessionStatus.locked,
       logo: const BrandLogo(size: 56),
-      onUpdate: (c) =>
-          showTsuOpenExternal(c, downloadPage, ten: AppLocalizations.of(c).appTitle, dich: 'trang tải bản mới'),
+      onUpdate: (c) => gate.channel == manifestChannel(DistChannel.play)
+          ? showTsuOpenExternal(
+              c,
+              playPage,
+              ten: AppLocalizations.of(c).appTitle,
+              dich: 'Google Play',
+              policy: const TsuLinkPolicy(applicationId: androidAppId),
+            )
+          : showTsuOpenExternal(c, downloadPage, ten: AppLocalizations.of(c).appTitle, dich: 'trang tải bản mới'),
+      onDownloadOfficial: (c) =>
+          showTsuOpenExternal(c, downloadPage, ten: AppLocalizations.of(c).appTitle, dich: 'trang tải bản chính thức'),
       onExport: (c) async {
         if (ref.read(sessionProvider) == SessionStatus.unlocked) {
           await exportTsubakFlow(c, ref);
