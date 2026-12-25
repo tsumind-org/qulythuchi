@@ -19,10 +19,19 @@ const soLieu = [
   ['3', 'nền tảng: web, Windows, Android'],
   ['AGPL-3.0', 'mã nguồn mở, ai cũng kiểm được'],
 ];
+const hoiDap: [string, string, [string, string]?][] = [
+  ['Dữ liệu thu chi của tôi có bị gửi đi đâu không?', 'Không. Sổ thu chi được mã hóa và chỉ nằm trên thiết bị của bạn, không có tài khoản hay máy chủ.', ['/privacy/', 'Chính sách quyền riêng tư']],
+  ['Quên mật khẩu thì lấy lại dữ liệu thế nào?', 'Dùng 24 từ khôi phục đã lưu khi tạo sổ. Quên cả mật khẩu lẫn 24 từ thì không ai mở được, kể cả chúng tôi.'],
+  ['Đổi máy thì chuyển dữ liệu ra sao?', 'Lưu tệp sao lưu mã hóa .qtbak trong mục Dữ liệu ở máy cũ, chép sang máy mới rồi chọn khôi phục từ tệp sao lưu.'],
+  ['Có cần mạng để dùng không?', 'Không. Mọi tính năng ghi chép, ngân sách và báo cáo chạy được khi tắt mạng.'],
+  ['Dùng trên iPhone hay máy Mac được không?', 'Được, bằng bản web cài lên màn hình chính. App cài đặt hiện có cho Windows và Android.', ['/download/', 'Trang Tải về']],
+  ['Vì sao Windows cảnh báo khi mở app?', 'Tệp chưa có chứng thư ký số của Windows nên SmartScreen có thể hỏi ở lần mở đầu. Hãy đối chiếu mã SHA-256 trước khi chạy.', ['/security/#tu-kiem', 'Cách tự kiểm']],
+];
 const muc = [
   { id: 'so-lieu', ten: 'Tổng quan' },
   { id: 'tinh-nang', ten: 'Tính năng' },
   { id: 'rieng-tu', ten: 'Riêng tư' },
+  { id: 'hoi-dap', ten: 'Hỏi đáp' },
   { id: 'bat-dau', ten: 'Bắt đầu' },
 ];
 ---
@@ -74,6 +83,18 @@ const muc = [
           <The tieuDe="Khóa ứng dụng" bieuTuong={B.khien} hoaTiet="soc"><p>Mật khẩu, mã PIN hoặc sinh trắc; tự khóa khi rời app; che nội dung trong trình chuyển app.</p></The>
         </div>
         <p><a href="/privacy/">Chính sách quyền riêng tư</a> · <a href="/security/">Bảo mật</a></p>
+      </section>
+
+      <section id="hoi-dap" class="muc">
+        <h2>Câu hỏi thường gặp</h2>
+        <div class="hoi-dap">
+          {hoiDap.map(([hoi, dap, lk]) => (
+            <details class="hoi-dap__muc">
+              <summary>{hoi}</summary>
+              <p>{dap}{lk && <> <a href={lk[0]}>{lk[1]}</a>.</>}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <section id="bat-dau" class="muc">

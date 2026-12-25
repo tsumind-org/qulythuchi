@@ -1,7 +1,7 @@
 # PHIẾU - NN1: ngôn ngữ mạnh, nền tảng theo giai đoạn, website sản phẩm riêng (bộ quy ước v11.0.0 + v11.1.0)
 
 - **Mã phiếu**: 20261202-NN1 - **Từ**: phiên điều phối (tsumind-standards) - **Đến**: phiên repo `qulythuchi`
-- **Trạng thái**: MỞ - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
+- **Trạng thái**: HOÀN THÀNH 26/12/2026 - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
 - **Ưu tiên**: thường - làm sau việc đang dở; khai báo (mục 2) là PR nhỏ, phần thiếu thành Phase riêng trong `docs/PLAN.md`
 
 ## 1. Đồng bộ
@@ -38,7 +38,7 @@
 
 ## 7. Kết quả (phiên repo điền)
 
-- GĐ hiện tại / GĐ1-2-3: 
-- Website (host, kiểu hero, thứ tự khối): 
-- Khoảng trống 5.2 → Phase: 
-- PR: 
+- GĐ hiện tại / GĐ1-2-3: theo ADR-0009 (thay bảng 5.3): website, Windows, Android; xem `docs/ARCHITECTURE.md` mục 6
+- Website (host, kiểu hero, thứ tự khối): `docs/ARCHITECTURE.md` mục 8; đã thêm `/changelog/` và câu hỏi thường gặp
+- Khoảng trống 5.2 → Phase: không thấy khoảng trống (`strict` bật, `dart analyze --fatal-infos` ở CI, có `docs/THREAT_MODEL.md`)
+- PR: nhánh `feat/nn1-website`

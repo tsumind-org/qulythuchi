@@ -69,3 +69,12 @@ email chuyển tiếp; chi tiết Phase NB1 ở `docs/PLAN.md` và `docs/adr/002
   (`apps/app/lib/sync`) KHÔNG được loại trừ - gỡ ở NB1b.
 
 Ngoại lệ ARM64: không có. Cách phát triển và chạy test: [`docs/vi/PHAT-TRIEN.md`](vi/PHAT-TRIEN.md).
+
+## 8. Website sản phẩm (`PRODUCT_POLICY.md` 5.1)
+
+- **Host**: `qulythuchi.tsumind.com`, Astro tĩnh (`apps/site`), web app ở `/app/` cùng tên miền.
+- **Kiểu hero**: tiêu đề, một câu mô tả, hai nút "Mở bản web" và "Tải ứng dụng" trên hoạ tiết cột tăng trưởng.
+- **Bố cục**: bảng điều khiển, thanh mục bên trái, nội dung bên phải. Thứ tự khối: số liệu, tính năng, riêng tư, câu hỏi thường gặp, bắt đầu, chân trang.
+- **Điểm nhấn riêng**: dùng thử ngay bằng bản web, không cần cài.
+- **Trang**: `/features/`, `/security/`, `/privacy/`, `/download/`, `/changelog/`. Điều khoản dùng bản chung `https://tsumind.com/terms`.
+- **Phát hành bản mới**: sửa `PHIEN_BAN` ở `src/lib/site.ts` và thêm mục vào `src/lib/nhat-ky.ts`. `check-dist.mjs` báo lỗi nếu quên.

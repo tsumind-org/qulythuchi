@@ -39,6 +39,8 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Loại**: app di động + desktop + web app + website + dịch vụ (monorepo, hình trạng B của `PROJECT_STRUCTURE.md`)
 - **Stack**: Dart thuần (`packages/core`), Flutter (`apps/app`, 6 đích kể cả web), TypeScript + Cloudflare Workers +
   Hono + D1 + R2 (`services/sync-api`), Astro (`apps/site`). Lý do: `docs/ARCHITECTURE.md`, `docs/adr/0001-*`.
+- **Nền tảng theo giai đoạn**: website và web app, rồi Windows, rồi Android; Linux, macOS, iOS dừng (`docs/ARCHITECTURE.md` mục 6).
+- **Website sản phẩm**: `qulythuchi.tsumind.com`, bố cục ở `docs/ARCHITECTURE.md` mục 8.
 - **Hạng xác thực**: app không tài khoản từ NB1b-2 (ADR-0025, thay ADR-0003 phần app); `services/sync-api` còn OIDC tới khi
   đóng ở NB1d. Không có gói trả phí (ADR-0028).
 - **Mức phân loại dữ liệu cao nhất**: **D3** (dữ liệu tài chính) - mọi thay đổi đụng mã hóa/đồng bộ/xác thực `MUST`
