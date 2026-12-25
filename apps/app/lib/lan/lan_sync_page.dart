@@ -12,8 +12,8 @@ import 'package:tsumind_ui/tsumind_ui.dart';
 
 import '../state/ledger_repository.dart' show LanMergeResult;
 import '../state/providers.dart';
-import '../state/update_gate.dart';
 import '../ui/widgets/common.dart';
+import '../ui/widgets/release_when_locked.dart';
 import 'lan_backend.dart';
 import 'lan_bridge.dart';
 
@@ -95,9 +95,6 @@ class _LanSyncPageState extends ConsumerState<LanSyncPage> {
     ref.listen(sessionProvider, (_, next) {
       if (next != SessionStatus.unlocked) unawaited(_controller?.close().catchError((Object _) {}));
     });
-    ref.listen(updateLockedProvider, (_, khoa) {
-      if (khoa) unawaited(_controller?.close().catchError((Object _) {}));
-    });
     final l = context.l10n;
     final c = _controller;
     if (c == null) {
@@ -113,7 +110,9 @@ class _LanSyncPageState extends ConsumerState<LanSyncPage> {
         ),
       );
     }
-    return TsuLinkSyncScreen(controller: c, scanQr: _scanQr);
+    return ReleaseWhenLocked(
+      builder: (_) => TsuLinkSyncScreen(controller: c, scanQr: _scanQr),
+    );
   }
 
   Future<String?> _scanQr(BuildContext context) =>
@@ -267,11 +266,13 @@ class _LanScanPageState extends State<_LanScanPage> {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l.lanScanTitle)),
-      body: MobileScanner(
-        controller: _controller,
-        onDetect: _onDetect,
-        errorBuilder: (context, error) => Center(
-          child: Padding(padding: const EdgeInsets.all(24), child: Text(l.qrCameraError)),
+      body: ReleaseWhenLocked(
+        builder: (context) => MobileScanner(
+          controller: _controller,
+          onDetect: _onDetect,
+          errorBuilder: (context, error) => Center(
+            child: Padding(padding: const EdgeInsets.all(24), child: Text(l.qrCameraError)),
+          ),
         ),
       ),
     );

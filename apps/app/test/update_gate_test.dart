@@ -19,8 +19,9 @@ import 'package:qulythuchi/state/capture_providers.dart';
 import 'package:qulythuchi/state/providers.dart';
 import 'package:qulythuchi/state/update_gate.dart';
 import 'package:qulythuchi/ui/settings/settings_page.dart' show appVersion;
+import 'package:qulythuchi/ui/widgets/release_when_locked.dart';
 
-import 'package:tsumind_ui/tsumind_ui.dart' show InMemoryKeyValueStore, TsuButton, TsuLinkPolicy;
+import 'package:tsumind_ui/tsumind_ui.dart';
 import 'package:tsumind_update_gate/tsumind_update_gate.dart';
 
 import 'helpers.dart';
@@ -37,6 +38,25 @@ class _CauDem implements NotificationBridge {
     return const [];
   }
 
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+/// Cổng TsuLink giả: chỉ ghi nhận đang mở hay đóng.
+class _CongLink implements TsuLinkController {
+  var mo = false;
+  @override
+  Stream<void> get changes => const Stream.empty();
+  @override
+  Future<TsuLinkSelf> open() async {
+    mo = true;
+    return const TsuLinkSelf(alias: 'A', fingerprint: 'AA');
+  }
+
+  @override
+  Future<void> close() async => mo = false;
+  @override
+  Future<List<TsuLinkDevice>> devices() async => const [];
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
@@ -200,6 +220,56 @@ void main() {
     await t.pumpAndSettle();
     expect(g.isLocked, isFalse);
     expect(cau.lan, greaterThan(truoc));
+  });
+
+  /// Xuống nền (mở trình duyệt tải bản mới) rồi quay lại.
+  Future<void> xuongNenRoiQuayLai(WidgetTester t) async {
+    for (final s in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      t.binding.handleAppLifecycleStateChanged(s);
+    }
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 50));
+  }
+
+  testWidgets('đang mở Đồng bộ thiết bị thì khoá: đóng cổng, quay lại từ nền cũng không mở; mở khoá thì mở lại', (
+    t,
+  ) async {
+    var tra = (await t.runAsync(() => banKe(const {})))!;
+    final g = cong(() async => tra);
+    final link = _CongLink();
+    await moApp(t, g);
+    t
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => ReleaseWhenLocked(builder: (_) => TsuLinkSyncScreen(controller: link)),
+          ),
+        )
+        .ignore();
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(link.mo, isTrue);
+
+    tra = (await t.runAsync(() => banKe(kenhMoi())))!;
+    await t.runAsync(g.check);
+    await t.pump();
+    expect(link.mo, isFalse);
+    await xuongNenRoiQuayLai(t);
+    expect(link.mo, isFalse);
+
+    tra = (await t.runAsync(() => banKe(const {})))!;
+    await t.runAsync(g.check);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 100));
+    expect(link.mo, isTrue);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('mất mạng: dùng app bình thường', (t) async {
