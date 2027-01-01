@@ -213,7 +213,8 @@ void main() {
     final forged = mine.set(
       'key',
       base64.encode(List.filled(32, 7)),
-      HlcClock('zz', now: () => DateTime.utc(2027).millisecondsSinceEpoch),
+      // Mới hơn bản trên máy; mốc cố định sẽ thành quá khứ.
+      HlcClock('zz', now: () => DateTime.now().add(const Duration(minutes: 1)).millisecondsSinceEpoch),
     );
     final r = a.ledger.importRecords([forged], const {});
     expect(r.conflicts, 1);
