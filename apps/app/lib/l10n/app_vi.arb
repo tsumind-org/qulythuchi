@@ -239,7 +239,7 @@
       }
     }
   },
-  "settingsLicense": "Mã nguồn mở AGPL-3.0",
+  "settingsLicense": "Giấy phép AGPL-3.0",
   "settingsReset": "Xóa toàn bộ dữ liệu trên thiết bị",
   "settingsResetConfirm": "Xóa vĩnh viễn mọi ví, danh mục, giao dịch và khóa trên thiết bị này? Không hoàn tác được.",
   "settingsResetTypeHint": "Gõ XOA để xác nhận",

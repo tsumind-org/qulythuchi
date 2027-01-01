@@ -505,7 +505,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsLicense => 'Open source, AGPL-3.0';
+  String get settingsLicense => 'AGPL-3.0 license';
 
   @override
   String get settingsReset => 'Erase all data on this device';

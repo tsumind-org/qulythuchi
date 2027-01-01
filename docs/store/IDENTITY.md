@@ -54,11 +54,11 @@ BÁO CÁO DỄ ĐỌC
 TIỀN LÀ CHUYỆN RIÊNG
 • Dùng ngay không cần tài khoản, dữ liệu nằm trong cơ sở dữ liệu mã hóa trên máy.
 • Khóa ứng dụng bằng mật khẩu, mã PIN hoặc sinh trắc; tự khóa khi rời app; che nội dung trong trình chuyển app.
-• Không quảng cáo, không công cụ phân tích hành vi, không thu thập dữ liệu.
-• Mã nguồn mở AGPL-3.0: ai cũng kiểm được cách mã hóa.
+• Không công cụ phân tích hành vi, không thu thập dữ liệu.
+• Giấy phép AGPL-3.0: ai cũng kiểm được cách mã hóa.
 
-MIỄN PHÍ
-Mọi tính năng đều miễn phí, không có gói trả phí và không có giao dịch mua trong app.
+KHÔNG BÁN GÌ
+Không có gói trả phí và không có giao dịch mua trong app.
 
 Chính sách quyền riêng tư: https://qulythuchi.tsumind.com/privacy/
 ```
