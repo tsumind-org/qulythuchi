@@ -155,7 +155,7 @@
   "settingsAbout": "About",
   "settingsMadeBy": "A TsuMIND product",
   "settingsVersion": "Version {version}",
-  "settingsLicense": "Open source, AGPL-3.0",
+  "settingsLicense": "AGPL-3.0 license",
   "settingsReset": "Erase all data on this device",
   "settingsResetConfirm": "Permanently erase every wallet, category, transaction and key on this device? This cannot be undone.",
   "settingsResetTypeHint": "Type ERASE to confirm",

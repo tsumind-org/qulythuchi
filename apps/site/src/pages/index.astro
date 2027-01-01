@@ -14,10 +14,10 @@ const diemManh = ([
 ] as const);
 // Bố cục chữ ký bang-dieu-khien (DESIGN_SYSTEM.md mục 1.2.2): thanh bên trái cố định + vùng làm việc + thẻ số liệu trên cùng.
 const soLieu = [
-  ['0', 'quảng cáo và trình theo dõi'],
+  ['0', 'trình theo dõi'],
   ['0', 'máy chủ giữ dữ liệu của bạn'],
   ['3', 'nền tảng: web, Windows, Android'],
-  ['AGPL-3.0', 'mã nguồn mở, ai cũng kiểm được'],
+  ['AGPL-3.0', 'giấy phép, ai cũng kiểm được mã'],
 ];
 const hoiDap: [string, string, [string, string]?][] = [
   ['Dữ liệu thu chi của tôi có bị gửi đi đâu không?', 'Không. Sổ thu chi được mã hóa và chỉ nằm trên thiết bị của bạn, không có tài khoản hay máy chủ.', ['/privacy/', 'Chính sách quyền riêng tư']],
@@ -66,7 +66,7 @@ const muc = [
 
       <section id="tinh-nang" class="muc">
         <h2>Đủ cho tài chính cá nhân, không thừa</h2>
-        <p class="dan">Chọn lọc từ những app quản lý chi tiêu phổ biến, bỏ quảng cáo và theo dõi, dữ liệu mã hóa và chỉ ở trên máy.</p>
+        <p class="dan">Chọn lọc từ những app quản lý chi tiêu phổ biến, bỏ phần theo dõi, dữ liệu mã hóa và chỉ ở trên máy.</p>
         <div class="luoi">
           {diemManh.map(([bt, ten, moTa]) => <The tieuDe={ten} bieuTuong={bt} hoaTiet="luoi-cham"><p>{moTa}</p></The>)}
         </div>
@@ -78,8 +78,8 @@ const muc = [
         <p class="dan">Ứng dụng tài chính biết nhiều về bạn hơn hầu hết mọi app khác. Vì vậy Quly Thu Chi được thiết kế để
           dữ liệu không rời tay bạn ở dạng đọc được.</p>
         <div class="luoi">
-          <The tieuDe="Không quảng cáo, không theo dõi" bieuTuong={B.khongTheoDoi} hoaTiet="soc"><p>Không SDK quảng cáo, không phân tích hành vi, không bán dữ liệu.</p></The>
-          <The tieuDe="Mã nguồn mở AGPL-3.0" bieuTuong={B.ma} hoaTiet="soc"><p>Ai cũng kiểm được cách mã hóa. Mọi bản phái sinh cũng phải công khai mã.</p></The>
+          <The tieuDe="Không theo dõi" bieuTuong={B.khongTheoDoi} hoaTiet="soc"><p>Không phân tích hành vi, không bán dữ liệu.</p></The>
+          <The tieuDe="Giấy phép AGPL-3.0" bieuTuong={B.ma} hoaTiet="soc"><p>Ai cũng kiểm được cách mã hóa. Mọi bản phái sinh cũng phải công khai mã.</p></The>
           <The tieuDe="Khóa ứng dụng" bieuTuong={B.khien} hoaTiet="soc"><p>Mật khẩu, mã PIN hoặc sinh trắc; tự khóa khi rời app; che nội dung trong trình chuyển app.</p></The>
         </div>
         <p><a href="/privacy/">Chính sách quyền riêng tư</a> · <a href="/security/">Bảo mật</a></p>

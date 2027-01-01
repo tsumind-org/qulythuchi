@@ -18,7 +18,7 @@ const { tieuDe, moTa, duongDan, anChiMuc = false } = Astro.props;
 const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuMIND` : `${SAN_PHAM} | TsuMIND`;
 const url = `${SITE}${duongDan}`;
 const nam = new Date().getFullYear();
-// JSON-LD SoftwareApplication (CERTIFICATION.md mục 2.2): chỉ trang chủ, giá 0.
+// JSON-LD SoftwareApplication (CERTIFICATION.md mục 2.2): chỉ trang chủ.
 const ldJson = duongDan === '/' ? JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -29,7 +29,6 @@ const ldJson = duongDan === '/' ? JSON.stringify({
   inLanguage: 'vi',
   license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   publisher: { '@type': 'Organization', name: 'TsuMIND' },
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
 }).replace(/</g, '\\u003c') : null; // thoát < để không đóng được thẻ script
 const menu = [
   { href: '/features/', ten: 'Tính năng' },
@@ -109,7 +108,7 @@ const FONT_MAN_DAU = [
               <picture><source srcset="/brand/logo-tsumind-48.avif 1x, /brand/logo-tsumind-96.avif 2x" type="image/avif"><source srcset="/brand/logo-tsumind-48.webp 1x, /brand/logo-tsumind-96.webp 2x" type="image/webp"><img src="/brand/logo-tsumind-256.png" alt="" width="28" height="28" loading="lazy" decoding="async"></picture>
               <span>TsuMIND</span>
             </a>
-            <p>Quly Thu Chi là app quản lý thu chi cá nhân của hệ sinh thái TsuMIND, dữ liệu mã hóa và chỉ ở trên máy, mã nguồn mở theo
+            <p>Quly Thu Chi là app quản lý thu chi cá nhân của hệ sinh thái TsuMIND, dữ liệu mã hóa và chỉ ở trên máy, phát hành theo
               giấy phép AGPL-3.0. Cần mã nguồn, viết thư tới <a href={`mailto:${EMAIL_LIEN_HE}`}>{EMAIL_LIEN_HE}</a>.</p>
           </div>
           <nav aria-label="Hệ sinh thái TsuMIND">
