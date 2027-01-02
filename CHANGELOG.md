@@ -33,8 +33,9 @@ Ghi chú đầy đủ trong nội dung từng thẻ: <https://github.com/tsumind
 ## [Chưa phát hành]
 
 - App khoá chức năng khi có bản mới trên kênh của mình, chỉ còn hai nút "Cập nhật ngay" và "Xuất dữ liệu" (HD-0261). Không có mạng thì dùng bình thường.
-- Nâng `tsumind_ui` lên v2.1.0.
+- Nâng `tsumind_ui` lên v3.0.0.
 - Website: thêm trang Nhật ký phiên bản và mục Câu hỏi thường gặp.
+- Hộp thoại, menu, nút nổi và thông báo phẳng hoàn toàn: bỏ bóng đổ, tách khỏi nền bằng đường viền mảnh.
 
 ## [26.12.2401-beta.1] - 24/12/2026
 

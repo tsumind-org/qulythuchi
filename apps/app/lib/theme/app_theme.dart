@@ -77,6 +77,8 @@ ThemeData buildTheme(Brightness brightness) {
     onSurfaceVariant: p.textSecondary,
     outline: p.borderControl,
     outlineVariant: p.border,
+    // Kiểu phẳng (ADR-0074): không lớp nào đổ bóng, tách nền bằng viền.
+    shadow: Colors.transparent,
     surfaceContainerLowest: p.bgBase,
     surfaceContainerLow: p.bgSurface,
     surfaceContainer: p.bgSubtle,
@@ -139,12 +141,17 @@ ThemeData buildTheme(Brightness brightness) {
   );
   final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(QtRadius.control));
   const minButton = Size(64, 48);
+  final vien = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(QtRadius.lg),
+    side: BorderSide(color: p.border),
+  );
   return base.copyWith(
     colorScheme: scheme,
     textTheme: text,
     scaffoldBackgroundColor: p.bgBase,
     canvasColor: p.bgBase,
     dividerColor: p.border,
+    shadowColor: Colors.transparent,
     dividerTheme: DividerThemeData(color: p.border, thickness: 1, space: 1),
     focusColor: p.focusRing.withValues(alpha: 0.16),
     hoverColor: p.bgHover,
@@ -169,9 +176,28 @@ ThemeData buildTheme(Brightness brightness) {
     dialogTheme: DialogThemeData(
       backgroundColor: p.bgSurface,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QtRadius.lg)),
+      elevation: 0,
+      shape: vien,
     ),
-    bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.bgSurface, surfaceTintColor: Colors.transparent),
+    popupMenuTheme: PopupMenuThemeData(
+      color: p.bgSurface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      shape: vien,
+    ),
+    menuTheme: MenuThemeData(
+      style: MenuStyle(
+        backgroundColor: WidgetStatePropertyAll(p.bgSurface),
+        elevation: const WidgetStatePropertyAll(0),
+        shape: WidgetStatePropertyAll(vien),
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: p.bgSurface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      shape: vien,
+    ),
     inputDecorationTheme: InputDecorationTheme(
       border: border,
       enabledBorder: border,
@@ -208,6 +234,10 @@ ThemeData buildTheme(Brightness brightness) {
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: p.primary,
       foregroundColor: p.onPrimary,
+      elevation: 0,
+      focusElevation: 0,
+      hoverElevation: 0,
+      highlightElevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QtRadius.lg)),
     ),
     // Biểu tượng trên viên chỉ báo: đang chọn = primary trên primary 14%, còn lại iconNav (DESIGN_SYSTEM.md mục 1, UI1).
@@ -227,6 +257,7 @@ ThemeData buildTheme(Brightness brightness) {
     switchTheme: SwitchThemeData(trackOutlineColor: WidgetStatePropertyAll(p.borderControl)),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
+      elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QtRadius.md)),
     ),
   );
